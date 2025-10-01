@@ -13,6 +13,8 @@
  * - v1.36: Removed fallback validation (field removed from PHP).
  */
 (function($){
+  const { __, sprintf } = wp.i18n;
+
   $(document).ready(function(){
 
     // === voice loading ===
@@ -23,10 +25,10 @@
       if (!select.length) return;
 
       select.empty();
-      select.append($('<option>', { value: '', text: '(Default browser voice)' }));
+      select.append($('<option>', { value: '', text: __( '(Default browser voice)', 'wp-audio-reader' ) }));
 
       voices.forEach(v=>{
-        const label = v.name + ' (' + v.lang + (v.default ? ', default' : '') + ')';
+        const label = v.name + ' (' + v.lang + (v.default ? ', ' + __( 'default', 'wp-audio-reader' ) : '') + ')';
         select.append($('<option>', { value: v.name, text: label }));
       });
     }
@@ -48,12 +50,12 @@
     $('#wp-audio-reader-tts-test-play').on('click', function(e){
       e.preventDefault();
       if (!('speechSynthesis' in window)) {
-        alert('Your browser does not support TTS.');
+        alert( __( 'Your browser does not support TTS.', 'wp-audio-reader' ) );
         return;
       }
 
       const text = $('input[name="wp_audio_reader_tts[tts_test]"]').val().trim() ||
-                   'This is a TTS voice test sentence.';
+                   __( 'This is a TTS voice test sentence.', 'wp-audio-reader' );
       const lang = $('select[name="wp_audio_reader_tts[tts_lang]"]').val() ||
                    $('input[name="wp_audio_reader_tts[tts_lang_custom]"]').val() || 'en-US';
       const voiceName = $('#wp-audio-reader-tts-test-voice').val();
@@ -76,13 +78,17 @@
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utter);
 
-      alert("TTS Test started!\n" +
-            "Text: " + text + "\n" +
-            "Lang: " + lang + "\n" +
-            "Voice: " + (voiceName || "(default)") + "\n" +
-            "Rate: " + rate + "\n" +
-            "Pitch: " + pitch + "\n" +
-            "Volume: " + volume);
+      alert(
+        sprintf(
+          __( 'TTS test started!\nText: %1$s\nLang: %2$s\nVoice: %3$s\nRate: %4$s\nPitch: %5$s\nVolume: %6$s', 'wp-audio-reader' ),
+          text,
+          lang,
+          voiceName || __( '(default)', 'wp-audio-reader' ),
+          rate,
+          pitch,
+          volume
+        )
+      );
     });
 
     // === validate form ===
@@ -93,7 +99,7 @@
       const filters = $('textarea[name="wp_audio_reader_tts[filters]"]').val().split("\n");
       filters.forEach((line, idx)=>{
         if (line.trim() && !line.includes("=>")) {
-          alert("Filter rule at line " + (idx+1) + " must contain '=>'");
+          alert( sprintf( __( "Filter rule at line %d must contain '=>'.", 'wp-audio-reader' ), idx + 1 ) );
           valid = false;
         }
       });
@@ -104,15 +110,15 @@
       const vol = parseFloat($('#wp-audio-reader-tts-volume').val());
 
       if (isNaN(rate) || rate < 0.5 || rate > 2.0) {
-        alert("TTS Rate must be between 0.5 and 2.0");
+        alert( __( 'TTS Rate must be between 0.5 and 2.0', 'wp-audio-reader' ) );
         valid = false;
       }
       if (isNaN(pitch) || pitch < 0.5 || pitch > 2.0) {
-        alert("TTS Pitch must be between 0.5 and 2.0");
+        alert( __( 'TTS Pitch must be between 0.5 and 2.0', 'wp-audio-reader' ) );
         valid = false;
       }
       if (isNaN(vol) || vol < 0.0 || vol > 1.0) {
-        alert("TTS Volume must be between 0.0 and 1.0");
+        alert( __( 'TTS Volume must be between 0.0 and 1.0', 'wp-audio-reader' ) );
         valid = false;
       }
 

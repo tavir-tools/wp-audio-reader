@@ -25,6 +25,8 @@
  * - v1.19: Media URL reset, error sound pick, fallback test.
  */
 (function($){
+  const { __, sprintf } = wp.i18n;
+
   $(document).ready(function(){   // 1.34d: DOM ready wrapper
 
     let audioTester = null;
@@ -51,32 +53,32 @@
       errBox.text('');
 
       if (!url) {
-        errBox.text('Nincs URL megadva.');
+        errBox.text( __( 'No URL provided.', 'wp-audio-reader' ) );
         return;
       }
       if (!url.match(/\.(mp3|wav|ogg|aac|m4a)(\?|#|$)/i)) {
-        errBox.text('Csak hangfájl engedélyezett!');
+        errBox.text( __( 'Only audio files are allowed!', 'wp-audio-reader' ) );
         return;
       }
 
       if (audioTester) {
         audioTester.pause();
         audioTester = null;
-        btn.text('Lejátszás');
+        btn.text( __( 'Play', 'wp-audio-reader' ) );
         return;
       }
 
       audioTester = new Audio(url);
       audioTester.play().then(()=>{
-        btn.text('Stop');
+        btn.text( __( 'Stop', 'wp-audio-reader' ) );
         audioTester.onended = ()=>{
-          btn.text('Lejátszás');
+          btn.text( __( 'Play', 'wp-audio-reader' ) );
           audioTester = null;
         };
       }).catch(err=>{
-        errBox.text('Nem sikerült lejátszani: '+err.message);
+        errBox.text( sprintf( __( 'Playback failed: %s', 'wp-audio-reader' ), err.message ) );
         audioTester = null;
-        btn.text('Lejátszás');
+        btn.text( __( 'Play', 'wp-audio-reader' ) );
       });
     });
 
@@ -88,10 +90,10 @@
       if (!select.length) return;
 
       select.empty();
-      select.append($('<option>', { value: '', text: '(Alapértelmezett böngésző hang)' }));
+      select.append($('<option>', { value: '', text: __( '(Default browser voice)', 'wp-audio-reader' ) }));
 
       voices.forEach(v=>{
-        const label = v.name + ' (' + v.lang + (v.default ? ', default' : '') + ')';
+        const label = v.name + ' (' + v.lang + (v.default ? ', ' + __( 'default', 'wp-audio-reader' ) : '') + ')';
         select.append($('<option>', { value: v.name, text: label }));
       });
     }
@@ -115,19 +117,19 @@
       e.preventDefault();
 
       if (!('speechSynthesis' in window)) {
-        alert('HIBA: A böngésző nem támogatja a TTS-t.');
+        alert( __( 'ERROR: This browser does not support TTS.', 'wp-audio-reader' ) );
         return;
       }
 
       const text = $('input[name="wp_audio_reader_general[tts_test]"]').val().trim() ||
-                   'Ez egy TTS hang tesztszöveg: árvíztűrő ütvefúrógép.';
+                   __( 'This is a TTS voice test sentence: The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' );
       const lang = $('select[name="wp_audio_reader_general[tts_lang]"]').val() ||
-                   $('input[name="wp_audio_reader_general[tts_lang_custom]"]').val() || 'hu-HU';
+                   $('input[name="wp_audio_reader_general[tts_lang_custom]"]').val() || 'en-US';
       const voiceName = $('#wp-audio-reader-tts-test-voice').val();
 
       const voices = window.speechSynthesis.getVoices();
       if (!voices.length) {
-        alert('HIBA: A böngésző nem adott vissza elérhető TTS hangokat.');
+        alert( __( 'ERROR: The browser did not return any available TTS voices.', 'wp-audio-reader' ) );
         return;
       }
 
@@ -137,7 +139,7 @@
       if (voiceName) {
         const match = voices.find(v => v.name === voiceName);
         if (!match) {
-          alert('HIBA: A kiválasztott hang ('+voiceName+') nem érhető el ebben a böngészőben.');
+          alert( sprintf( __( 'ERROR: The selected voice (%s) is not available in this browser.', 'wp-audio-reader' ), voiceName ) );
           return;
         }
         utter.voice = match;
@@ -145,17 +147,19 @@
 
       // INFO ablak: minden paraméter kiírása
       alert(
-        "TTS PLAY INDUL\n" +
-        "Text: " + text + "\n" +
-        "Lang: " + lang + "\n" +
-        "Voice: " + (voiceName || "(default)")
+        sprintf(
+          __( "Starting TTS playback\nText: %1$s\nLang: %2$s\nVoice: %3$s", 'wp-audio-reader' ),
+          text,
+          lang,
+          voiceName || __( '(default)', 'wp-audio-reader' )
+        )
       );
 
       try {
         window.speechSynthesis.cancel();
         window.speechSynthesis.speak(utter);
       } catch (err) {
-        alert("HIBA: Nem sikerült a TTS indítása.\n" + err.message);
+        alert( sprintf( __( 'ERROR: Failed to start TTS.\n%s', 'wp-audio-reader' ), err.message ) );
       }
     });
 
@@ -166,14 +170,14 @@
       // fallback check
       const val = $('#wp-audio-reader-fallback').val().trim();
       if (val && !val.match(/\.(mp3|wav|ogg|aac|m4a)(\?|#|$)/i)) {
-        $('#wp-audio-reader-fallback-error').text('Hibás fájltípus! Csak hangfájl engedélyezett.');
+        $('#wp-audio-reader-fallback-error').text( __( 'Invalid file type. Only audio files are allowed.', 'wp-audio-reader' ) );
         valid = false;
       }
 
       // default volume check
       const vol = parseInt($('input[name="wp_audio_reader_general[default_volume]"]').val(),10);
       if (isNaN(vol) || vol<0 || vol>100) {
-        alert('Default volume 0 és 100 közötti érték lehet.');
+        alert( __( 'Default volume must be between 0 and 100.', 'wp-audio-reader' ) );
         valid = false;
       }
 

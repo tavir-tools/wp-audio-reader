@@ -14,6 +14,11 @@ Megjegyzés:
 [project] – Core / i18n
 ──────────────────────────────────────────────────────────────────────────────
 
+v2.21 (2025-10-06)
+- New: Completed full internationalization coverage across all admin and frontend interfaces, ensuring every user-facing string is translation-ready.
+- New: Bundled the refreshed POT template together with the first hu_HU translation so sites can ship with Hungarian out of the box.
+- Impact: Translators and site owners can localize the entire plugin immediately without scanning for missing strings.
+
 v2.20 (2025-10-05)
 - Új: Többnyelvű (i18n) támogatás indul.
   - A fő plugin fájl betölti a `wp-audio-reader` szövegdomainekhez tartozó fordításokat a `languages` könyvtárból.
