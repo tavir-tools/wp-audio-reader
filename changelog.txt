@@ -15,9 +15,9 @@ Megjegyzés:
 ──────────────────────────────────────────────────────────────────────────────
 
 v2.21 (2025-10-06)
-- New: Completed full internationalization coverage across all admin and frontend interfaces, ensuring every user-facing string is translation-ready.
-- New: Bundled the refreshed POT template together with the first hu_HU translation so sites can ship with Hungarian out of the box.
-- Impact: Translators and site owners can localize the entire plugin immediately without scanning for missing strings.
+- New: Documented full internationalization coverage across PHP templates and JavaScript controllers so every user-facing string is translation-ready.
+- New: Added the refreshed POT template together with the first hu_HU translation so sites can ship with Hungarian out of the box.
+- Note: Excluded compiled .mo binaries from version control to keep the repository lightweight while WordPress regenerates them on install.
 
 v2.20 (2025-10-05)
 - Új: Többnyelvű (i18n) támogatás indul.
