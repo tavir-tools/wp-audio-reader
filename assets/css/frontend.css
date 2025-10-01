@@ -1,8 +1,9 @@
 /*  
  * WP Audio Reader – CSS
- * Version: 20.1
+ * Version: 2.10
  *
  * Changelog:
+ * - v2.10: TTS setup panel szélességkorlát mobilon a hangválasztóhoz.
  * - v20.1: TTS setup panel átalakítva:
  *          - Voice és Pitch egy sorban (.war-tts-line)
  *          - Pitch végpont értékek slider mellett (0.5 és 2.0)
@@ -271,8 +272,17 @@
 .wp-audio-reader .war-tts-setup label {
   margin: 0;
 }
-.wp-audio-reader .war-tts-setup select {
-  margin-left: 0.25rem;
+.wp-audio-reader .war-tts-setup .war-tts-line > label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.wp-audio-reader .war-tts-setup .war-tts-voice select,
+.wp-audio-reader .war-tts-setup .war-tts-lang select {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 260px;
+  box-sizing: border-box;
 }
 .wp-audio-reader .war-tts-setup .war-tts-pitch {
   display: flex;
@@ -295,4 +305,18 @@
   border-radius: 6px;
   max-height: 150px;
   overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .wp-audio-reader .war-tts-setup .war-tts-line {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .wp-audio-reader .war-tts-setup .war-tts-line > label {
+    width: 100%;
+  }
+  .wp-audio-reader .war-tts-setup .war-tts-voice select,
+  .wp-audio-reader .war-tts-setup .war-tts-lang select {
+    max-width: 100%;
+  }
 }

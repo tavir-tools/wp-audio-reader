@@ -1,9 +1,10 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.01
+ * Version: 2.10
  *
  * Changelog:
+ * - v2.10: TTS nyelvválasztó (HU/EN/All) és reszponzív hanglista megjelenítés.
  * - v2.01: TTS setup panel átalakítva:
  *          - Voice és Pitch egy sorban
  *          - Pitch végpontok (0.5 és 2.0) slider mellett
@@ -227,8 +228,15 @@ add_shortcode( 'audio_reader', function($atts){
         <!-- v2.01: TTS Setup Panel átalakítva -->
         <div class="war-tts-setup" style="display:none;">
             <div class="war-tts-line">
-                <label><?php esc_html_e('Voice','wp-audio-reader'); ?>:
+                <label class="war-tts-voice"><?php esc_html_e('Voice','wp-audio-reader'); ?>:
                     <select id="war-tts-voice"></select>
+                </label>
+                <label class="war-tts-lang"><?php esc_html_e('Language','wp-audio-reader'); ?>:
+                    <select id="war-tts-lang">
+                        <option value="all"><?php esc_html_e('Mind','wp-audio-reader'); ?></option>
+                        <option value="hu"><?php esc_html_e('HU','wp-audio-reader'); ?></option>
+                        <option value="en"><?php esc_html_e('EN','wp-audio-reader'); ?></option>
+                    </select>
                 </label>
                 <label class="war-tts-pitch">
                     <?php esc_html_e('Pitch','wp-audio-reader'); ?>:

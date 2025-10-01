@@ -1,8 +1,9 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.09
+ * Version: 2.10
  *
  * Changelog:
+ * - v2.10: TTS nyelvszűrés a hallgatói menüben + választás tárolása localStorage-ban.
  * - v2.07: Pause → Play már nem indul el az első mondattól, hanem az aktuális mondattól folytat.
  *          Csúszka húzáskor: ha játszik → folytat új helytől, ha áll → csak index állítás.
  *          Mute: ha áll, csak állapotot vált, nem indít lejátszást.
@@ -143,9 +144,38 @@
     let ttsVolume    = 1.0;
     const ttsSetup   = root.querySelector(".war-tts-setup");
     const ttsVoiceSel= ttsSetup ? ttsSetup.querySelector("#war-tts-voice") : null;
+    const ttsLangSel = ttsSetup ? ttsSetup.querySelector("#war-tts-lang") : null;
     const ttsPitchInp= ttsSetup ? ttsSetup.querySelector("#war-tts-pitch") : null;
-    const ttsLangBox = ttsSetup ? ttsSetup.querySelector(".war-tts-lang") : null;
     const ttsDebugBox= ttsSetup ? ttsSetup.querySelector(".war-tts-debug") : null;
+
+    const TTS_LANG_KEY  = "wp-audio-reader-tts-lang";
+    const TTS_VOICE_KEY = "wp-audio-reader-tts-voice";
+
+    function readStored(key, fallback = ""){
+      try {
+        return window.localStorage.getItem(key) || fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+    function writeStored(key, value){
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (err) {
+        /* no-op */
+      }
+    }
+
+    let storedLang = readStored(TTS_LANG_KEY, "all");
+    let storedVoiceName = readStored(TTS_VOICE_KEY, "");
+    if (!ttsLangSel) {
+      storedLang = "all";
+    }
+    if (ttsLangSel) {
+      const hasStored = Array.from(ttsLangSel.options || []).some(opt => opt.value === storedLang);
+      if (!hasStored) storedLang = "all";
+      ttsLangSel.value = storedLang;
+    }
 
     function setPlayUI(playing){
       const icon = playing ? "⏸" : "▶";
@@ -189,13 +219,30 @@
       return window.speechSynthesis.getVoices();
     }
 
-    function selectVoice(){
+    function getLangFilter(){
+      return (ttsLangSel?.value || storedLang || "all").toLowerCase();
+    }
+
+    function getFilteredVoices(){
       const voices = loadVoices();
+      const filter = getLangFilter();
+      if (filter === "all") return voices;
+      return voices.filter(v => {
+        const lang = (v.lang || "").toLowerCase();
+        if (!lang) return false;
+        if (filter === "hu") return lang.startsWith("hu");
+        if (filter === "en") return lang.startsWith("en");
+        return true;
+      });
+    }
+
+    function selectVoice(){
+      const voices = getFilteredVoices();
       if (!voices.length) return null;
-      const selName = ttsVoiceSel?.value || "";
+      const selName = ttsVoiceSel?.value || storedVoiceName || "";
       let v = voices.find(x=>x.name===selName);
       if (!v) v = voices.find(x=>x.default) || voices[0];
-      return v;
+      return v || null;
     }
 
     function ttsRestart(){
@@ -391,20 +438,64 @@
         const vis = ttsSetup.style.display==="block";
         ttsSetup.style.display = vis ? "none" : "block";
       });
-      function fillVoices(){
-        const voices = loadVoices();
+      function fillVoices(preserveCurrent = true){
         if (!ttsVoiceSel) return;
+        const voices = getFilteredVoices();
+        const previous = preserveCurrent ? (ttsVoiceSel.value || storedVoiceName) : storedVoiceName;
         ttsVoiceSel.innerHTML = "";
+
+        if (!voices.length){
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = getLangFilter() === "all"
+            ? "Nincs elérhető TTS hang."
+            : "Nincs elérhető hang a kiválasztott nyelven.";
+          opt.disabled = true;
+          opt.selected = true;
+          ttsVoiceSel.appendChild(opt);
+          ttsVoiceSel.disabled = true;
+          storedVoiceName = "";
+          writeStored(TTS_VOICE_KEY, "");
+          return;
+        }
+
+        ttsVoiceSel.disabled = false;
         voices.forEach(v=>{
           const opt = document.createElement("option");
           opt.value = v.name;
-          opt.textContent = v.name + " ("+v.lang+(v.default?", default":"")+")";
+          const langLabel = v.lang ? ` (${v.lang}${v.default ? ", default" : ""})` : "";
+          opt.textContent = v.name + langLabel;
           ttsVoiceSel.appendChild(opt);
         });
+
+        let target = previous && voices.some(v=>v.name === previous) ? previous : "";
+        if (!target){
+          const def = voices.find(v=>v.default);
+          target = def ? def.name : voices[0].name;
+        }
+        ttsVoiceSel.value = target;
+        storedVoiceName = target;
+        writeStored(TTS_VOICE_KEY, target);
       }
-      fillVoices();
+
+      fillVoices(true);
       if ("speechSynthesis" in window){
-        window.speechSynthesis.onvoiceschanged = fillVoices;
+        window.speechSynthesis.onvoiceschanged = ()=> fillVoices(true);
+      }
+
+      if (ttsLangSel){
+        ttsLangSel.addEventListener("change", ()=>{
+          storedLang = ttsLangSel.value || "all";
+          writeStored(TTS_LANG_KEY, storedLang);
+          fillVoices(false);
+        });
+      }
+
+      if (ttsVoiceSel){
+        ttsVoiceSel.addEventListener("change", ()=>{
+          storedVoiceName = ttsVoiceSel.value || "";
+          writeStored(TTS_VOICE_KEY, storedVoiceName);
+        });
       }
     }
 

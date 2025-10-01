@@ -7,6 +7,11 @@ WP Audio Reader — CHANGELOG
 [frontend.js] – JavaScript lejátszólogika
 ─────────────────────────────────────────────────────────────────
 
+v2.10 (2025-10-03)
+- Újdonság: Hallgatói TTS nyelvválasztó (HU / EN / Összes) a lebegő menüben.
+- A választott TTS nyelv és hang `localStorage`-ban megőrződik, és a hanglista csak a szűrt nyelveket mutatja.
+- Reszponzív finomhangolás: a hangválasztó szélessége mobilon nem lóg ki a nézetből.
+
 v2.09 (2025-10-02)
 - Hibajavítás: Pause állapotban a ±10s gombok azonnal frissítik a csúszkát és az idő kijelzést (TTS és MP3 módban is).
 
