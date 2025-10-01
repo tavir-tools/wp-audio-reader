@@ -14,6 +14,17 @@ Megjegyzés:
 [frontend.js] – JavaScript lejátszólogika
 ──────────────────────────────────────────────────────────────────────────────
 
+v2.13 (2025-10-06)
+- Frissítés: a kliensoldali logger tiszteletben tartja az adminban beállított adatvédelmi módot; teljes anonimizálás esetén nem küld user agentet és kliensazonosítót.
+- Dokumentáció: verziószám frissítve az adatvédelmi kiegészítésekhez.
+
+v2.12 (2025-10-05)
+- Új: Beépített eseménylogger, amely minden play/pause, seek, hangerő, skip és TTS műveletet elküld az admin naplófájlba.
+- Funkció: MP3 és TTS ág metaadatai (post ID, slug, decision, forrástípus) bekerültek a JS payloadokba.
+- Stabilitás: AJAX/Beacon alapú logküldés nonce védelemmel, automatikus kliens-azonosítóval.
+- Optimalizáció: Kliensoldali logger csak a beállított log szinttel egyenlő vagy magasabb eseményeket küldi tovább.
+- Audit: A naplósorok tartalmazzák a látogató IP-címét, user agentjét, a belépett felhasználó azonosítóját és az admin műveleteket (letöltés, törlés), így teljes a felhasználói és karbantartási visszakereshetőség.
+
 v2.11 (2025-10-04)
 - Új: Tesztmondat lejátszó gomb a felhasználói TTS beállítás panelen, amely a kiválasztott hangon szólal meg.
 - UX: Firefox vagy nem támogatott böngésző esetén piros figyelmeztető üzenet jelenik meg a panelen.
@@ -105,6 +116,10 @@ v1.28–v1.20 (előzmény – baseline)
 [player.php] – Frontend Player markup (shortcode kimenet)
 ──────────────────────────────────────────────────────────────────────────────
 
+v2.12 (2025-10-05)
+- Metaadatok: data-decision, data-post-id, data-slug, data-source-url, data-source-type, data-locale attribútumok kerültek a gyökér <div>-re a loggoláshoz.
+- Verziószám frissítve 2.12-re az új log rendszer támogatásához.
+
 v2.11 (2025-10-04)
 - TTS setup panel: tesztmondat gomb, mintamondat szöveg és Firefox figyelmeztetés hozzáadva.
 - Adat attribútum a tesztmondathoz, hogy a JavaScript ugyanazt a mintát használja előnézethez.
@@ -136,6 +151,69 @@ v1.30 (előzmény – baseline)
 - MP3 → Fallback → TTS → Fallback → Error/Hide döntési fa és debug jelzések.
 
 ──────────────────────────────────────────────────────────────────────────────
+[wp-audio-reader.php] – Fő plugin bootstrap
+──────────────────────────────────────────────────────────────────────────────
+
+v2.13 (2025-10-06)
+- Új: Admin Log almenü külön admin audit fájlra, szűrőkkel, CSV exporttal és archívum kezelés gombokkal.
+- Funkció: usage/admin log exportálás admin-post végpontokon, admin archivum letöltés/törlés műveletek és beállításváltozás diff naplózás.
+- Integráció: minden admin művelet (log letöltés/törlés/archív) és CSV export rögzül az admin audit logban IP hash-sel és eredmény státusszal.
+
+v2.12 (2025-10-05)
+- Új: Logger osztály betöltése, AJAX végpont a frontend eseményekhez, és admin-post műveletek a napló letöltéséhez/törléséhez.
+- Funkció: Log szint átadása a frontendnek wp_localize_script segítségével (nonce védett payloadok).
+
+──────────────────────────────────────────────────────────────────────────────
+[includes/class-wp-audio-reader-logger.php] – Logger szolgáltatás
+──────────────────────────────────────────────────────────────────────────────
+
+v2.13 (2025-10-06)
+- Új: Külön példány a felhasználói (usage) és admin audit logokhoz, konfigurálható fájlútvonalakkal és retencióval.
+- Biztonság: automatikus index.html/.htaccess/web.config generálás a log könyvtárának védelméhez.
+- Adatvédelem: admin opciókból vezérelhető IP-anonimizálás (raw/hash/full), teljes anonimizálás esetén a logger elhagyja a user ID / user agent mezőket.
+- Megfigyelés: hiba csúcs érzékelése és e-mail riasztás a megadott címzettekre, küszöb + időablak beállítással.
+- Karbantartás: CSV export segédfüggvény, archívum-pruning limitálható, log forgatás után automatikus takarítás.
+
+v1.0 (2025-10-05)
+- Új: 5 MB limitet figyelő naplófájl (wp-content/uploads/wp-audio-reader/wp-audio-reader.log) hash-elt IP-vel, user agent és referer mezővel.
+- Funkció: Tail alapú lekérdezés, törlés és letöltés támogatása admin használatra.
+- Új: Összesítő segédfüggvény a szintek és decision értékek gyors kimutatásához, archívum listázás letöltés/törlés API-kkal.
+
+──────────────────────────────────────────────────────────────────────────────
+[admin/general.php] – Admin beállítások
+──────────────────────────────────────────────────────────────────────────────
+
+v2.13 (2025-10-06)
+- Új: Használati és admin napló útvonal mezők „Alapértelmezett visszaállítása” és „Másolás” gombbal.
+- Új: Retenciós limit, adatvédelmi mód (raw/hash/full), admin log szint és hiba csúcs riasztási beállítások.
+- UX: Súgószöveg frissítése az új alapértelmezett útvonalra (wp-content/uploads/wp-audio-reader-logs/...).
+- Automatizálás: sanitize callback biztosítja, hogy a megadott útvonalak a WP_CONTENT_DIR-en belül maradjanak.
+
+v1.37 (2025-10-05)
+- Új: Log level legördülő (Disabled/Error/Warning/Info/Debug) a központi naplóvezérléshez.
+
+──────────────────────────────────────────────────────────────────────────────
+[admin/logs.php] – Admin log nézet
+──────────────────────────────────────────────────────────────────────────────
+
+v2.13 (2025-10-06)
+- Új: CSV export gomb a szűrt bejegyzésekhez, valamint a napló státuszának (privacy, retenció, riasztás, védelem) kijelzése.
+- UI: Log fájl útvonal megjelenítése az új uploads/wp-audio-reader-logs könyvtárra frissítve.
+
+v1.0 (2025-10-05)
+- Új: Szűrhető log táblázat (limit, log szint, decision, keresőmező) letöltés és törlés gombokkal, nonce ellenőrzéssel.
+
+──────────────────────────────────────────────────────────────────────────────
+[admin/admin-log.php] – Admin audit log nézet
+──────────────────────────────────────────────────────────────────────────────
+
+v1.0 (2025-10-06)
+- Új: Külön „Admin Log” almenü a beállítások módosításainak, letöltéseknek és archív műveleteknek a megjelenítéséhez.
+- Funkciók: szűrők (limit, szint, keresés), CSV export, letöltés/törlés gombok, archívum lista nonce védelemmel.
+- Áttekintés: összesítő tábla a szintenkénti darabszámokról és státuszüzenet a retencióról/védelemről.
+- Új: Összegző doboz a megjelenített sorok alapján (szint/decision darabszám), valamint archív log lista letöltés és törlés akciókkal.
+
+──────────────────────────────────────────────────────────────────────────────
 Egyéb dokumentált kimenetek (segédanyagok)
 ──────────────────────────────────────────────────────────────────────────────
 
@@ -163,4 +241,4 @@ Ismert korlátok (aktuális állapot)
 - Admin oldali konfigurálhatóság (kizáró szelektorok, darabolási regex) még nem UI-ból állítható.
 - Külső TTS fallback (OpenAI/Google) nincs bekötve.
 - Teljes körű WCAG megfelelőség még folyamatban.
-- Részletes adatgyűjtő log/statisztika (MP3 vs TTS használat) admin nézetben még nincs kész.
+- Teljes historikus riport (a megjelenített sorokon túli aggregáció) későbbi feladat.

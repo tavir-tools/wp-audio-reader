@@ -1,8 +1,9 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.11
+ * Version: 2.13
  *
  * Changelog:
+ * - v2.12: Beépített eseménylog küldése (AJAX/Beacon) kliensazonosítóval és log szint tiszteletben tartásával.
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
  * - v2.10: TTS nyelvszűrés a hallgatói menüben + választás tárolása localStorage-ban.
  * - v2.07: Pause → Play már nem indul el az első mondattól, hanem az aktuális mondattól folytat.
@@ -39,6 +40,112 @@
  */
 
 (function(){
+  const LOG_CONFIG = window.wpAudioReaderLog || {};
+  const PRIVACY_MODE = (LOG_CONFIG.privacy || 'off').toLowerCase();
+  const LEVEL_MAP = {
+    error: 0,
+    warning: 1,
+    info: 2,
+    debug: 3,
+  };
+  let cachedClientId = null;
+
+  function getClientId(){
+    if (cachedClientId) return cachedClientId;
+    const key = 'wp-audio-reader-client-id';
+    try {
+      const storage = window.localStorage;
+      if (storage) {
+        let existing = storage.getItem(key);
+        if (!existing) {
+          existing = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).toUpperCase();
+          storage.setItem(key, existing);
+        }
+        cachedClientId = existing;
+        return cachedClientId;
+      }
+    } catch (err) {
+      /* localStorage unavailable */
+    }
+    cachedClientId = 'anon-' + Math.random().toString(36).slice(2, 10);
+    return cachedClientId;
+  }
+
+  function createLogger(root){
+    if (!LOG_CONFIG.enabled || !LOG_CONFIG.ajax_url) {
+      return { info(){}, warn(){}, error(){}, debug(){} };
+    }
+
+    const configuredLevel = (LOG_CONFIG.level || 'error').toLowerCase();
+    const threshold = Object.prototype.hasOwnProperty.call(LEVEL_MAP, configuredLevel)
+      ? LEVEL_MAP[configuredLevel]
+      : LEVEL_MAP.error;
+
+    const meta = {
+      postId: parseInt(root.dataset.postId || '0', 10) || 0,
+      slug: root.dataset.slug || '',
+      decision: root.dataset.decision || '',
+      source: root.dataset.sourceUrl || '',
+      sourceType: root.dataset.sourceType || '',
+      tts: root.dataset.tts === '1' ? 1 : 0,
+      locale: root.dataset.locale || '',
+      clientId: PRIVACY_MODE === 'full' ? '' : getClientId(),
+      userAgent: (PRIVACY_MODE === 'full' || typeof navigator === 'undefined') ? '' : (navigator.userAgent ? navigator.userAgent.substring(0, 250) : ''),
+    };
+
+    const send = (level, event, extra) => {
+      if (!LOG_CONFIG.enabled) return;
+      if (!Object.prototype.hasOwnProperty.call(LEVEL_MAP, level)) return;
+      if (LEVEL_MAP[level] > threshold) return;
+      const payload = Object.assign({}, extra || {}, meta, {
+        level,
+        event,
+        context: 'frontend',
+        decision: meta.decision,
+        postId: meta.postId,
+        slug: meta.slug,
+        source: meta.source,
+        sourceType: meta.sourceType,
+        tts: meta.tts,
+        clientId: meta.clientId,
+        userAgent: meta.userAgent,
+        timestamp: new Date().toISOString(),
+      });
+
+      const params = new URLSearchParams();
+      params.append('action', 'wp_audio_reader_log_event');
+      params.append('nonce', LOG_CONFIG.nonce || '');
+      params.append('payload', JSON.stringify(payload));
+
+      if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+        try {
+          const blob = new Blob([params.toString()], { type: 'application/x-www-form-urlencoded; charset=UTF-8' });
+          if (navigator.sendBeacon(LOG_CONFIG.ajax_url, blob)) {
+            return;
+          }
+        } catch (err) {
+          /* fallback to fetch */
+        }
+      }
+
+      fetch(LOG_CONFIG.ajax_url, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        },
+        body: params.toString(),
+      }).catch(()=>{});
+    };
+
+    return {
+      info(event, extra){ send('info', event, extra); },
+      warn(event, extra){ send('warning', event, extra); },
+      error(event, extra){ send('error', event, extra); },
+      debug(event, extra){ send('debug', event, extra); },
+    };
+  }
+
   function fmt(t){
     if (!isFinite(t) || t < 0) return "00:00";
     const m = Math.floor(t/60), s = Math.floor(t%60);
@@ -101,6 +208,13 @@
   function initPlayer(root){
     const isTTS = root.dataset.tts === "1";
     const audio = isTTS ? null : root.querySelector(".war-audio");
+    const logger = createLogger(root);
+    const initialVolume = parseFloat(root.dataset.volume || "0");
+
+    logger.info('player_init', {
+      volume: isNaN(initialVolume) ? null : initialVolume,
+      tts: isTTS ? 1 : 0,
+    });
 
     const miniPlay  = root.querySelector(".war-mini .war-btn-play");
     const miniMute  = root.querySelector(".war-mini .war-btn-mute");
@@ -257,6 +371,10 @@
     if (ttsTestBtn && !speechSupported) {
       ttsTestBtn.disabled = true;
     }
+    if (!speechSupported) {
+      const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+      logger.warn('tts_not_supported', { browser: ua });
+    }
 
     function ttsRestart(){
       if (speechSynthesis.speaking) speechSynthesis.cancel();
@@ -269,6 +387,7 @@
       if (ttsIndex >= ttsSentences.length){
         isPlaying = false;
         setPlayUI(false);
+        logger.info('tts_completed', { total: ttsSentences.length });
         return;
       }
       userStopped = false;
@@ -280,6 +399,19 @@
       utter.pitch = ttsPitch;
       utter.rate  = ttsRate;
       utter.volume = isMuted ? 0 : ttsVolume;
+      utter.onerror = (ev)=>{
+        logger.error('tts_error', { errorCode: ev.error || 'unknown', index: ttsIndex+1 });
+      };
+      utter.onstart = ()=>{
+        logger.debug('tts_sentence_start', {
+          index: ttsIndex + 1,
+          total: ttsSentences.length,
+          voice: ttsVoice && ttsVoice.name ? ttsVoice.name : '',
+          rate: utter.rate,
+          pitch: utter.pitch,
+          muted: isMuted,
+        });
+      };
       utter.onend = ()=>{
         if (userStopped) return;
         ttsIndex++;
@@ -311,17 +443,20 @@
     function ttsPlay(){
       if (!window.speechSynthesis) {
         console.warn("speechSynthesis nem támogatott");
+        logger.error('tts_play_failed', { reason: 'speech_synthesis_missing' });
         return;
       }
       if (ttsSentences.length === 0){
         const text = extractArticleText();
         ttsSentences = splitIntoSentences(text);
+        logger.debug('tts_sentences_generated', { count: ttsSentences.length, textLength: text.length });
       }
       ttsPitch = parseFloat(ttsPitchInp?.value||"1.0") || 1.0;
       ttsRate  = 1.0;
       ttsVolume= 1.0;
       window.speechSynthesis.cancel();
       ttsSpeakNext();
+      logger.info('tts_play', { muted: isMuted, sentences: ttsSentences.length });
     }
     function ttsPause(){
       if (speechSynthesis.speaking) {
@@ -330,13 +465,33 @@
       }
       isPlaying = false;
       setPlayUI(false);
+      logger.info('tts_pause', { index: ttsIndex + 1, sentences: ttsSentences.length });
     }
 
     function togglePlay(){
       if (isTTS) {
-        if (isPlaying) { ttsPause(); } else { ttsPlay(); }
+        if (isPlaying) {
+          logger.info('tts_toggle_pause', { index: ttsIndex + 1 });
+          ttsPause();
+        } else {
+          logger.info('tts_toggle_play', { index: ttsIndex + 1 });
+          ttsPlay();
+        }
       } else {
-        audio.paused ? audio.play().catch(console.error) : audio.pause();
+        const action = audio.paused ? 'audio_play_request' : 'audio_pause_request';
+        logger.info(action, {
+          position: audio.currentTime || 0,
+          volume: audio.volume,
+          muted: audio.muted,
+        });
+        if (audio.paused) {
+          audio.play().catch(err=>{
+            const msg = err && err.message ? err.message : String(err);
+            logger.error('audio_play_failed', { message: msg });
+          });
+        } else {
+          audio.pause();
+        }
       }
     }
     if (miniPlay) miniPlay.addEventListener("click", togglePlay);
@@ -348,9 +503,11 @@
         isMuted = !isMuted;
         updateMuteUI();
         if (isPlaying) ttsRestart();
+        logger.info('tts_mute_toggle', { muted: isMuted });
       } else {
         audio.muted=!audio.muted;
         updateMuteUI();
+        logger.info('audio_mute_toggle', { muted: audio.muted, volume: audio.volume });
       }
     }
     if (miniMute) miniMute.addEventListener("click", toggleMute);
@@ -365,25 +522,39 @@
       updateTimeUI();
     }
     if (isTTS){
-      if (miniProg) miniProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(miniProg.value||"0")); });
-      if (fProg)    fProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(fProg.value||"0")); });
+      if (miniProg) {
+        miniProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(miniProg.value||"0")); });
+        miniProg.addEventListener("change", ()=>{ logger.info('tts_seek', { index: ttsIndex + 1 }); });
+      }
+      if (fProg) {
+        fProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(fProg.value||"0")); });
+        fProg.addEventListener("change", ()=>{ logger.info('tts_seek', { index: ttsIndex + 1 }); });
+      }
       if (fRew) fRew.addEventListener("click", ()=>{
         ttsIndex = Math.max(0, ttsIndex-10);
         if (isPlaying) ttsRestart(); else updateTimeUI();
+        logger.info('tts_skip', { direction: 'back', amount: 10, control: 'float' });
       });
       if (fFwd) fFwd.addEventListener("click", ()=>{
         ttsIndex = Math.min(ttsSentences.length-1, ttsIndex+10);
         if (isPlaying) ttsRestart(); else updateTimeUI();
+        logger.info('tts_skip', { direction: 'forward', amount: 10, control: 'float' });
       });
       if (smRew) smRew.addEventListener("click", ()=>{
         ttsIndex = Math.max(0, ttsIndex-10);
         if (isPlaying) ttsRestart(); else updateTimeUI();
+        logger.info('tts_skip', { direction: 'back', amount: 10, control: 'supermini' });
       });
       if (smFwd) smFwd.addEventListener("click", ()=>{
         ttsIndex = Math.min(ttsSentences.length-1, ttsIndex+10);
         if (isPlaying) ttsRestart(); else updateTimeUI();
+        logger.info('tts_skip', { direction: 'forward', amount: 10, control: 'supermini' });
       });
-      if (fVol) fVol.addEventListener("input", ()=>{ ttsVolume = Math.max(0,Math.min(1, parseFloat(fVol.value||"1"))); if (isPlaying) ttsRestart(); });
+      if (fVol) fVol.addEventListener("input", ()=>{
+        ttsVolume = Math.max(0,Math.min(1, parseFloat(fVol.value||"1")));
+        if (isPlaying) ttsRestart();
+        logger.info('tts_volume', { volume: ttsVolume });
+      });
       if (fSpeed){
         const steps = [0.8,1.0,1.2,1.5,1.75,2.0];
         fSpeed.addEventListener("click", ()=>{
@@ -392,45 +563,88 @@
           ttsRate = next;
           fSpeed.textContent = (String(next).replace('.0','')) + "×";
           if (isPlaying) ttsRestart();
+          logger.info('tts_speed', { rate: ttsRate });
         });
         fSpeed.textContent = (String(ttsRate).replace('.0','')) + "×";
       }
     }
 
     if (!isTTS) {
-      audio.addEventListener("loadedmetadata", updateTimeUI);
+      audio.addEventListener("loadedmetadata", ()=>{
+        updateTimeUI();
+        logger.debug('audio_metadata', { duration: audio.duration });
+      });
       audio.addEventListener("timeupdate",     updateTimeUI);
       audio.addEventListener("durationchange", updateTimeUI);
-      audio.addEventListener("play",  ()=> setPlayUI(true));
-      audio.addEventListener("pause", ()=> setPlayUI(false));
-      audio.addEventListener("ended", ()=> setPlayUI(false));
-      audio.addEventListener("volumechange", ()=>{ isMuted = audio.muted; updateMuteUI(); });
+      audio.addEventListener("play",  ()=>{
+        setPlayUI(true);
+        logger.info('audio_play', {
+          position: audio.currentTime || 0,
+          volume: audio.volume,
+          muted: audio.muted,
+        });
+      });
+      audio.addEventListener("pause", ()=>{
+        setPlayUI(false);
+        logger.info('audio_pause', { position: audio.currentTime || 0 });
+      });
+      audio.addEventListener("ended", ()=>{
+        setPlayUI(false);
+        logger.info('audio_ended', { duration: audio.duration || 0 });
+      });
+      audio.addEventListener("volumechange", ()=>{
+        isMuted = audio.muted;
+        updateMuteUI();
+        logger.info('audio_volume', { volume: audio.volume, muted: audio.muted });
+      });
+      audio.addEventListener("error", ()=>{
+        const error = audio.error;
+        const code = error && error.code ? error.code : 'unknown';
+        logger.error('audio_error', { errorCode: code });
+      });
 
-      if (miniProg) miniProg.addEventListener("input", ()=>{
-        audio.currentTime = parseFloat(miniProg.value||"0");
-        updateTimeUI();
+      if (miniProg) {
+        miniProg.addEventListener("input", ()=>{
+          audio.currentTime = parseFloat(miniProg.value||"0");
+          updateTimeUI();
+        });
+        miniProg.addEventListener("change", ()=>{
+          logger.info('audio_seek', { position: audio.currentTime || 0, control: 'mini' });
+        });
+      }
+      if (fProg) {
+        fProg.addEventListener("input",    ()=>{
+          audio.currentTime = parseFloat(fProg.value||"0");
+          updateTimeUI();
+        });
+        fProg.addEventListener("change", ()=>{
+          logger.info('audio_seek', { position: audio.currentTime || 0, control: 'float' });
+        });
+      }
+      if (fVol)     fVol.addEventListener("input", ()=>{
+        audio.volume = Math.max(0,Math.min(1, parseFloat(fVol.value||"0")));
+        logger.info('audio_volume', { volume: audio.volume, muted: audio.muted });
       });
-      if (fProg)    fProg.addEventListener("input",    ()=>{
-        audio.currentTime = parseFloat(fProg.value||"0");
-        updateTimeUI();
-      });
-      if (fVol)     fVol.addEventListener("input", ()=>{ audio.volume = Math.max(0,Math.min(1, parseFloat(fVol.value||"0"))); });
 
       if (fRew) fRew.addEventListener("click", ()=>{
         audio.currentTime = Math.max(0, (audio.currentTime||0) - 10);
         updateTimeUI();
+        logger.info('audio_skip', { direction: 'back', amount: 10, control: 'float' });
       });
       if (fFwd) fFwd.addEventListener("click", ()=>{
         audio.currentTime = Math.min(audio.duration||audio.currentTime+10, (audio.currentTime||0) + 10);
         updateTimeUI();
+        logger.info('audio_skip', { direction: 'forward', amount: 10, control: 'float' });
       });
       if (smRew) smRew.addEventListener("click", ()=>{
         audio.currentTime = Math.max(0, (audio.currentTime||0) - 10);
         updateTimeUI();
+        logger.info('audio_skip', { direction: 'back', amount: 10, control: 'supermini' });
       });
       if (smFwd) smFwd.addEventListener("click", ()=>{
         audio.currentTime = Math.min(audio.duration||audio.currentTime+10, (audio.currentTime||0) + 10);
         updateTimeUI();
+        logger.info('audio_skip', { direction: 'forward', amount: 10, control: 'supermini' });
       });
 
       if (fSpeed){
@@ -441,6 +655,7 @@
           const next = steps[(i+1)%steps.length];
           audio.playbackRate = next;
           fSpeed.textContent = (String(next).replace('.0','')) + "×";
+          logger.info('audio_speed', { rate: audio.playbackRate });
         });
         fSpeed.textContent = (String(audio.playbackRate||1).replace('.0','')) + "×";
       }
@@ -501,6 +716,7 @@
           storedLang = ttsLangSel.value || "all";
           writeStored(TTS_LANG_KEY, storedLang);
           fillVoices(false);
+          logger.info('tts_lang_filter', { lang: storedLang });
         });
       }
 
@@ -508,6 +724,7 @@
         ttsVoiceSel.addEventListener("change", ()=>{
           storedVoiceName = ttsVoiceSel.value || "";
           writeStored(TTS_VOICE_KEY, storedVoiceName);
+          logger.info('tts_voice_select', { voice: storedVoiceName });
         });
       }
 
