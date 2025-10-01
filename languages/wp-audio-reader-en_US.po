@@ -1,0 +1,111 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Audio Reader 2.11\n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "TTS Settings"
+msgstr "TTS Settings"
+
+msgid "TTS Language"
+msgstr "TTS Language"
+
+msgid "Primary Language"
+msgstr "Primary Language"
+
+msgid "Primary TTS language (choose from dropdown or custom code)."
+msgstr "Primary TTS language (choose from dropdown or custom code)."
+
+msgid "Hungarian (hu-HU)"
+msgstr "Hungarian (hu-HU)"
+
+msgid "English – US (en-US)"
+msgstr "English – US (en-US)"
+
+msgid "English – UK (en-GB)"
+msgstr "English – UK (en-GB)"
+
+msgid "e.g. de-DE"
+msgstr "e.g. de-DE"
+
+msgid "Voice & Playback Test"
+msgstr "Voice & Playback Test"
+
+msgid "TTS Test Sentence"
+msgstr "TTS Test Sentence"
+
+msgid "(Default browser voice)"
+msgstr "(Default browser voice)"
+
+msgid "Play"
+msgstr "Play"
+
+msgid "Enter a sentence, pick a voice and play."
+msgstr "Enter a sentence, pick a voice and play."
+
+msgid "HU"
+msgstr "HU"
+
+msgid "This is a Hungarian TTS voice test sentence: Árvíztűrő ütvefúrógép."
+msgstr "This is a Hungarian TTS voice test sentence: Árvíztűrő ütvefúrógép."
+
+msgid "EN"
+msgstr "EN"
+
+msgid "This is an English TTS voice test sentence: The quick brown fox jumps over the lazy dog."
+msgstr "This is an English TTS voice test sentence: The quick brown fox jumps over the lazy dog."
+
+msgid "Rate / Pitch / Volume"
+msgstr "Rate / Pitch / Volume"
+
+msgid "Rate"
+msgstr "Rate"
+
+msgid "Pitch"
+msgstr "Pitch"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Reset"
+msgstr "Reset"
+
+msgid "Rate = speed, Pitch = tone, Volume = loudness."
+msgstr "Rate = speed, Pitch = tone, Volume = loudness."
+
+msgid "Regex Filters"
+msgstr "Regex Filters"
+
+msgid "Custom Filters"
+msgstr "Custom Filters"
+
+msgid "One rule per line: <code>pattern => replacement</code>."
+msgstr "One rule per line: <code>pattern => replacement</code>."
+
+msgid "/\\d+V/ => volt"
+msgstr "/\\d+V/ => volt"
+
+msgid "/km\\/h/ => kilometers per hour"
+msgstr "/km\\/h/ => kilometers per hour"
+
+msgid "Sentence Segmentation"
+msgstr "Sentence Segmentation"
+
+msgid "Segmentation Rules"
+msgstr "Segmentation Rules"
+
+msgid "Smart Rules (., !, ?, … + space or HTML)"
+msgstr "Smart Rules (., !, ?, … + space or HTML)"
+
+msgid "Simple dot + space"
+msgstr "Simple dot + space"
+
+msgid "Custom regex"
+msgstr "Custom regex"
+
+msgid "Smart Rules detect end of sentences with . ! ? … followed by space or HTML. If a dot is followed by a digit, it is not considered an end of sentence."
+msgstr "Smart Rules detect end of sentences with . ! ? … followed by space or HTML. If a dot is followed by a digit, it is not considered an end of sentence."

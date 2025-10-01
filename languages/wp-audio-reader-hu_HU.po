@@ -1,0 +1,111 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Audio Reader 2.11\n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"Language: hu_HU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "TTS Settings"
+msgstr "TTS beállítások"
+
+msgid "TTS Language"
+msgstr "TTS nyelve"
+
+msgid "Primary Language"
+msgstr "Elsődleges nyelv"
+
+msgid "Primary TTS language (choose from dropdown or custom code)."
+msgstr "Elsődleges TTS-nyelv (válasszon a listából vagy adjon meg saját kódot)."
+
+msgid "Hungarian (hu-HU)"
+msgstr "Magyar (hu-HU)"
+
+msgid "English – US (en-US)"
+msgstr "Angol – US (en-US)"
+
+msgid "English – UK (en-GB)"
+msgstr "Angol – UK (en-GB)"
+
+msgid "e.g. de-DE"
+msgstr "pl. de-DE"
+
+msgid "Voice & Playback Test"
+msgstr "Hang és lejátszási teszt"
+
+msgid "TTS Test Sentence"
+msgstr "TTS tesztmondat"
+
+msgid "(Default browser voice)"
+msgstr "(Alapértelmezett böngészőhang)"
+
+msgid "Play"
+msgstr "Lejátszás"
+
+msgid "Enter a sentence, pick a voice and play."
+msgstr "Írjon be egy mondatot, válasszon hangot és játssza le."
+
+msgid "HU"
+msgstr "HU"
+
+msgid "This is a Hungarian TTS voice test sentence: Árvíztűrő ütvefúrógép."
+msgstr "Ez egy magyar TTS hang tesztmondat: árvíztűrő ütvefúrógép."
+
+msgid "EN"
+msgstr "EN"
+
+msgid "This is an English TTS voice test sentence: The quick brown fox jumps over the lazy dog."
+msgstr "Ez egy angol TTS hang tesztmondat: The quick brown fox jumps over the lazy dog."
+
+msgid "Rate / Pitch / Volume"
+msgstr "Sebesség / Hangmagasság / Hangerő"
+
+msgid "Rate"
+msgstr "Sebesség"
+
+msgid "Pitch"
+msgstr "Hangmagasság"
+
+msgid "Volume"
+msgstr "Hangerő"
+
+msgid "Reset"
+msgstr "Alaphelyzet"
+
+msgid "Rate = speed, Pitch = tone, Volume = loudness."
+msgstr "Sebesség = tempó, Hangmagasság = tónus, Hangerő = hangosság."
+
+msgid "Regex Filters"
+msgstr "Reguláris kifejezések szűrői"
+
+msgid "Custom Filters"
+msgstr "Egyedi szűrők"
+
+msgid "One rule per line: <code>pattern => replacement</code>."
+msgstr "Soronként egy szabály: <code>minta => csere</code>."
+
+msgid "/\\d+V/ => volt"
+msgstr "/\\d+V/ => volt"
+
+msgid "/km\\/h/ => kilometers per hour"
+msgstr "/km\\/h/ => kilométer per óra"
+
+msgid "Sentence Segmentation"
+msgstr "Mondatszegmentálás"
+
+msgid "Segmentation Rules"
+msgstr "Szegmentálási szabályok"
+
+msgid "Smart Rules (., !, ?, … + space or HTML)"
+msgstr "Intelligens szabályok (., !, ?, … + szóköz vagy HTML)"
+
+msgid "Simple dot + space"
+msgstr "Egyszerű pont + szóköz"
+
+msgid "Custom regex"
+msgstr "Egyedi reguláris kifejezés"
+
+msgid "Smart Rules detect end of sentences with . ! ? … followed by space or HTML. If a dot is followed by a digit, it is not considered an end of sentence."
+msgstr "Az intelligens szabályok a mondat végét . ! ? … után és szóköz vagy HTML esetén ismerik fel. Ha a pontot számjegy követi, akkor nem számít mondatzárásnak."

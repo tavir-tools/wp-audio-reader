@@ -5,6 +5,7 @@ Description: Adds MP3 audio playback to posts and pages with floating player and
 Version: 2.11
 Author: TavIR (Robert Cseh)
 Text Domain: wp-audio-reader
+Domain Path: /languages
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -15,7 +16,11 @@ define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
 // Nyelvi fájlok betöltése
 function wp_audio_reader_load_textdomain() {
-    load_plugin_textdomain( 'wp-audio-reader', false, dirname( plugin_basename(__FILE__) ) . '/languages/' );
+    load_plugin_textdomain(
+        'wp-audio-reader',
+        false,
+        dirname( plugin_basename( __FILE__ ) ) . '/languages/'
+    );
 }
 add_action( 'plugins_loaded', 'wp_audio_reader_load_textdomain' );
 
