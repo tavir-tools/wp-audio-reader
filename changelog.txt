@@ -11,6 +11,16 @@ Megjegyzés:
 - Ahol releváns, jelezzük a kompatibilitást és a felhasználói élményre (UX) gyakorolt hatást.
 
 ──────────────────────────────────────────────────────────────────────────────
+[project] – Core / i18n
+──────────────────────────────────────────────────────────────────────────────
+
+v2.20 (2025-10-05)
+- Új: Többnyelvű (i18n) támogatás indul.
+  - A fő plugin fájl betölti a `wp-audio-reader` szövegdomainekhez tartozó fordításokat a `languages` könyvtárból.
+  - A readme és dokumentáció kiemeli a mellékelt POT sablont és a fordítási munkafolyamatot.
+- Hatás: Az alap felület szövegei fordíthatóvá válnak, így a bővítmény könnyebben lokalizálható.
+
+──────────────────────────────────────────────────────────────────────────────
 [frontend.js] – JavaScript lejátszólogika
 ──────────────────────────────────────────────────────────────────────────────
 

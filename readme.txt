@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.11
+Stable tag: 2.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,22 +14,24 @@ Adds an accessible floating audio player to WordPress posts and pages with MP3 p
 == Description ==
 
 ### English
-WP Audio Reader automatically attaches an audio player to every post and page. It can stream pre-rendered MP3 files or fall back to text-to-speech playback with a floating controller, built-in error sounds, and debug utilities for administrators. The plugin is translation-ready and ships with an administrative help page that documents setup, troubleshooting, and roadmap items.
+WP Audio Reader automatically attaches an audio player to every post and page. It can stream pre-rendered MP3 files or fall back to text-to-speech playback with a floating controller, built-in error sounds, and debug utilities for administrators. As of 2.20 the plugin kicks off multilingual (i18n) support with a bundled POT template and language loader, and it ships with an administrative help page that documents setup, troubleshooting, and roadmap items.
 
 * Floating player with play/pause, seeking, rewind/forward, speed control, and mute.
 * Embedded mini player shortcode for manual placement.
 * Automatic MP3 lookup based on the post slug with configurable storage paths.
 * Fallback URL handling and built-in error tones.
 * Debug overlay for missing audio diagnosis.
+* Initial multilingual (i18n) support powered by a bundled POT template and the `wp-audio-reader` text domain.
 
 ### Magyar
-A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátszót kapcsol. Kezeli az előre legenerált MP3 fájlokat, illetve szövegfelolvasásra (TTS) vált, ha nincs elérhető MP3. A lebegő vezérlő teljeskörű (play/pause, előre-hátra ugrás, sebesség, némítás), a hibakezeléshez beépített hibahangok állnak rendelkezésre, a rendszergazdák számára pedig részletes debug információk jelennek meg. A bővítmény fordításra kész, a súgóoldal pedig magyarul és angolul is elérhető.
+A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátszót kapcsol. Kezeli az előre legenerált MP3 fájlokat, illetve szövegfelolvasásra (TTS) vált, ha nincs elérhető MP3. A lebegő vezérlő teljeskörű (play/pause, előre-hátra ugrás, sebesség, némítás), a hibakezeléshez beépített hibahangok állnak rendelkezésre, a rendszergazdák számára pedig részletes debug információk jelennek meg. A 2.20-as verziótól kezdődően elindult a többnyelvű (i18n) támogatás: a bővítmény tartalmazza a POT sablont és a nyelvi betöltőt, a súgóoldal pedig magyarul és angolul is elérhető.
 
 * Lebegő lejátszó play/pause, csúszka, vissza/előre ugrás, sebesség állítás és némítás funkcióval.
 * Beágyazható mini lejátszó shortcode.
 * Automatikus MP3 keresés a bejegyzés slug alapján konfigurálható elérési utakkal.
 * Fallback URL kezelés és beépített hibahangok.
 * Részletes debug felület a hiányzó audiók nyomon követéséhez.
+* Többnyelvű (i18n) támogatás alapjai: POT sablon, `wp-audio-reader` szövegdomainek.
 
 == Installation ==
 
@@ -44,13 +46,16 @@ A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátsz�
 A bilingual (English/Hungarian) help page is bundled within the WordPress admin area under **Audio Reader → Help**. The latest version is also published on GitHub: https://github.com/tavir/wp-audio-reader
 
 = Does the plugin support translations? =
-Yes. Place `.po`/`.mo` files inside the `languages` directory. The text domain is `wp-audio-reader`.
+Yes. Place `.po`/`.mo` files inside the `languages` directory. A starter POT file ships with the plugin, and the text domain is `wp-audio-reader`.
 
 == Screenshots ==
 1. Floating audio player with MP3 controls.
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.20 =
+* Started multilingual (i18n) support by loading translations from the bundled `languages` directory and shipping a POT template for translators.
 
 = 2.11 =
 * Added a test sentence playback button to the frontend TTS setup so listeners can verify the chosen voice.
