@@ -1,8 +1,9 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.10
+ * Version: 2.11
  *
  * Changelog:
+ * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
  * - v2.10: TTS nyelvszűrés a hallgatói menüben + választás tárolása localStorage-ban.
  * - v2.07: Pause → Play már nem indul el az első mondattól, hanem az aktuális mondattól folytat.
  *          Csúszka húzáskor: ha játszik → folytat új helytől, ha áll → csak index állítás.
@@ -142,11 +143,14 @@
     let ttsPitch     = 1.0;
     let ttsRate      = 1.0;
     let ttsVolume    = 1.0;
-    const ttsSetup   = root.querySelector(".war-tts-setup");
-    const ttsVoiceSel= ttsSetup ? ttsSetup.querySelector("#war-tts-voice") : null;
-    const ttsLangSel = ttsSetup ? ttsSetup.querySelector("#war-tts-lang") : null;
-    const ttsPitchInp= ttsSetup ? ttsSetup.querySelector("#war-tts-pitch") : null;
-    const ttsDebugBox= ttsSetup ? ttsSetup.querySelector(".war-tts-debug") : null;
+    const ttsSetup    = root.querySelector(".war-tts-setup");
+    const ttsVoiceSel = ttsSetup ? ttsSetup.querySelector("#war-tts-voice") : null;
+    const ttsLangSel  = ttsSetup ? ttsSetup.querySelector("#war-tts-lang") : null;
+    const ttsPitchInp = ttsSetup ? ttsSetup.querySelector("#war-tts-pitch") : null;
+    const ttsDebugBox = ttsSetup ? ttsSetup.querySelector(".war-tts-debug") : null;
+    const ttsTestBtn  = ttsSetup ? ttsSetup.querySelector(".war-tts-test-btn") : null;
+    const ttsWarning  = ttsSetup ? ttsSetup.querySelector(".war-tts-warning") : null;
+    const ttsTestSample = ttsSetup ? (ttsSetup.dataset.testSentence || "") : "";
 
     const TTS_LANG_KEY  = "wp-audio-reader-tts-lang";
     const TTS_VOICE_KEY = "wp-audio-reader-tts-voice";
@@ -243,6 +247,15 @@
       let v = voices.find(x=>x.name===selName);
       if (!v) v = voices.find(x=>x.default) || voices[0];
       return v || null;
+    }
+
+    const isFirefox = typeof navigator !== "undefined" && /firefox/i.test(navigator.userAgent || "");
+    const speechSupported = typeof window !== "undefined" && "speechSynthesis" in window;
+    if (ttsWarning && (!speechSupported || isFirefox)) {
+      ttsWarning.style.display = "block";
+    }
+    if (ttsTestBtn && !speechSupported) {
+      ttsTestBtn.disabled = true;
     }
 
     function ttsRestart(){
@@ -495,6 +508,30 @@
         ttsVoiceSel.addEventListener("change", ()=>{
           storedVoiceName = ttsVoiceSel.value || "";
           writeStored(TTS_VOICE_KEY, storedVoiceName);
+        });
+      }
+
+      if (ttsTestBtn){
+        ttsTestBtn.addEventListener("click", ()=>{
+          if (!speechSupported) {
+            alert("A böngésző nem támogatja a TTS lejátszást.");
+            return;
+          }
+          const sample = ttsTestSample || "Ez egy TTS tesztmondat: árvíztűrő tükörfúrógép.";
+          if (!sample.trim()) return;
+          if (isPlaying) {
+            ttsPause();
+          } else if (speechSynthesis.speaking) {
+            try { speechSynthesis.cancel(); } catch (err) { /* noop */ }
+          }
+          const voice = selectVoice();
+          const preview = new SpeechSynthesisUtterance(sample);
+          if (voice) preview.voice = voice;
+          const pitchVal = parseFloat(ttsPitchInp?.value || "1.0");
+          preview.pitch = isFinite(pitchVal) ? pitchVal : 1.0;
+          preview.rate = ttsRate || 1.0;
+          preview.volume = isMuted ? 0 : (ttsVolume || 1.0);
+          speechSynthesis.speak(preview);
         });
       }
     }
