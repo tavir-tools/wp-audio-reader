@@ -57,7 +57,6 @@
       ".ez-toc-list",
       ".ez-toc-page",
       ".ez-toc-pull-right",
-      ".lang:arduino",
       "nav",
       "footer",
       ".post-item-metadata",
