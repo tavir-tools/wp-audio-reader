@@ -1,12 +1,694 @@
+# WP Audio Reader translation template.
+# Copyright (C) 2025 WP Audio Reader contributors
+# This file is distributed under the same license as the WP Audio Reader package.
+# Translators: https://wordpress.org/plugins/wp-audio-reader/
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.20\n"
-"Report-Msgid-Bugs-To: https://github.com/tavir/wp-audio-reader/issues\n"
-"POT-Creation-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: WP Audio Reader 2.21\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-audio-reader/\n"
+"POT-Creation-Date: 2025-10-01 20:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: wp-audio-reader i18n bootstrap\n"
+
+#: admin/general.php:170 admin/tts.php:68
+msgid "(Default browser voice)"
+msgstr ""
+
+#: assets/js/frontend.js:303
+msgid "(auto)"
+msgstr ""
+
+#: assets/js/frontend.js:304 admin/tts.js:86 admin/general.js:154
+msgid "(default)"
+msgstr ""
+
+#: frontend/player.php:207 frontend/player.php:219
+msgid "+10s"
+msgstr ""
+
+#: frontend/player.php:206 frontend/player.php:218
+msgid "-10s"
+msgstr ""
+
+#: frontend/player.php:189 frontend/player.php:213
+msgid "--:-- / --:--"
+msgstr ""
+
+#: frontend/player.php:237
+msgid "All languages"
+msgstr ""
+
+#: admin/general.php:80
+msgid "Audio Path Mode"
+msgstr ""
+
+#: wp-audio-reader.php:34 wp-audio-reader.php:35
+msgid "Audio Reader"
+msgstr ""
+
+#: frontend/player.php:200
+#, php-format
+msgid "Audio Reader – %s"
+msgstr ""
+
+#: admin/help.php:11
+msgid "Audio Reader – Help"
+msgstr ""
+
+#: admin/general.php:146
+msgid "Autoplay"
+msgstr ""
+
+#: frontend/player.php:155
+msgid "Base mode:"
+msgstr ""
+
+#: frontend/player.php:156
+msgid "Base path:"
+msgstr ""
+
+#: admin/general.php:121
+msgid "Choose what should happen when an MP3 file is missing."
+msgstr ""
+
+#: admin/general.php:85
+msgid ""
+"Choose where the plugin looks for MP3 files (uploads, uploads/audio, or a "
+"custom path)."
+msgstr ""
+
+#: admin/general.php:89
+msgid "Custom Base Path"
+msgstr ""
+
+#: admin/tts.php:117
+msgid "Custom Filters"
+msgstr ""
+
+#: admin/general.php:84
+msgid "Custom path (set below)"
+msgstr ""
+
+#: admin/tts.php:145
+msgid "Custom regex"
+msgstr ""
+
+#: frontend/player.php:264
+msgid "DEBUG INFO"
+msgstr ""
+
+#: admin/general.php:200
+msgid "Debug Mode"
+msgstr ""
+
+#: frontend/player.php:153 frontend/player.php:266
+msgid "Decision:"
+msgstr ""
+
+#: admin/general.php:139
+msgid "Default Volume"
+msgstr ""
+
+#: admin/general.js:180
+msgid "Default volume must be between 0 and 100."
+msgstr ""
+
+#: admin/general.php:82
+msgid "Directly in /uploads/"
+msgstr ""
+
+#: admin/general.php:128
+msgid "Disabled"
+msgstr ""
+
+#: admin/general.php:202
+msgid "Display errors and the decision tree on the frontend"
+msgstr ""
+
+#: frontend/player.php:239
+msgid "English voices"
+msgstr ""
+
+#: admin/general.php:176 admin/tts.php:76
+msgid "English example:"
+msgstr ""
+
+#: admin/general.js:162
+#, javascript-format
+msgid ""
+"ERROR: Failed to start TTS.\n"
+"%s"
+msgstr ""
+
+#: admin/general.js:132
+msgid "ERROR: The browser did not return any available TTS voices."
+msgstr ""
+
+#: admin/general.js:142
+#, javascript-format
+msgid "ERROR: The selected voice (%s) is not available in this browser."
+msgstr ""
+
+#: admin/general.js:120
+msgid "ERROR: This browser does not support TTS."
+msgstr ""
+
+#: admin/general.php:110
+msgid "Enable TTS when there is no MP3."
+msgstr ""
+
+#: admin/tts.php:47
+msgid "English – UK (en-GB)"
+msgstr ""
+
+#: admin/tts.php:46
+msgid "English – US (en-US)"
+msgstr ""
+
+#: admin/tts.php:74
+msgid "Enter a sentence, pick a voice and play."
+msgstr ""
+
+#: frontend/player.php:151
+msgid "Error:"
+msgstr ""
+
+#: assets/js/frontend.js:310
+msgid "Extracted Text:"
+msgstr ""
+
+#: admin/general.php:125
+msgid "Fallback Audio Order"
+msgstr ""
+
+#: admin/general.php:130
+msgid "Fallback after TTS"
+msgstr ""
+
+#: admin/general.php:182
+msgid "Fallback and debug"
+msgstr ""
+
+#: admin/general.php:129
+msgid "Fallback before TTS"
+msgstr ""
+
+#: admin/tts.js:102
+#, javascript-format
+msgid "Filter rule at line %d must contain '=>'."
+msgstr ""
+
+#: wp-audio-reader.php:45 wp-audio-reader.php:46
+msgid "General"
+msgstr ""
+
+#: admin/general.php:78
+msgid "General Options"
+msgstr ""
+
+#: admin/general.php:72
+msgid "General Settings"
+msgstr ""
+
+#: admin/general.php:184
+msgid "Global Fallback URL"
+msgstr ""
+
+#: admin/general.php:189
+msgid "Global fallback audio URL if nothing else is available."
+msgstr ""
+
+#: frontend/player.php:238
+msgid "Hungarian voices"
+msgstr ""
+
+#: admin/general.php:175 admin/tts.php:75
+msgid "Hungarian example:"
+msgstr ""
+
+#: wp-audio-reader.php:66 wp-audio-reader.php:67
+msgid "Help"
+msgstr ""
+
+#: admin/tts.php:45
+msgid "Hungarian (hu-HU)"
+msgstr ""
+
+#: admin/general.php:92
+msgid "If \"Custom\" is selected above, enter the base URL here."
+msgstr ""
+
+#: admin/general.php:83
+msgid "In /uploads/audio/ subfolder"
+msgstr ""
+
+#: frontend/player.php:254
+msgid "In Firefox or unsupported browsers, the TTS voice may not be audible."
+msgstr ""
+
+#: admin/general.php:142
+msgid "Initial player volume (0–100%)."
+msgstr ""
+
+#: admin/help.php:12
+msgid ""
+"Insert the shortcode [audio_reader] into your posts or pages. The plugin "
+"looks for /wp-content/uploads/audio/{slug}.mp3 by default."
+msgstr ""
+
+#: admin/general.js:173
+msgid "Invalid file type. Only audio files are allowed."
+msgstr ""
+
+#: frontend/player.php:272
+msgid "Lang:"
+msgstr ""
+
+#: assets/js/frontend.js:303
+#, javascript-format
+msgid "Lang: %s"
+msgstr ""
+
+#: frontend/player.php:235
+msgid "Language"
+msgstr ""
+
+#: admin/general.php:106
+msgid "MP3 / TTS logic"
+msgstr ""
+
+#: admin/general.php:117
+msgid "MP3 only (hide the player if missing)"
+msgstr ""
+
+#: admin/general.php:154
+msgid "MP3-specific settings"
+msgstr ""
+
+#: admin/general.php:96
+msgid "Media Library / File Manager URL"
+msgstr ""
+
+#: admin/general.php:115
+msgid "Missing MP3 Policy"
+msgstr ""
+
+#: frontend/player.php:194
+msgid "More details (floating player)"
+msgstr ""
+
+#: frontend/player.php:187
+msgid "Mute / Unmute"
+msgstr ""
+
+#: assets/js/frontend.js:475
+msgid "No TTS voices available."
+msgstr ""
+
+#: admin/general.js:56
+msgid "No URL provided."
+msgstr ""
+
+#: frontend/player.php:151
+msgid "No audio source available."
+msgstr ""
+
+#: assets/js/frontend.js:476
+msgid "No voices available for the selected language."
+msgstr ""
+
+#: admin/tts.php:126
+#, php-format
+msgid "One rule per line: %s."
+msgstr ""
+
+#: admin/tts.php:131
+msgid "/\\d+V/ => volt"
+msgstr ""
+
+#: admin/tts.php:132
+msgid "/km\\/h/ => kilometers per hour"
+msgstr ""
+
+#: admin/general.js:60
+msgid "Only audio files are allowed!"
+msgstr ""
+
+#: admin/general.php:99
+msgid "Open"
+msgstr ""
+
+#: frontend/player.php:243 admin/tts.php:93
+msgid "Pitch"
+msgstr ""
+
+#: assets/js/frontend.js:305
+#, javascript-format
+msgid "Pitch: %s"
+msgstr ""
+
+#: admin/general.php:172 admin/general.php:187 admin/tts.php:71
+msgid "Play"
+msgstr ""
+
+#: frontend/player.php:186
+msgid "Play / Pause"
+msgstr ""
+
+#: frontend/player.php:250
+msgid "Play test sentence"
+msgstr ""
+
+#: admin/general.js:79
+#, javascript-format
+msgid "Playback failed: %s"
+msgstr ""
+
+#: admin/general.php:137
+msgid "Player defaults"
+msgstr ""
+
+#: admin/tts.php:42
+msgid "Primary Language"
+msgstr ""
+
+#: admin/tts.php:53
+msgid "Primary TTS language (choose from dropdown or custom code)."
+msgstr ""
+
+#: admin/general.php:164
+msgid "Quick TTS test"
+msgstr ""
+
+#: admin/tts.php:85
+msgid "Rate"
+msgstr ""
+
+#: admin/tts.php:83
+msgid "Rate / Pitch / Volume"
+msgstr ""
+
+#: admin/tts.php:109
+msgid "Rate = speed, Pitch = tone, Volume = loudness."
+msgstr ""
+
+#: admin/general.php:203
+msgid ""
+"Recommended for development. Reveals why the player selects a given audio "
+"source."
+msgstr ""
+
+#: admin/tts.php:115
+msgid "Regex Filters"
+msgstr ""
+
+#: admin/tts.php:90 admin/tts.php:98 admin/tts.php:106
+msgid "Reset"
+msgstr ""
+
+#: admin/general.php:100
+msgid "Reset to default"
+msgstr ""
+
+#: admin/tts.php:75
+msgid ""
+"Sample text for Hungarian voices: The quick brown fox jumps over the lazy "
+"dog."
+msgstr ""
+
+#: admin/tts.php:140
+msgid "Segmentation Rules"
+msgstr ""
+
+#: admin/general.php:174
+msgid ""
+"Select an available TTS voice from the dropdown, then press \"Play\" to hear "
+"the test sentence with that voice. If the field is empty, try one of the "
+"examples below:"
+msgstr ""
+
+#: admin/tts.php:138
+msgid "Sentence Segmentation"
+msgstr ""
+
+#: assets/js/frontend.js:311
+msgid "Sentence count:"
+msgstr ""
+
+#: assets/js/frontend.js:302
+#, javascript-format
+msgid "Sentence: %1$d/%2$d"
+msgstr ""
+
+#: admin/help.php:13
+msgid ""
+"Set a global or language-specific fallback MP3 URL in settings to avoid "
+"silent failures."
+msgstr ""
+
+#: admin/tts.php:144
+msgid "Simple dot + space"
+msgstr ""
+
+#: admin/general.php:120
+msgid "Skip TTS and immediately play the error sound"
+msgstr ""
+
+#: admin/general.php:156
+msgid "Skip Time (seconds)"
+msgstr ""
+
+#: admin/general.php:159
+msgid "Skip interval in seconds for forward/back jumps (e.g. 10s)."
+msgstr ""
+
+#: frontend/player.php:154 frontend/player.php:265
+msgid "Slug:"
+msgstr ""
+
+#: admin/tts.php:143
+msgid "Smart Rules (., !, ?, … + space or HTML)"
+msgstr ""
+
+#: admin/tts.php:148
+msgid ""
+"Smart Rules detect end of sentences with . ! ? … followed by space or HTML. "
+"If a dot is followed by a digit, it is not considered an end of sentence."
+msgstr ""
+
+#: frontend/player.php:268 frontend/player.php:270
+msgid "Source:"
+msgstr ""
+
+#: assets/js/frontend.js:324
+msgid "Speech synthesis is not supported."
+msgstr ""
+
+#: frontend/player.php:208
+msgid "Speed"
+msgstr ""
+
+#: assets/js/frontend.js:307
+#, javascript-format
+msgid "Speed: %s"
+msgstr ""
+
+#: admin/general.php:148
+msgid "Start playing automatically"
+msgstr ""
+
+#: admin/general.js:151
+#, javascript-format
+msgid ""
+"Starting TTS playback\n"
+"Text: %1$s\n"
+"Lang: %2$s\n"
+"Voice: %3$s"
+msgstr ""
+
+#: admin/general.js:73
+msgid "Stop"
+msgstr ""
+
+#: frontend/player.php:270
+msgid "TTS (frontend)"
+msgstr ""
+
+#: assets/js/frontend.js:301
+msgid "TTS Debug"
+msgstr ""
+
+#: admin/general.php:108
+msgid "TTS Enabled"
+msgstr ""
+
+#: admin/tts.php:40
+msgid "TTS Language"
+msgstr ""
+
+#: admin/tts.js:117
+msgid "TTS Pitch must be between 0.5 and 2.0"
+msgstr ""
+
+#: admin/tts.js:113
+msgid "TTS Rate must be between 0.5 and 2.0"
+msgstr ""
+
+#: wp-audio-reader.php:55 wp-audio-reader.php:56 admin/tts.php:34
+msgid "TTS Settings"
+msgstr ""
+
+#: admin/general.php:166 admin/tts.php:60
+msgid "TTS Test Sentence"
+msgstr ""
+
+#: admin/tts.js:121
+msgid "TTS Volume must be between 0.0 and 1.0"
+msgstr ""
+
+#: frontend/player.php:257
+msgid "TTS debug info will appear here…"
+msgstr ""
+
+#: frontend/player.php:192
+msgid "TTS settings"
+msgstr ""
+
+#: admin/tts.js:83
+#, javascript-format
+msgid ""
+"TTS test started!\n"
+"Text: %1$s\n"
+"Lang: %2$s\n"
+"Voice: %3$s\n"
+"Rate: %4$s\n"
+"Pitch: %5$s\n"
+"Volume: %6$s"
+msgstr ""
+
+#: assets/js/frontend.js:533
+msgid "This is a TTS sample sentence."
+msgstr ""
+
+#: frontend/player.php:230 frontend/player.php:251
+msgid ""
+"This is a TTS test sentence: The quick brown fox jumps over the lazy dog."
+msgstr ""
+
+#: admin/tts.js:58
+msgid "This is a TTS voice test sentence."
+msgstr ""
+
+#: admin/general.php:175
+msgid ""
+"This is a TTS voice test sentence: The quick brown fox jumps over the lazy "
+"dog."
+msgstr ""
+
+#: admin/general.php:176 admin/tts.php:76
+msgid ""
+"This is a TTS voice test sentence: the quick brown fox jumps over the lazy "
+"dog."
+msgstr ""
+
+#: frontend/player.php:201
+msgid "Toggle supermini / normal"
+msgstr ""
+
+#: frontend/player.php:158 frontend/player.php:275
+msgid "Tried URLs:"
+msgstr ""
+
+#: admin/general.php:119
+msgid "Try TTS, hide the player if it fails"
+msgstr ""
+
+#: admin/general.php:118
+msgid "Try TTS, play the error sound if it fails"
+msgstr ""
+
+#: admin/general.php:101
+msgid "URL of the admin media library (opens the library in a new tab)."
+msgstr ""
+
+#: admin/help.php:14
+msgid ""
+"Use Appearance settings to choose Inline (📌) or Floating (⇔) default mode."
+msgstr ""
+
+#: admin/general.php:132
+msgid "Use the fallback audio before or after TTS if one is provided."
+msgstr ""
+
+#: frontend/player.php:232
+msgid "Voice"
+msgstr ""
+
+#: admin/tts.php:58
+msgid "Voice & Playback Test"
+msgstr ""
+
+#: assets/js/frontend.js:304
+#, javascript-format
+msgid "Voice: %s"
+msgstr ""
+
+#: admin/tts.php:101
+msgid "Volume"
+msgstr ""
+
+#: assets/js/frontend.js:306
+#, javascript-format
+msgid "Volume: %s"
+msgstr ""
+
+#: admin/general.php:149
+msgid "When enabled, playback starts as soon as the page loads."
+msgstr ""
+
+#: admin/general.php:111
+msgid ""
+"When enabled, the system attempts text-to-speech if no MP3 is available."
+msgstr ""
+
+#: assets/js/frontend.js:530
+msgid "Your browser does not support TTS playback."
+msgstr ""
+
+#: admin/tts.js:53
+msgid "Your browser does not support TTS."
+msgstr ""
+
+#: frontend/player.php:180
+msgid "Your browser does not support the audio element."
+msgstr ""
+
+#: assets/js/frontend.js:97
+msgid "and so on"
+msgstr ""
+
+#: assets/js/frontend.js:96
+msgid "approximately"
+msgstr ""
+
+#: assets/js/frontend.js:491 admin/tts.js:31 admin/general.js:96
+msgid "default"
+msgstr ""
+
+#: admin/tts.php:52
+msgid "e.g. de-DE"
+msgstr ""
+
+#: admin/general.php:91
+msgid "e.g. https://example.com/uploads/"
+msgstr ""
+
+#: assets/js/frontend.js:95
+msgid "for example"
+msgstr ""

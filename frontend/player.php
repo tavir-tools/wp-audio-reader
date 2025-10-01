@@ -148,14 +148,14 @@ add_shortcode( 'audio_reader', function($atts){
             return ''; // teljesen elrejtjük
         }
         $out = '<div style="color:#c00;background:#fee;padding:10px;border:1px solid #caa;">';
-        $out .= '<strong>Error:</strong> No audio source available.<br>';
+        $out .= '<strong>' . esc_html__( 'Error:', 'wp-audio-reader' ) . '</strong> ' . esc_html__( 'No audio source available.', 'wp-audio-reader' ) . '<br>';
         if ($debug) {
-            $out .= '<strong>Decision:</strong> '.$decision.'<br>';
-            $out .= '<strong>Slug:</strong> '.esc_html($slug).'<br>';
-            $out .= '<strong>Base mode:</strong> '.esc_html($base_mode).'<br>';
-            $out .= '<strong>Base path:</strong> '.esc_html($base_path).'<br>';
+            $out .= '<strong>' . esc_html__( 'Decision:', 'wp-audio-reader' ) . '</strong> ' . esc_html($decision) . '<br>';
+            $out .= '<strong>' . esc_html__( 'Slug:', 'wp-audio-reader' ) . '</strong> ' . esc_html($slug) . '<br>';
+            $out .= '<strong>' . esc_html__( 'Base mode:', 'wp-audio-reader' ) . '</strong> ' . esc_html($base_mode) . '<br>';
+            $out .= '<strong>' . esc_html__( 'Base path:', 'wp-audio-reader' ) . '</strong> ' . esc_html($base_path) . '<br>';
             if ($tried) {
-                $out .= '<strong>Tried URLs:</strong><ul>';
+                $out .= '<strong>' . esc_html__( 'Tried URLs:', 'wp-audio-reader' ) . '</strong><ul>';
                 foreach ($tried as $t) $out .= '<li>'.esc_html($t).'</li>';
                 $out .= '</ul>';
             }
@@ -177,46 +177,46 @@ add_shortcode( 'audio_reader', function($atts){
         <?php if (!$is_tts): ?>
         <audio class="war-audio" preload="<?php echo esc_attr($preload); ?>">
             <source src="<?php echo esc_url($source_url); ?>"<?php echo $source_type ? ' type="'.esc_attr($source_type).'"' : ''; ?>>
-            <?php _e('Your browser does not support the audio element.','wp-audio-reader'); ?>
+            <?php echo esc_html__( 'Your browser does not support the audio element.', 'wp-audio-reader' ); ?>
         </audio>
         <?php endif; ?>
 
         <!-- MINI UI -->
         <div class="war-mini">
-            <button class="war-btn war-btn-play" aria-pressed="false" title="<?php esc_attr_e('Lejátszás / Szünet','wp-audio-reader'); ?>">▶</button>
-            <button class="war-btn war-btn-mute" title="<?php esc_attr_e('Némítás / Hang vissza','wp-audio-reader'); ?>">🔊</button>
+            <button class="war-btn war-btn-play" aria-pressed="false" title="<?php echo esc_attr__( 'Play / Pause', 'wp-audio-reader' ); ?>">▶</button>
+            <button class="war-btn war-btn-mute" title="<?php echo esc_attr__( 'Mute / Unmute', 'wp-audio-reader' ); ?>">🔊</button>
             <input type="range" class="war-progress" value="0" min="0" max="100" step="0.1">
-            <span class="war-time">--:-- / --:--</span>
+            <span class="war-time"><?php echo esc_html__( '--:-- / --:--', 'wp-audio-reader' ); ?></span>
             <?php if ($is_tts): ?>
                 <!-- v2.0: TTS setup ikon -->
-                <button class="war-btn war-btn-setup" title="<?php esc_attr_e('TTS beállítások','wp-audio-reader'); ?>">⚙</button>
+                <button class="war-btn war-btn-setup" title="<?php echo esc_attr__( 'TTS settings', 'wp-audio-reader' ); ?>">⚙</button>
             <?php endif; ?>
-            <button class="war-btn war-btn-more" title="<?php esc_attr_e('Bővebben (lebegő lejátszó)','wp-audio-reader'); ?>">ⓘ</button>
+            <button class="war-btn war-btn-more" title="<?php echo esc_attr__( 'More details (floating player)', 'wp-audio-reader' ); ?>">ⓘ</button>
         </div>
 
         <!-- LEBEGŐ PANEL -->
         <div class="war-float" aria-hidden="true">
             <header>
-                <strong class="war-float-title">Audio Reader – <?php echo esc_html(get_the_title($post)); ?></strong>
-                <button class="war-float-toggle" title="<?php esc_attr_e('Váltás szupermini / normál','wp-audio-reader'); ?>">⇆</button>
+                <strong class="war-float-title"><?php printf( esc_html__( 'Audio Reader – %s', 'wp-audio-reader' ), esc_html( get_the_title( $post ) ) ); ?></strong>
+                <button class="war-float-toggle" title="<?php echo esc_attr__( 'Toggle supermini / normal', 'wp-audio-reader' ); ?>">⇆</button>
                 <button class="war-float-close">✕</button>
             </header>
             <div class="controls">
                 <button class="war-btn war-btn-play" aria-pressed="false">▶</button>
-                <button class="war-btn war-btn-rew" title="-10s">«10</button>
-                <button class="war-btn war-btn-fwd" title="+10s">10»</button>
-                <button class="war-btn war-btn-speed" title="<?php esc_attr_e('Sebesség','wp-audio-reader'); ?>">1×</button>
+                <button class="war-btn war-btn-rew" title="<?php echo esc_attr__( '-10s', 'wp-audio-reader' ); ?>">«10</button>
+                <button class="war-btn war-btn-fwd" title="<?php echo esc_attr__( '+10s', 'wp-audio-reader' ); ?>">10»</button>
+                <button class="war-btn war-btn-speed" title="<?php echo esc_attr__( 'Speed', 'wp-audio-reader' ); ?>">1×</button>
                 <button class="war-btn war-btn-mute">🔊</button>
             </div>
             <div class="bottom">
                 <input type="range" class="war-progress" value="0" min="0" max="100" step="0.1">
-                <span class="war-time">--:-- / --:--</span>
+                <span class="war-time"><?php echo esc_html__( '--:-- / --:--', 'wp-audio-reader' ); ?></span>
                 <input type="range" class="war-volume" min="0" max="1" step="0.01" value="<?php echo esc_attr($volume); ?>">
             </div>
             <div class="war-supermini" style="display:none;">
                 <div class="sm-mid">
-                    <button class="war-btn war-btn-rew" title="-10s">«10</button>
-                    <button class="war-btn war-btn-fwd" title="+10s">10»</button>
+                    <button class="war-btn war-btn-rew" title="<?php echo esc_attr__( '-10s', 'wp-audio-reader' ); ?>">«10</button>
+                    <button class="war-btn war-btn-fwd" title="<?php echo esc_attr__( '+10s', 'wp-audio-reader' ); ?>">10»</button>
                 </div>
                 <div class="sm-bottom">
                     <button class="war-btn war-btn-play" aria-pressed="false">▶</button>
@@ -227,52 +227,52 @@ add_shortcode( 'audio_reader', function($atts){
 
         <?php if ($is_tts): ?>
         <!-- v2.01: TTS Setup Panel átalakítva -->
-        <div class="war-tts-setup" style="display:none;" data-test-sentence="<?php echo esc_attr__( 'Ez egy TTS tesztmondat: árvíztűrő tükörfúrógép.', 'wp-audio-reader' ); ?>">
+        <div class="war-tts-setup" style="display:none;" data-test-sentence="<?php echo esc_attr__( 'This is a TTS test sentence: The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' ); ?>">
             <div class="war-tts-line">
-                <label class="war-tts-voice"><?php esc_html_e('Voice','wp-audio-reader'); ?>:
+                <label class="war-tts-voice"><?php echo esc_html__( 'Voice', 'wp-audio-reader' ); ?>:
                     <select id="war-tts-voice"></select>
                 </label>
-                <label class="war-tts-lang"><?php esc_html_e('Language','wp-audio-reader'); ?>:
+                <label class="war-tts-lang"><?php echo esc_html__( 'Language', 'wp-audio-reader' ); ?>:
                     <select id="war-tts-lang">
-                        <option value="all"><?php esc_html_e('Mind','wp-audio-reader'); ?></option>
-                        <option value="hu"><?php esc_html_e('HU','wp-audio-reader'); ?></option>
-                        <option value="en"><?php esc_html_e('EN','wp-audio-reader'); ?></option>
+                        <option value="all"><?php echo esc_html__( 'All languages', 'wp-audio-reader' ); ?></option>
+                        <option value="hu"><?php echo esc_html__( 'Hungarian voices', 'wp-audio-reader' ); ?></option>
+                        <option value="en"><?php echo esc_html__( 'English voices', 'wp-audio-reader' ); ?></option>
                     </select>
                 </label>
                 <label class="war-tts-pitch">
-                    <?php esc_html_e('Pitch','wp-audio-reader'); ?>:
+                    <?php echo esc_html__( 'Pitch', 'wp-audio-reader' ); ?>:
                     <span class="min">0.5</span>
                     <input type="range" id="war-tts-pitch" min="0.5" max="2.0" step="0.1" value="1.0">
                     <span class="max">2.0</span>
                 </label>
             </div>
             <div class="war-tts-test">
-                <button type="button" class="war-tts-test-btn"><?php esc_html_e('Tesztmondat lejátszása','wp-audio-reader'); ?></button>
-                <span class="war-tts-test-sample">„<?php esc_html_e('Ez egy TTS tesztmondat: árvíztűrő tükörfúrógép.','wp-audio-reader'); ?>”</span>
+                <button type="button" class="war-tts-test-btn"><?php echo esc_html__( 'Play test sentence', 'wp-audio-reader' ); ?></button>
+                <span class="war-tts-test-sample">„<?php echo esc_html__( 'This is a TTS test sentence: The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' ); ?>”</span>
             </div>
             <p class="war-tts-warning" role="alert" style="display:none;">
-                <?php esc_html_e('Firefoxban vagy nem támogatott böngészőben előfordulhat, hogy nem hallatszik a TTS hang.','wp-audio-reader'); ?>
+                <?php echo esc_html__( 'In Firefox or unsupported browsers, the TTS voice may not be audible.', 'wp-audio-reader' ); ?>
             </p>
             <?php if ($debug): ?>
-                <div class="war-tts-debug"><em>TTS debug info will appear here…</em></div>
+                <div class="war-tts-debug"><em><?php echo esc_html__( 'TTS debug info will appear here…', 'wp-audio-reader' ); ?></em></div>
             <?php endif; ?>
         </div>
         <?php endif; ?>
 
         <?php if ($debug): ?>
             <div class="war-debug">
-                <strong>DEBUG INFO</strong><br>
-                Slug: <?php echo esc_html($slug); ?><br>
-                Decision: <?php echo esc_html($decision); ?><br>
+                <strong><?php echo esc_html__( 'DEBUG INFO', 'wp-audio-reader' ); ?></strong><br>
+                <?php echo esc_html__( 'Slug:', 'wp-audio-reader' ); ?> <?php echo esc_html($slug); ?><br>
+                <?php echo esc_html__( 'Decision:', 'wp-audio-reader' ); ?> <?php echo esc_html($decision); ?><br>
                 <?php if (!$is_tts): ?>
-                    Source: <code><?php echo esc_html($source_url); ?></code><br>
+                    <?php echo esc_html__( 'Source:', 'wp-audio-reader' ); ?> <code><?php echo esc_html($source_url); ?></code><br>
                 <?php else: ?>
-                    Source: <em>TTS (frontend)</em><br>
+                    <?php echo esc_html__( 'Source:', 'wp-audio-reader' ); ?> <em><?php echo esc_html__( 'TTS (frontend)', 'wp-audio-reader' ); ?></em><br>
                     <!-- v2.01: Language debug ide került -->
-                    Lang: <?php echo esc_html($general['tts_lang'] ?? $locale); ?><br>
+                    <?php echo esc_html__( 'Lang:', 'wp-audio-reader' ); ?> <?php echo esc_html($general['tts_lang'] ?? $locale); ?><br>
                 <?php endif; ?>
                 <?php if ($tried): ?>
-                    Tried URLs:<ul><?php foreach ($tried as $t) echo '<li>'.esc_html($t).'</li>'; ?></ul>
+                    <?php echo esc_html__( 'Tried URLs:', 'wp-audio-reader' ); ?><ul><?php foreach ($tried as $t) echo '<li>'.esc_html($t).'</li>'; ?></ul>
                 <?php endif; ?>
             </div>
         <?php endif; ?>

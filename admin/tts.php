@@ -21,7 +21,7 @@ function wp_audio_reader_render_tts_page() {
     $opts = get_option( 'wp_audio_reader_tts', array() );
 
     // defaults
-    if (empty($opts['tts_lang'])) $opts['tts_lang'] = 'hu-HU';
+    if (empty($opts['tts_lang'])) $opts['tts_lang'] = 'en-US';
     if (!isset($opts['tts_rate'])) $opts['tts_rate'] = 1.0;
     if (!isset($opts['tts_pitch'])) $opts['tts_pitch'] = 1.0;
     if (!isset($opts['tts_volume'])) $opts['tts_volume'] = 1.0;
@@ -31,33 +31,33 @@ function wp_audio_reader_render_tts_page() {
 
     ?>
     <div class="wrap" id="top">
-        <h1><?php _e( 'TTS Settings', 'wp-audio-reader' ); ?></h1>
+        <h1><?php echo esc_html__( 'TTS Settings', 'wp-audio-reader' ); ?></h1>
         <form method="post" action="options.php" id="wp-audio-reader-tts-form">
             <?php settings_fields( 'wp_audio_reader_tts_group' ); ?>
             <table class="form-table">
 
                 <!-- === TTS Language === -->
-                <tr><th colspan="2"><h2><?php _e('TTS Language','wp-audio-reader'); ?></h2></th></tr>
+                <tr><th colspan="2"><h2><?php echo esc_html__( 'TTS Language', 'wp-audio-reader' ); ?></h2></th></tr>
                 <tr>
-                    <th><?php _e('Primary Language','wp-audio-reader'); ?></th>
+                    <th><?php echo esc_html__( 'Primary Language', 'wp-audio-reader' ); ?></th>
                     <td>
                         <select name="wp_audio_reader_tts[tts_lang]">
-                            <option value="hu-HU" <?php selected($opts['tts_lang'],'hu-HU'); ?>>Magyar (hu-HU)</option>
-                            <option value="en-US" <?php selected($opts['tts_lang'],'en-US'); ?>>English – US (en-US)</option>
-                            <option value="en-GB" <?php selected($opts['tts_lang'],'en-GB'); ?>>English – UK (en-GB)</option>
+                            <option value="en-US" <?php selected($opts['tts_lang'],'en-US'); ?>><?php echo esc_html__( 'English – US (en-US)', 'wp-audio-reader' ); ?></option>
+                            <option value="en-GB" <?php selected($opts['tts_lang'],'en-GB'); ?>><?php echo esc_html__( 'English – UK (en-GB)', 'wp-audio-reader' ); ?></option>
+                            <option value="hu-HU" <?php selected($opts['tts_lang'],'hu-HU'); ?>><?php echo esc_html__( 'Hungarian (hu-HU)', 'wp-audio-reader' ); ?></option>
                         </select>
                         <br>
-                        <input type="text" name="wp_audio_reader_tts[tts_lang_custom]" 
-                               value="<?php echo esc_attr($opts['tts_lang_custom'] ?? ''); ?>" 
-                               placeholder="e.g. de-DE">
-                        <p class="description"><?php _e('Primary TTS language (choose from dropdown or custom code).','wp-audio-reader'); ?></p>
+                        <input type="text" name="wp_audio_reader_tts[tts_lang_custom]"
+                               value="<?php echo esc_attr($opts['tts_lang_custom'] ?? ''); ?>"
+                               placeholder="<?php echo esc_attr__( 'e.g. de-DE', 'wp-audio-reader' ); ?>">
+                        <p class="description"><?php echo esc_html__( 'Primary TTS language (choose from dropdown or custom code).', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
 
                 <!-- === Voice & Test === -->
-                <tr><th colspan="2"><h2><?php _e('Voice & Playback Test','wp-audio-reader'); ?></h2></th></tr>
+                <tr><th colspan="2"><h2><?php echo esc_html__( 'Voice & Playback Test', 'wp-audio-reader' ); ?></h2></th></tr>
                 <tr>
-                    <th><?php _e('TTS Test Sentence','wp-audio-reader'); ?></th>
+                    <th><?php echo esc_html__( 'TTS Test Sentence', 'wp-audio-reader' ); ?></th>
                     <td>
                         <input type="text" name="wp_audio_reader_tts[tts_test]" 
                                value="<?php echo esc_attr($opts['tts_test']); ?>" 
@@ -65,80 +65,87 @@ function wp_audio_reader_render_tts_page() {
                                placeholder="">
                         <br><br>
                         <select id="wp-audio-reader-tts-test-voice" style="min-width:360px;">
-                            <option value=""><?php _e('(Default browser voice)','wp-audio-reader'); ?></option>
+                            <option value=""><?php echo esc_html__( '(Default browser voice)', 'wp-audio-reader' ); ?></option>
                         </select>
                         <button type="button" class="button" id="wp-audio-reader-tts-test-play" style="margin-left:8px;">
-                            <?php _e('Play','wp-audio-reader'); ?>
+                            <?php echo esc_html__( 'Play', 'wp-audio-reader' ); ?>
                         </button>
                         <p class="description">
-                            <?php _e('Enter a sentence, pick a voice and play.','wp-audio-reader'); ?><br>
-                            <strong>HU:</strong> Ez egy TTS hang tesztszöveg: árvíztűrő ütvefúrógép.<br>
-                            <strong>EN:</strong> This is a TTS voice test sentence: the quick brown fox jumps over the lazy dog.
+                            <?php echo esc_html__( 'Enter a sentence, pick a voice and play.', 'wp-audio-reader' ); ?><br>
+                            <strong><?php echo esc_html__( 'Hungarian example:', 'wp-audio-reader' ); ?></strong> <?php echo esc_html__( 'Sample text for Hungarian voices: The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' ); ?><br>
+                            <strong><?php echo esc_html__( 'English example:', 'wp-audio-reader' ); ?></strong> <?php echo esc_html__( 'This is a TTS voice test sentence: the quick brown fox jumps over the lazy dog.', 'wp-audio-reader' ); ?>
                         </p>
                     </td>
                 </tr>
 
                 <!-- === Rate / Pitch / Volume === -->
                 <tr>
-                    <th><?php _e('Rate / Pitch / Volume','wp-audio-reader'); ?></th>
+                    <th><?php echo esc_html__( 'Rate / Pitch / Volume', 'wp-audio-reader' ); ?></th>
                     <td>
-                        <label>Rate: 
-                            <input type="number" step="0.1" min="0.5" max="2.0" 
-                                   id="wp-audio-reader-tts-rate" 
-                                   name="wp_audio_reader_tts[tts_rate]" 
+                        <label><?php echo esc_html__( 'Rate', 'wp-audio-reader' ); ?>:
+                            <input type="number" step="0.1" min="0.5" max="2.0"
+                                   id="wp-audio-reader-tts-rate"
+                                   name="wp_audio_reader_tts[tts_rate]"
                                    value="<?php echo esc_attr($opts['tts_rate']); ?>">
-                            <button type="button" class="button wp-audio-reader-reset-tts" data-target="rate">Reset</button>
+                            <button type="button" class="button wp-audio-reader-reset-tts" data-target="rate"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
                         </label>
                         <br><br>
-                        <label>Pitch: 
-                            <input type="number" step="0.1" min="0.5" max="2.0" 
-                                   id="wp-audio-reader-tts-pitch" 
-                                   name="wp_audio_reader_tts[tts_pitch]" 
+                        <label><?php echo esc_html__( 'Pitch', 'wp-audio-reader' ); ?>:
+                            <input type="number" step="0.1" min="0.5" max="2.0"
+                                   id="wp-audio-reader-tts-pitch"
+                                   name="wp_audio_reader_tts[tts_pitch]"
                                    value="<?php echo esc_attr($opts['tts_pitch']); ?>">
-                            <button type="button" class="button wp-audio-reader-reset-tts" data-target="pitch">Reset</button>
+                            <button type="button" class="button wp-audio-reader-reset-tts" data-target="pitch"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
                         </label>
                         <br><br>
-                        <label>Volume: 
-                            <input type="number" step="0.1" min="0" max="1.0" 
-                                   id="wp-audio-reader-tts-volume" 
-                                   name="wp_audio_reader_tts[tts_volume]" 
+                        <label><?php echo esc_html__( 'Volume', 'wp-audio-reader' ); ?>:
+                            <input type="number" step="0.1" min="0" max="1.0"
+                                   id="wp-audio-reader-tts-volume"
+                                   name="wp_audio_reader_tts[tts_volume]"
                                    value="<?php echo esc_attr($opts['tts_volume']); ?>">
-                            <button type="button" class="button wp-audio-reader-reset-tts" data-target="volume">Reset</button>
+                            <button type="button" class="button wp-audio-reader-reset-tts" data-target="volume"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
                         </label>
                         <p class="description">
-                            <?php _e('Rate = speed, Pitch = tone, Volume = loudness.','wp-audio-reader'); ?>
+                            <?php echo esc_html__( 'Rate = speed, Pitch = tone, Volume = loudness.', 'wp-audio-reader' ); ?>
                         </p>
                     </td>
                 </tr>
 
                 <!-- === Regex Filters === -->
-                <tr><th colspan="2"><h2><?php _e('Regex Filters','wp-audio-reader'); ?></h2></th></tr>
+                <tr><th colspan="2"><h2><?php echo esc_html__( 'Regex Filters', 'wp-audio-reader' ); ?></h2></th></tr>
                 <tr>
-                    <th><?php _e('Custom Filters','wp-audio-reader'); ?></th>
+                    <th><?php echo esc_html__( 'Custom Filters', 'wp-audio-reader' ); ?></th>
                     <td>
                         <textarea name="wp_audio_reader_tts[filters]" rows="8" style="width:100%;font-family:monospace;"><?php 
                             echo esc_textarea($opts['filters']); 
                         ?></textarea>
                         <p class="description">
-                            <?php _e('One rule per line: <code>pattern => replacement</code>.','wp-audio-reader'); ?><br>
-                            <code>/\d+V/ => volt</code><br>
-                            <code>/km\/h/ => kilometers per hour</code>
+                            <?php
+                            echo wp_kses_post(
+                                sprintf(
+                                    __( 'One rule per line: %s.', 'wp-audio-reader' ),
+                                    '<code>pattern => replacement</code>'
+                                )
+                            );
+                            ?><br>
+                            <code><?php echo esc_html__( '/\\d+V/ => volt', 'wp-audio-reader' ); ?></code><br>
+                            <code><?php echo esc_html__( '/km\\/h/ => kilometers per hour', 'wp-audio-reader' ); ?></code>
                         </p>
                     </td>
                 </tr>
 
                 <!-- === Sentence Segmentation === -->
-                <tr><th colspan="2"><h2><?php _e('Sentence Segmentation','wp-audio-reader'); ?></h2></th></tr>
+                <tr><th colspan="2"><h2><?php echo esc_html__( 'Sentence Segmentation', 'wp-audio-reader' ); ?></h2></th></tr>
                 <tr>
-                    <th><?php _e('Segmentation Rules','wp-audio-reader'); ?></th>
+                    <th><?php echo esc_html__( 'Segmentation Rules', 'wp-audio-reader' ); ?></th>
                     <td>
                         <select name="wp_audio_reader_tts[sentence_rules]">
-                            <option value="smart_rules" <?php selected($opts['sentence_rules'],'smart_rules'); ?>><?php _e('Smart Rules (., !, ?, … + space or HTML)','wp-audio-reader'); ?></option>
-                            <option value="period_space" <?php selected($opts['sentence_rules'],'period_space'); ?>><?php _e('Simple dot + space','wp-audio-reader'); ?></option>
-                            <option value="custom" <?php selected($opts['sentence_rules'],'custom'); ?>><?php _e('Custom regex','wp-audio-reader'); ?></option>
+                            <option value="smart_rules" <?php selected($opts['sentence_rules'],'smart_rules'); ?>><?php echo esc_html__( 'Smart Rules (., !, ?, … + space or HTML)', 'wp-audio-reader' ); ?></option>
+                            <option value="period_space" <?php selected($opts['sentence_rules'],'period_space'); ?>><?php echo esc_html__( 'Simple dot + space', 'wp-audio-reader' ); ?></option>
+                            <option value="custom" <?php selected($opts['sentence_rules'],'custom'); ?>><?php echo esc_html__( 'Custom regex', 'wp-audio-reader' ); ?></option>
                         </select>
                         <p class="description">
-                            <?php _e('Smart Rules detect end of sentences with . ! ? … followed by space or HTML. If a dot is followed by a digit, it is not considered an end of sentence.','wp-audio-reader'); ?>
+                            <?php echo esc_html__( 'Smart Rules detect end of sentences with . ! ? … followed by space or HTML. If a dot is followed by a digit, it is not considered an end of sentence.', 'wp-audio-reader' ); ?>
                         </p>
                     </td>
                 </tr>
@@ -161,9 +168,10 @@ add_action('admin_enqueue_scripts', function($hook){
         wp_enqueue_script(
             'wp-audio-reader-tts',
             WP_AUDIO_READER_URL.'admin/tts.js',
-            array('jquery'),
+            array('jquery', 'wp-i18n'),
             '1.36', // 1.36 updated
             true
         );
+        wp_set_script_translations( 'wp-audio-reader-tts', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );
     }
 });

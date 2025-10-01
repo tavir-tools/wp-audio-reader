@@ -39,6 +39,7 @@
  */
 
 (function(){
+  const { __, sprintf } = wp.i18n;
   function fmt(t){
     if (!isFinite(t) || t < 0) return "00:00";
     const m = Math.floor(t/60), s = Math.floor(t%60);
@@ -90,7 +91,11 @@
 
     let text = clone.innerText || "";
 
-    const replacements = { "pl.": "például", "kb.": "körülbelül", "stb.": "és a többi" };
+    const replacements = {
+      "pl.": __( 'for example', 'wp-audio-reader' ),
+      "kb.": __( 'approximately', 'wp-audio-reader' ),
+      "stb.": __( 'and so on', 'wp-audio-reader' )
+    };
     for (let k in replacements){
       text = text.replace(new RegExp("\\b"+k+"\\b","gi"), replacements[k]);
     }
@@ -292,25 +297,31 @@
       updateTimeUI();
 
       if (ttsDebugBox){
+        const debugLines = [
+          `<strong>${ __( 'TTS Debug', 'wp-audio-reader' ) }</strong>`,
+          sprintf( __( 'Sentence: %1$d/%2$d', 'wp-audio-reader' ), ttsIndex + 1, ttsSentences.length ),
+          sprintf( __( 'Lang: %s', 'wp-audio-reader' ), utter.lang || __( '(auto)', 'wp-audio-reader' ) ),
+          sprintf( __( 'Voice: %s', 'wp-audio-reader' ), ttsVoice?.name || __( '(default)', 'wp-audio-reader' ) ),
+          sprintf( __( 'Pitch: %s', 'wp-audio-reader' ), utter.pitch ),
+          sprintf( __( 'Volume: %s', 'wp-audio-reader' ), utter.volume ),
+          sprintf( __( 'Speed: %s', 'wp-audio-reader' ), utter.rate )
+        ];
+
+        const extractedTextLabel = `<div><strong>${ __( 'Extracted Text:', 'wp-audio-reader' ) }</strong></div>`;
+        const sentenceCount = `<div><strong>${ __( 'Sentence count:', 'wp-audio-reader' ) }</strong> ${ ttsSentences.length }</div>`;
+
         ttsDebugBox.innerHTML = `
-          <strong>TTS DEBUG</strong><br>
-          Sentence: ${ttsIndex+1}/${ttsSentences.length}<br>
-          Lang: ${utter.lang || "(auto)"}<br>
-          Voice: ${(ttsVoice?.name||"(default)")}<br>
-          Pitch: ${utter.pitch}<br>
-          Volume: ${utter.volume}<br>
-          Speed: ${utter.rate}<br>
-          <hr>
-          <div><strong>Extracted Text:</strong></div>
+          ${debugLines.join('<br>')}<br><hr>
+          ${extractedTextLabel}
           <pre style="white-space: pre-wrap; font-family: monospace;">${ttsSentences.join(" ")}</pre>
-          <div><strong>Sentence count:</strong> ${ttsSentences.length}</div>
+          ${sentenceCount}
         `;
       }
     }
 
     function ttsPlay(){
       if (!window.speechSynthesis) {
-        console.warn("speechSynthesis nem támogatott");
+        console.warn( __( 'Speech synthesis is not supported.', 'wp-audio-reader' ) );
         return;
       }
       if (ttsSentences.length === 0){
@@ -461,8 +472,8 @@
           const opt = document.createElement("option");
           opt.value = "";
           opt.textContent = getLangFilter() === "all"
-            ? "Nincs elérhető TTS hang."
-            : "Nincs elérhető hang a kiválasztott nyelven.";
+            ? __( 'No TTS voices available.', 'wp-audio-reader' )
+            : __( 'No voices available for the selected language.', 'wp-audio-reader' );
           opt.disabled = true;
           opt.selected = true;
           ttsVoiceSel.appendChild(opt);
@@ -476,7 +487,9 @@
         voices.forEach(v=>{
           const opt = document.createElement("option");
           opt.value = v.name;
-          const langLabel = v.lang ? ` (${v.lang}${v.default ? ", default" : ""})` : "";
+          /* translators: appended to the voice language label when the browser marks it as the default voice. */
+          const defaultLabel = v.default ? `, ${ __( 'default', 'wp-audio-reader' ) }` : "";
+          const langLabel = v.lang ? ` (${v.lang}${defaultLabel})` : "";
           opt.textContent = v.name + langLabel;
           ttsVoiceSel.appendChild(opt);
         });
@@ -514,10 +527,10 @@
       if (ttsTestBtn){
         ttsTestBtn.addEventListener("click", ()=>{
           if (!speechSupported) {
-            alert("A böngésző nem támogatja a TTS lejátszást.");
+            alert( __( 'Your browser does not support TTS playback.', 'wp-audio-reader' ) );
             return;
           }
-          const sample = ttsTestSample || "Ez egy TTS tesztmondat: árvíztűrő tükörfúrógép.";
+          const sample = ttsTestSample || __( 'This is a TTS sample sentence.', 'wp-audio-reader' );
           if (!sample.trim()) return;
           if (isPlaying) {
             ttsPause();
