@@ -7,6 +7,9 @@ WP Audio Reader — CHANGELOG
 [frontend.js] – JavaScript lejátszólogika
 ─────────────────────────────────────────────────────────────────
 
+v2.09 (2025-10-02)
+- Hibajavítás: Pause állapotban a ±10s gombok azonnal frissítik a csúszkát és az idő kijelzést (TTS és MP3 módban is).
+
 v2.08 (2025-10-01)
 - Hibajavítás: Rew/Fwd (-10/+10 mondat) gombok Pause (álló) állapotban is frissítik a UI csúszkát és a számlálót, így minden esetben helyes pozíciót mutat a lejátszó.
 
