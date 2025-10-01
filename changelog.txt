@@ -1,0 +1,166 @@
+WP Audio Reader — CHANGELOG
+=================================
+
+Project: WP Audio Reader (MP3 + TTS player)
+Generated: 2025-10-04
+Language: hu-HU
+
+Megjegyzés:
+- Ez a változásnapló a beszélgetésben megvalósított/verziózott módosításokat tartalmazza.
+- A verziók fájlonként vannak csoportosítva (frontend.js, frontend.css, player.php).
+- Ahol releváns, jelezzük a kompatibilitást és a felhasználói élményre (UX) gyakorolt hatást.
+
+──────────────────────────────────────────────────────────────────────────────
+[frontend.js] – JavaScript lejátszólogika
+──────────────────────────────────────────────────────────────────────────────
+
+v2.11 (2025-10-04)
+- Új: Tesztmondat lejátszó gomb a felhasználói TTS beállítás panelen, amely a kiválasztott hangon szólal meg.
+- UX: Firefox vagy nem támogatott böngésző esetén piros figyelmeztető üzenet jelenik meg a panelen.
+- Stabilitás: A tesztgomb tiltott, ha a böngésző nem támogatja a Web Speech API-t; kattintáskor a folyamatban lévő TTS lejátszást megállítjuk.
+
+v2.10 (2025-10-03)
+- Újdonság: Hallgatói TTS nyelvválasztó (HU / EN / Összes) a lebegő menüben.
+- A választott TTS nyelv és hang `localStorage`-ban megőrződik, és a hanglista csak a szűrt nyelveket mutatja.
+- Reszponzív finomhangolás: a hangválasztó szélessége mobilon nem lóg ki a nézetből.
+
+v2.09 (2025-10-02)
+- Hibajavítás: Pause állapotban a ±10s gombok azonnal frissítik a csúszkát és az idő kijelzést (TTS és MP3 módban is).
+
+v2.08 (2025-10-01)
+- Hibajavítás: Rew/Fwd (-10/+10 mondat) gombok Pause (álló) állapotban is frissítik a UI csúszkát és a számlálót, így minden esetben helyes pozíciót mutat a lejátszó.
+
+v2.07 (2025-10-01)
+- Javítás: Pause → Start utáni folytatáskor a lejátszás NEM ugrik vissza az első mondatra.
+- Javítás: Scrub (csúszka húzása) után folytatás a beállított mondattól, nem az elejéről.
+- Javítás: Mute/Unmute nem indít el lejátszást, ha Stop/Pause állapotban van.
+- Javítás: Rew/Fwd (-10/+10 mondat) gombok Pause állapotban is frissítik a UI csúszkát és a számlálót.
+- Stabilitás: ttsRestart() csak aktív lejátszásnál indít újra, Pause esetén csak indexet állít.
+
+v2.06 (2025-10-01)
+- Funkció: TTS progress bar mondatszám alapú (max = mondatok száma, value = aktuális mondat index).
+- Váltás: Ha húzás közben játszik → új helytől folytat; Stop esetén nem indul el automatikusan.
+- Mute: Stop állapotban NEM indít lejátszást, csak állapotot vált; lejátszás közben újrajátszás az aktuális mondattól.
+- UX: Idő kijelző TTS módban „aktuális mondat / összes mondat” formátumot mutat.
+- Kód: ttsRestart() védőkorlátok (index bounds), feltételes újraindítás.
+
+v2.05 (2025-10-01)
+- Funkció: TTS vezérlés kibővítve
+  - progress → mondatra ugrás (index alapú),
+  - mute → újrajátszás 0 hangerővel, ha éppen játszik,
+  - rew/fwd → ±10 mondat léptetés azonnal,
+  - volume slider → hangerő állítás + újrajátszás,
+  - speed gomb → sebesség állítás + újrajátszás.
+- Debug: Pitch / Volume / Speed értékek megjelenítése a TTS debug panelen.
+- Állapot: ttsRate, ttsVolume állapotváltozók bevezetve.
+
+v2.03 (2025-09-30)
+- Szövegkinyerés kiegészítve: kizárja a tartalomjegyzéket és kapcsolódó elemeket:
+  .ez-toc-title, .ez-toc-title-toggle, .ez-toc-pull-right, [class^="ez-toc-"].
+- Cikk vége felismerés: .post-item-metadata.entry-meta utáni tartalom eldobása.
+- Play/Pause javítás: Pause nem léptet a következő mondatra (userStopped flag).
+- Debug: Kinyert (megtisztított) szöveg és mondatszám megjelenítése a TTS debugban.
+
+v2.02 (2025-09-30)
+- Szövegkinyerés az oldalról (article / .entry-content / main) klón és tisztítás alapján.
+- Kizárások első köre: .ez-toc-container, nav, footer, kommentek, sidebárok, widgetek stb.
+- Rövidítések szöveges bővítése: pl. → „például”, kb. → „körülbelül”, stb. → „és a többi”.
+- Mondatbontás: ., ?, !, … alapján, trim + üres elemek kiszűrése.
+- Debug: Kinyert szöveg + mondatszám TTS debug panelen.
+
+v2.0 (2025-09-29)
+- TTS setup panel integrálva a beágyazott lejátszóba (csak TTS esetén és ha böngésző támogatja):
+  - Voice selector (speechSynthesis.getVoices() alapján).
+  - Pitch slider (0.5–2.0).
+  - Language info (pl. „Language: hu-HU”).
+  - Debug blokk (lang, voice, rate, pitch, volume, decision, tried URLs).
+- TTS lejátszás: mondatbontás + queue alapú felolvasás; Play/Pause/Stop kezelés.
+- MP3 ág változatlanul működik; TTS ággal összhangban a közös UI elemek frissülnek.
+
+v1.30 (előzmény – baseline)
+- TTS ág: ha nincs MP3 és az admin beállítás engedi → data-tts="1", a frontend kezeli a felolvasást.
+- Debug: döntési ág „tts_attempt” megjelenítése.
+- Lebegő UI/mini UI és vezérlők bevezetve.
+
+──────────────────────────────────────────────────────────────────────────────
+[frontend.css] – Stílusok
+──────────────────────────────────────────────────────────────────────────────
+
+v20.1 (2025-10-04)
+- Új: Tesztgomb, mintamondat és figyelmeztetés stílusai a TTS setup panelen.
+- Firefox / nem támogatott böngésző esetén megjelenő piros doboz tipográfiai beállításai.
+
+v20.0 (2025-09-29)
+- Új: TTS setup panel stílusok (.war-tts-setup) – lebegő kis ablak, csak beágyazott lejátszóban.
+- Voice selector reszponzív: max-width korlát mobilon, túlcsordulás-védelem.
+- Pitch slider és debug blokk tipográfiai és spacing beállítások.
+- Setup gomb (.war-btn-setup) csak beágyazott lejátszóban látszik (mini/lebegő panelben NEM).
+- (MP3 ág stílusai változatlanok.)
+
+v1.28–v1.20 (előzmény – baseline)
+- Lebegő panel reszponzív és drag mozgatás asztali nézetben, mobilon fix pozíciók.
+- Szupermini mód (⇆) és címsor ellipsis, kompakt elrendezés.
+
+──────────────────────────────────────────────────────────────────────────────
+[player.php] – Frontend Player markup (shortcode kimenet)
+──────────────────────────────────────────────────────────────────────────────
+
+v2.11 (2025-10-04)
+- TTS setup panel: tesztmondat gomb, mintamondat szöveg és Firefox figyelmeztetés hozzáadva.
+- Adat attribútum a tesztmondathoz, hogy a JavaScript ugyanazt a mintát használja előnézethez.
+
+v2.10 (2025-10-03)
+- TTS nyelvválasztó (HU/EN/All) és reszponzív hanglista megjelenítés.
+
+v2.01 (2025-09-30)
+- TTS setup panel átalakítva:
+  - Voice és Pitch egy sorban
+  - Pitch végpontok (0.5 és 2.0) slider mellett
+  - Language sor eltávolítva (debugba költözött)
+
+v2.0 (2025-09-29)
+- Setup gomb és TTS setup panel markup hozzáadva, de CSAK TTS esetén és CSAK beágyazott lejátszóban jelenik meg.
+  - Sorrend: a lebegő panel megnyitása gomb ELÉ kerül a setup gomb.
+  - Setup panel elemei:
+    <select id="war-tts-voice">,
+    <input type="range" id="war-tts-pitch" min="0.5" max="2.0" step="0.1">,
+    <div class="war-tts-lang">Language: hu-HU</div>,
+    <div class="war-tts-debug">…</div> (ha debug engedélyezett).
+- MP3 logika változatlan; ha elérhető MP3 → <audio> forrás beállítása; ha nincs → TTS ág (data-tts="1").
+- Debug kiegészítés: TTS és MP3 paraméterek egységes debug blokkban; tried URLs, decision megjelenítése.
+- „Hide player” esetben teljes rejtés; „Error” esetben hibatábla részletes debuggal.
+- Kompatibilitás: frontend.js v2.0+ és frontend.css v20.0+ szükségesek.
+
+v1.30 (előzmény – baseline)
+- TTS ág megjelenítése data-tts attribútummal (frontend felelős a felolvasásért).
+- MP3 → Fallback → TTS → Fallback → Error/Hide döntési fa és debug jelzések.
+
+──────────────────────────────────────────────────────────────────────────────
+Egyéb dokumentált kimenetek (segédanyagok)
+──────────────────────────────────────────────────────────────────────────────
+
+- i18n / l10n minták (2025-09-30)
+  - Példa: admin/general.php fordíthatóvá tétele __()/esc_html__() függvényekkel.
+  - Mintafájlok: /languages/wp-audio-reader.pot, /languages/wp-audio-reader-hu_HU.po
+  - load_plugin_textdomain() hívás minta a fő plugin fájlban.
+  - (Megjegyzés: ezek dokumentációs minták, a teljes integráció külön feladat.)
+
+──────────────────────────────────────────────────────────────────────────────
+Kompatibilitás & függőségek
+──────────────────────────────────────────────────────────────────────────────
+
+- Böngésző TTS (Web Speech API – speechSynthesis): Chrome/Edge támogatott; Firefox részleges/ingadozó.
+- TTS UI csak akkor jelenik meg, ha:
+  - a plugin TTS engedélyezett (admin),
+  - nincs elérhető MP3, vagy explicit TTS mód,
+  - és a böngésző támogatja a speechSynthesis API-t.
+- A CSS v20.0 és JS v2.0+ szükségesek a TTS setup panel és vezérlés helyes működéséhez.
+
+──────────────────────────────────────────────────────────────────────────────
+Ismert korlátok (aktuális állapot)
+──────────────────────────────────────────────────────────────────────────────
+
+- Admin oldali konfigurálhatóság (kizáró szelektorok, darabolási regex) még nem UI-ból állítható.
+- Külső TTS fallback (OpenAI/Google) nincs bekötve.
+- Teljes körű WCAG megfelelőség még folyamatban.
+- Részletes adatgyűjtő log/statisztika (MP3 vs TTS használat) admin nézetben még nincs kész.

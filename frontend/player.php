@@ -1,0 +1,282 @@
+<?php
+/*
+ * Frontend Player
+ * Version: 2.11
+ *
+ * Changelog:
+ * - v2.11: TTS setup panel: tesztmondat gomb + Firefox figyelmeztetés.
+ * - v2.10: TTS nyelvválasztó (HU/EN/All) és reszponzív hanglista megjelenítés.
+ * - v2.01: TTS setup panel átalakítva:
+ *          - Voice és Pitch egy sorban
+ *          - Pitch végpontok (0.5 és 2.0) slider mellett
+ *          - Language sor eltávolítva (debugba költözött)
+ * - v2.0: TTS setup panel és debug kiegészítés.
+ *         Új ⚙ setup ikon a beágyazott lejátszóban (csak TTS esetén),
+ *         amely megnyit egy külön lebegő panelt (voice selector, pitch, language, debug).
+ * - v1.30: TTS ág hozzáadva. Ha nincs MP3 és a beállítás engedi,
+ *          akkor a lejátszó data-tts="1" attribútummal jelenik meg.
+ *          Debug módban "tts_attempt" decision látható.
+ * - v1.29: Bevezetve a hiányzó MP3 kezelés logikája:
+ *          - Új admin opciók: tts_enabled, missing_policy, fallback_order
+ *          - Döntési fa: MP3 → Fallback (előtte) → TTS → Fallback (utána) → Error/Hide
+ *          - Debug módban pontos ág és hiány jelzése a frontendben
+ * - v1.22: Supermini UI javítás: címsor teljesen elrejtve, ⇆ és ✕ gomb csak egyszer
+ * - v1.21: Szupermini UI átalakítva: címsor nélkül, háromsoros elrendezés (⇆/X, rew/fwd, play/mute).
+ * - v1.20: Szupermini mód hozzáadva (play/pause, rew/fwd, mute).
+ * - v1.15: Fő lejátszó progress + idő egy sorban, lebegő skálázódik desktop nézetben.
+ * - v1.14: Mini mute gomb, lebegő reszponzív fixek.
+ * - v1.13: Lebegő reszponzív + egérrel mozgatható.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+// HEAD probe a fájllelérhetőséghez
+if ( ! function_exists('wp_audio_reader_url_exists') ) {
+    function wp_audio_reader_url_exists( $url ) {
+        $resp = wp_remote_head( $url, array( 'timeout' => 5, 'redirection' => 3 ) );
+        if ( is_wp_error($resp) ) return false;
+        $code = wp_remote_retrieve_response_code($resp);
+        return ($code >= 200 && $code < 400);
+    }
+}
+
+add_shortcode( 'audio_reader', function($atts){
+    global $post;
+    if ( ! $post ) return '';
+
+    $general    = get_option( 'wp_audio_reader_general', array() );
+    $appearance = get_option( 'wp_audio_reader_appearance', array() );
+//    $multilang  = get_option( 'wp_audio_reader_multilang', array() );
+
+    $atts = shortcode_atts(array(
+        'tts'      => $general['tts_enabled'] ?? 0,
+        'missing'  => $general['missing_policy'] ?? 'mp3_only',
+        'fallback' => $general['fallback_order'] ?? 'disabled',
+    ), $atts, 'audio_reader');
+
+    $locale = get_locale();
+    if ( function_exists( 'pll_current_language' ) ) {
+        $locale = pll_current_language();
+    } elseif ( defined('ICL_LANGUAGE_CODE') ) {
+        $locale = ICL_LANGUAGE_CODE;
+    }
+
+    $slug      = $post->post_name;
+    $player_id = 'war-player-' . $post->ID;
+
+    // --- 0. lépés: MP3 keresés ---
+    $base_mode = $general['base_mode'] ?? 'uploads';
+    $base_path = $general['base_path'] ?? '';
+
+    $extensions = array('mp3','m4a','aac');
+    $mime_map   = array('mp3'=>'audio/mpeg','m4a'=>'audio/mp4','aac'=>'audio/aac');
+
+    $source_url  = '';
+    $source_type = 'audio/mpeg';
+    $tried       = [];
+    $debug       = !empty($general['debug']);
+    $decision    = 'none';
+    $is_tts      = false;
+
+    foreach ($extensions as $ext) {
+        if ( $base_mode === 'uploads' ) {
+            $try = content_url('uploads/'.$slug.'.'.$ext);
+
+        } elseif ( $base_mode === 'uploads_audio' ) {
+            $try = content_url('uploads/audio/'.$slug.'.'.$ext);
+
+        } elseif ( $base_mode === 'custom' && !empty($base_path) ) {
+            if ( preg_match('#^https?://#', $base_path) ) {
+                $try = trailingslashit($base_path).$slug.'.'.$ext;
+            } elseif ( substr($base_path,0,1)==='/' ) {
+                $try = home_url( trailingslashit($base_path).$slug.'.'.$ext );
+            } else {
+                $try = content_url( trim($base_path,'/').'/'.$slug.'.'.$ext );
+            }
+        } else {
+            $try = '';
+        }
+
+        if ($try) {
+            $tried[] = $try;
+            if ( wp_audio_reader_url_exists($try) ) {
+                $source_url  = $try;
+                $source_type = $mime_map[$ext] ?? 'audio/mpeg';
+                $decision    = 'mp3';
+                break;
+            }
+        }
+    }
+
+    // --- 1. lépés: fallback before_tts ---
+    if (empty($source_url) && $atts['fallback']==='before_tts') {
+            $source_url   = $general['fallback_global'];
+            $decision     = 'fallback_before_tts';        
+    }
+
+    // --- 2. lépés: TTS ág ---
+    if (empty($source_url) && $atts['tts'] && in_array($atts['missing'], ['tts_error','tts_hide'])) {
+        $decision = 'tts_attempt';
+        $is_tts   = true;
+        // nincs URL, a frontend fogja kezelni
+    }
+
+    // --- 3. lépés: fallback after_tts ---
+    if (empty($source_url) && !$is_tts && $atts['fallback']==='after_tts') {
+            $source_url   = $general['fallback_global'];
+            $decision     = 'fallback_after_tts';
+    }
+
+    // --- 3.1 / 3.2 lépés: Error / Hide ---
+    if (empty($source_url) && !$is_tts) {
+        if ($atts['missing']==='tts_error' || $atts['missing']==='error_only') {
+            if (!empty($general['fallback_global'])) {
+                $source_url = $general['fallback_global'];
+                $decision   = 'error_sound';
+            } else {
+                $decision   = 'error_missing';
+            }
+        }
+        if ($atts['missing']==='tts_hide' || $atts['missing']==='mp3_only') {
+            $decision = 'hide_player';
+        }
+    }
+
+    // --- végső kimenet ---
+    if (empty($source_url) && !$is_tts) {
+        if ($decision==='hide_player') {
+            return ''; // teljesen elrejtjük
+        }
+        $out = '<div style="color:#c00;background:#fee;padding:10px;border:1px solid #caa;">';
+        $out .= '<strong>Error:</strong> No audio source available.<br>';
+        if ($debug) {
+            $out .= '<strong>Decision:</strong> '.$decision.'<br>';
+            $out .= '<strong>Slug:</strong> '.esc_html($slug).'<br>';
+            $out .= '<strong>Base mode:</strong> '.esc_html($base_mode).'<br>';
+            $out .= '<strong>Base path:</strong> '.esc_html($base_path).'<br>';
+            if ($tried) {
+                $out .= '<strong>Tried URLs:</strong><ul>';
+                foreach ($tried as $t) $out .= '<li>'.esc_html($t).'</li>';
+                $out .= '</ul>';
+            }
+        }
+        $out .= '</div>';
+        return $out;
+    }
+
+    // preload + volume
+    $preload  = !empty($appearance['preload']) ? $appearance['preload'] : 'metadata';
+    $volume   = isset($appearance['default_volume']) ? max(0,min(100,(int)$appearance['default_volume']))/100 : 0.9;
+
+    ob_start(); ?>
+    <div class="wp-audio-reader" 
+         id="<?php echo esc_attr($player_id); ?>" 
+         data-volume="<?php echo esc_attr($volume); ?>" 
+         <?php if ($is_tts) echo 'data-tts="1"'; ?>>
+         
+        <?php if (!$is_tts): ?>
+        <audio class="war-audio" preload="<?php echo esc_attr($preload); ?>">
+            <source src="<?php echo esc_url($source_url); ?>"<?php echo $source_type ? ' type="'.esc_attr($source_type).'"' : ''; ?>>
+            <?php _e('Your browser does not support the audio element.','wp-audio-reader'); ?>
+        </audio>
+        <?php endif; ?>
+
+        <!-- MINI UI -->
+        <div class="war-mini">
+            <button class="war-btn war-btn-play" aria-pressed="false" title="<?php esc_attr_e('Lejátszás / Szünet','wp-audio-reader'); ?>">▶</button>
+            <button class="war-btn war-btn-mute" title="<?php esc_attr_e('Némítás / Hang vissza','wp-audio-reader'); ?>">🔊</button>
+            <input type="range" class="war-progress" value="0" min="0" max="100" step="0.1">
+            <span class="war-time">--:-- / --:--</span>
+            <?php if ($is_tts): ?>
+                <!-- v2.0: TTS setup ikon -->
+                <button class="war-btn war-btn-setup" title="<?php esc_attr_e('TTS beállítások','wp-audio-reader'); ?>">⚙</button>
+            <?php endif; ?>
+            <button class="war-btn war-btn-more" title="<?php esc_attr_e('Bővebben (lebegő lejátszó)','wp-audio-reader'); ?>">ⓘ</button>
+        </div>
+
+        <!-- LEBEGŐ PANEL -->
+        <div class="war-float" aria-hidden="true">
+            <header>
+                <strong class="war-float-title">Audio Reader – <?php echo esc_html(get_the_title($post)); ?></strong>
+                <button class="war-float-toggle" title="<?php esc_attr_e('Váltás szupermini / normál','wp-audio-reader'); ?>">⇆</button>
+                <button class="war-float-close">✕</button>
+            </header>
+            <div class="controls">
+                <button class="war-btn war-btn-play" aria-pressed="false">▶</button>
+                <button class="war-btn war-btn-rew" title="-10s">«10</button>
+                <button class="war-btn war-btn-fwd" title="+10s">10»</button>
+                <button class="war-btn war-btn-speed" title="<?php esc_attr_e('Sebesség','wp-audio-reader'); ?>">1×</button>
+                <button class="war-btn war-btn-mute">🔊</button>
+            </div>
+            <div class="bottom">
+                <input type="range" class="war-progress" value="0" min="0" max="100" step="0.1">
+                <span class="war-time">--:-- / --:--</span>
+                <input type="range" class="war-volume" min="0" max="1" step="0.01" value="<?php echo esc_attr($volume); ?>">
+            </div>
+            <div class="war-supermini" style="display:none;">
+                <div class="sm-mid">
+                    <button class="war-btn war-btn-rew" title="-10s">«10</button>
+                    <button class="war-btn war-btn-fwd" title="+10s">10»</button>
+                </div>
+                <div class="sm-bottom">
+                    <button class="war-btn war-btn-play" aria-pressed="false">▶</button>
+                    <button class="war-btn war-btn-mute">🔊</button>
+                </div>
+            </div>
+        </div>
+
+        <?php if ($is_tts): ?>
+        <!-- v2.01: TTS Setup Panel átalakítva -->
+        <div class="war-tts-setup" style="display:none;" data-test-sentence="<?php echo esc_attr__( 'Ez egy TTS tesztmondat: árvíztűrő tükörfúrógép.', 'wp-audio-reader' ); ?>">
+            <div class="war-tts-line">
+                <label class="war-tts-voice"><?php esc_html_e('Voice','wp-audio-reader'); ?>:
+                    <select id="war-tts-voice"></select>
+                </label>
+                <label class="war-tts-lang"><?php esc_html_e('Language','wp-audio-reader'); ?>:
+                    <select id="war-tts-lang">
+                        <option value="all"><?php esc_html_e('Mind','wp-audio-reader'); ?></option>
+                        <option value="hu"><?php esc_html_e('HU','wp-audio-reader'); ?></option>
+                        <option value="en"><?php esc_html_e('EN','wp-audio-reader'); ?></option>
+                    </select>
+                </label>
+                <label class="war-tts-pitch">
+                    <?php esc_html_e('Pitch','wp-audio-reader'); ?>:
+                    <span class="min">0.5</span>
+                    <input type="range" id="war-tts-pitch" min="0.5" max="2.0" step="0.1" value="1.0">
+                    <span class="max">2.0</span>
+                </label>
+            </div>
+            <div class="war-tts-test">
+                <button type="button" class="war-tts-test-btn"><?php esc_html_e('Tesztmondat lejátszása','wp-audio-reader'); ?></button>
+                <span class="war-tts-test-sample">„<?php esc_html_e('Ez egy TTS tesztmondat: árvíztűrő tükörfúrógép.','wp-audio-reader'); ?>”</span>
+            </div>
+            <p class="war-tts-warning" role="alert" style="display:none;">
+                <?php esc_html_e('Firefoxban vagy nem támogatott böngészőben előfordulhat, hogy nem hallatszik a TTS hang.','wp-audio-reader'); ?>
+            </p>
+            <?php if ($debug): ?>
+                <div class="war-tts-debug"><em>TTS debug info will appear here…</em></div>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
+
+        <?php if ($debug): ?>
+            <div class="war-debug">
+                <strong>DEBUG INFO</strong><br>
+                Slug: <?php echo esc_html($slug); ?><br>
+                Decision: <?php echo esc_html($decision); ?><br>
+                <?php if (!$is_tts): ?>
+                    Source: <code><?php echo esc_html($source_url); ?></code><br>
+                <?php else: ?>
+                    Source: <em>TTS (frontend)</em><br>
+                    <!-- v2.01: Language debug ide került -->
+                    Lang: <?php echo esc_html($general['tts_lang'] ?? $locale); ?><br>
+                <?php endif; ?>
+                <?php if ($tried): ?>
+                    Tried URLs:<ul><?php foreach ($tried as $t) echo '<li>'.esc_html($t).'</li>'; ?></ul>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
+    </div>
+    <?php
+    return ob_get_clean();
+});

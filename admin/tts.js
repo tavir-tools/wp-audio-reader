@@ -1,0 +1,123 @@
+/*
+ * WP Audio Reader – TTS Settings JS
+ * Version: 1.36M
+ *
+ * Provides:
+ * - Voice list loading
+ * - Test playback (with debug alert)
+ * - Input reset
+ * - Validation (regex filters + rate/pitch/volume ranges)
+ *
+ * Changelog:
+ * - v1.36M: Added validation for Rate / Pitch / Volume ranges (0.5–2.0 for rate/pitch, 0.0–1.0 for volume).
+ * - v1.36: Removed fallback validation (field removed from PHP).
+ */
+(function($){
+  $(document).ready(function(){
+
+    // === voice loading ===
+    function loadVoices(){
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const select = $('#wp-audio-reader-tts-test-voice');
+      if (!select.length) return;
+
+      select.empty();
+      select.append($('<option>', { value: '', text: '(Default browser voice)' }));
+
+      voices.forEach(v=>{
+        const label = v.name + ' (' + v.lang + (v.default ? ', default' : '') + ')';
+        select.append($('<option>', { value: v.name, text: label }));
+      });
+    }
+    loadVoices();
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    // === reset buttons ===
+    $('.wp-audio-reader-reset-tts').on('click', function(e){
+      e.preventDefault();
+      const t = $(this).data('target');
+      if (t==='rate') $('#wp-audio-reader-tts-rate').val('1.0');
+      if (t==='pitch') $('#wp-audio-reader-tts-pitch').val('1.0');
+      if (t==='volume') $('#wp-audio-reader-tts-volume').val('1.0');
+    });
+
+    // === play test ===
+    $('#wp-audio-reader-tts-test-play').on('click', function(e){
+      e.preventDefault();
+      if (!('speechSynthesis' in window)) {
+        alert('Your browser does not support TTS.');
+        return;
+      }
+
+      const text = $('input[name="wp_audio_reader_tts[tts_test]"]').val().trim() ||
+                   'This is a TTS voice test sentence.';
+      const lang = $('select[name="wp_audio_reader_tts[tts_lang]"]').val() ||
+                   $('input[name="wp_audio_reader_tts[tts_lang_custom]"]').val() || 'en-US';
+      const voiceName = $('#wp-audio-reader-tts-test-voice').val();
+      const rate = parseFloat($('#wp-audio-reader-tts-rate').val()) || 1.0;
+      const pitch = parseFloat($('#wp-audio-reader-tts-pitch').val()) || 1.0;
+      const volume = parseFloat($('#wp-audio-reader-tts-volume').val()) || 1.0;
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = rate;
+      utter.pitch = pitch;
+      utter.volume = volume;
+
+      const voices = window.speechSynthesis.getVoices();
+      if (voiceName) {
+        const match = voices.find(v => v.name === voiceName);
+        if (match) utter.voice = match;
+      }
+
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+
+      alert("TTS Test started!\n" +
+            "Text: " + text + "\n" +
+            "Lang: " + lang + "\n" +
+            "Voice: " + (voiceName || "(default)") + "\n" +
+            "Rate: " + rate + "\n" +
+            "Pitch: " + pitch + "\n" +
+            "Volume: " + volume);
+    });
+
+    // === validate form ===
+    $('#wp-audio-reader-tts-form').on('submit', function(e){
+      let valid = true;
+
+      // regex filters
+      const filters = $('textarea[name="wp_audio_reader_tts[filters]"]').val().split("\n");
+      filters.forEach((line, idx)=>{
+        if (line.trim() && !line.includes("=>")) {
+          alert("Filter rule at line " + (idx+1) + " must contain '=>'");
+          valid = false;
+        }
+      });
+
+      // 1.36M: rate/pitch/volume range check
+      const rate = parseFloat($('#wp-audio-reader-tts-rate').val());
+      const pitch = parseFloat($('#wp-audio-reader-tts-pitch').val());
+      const vol = parseFloat($('#wp-audio-reader-tts-volume').val());
+
+      if (isNaN(rate) || rate < 0.5 || rate > 2.0) {
+        alert("TTS Rate must be between 0.5 and 2.0");
+        valid = false;
+      }
+      if (isNaN(pitch) || pitch < 0.5 || pitch > 2.0) {
+        alert("TTS Pitch must be between 0.5 and 2.0");
+        valid = false;
+      }
+      if (isNaN(vol) || vol < 0.0 || vol > 1.0) {
+        alert("TTS Volume must be between 0.0 and 1.0");
+        valid = false;
+      }
+
+      if (!valid) e.preventDefault();
+    });
+
+  });
+})(jQuery);

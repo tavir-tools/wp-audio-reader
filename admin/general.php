@@ -1,0 +1,224 @@
+<?php 
+/*
+ * Admin – General settings
+ * Version: 1.36
+ *
+ * Changelog:
+ * - v1.36:
+ *           - Verzió frissítve a TTS külön admin fülre bontása után.
+ *           - Script enqueue dinamikus verzióval (filemtime).
+ * - v1.34b: (JAVÍTÁS)
+ *           - TTS Test Sentence select (#wp-audio-reader-tts-test-voice) alapértelmezett opcióval feltöltve.
+ *           - ID-k egységesítve a general.js logikával (#wp-audio-reader-tts-test-voice, #wp-audio-reader-tts-test-play).
+ *           - Script enqueue verzió frissítve 1.34b-re (cache elkerülés).
+ * - v1.34: TTS Voice mező eltávolítva (gépenként eltérő, nincs értelme).
+ *          Új mező a TTS Test Sentence részhez: <select> a gépen elérhető hangokhoz
+ *          + Lejátszás gomb (választható voice-szal).
+ * - v1.33: Új "Lejátszás" gomb a TTS Test Sentence mezőhöz (#wp-audio-reader-tts-test).
+ * - v1.32: TTS nyelv/hang beállítások bővítése:
+ *          - Nyelv választó (hu-HU, en-US, en-GB + szabad szöveges).
+ *          - Új mező: TTS Test Sentence (mintamondat) → hangpróbához.
+ * - v1.31: Admin UI bővítve: player defaults, MP3 specifikus és TTS specifikus konfiguráció.
+ *          - Új mezők: default volume, autoplay, skip times, TTS language/rate/pitch/skip rules
+ *          - Minden mezőhöz részletes leírás (description)
+ *          - Szakaszokra bontva, navigációs linkekkel (⬆ vissza a tetejére / ⬅ előző szakasz)
+ * - v1.30: TTS logika admin beállításainak integrációja (missing_policy, tts_enabled).
+ * - v1.29: Nincs MP3 esetén döntési logika (TTS/fallback/error).
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+function wp_audio_reader_register_general_settings() {
+    register_setting( 'wp_audio_reader_general_group', 'wp_audio_reader_general' );
+}
+add_action( 'admin_init', 'wp_audio_reader_register_general_settings' );
+
+function wp_audio_reader_render_general_page() {
+    $opts = get_option( 'wp_audio_reader_general', array() );
+
+    // --- alap default értékek (backward kompatibilitás) ---
+    if ( empty($opts['base_mode']) ) $opts['base_mode'] = 'uploads';
+    if ( empty($opts['media_url']) ) $opts['media_url'] = admin_url('upload.php');
+    if ( empty($opts['missing_policy']) ) $opts['missing_policy'] = 'mp3_only';
+    if ( empty($opts['fallback_order']) ) $opts['fallback_order'] = 'disabled';
+    if ( !isset($opts['tts_enabled']) ) $opts['tts_enabled'] = 0;
+    if ( !isset($opts['default_volume']) ) $opts['default_volume'] = 90;
+    if ( !isset($opts['autoplay']) ) $opts['autoplay'] = 0;
+    if ( !isset($opts['mp3_skip']) ) $opts['mp3_skip'] = 10;
+    if ( !isset($opts['tts_skip']) ) $opts['tts_skip'] = 1; // mondat
+    if ( empty($opts['tts_lang']) ) $opts['tts_lang'] = 'hu-HU';
+    if ( !isset($opts['tts_rate']) ) $opts['tts_rate'] = 1.0;
+    if ( !isset($opts['tts_pitch']) ) $opts['tts_pitch'] = 1.0;
+    if ( !isset($opts['tts_volume']) ) $opts['tts_volume'] = 1.0;
+    if ( empty($opts['tts_test']) ) $opts['tts_test'] = '';
+
+    // --- error hangok listázása ---
+    $error_dir = WP_AUDIO_READER_PATH . 'assets/sound/error/';
+    $error_url = WP_AUDIO_READER_URL  . 'assets/sound/error/';
+    $error_files = array();
+    if (is_dir($error_dir)) {
+        foreach (scandir($error_dir) as $f) {
+            if (preg_match('/\.(mp3|wav|ogg|aac|m4a)$/i', $f)) {
+                $name = preg_replace('/\.[^.]+$/','',$f);
+                $error_files[] = array(
+                    'file' => $f,
+                    'name' => ucfirst(str_replace(array('-','_'),' ',$name)),
+                    'url'  => $error_url.$f
+                );
+            }
+        }
+    }
+    ?>
+    <div class="wrap" id="top">
+        <h1><?php _e( 'General Settings', 'wp-audio-reader' ); ?></h1>
+        <form method="post" action="options.php" id="wp-audio-reader-general-form">
+            <?php settings_fields( 'wp_audio_reader_general_group' ); ?>
+            <table class="form-table">
+
+                <!-- === Alap beállítások === -->
+                <tr><th colspan="2"><h2><?php _e('Általános beállítások','wp-audio-reader'); ?></h2></th></tr>
+                <tr>
+                    <th><?php _e( 'Audio Path Mode', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <label><input type="radio" name="wp_audio_reader_general[base_mode]" value="uploads" <?php checked($opts['base_mode'], 'uploads'); ?>> <?php _e('Directly in /uploads/', 'wp-audio-reader'); ?></label><br>
+                        <label><input type="radio" name="wp_audio_reader_general[base_mode]" value="uploads_audio" <?php checked($opts['base_mode'], 'uploads_audio'); ?>> <?php _e('In /uploads/audio/ subfolder', 'wp-audio-reader'); ?></label><br>
+                        <label><input type="radio" name="wp_audio_reader_general[base_mode]" value="custom" <?php checked($opts['base_mode'], 'custom'); ?>> <?php _e('Custom path (set below)', 'wp-audio-reader'); ?></label>
+                        <p class="description"><?php _e('Határozza meg, honnan keresi az MP3 fájlokat (uploads, uploads/audio, vagy saját útvonal).', 'wp-audio-reader'); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th><?php _e( 'Custom Base Path', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <input type="text" name="wp_audio_reader_general[base_path]" value="<?php echo esc_attr($opts['base_path'] ?? ''); ?>" class="regular-text" placeholder="pl. https://domain.hu/uploads/">
+                        <p class="description"><?php _e('Ha az előzőnél "custom" van kiválasztva, ide kell írni az elérési URL-t.', 'wp-audio-reader'); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th><?php _e( 'Media Library / File Manager URL', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <input type="text" id="wp-audio-reader-media-url" name="wp_audio_reader_general[media_url]" value="<?php echo esc_attr($opts['media_url']); ?>" class="regular-text" style="width:60%;">
+                        <a href="<?php echo esc_url($opts['media_url']); ?>" target="_blank" class="button"><?php _e('Open','wp-audio-reader'); ?></a>
+                        <button type="button" class="button" id="wp-audio-reader-reset-media-url"><?php _e('Reset to default','wp-audio-reader'); ?></button>
+                        <p class="description"><?php _e('Az admin felület média URL-je (könyvtár megnyitása).', 'wp-audio-reader'); ?></p>
+                    </td>
+                </tr>
+
+                <!-- === MP3/TTS logika === -->
+                <tr><th colspan="2"><h2><?php _e('MP3 / TTS logika','wp-audio-reader'); ?></h2></th></tr>
+                <tr>
+                    <th><?php _e( 'TTS Enabled', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <label><input type="checkbox" name="wp_audio_reader_general[tts_enabled]" value="1" <?php checked(!empty($opts['tts_enabled'])); ?>> <?php _e('Engedélyezze a TTS-t, ha nincs MP3.', 'wp-audio-reader'); ?></label>
+                        <p class="description"><?php _e('Ha be van kapcsolva, a rendszer szövegfelolvasást próbál, ha nincs MP3.', 'wp-audio-reader'); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th><?php _e( 'Missing MP3 Policy', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <label><input type="radio" name="wp_audio_reader_general[missing_policy]" value="mp3_only" <?php checked($opts['missing_policy'], 'mp3_only'); ?>> <?php _e('Csak MP3 (ha nincs, elrejti a lejátszót)', 'wp-audio-reader'); ?></label><br>
+                        <label><input type="radio" name="wp_audio_reader_general[missing_policy]" value="tts_error" <?php checked($opts['missing_policy'], 'tts_error'); ?>> <?php _e('Próbálja TTS-t, ha nem megy → error hang', 'wp-audio-reader'); ?></label><br>
+                        <label><input type="radio" name="wp_audio_reader_general[missing_policy]" value="tts_hide" <?php checked($opts['missing_policy'], 'tts_hide'); ?>> <?php _e('Próbálja TTS-t, ha nem megy → elrejti a lejátszót', 'wp-audio-reader'); ?></label><br>
+                        <label><input type="radio" name="wp_audio_reader_general[missing_policy]" value="error_only" <?php checked($opts['missing_policy'], 'error_only'); ?>> <?php _e('TTS nélkül → azonnal error hang', 'wp-audio-reader'); ?></label>
+                        <p class="description"><?php _e('Meghatározza, hogy mi történjen, ha nincs MP3 fájl.', 'wp-audio-reader'); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th><?php _e( 'Fallback Audio Order', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <select name="wp_audio_reader_general[fallback_order]">
+                            <option value="disabled" <?php selected($opts['fallback_order'],'disabled'); ?>><?php _e('Kikapcsolva', 'wp-audio-reader'); ?></option>
+                            <option value="before_tts" <?php selected($opts['fallback_order'],'before_tts'); ?>><?php _e('Fallback TTS előtt', 'wp-audio-reader'); ?></option>
+                            <option value="after_tts" <?php selected($opts['fallback_order'],'after_tts'); ?>><?php _e('Fallback TTS után', 'wp-audio-reader'); ?></option>
+                        </select>
+                        <p class="description"><?php _e('Ha van megadott fallback hang, használja a TTS előtt vagy után.', 'wp-audio-reader'); ?></p>
+                    </td>
+                </tr>
+
+                <!-- === Player defaults (közös) === -->
+                <tr><th colspan="2"><h2><?php _e('Lejátszó alapbeállítások','wp-audio-reader'); ?></h2></th></tr>
+                <tr>
+                    <th><?php _e( 'Default Volume', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <input type="number" name="wp_audio_reader_general[default_volume]" value="<?php echo esc_attr($opts['default_volume']); ?>" min="0" max="100"> %
+                        <p class="description"><?php _e('A lejátszó induló hangerőszintje (0–100%).', 'wp-audio-reader'); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th><?php _e( 'Autoplay', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <label><input type="checkbox" name="wp_audio_reader_general[autoplay]" value="1" <?php checked(!empty($opts['autoplay'])); ?>> <?php _e('Induljon automatikusan lejátszással', 'wp-audio-reader'); ?></label>
+                        <p class="description"><?php _e('Ha be van kapcsolva, a lejátszás az oldal betöltésekor indul.', 'wp-audio-reader'); ?></p>
+                    </td>
+                </tr>
+
+                <!-- === MP3 specifikus === -->
+                <tr><th colspan="2"><h2><?php _e('MP3 specifikus beállítások','wp-audio-reader'); ?></h2></th></tr>
+                <tr>
+                    <th><?php _e( 'Skip Time (seconds)', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <input type="number" name="wp_audio_reader_general[mp3_skip]" value="<?php echo esc_attr($opts['mp3_skip']); ?>" min="1" max="120">
+                        <p class="description"><?php _e('Előre/hátra ugrás ideje másodpercben (pl. 10s).', 'wp-audio-reader'); ?></p>
+                    </td>
+                </tr>
+
+                <!-- === TTS gyors teszt === -->
+                <tr><th colspan="2"><h2><?php _e('TTS gyors teszt','wp-audio-reader'); ?></h2></th></tr>
+                <tr>
+                    <th><?php _e( 'TTS Test Sentence', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <input type="text" name="wp_audio_reader_general[tts_test]" value="<?php echo esc_attr($opts['tts_test']); ?>" class="regular-text" style="width:60%;" placeholder="">
+                        <select id="wp-audio-reader-tts-test-voice" style="min-width: 360px; margin-left: 8px;">
+                            <option value=""><?php _e('(Alapértelmezett böngésző hang)','wp-audio-reader'); ?></option>
+                        </select>
+                        <button type="button" class="button" id="wp-audio-reader-tts-test-play" style="margin-left: 8px;"><?php _e('Lejátszás','wp-audio-reader'); ?></button>
+                        <p class="description">
+                            <?php _e('Válasszon egy, a gépen elérhető TTS hangot a legördülőből, majd a "Lejátszás" gomb megnyomására a tesztmondat ezzel a hanggal szólal meg. Ha a mező üres, használja az alábbi példákat:','wp-audio-reader'); ?><br>
+                            <strong>HU:</strong> Ez egy TTS hang tesztszöveg: árvíztűrő ütvefúrógép.<br>
+                            <strong>EN:</strong> This is a TTS voice test sentence: the quick brown fox jumps over the lazy dog.
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- === Fallback és Debug === -->
+                <tr><th colspan="2"><h2><?php _e('Fallback és debug','wp-audio-reader'); ?></h2></th></tr>
+                <tr>
+                    <th><?php _e( 'Global Fallback URL', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <input type="text" id="wp-audio-reader-fallback" name="wp_audio_reader_general[fallback_global]" value="<?php echo esc_attr($opts['fallback_global'] ?? ''); ?>" class="regular-text" style="width:60%;">
+                        <button type="button" class="button" id="wp-audio-reader-fallback-test"><?php _e('Lejátszás','wp-audio-reader'); ?></button>
+                        <div id="wp-audio-reader-fallback-error" style="color:#c00;margin-top:4px;"></div>
+                        <p class="description"><?php _e('Globális fallback hang URL-je, ha nincs más elérhető.', 'wp-audio-reader'); ?></p>
+                        <?php if ($error_files): ?>
+                            <p>
+                            <?php foreach ($error_files as $ef): ?>
+                                <button type="button" class="button wp-audio-reader-errorpick" data-url="<?php echo esc_attr($ef['url']); ?>"><?php echo esc_html($ef['name']); ?></button>
+                            <?php endforeach; ?>
+                            </p>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+                <tr>
+                    <th><?php _e( 'Debug Mode', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <label><input type="checkbox" name="wp_audio_reader_general[debug]" value="1" <?php checked(!empty($opts['debug'])); ?>> <?php _e('Hibák és döntési fa megjelenítése a frontendben', 'wp-audio-reader'); ?></label>
+                        <p class="description"><?php _e('Fejlesztéshez ajánlott. Megmutatja, hogy miért melyik forrást használja a player.', 'wp-audio-reader'); ?></p>
+                    </td>
+                </tr>
+            </table>
+            <?php submit_button(); ?>
+        </form>
+    </div>
+    <?php
+}
+
+// enqueue admin js
+add_action('admin_enqueue_scripts', function($hook){
+    if (isset($_GET['page']) && $_GET['page']==='wp_audio_reader') {
+        wp_enqueue_script(
+            'wp-audio-reader-general',
+            WP_AUDIO_READER_URL.'admin/general.js',
+            array('jquery'),
+            filemtime(WP_AUDIO_READER_PATH.'admin/general.js'),
+            true
+        );
+    }
+});
