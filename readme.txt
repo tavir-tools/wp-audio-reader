@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.09
+Stable tag: 2.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,11 @@ Yes. Place `.po`/`.mo` files inside the `languages` directory. The text domain i
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.10 =
+* Added a TTS language selector so listeners can toggle between Hungarian voices, English voices, or the full list.
+* Persisted the chosen TTS language and voice and narrowed the voice dropdown to matching options on load.
+* Tweaked the TTS setup layout to keep the voice selector within mobile viewports.
 
 = 2.09 =
 * Restored the main bootstrap file to the requested version with proper admin menu and asset loading hooks.
