@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.07
+ * Version: 2.09
  *
  * Changelog:
  * - v2.07: Pause → Play már nem indul el az első mondattól, hanem az aktuális mondattól folytat.
@@ -307,10 +307,22 @@
     if (isTTS){
       if (miniProg) miniProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(miniProg.value||"0")); });
       if (fProg)    fProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(fProg.value||"0")); });
-      if (fRew) fRew.addEventListener("click", ()=>{ ttsIndex = Math.max(0, ttsIndex-10); if (isPlaying) ttsRestart(); });
-      if (fFwd) fFwd.addEventListener("click", ()=>{ ttsIndex = Math.min(ttsSentences.length-1, ttsIndex+10); if (isPlaying) ttsRestart(); });
-      if (smRew) smRew.addEventListener("click", ()=>{ ttsIndex = Math.max(0, ttsIndex-10); if (isPlaying) ttsRestart(); });
-      if (smFwd) smFwd.addEventListener("click", ()=>{ ttsIndex = Math.min(ttsSentences.length-1, ttsIndex+10); if (isPlaying) ttsRestart(); });
+      if (fRew) fRew.addEventListener("click", ()=>{
+        ttsIndex = Math.max(0, ttsIndex-10);
+        if (isPlaying) ttsRestart(); else updateTimeUI();
+      });
+      if (fFwd) fFwd.addEventListener("click", ()=>{
+        ttsIndex = Math.min(ttsSentences.length-1, ttsIndex+10);
+        if (isPlaying) ttsRestart(); else updateTimeUI();
+      });
+      if (smRew) smRew.addEventListener("click", ()=>{
+        ttsIndex = Math.max(0, ttsIndex-10);
+        if (isPlaying) ttsRestart(); else updateTimeUI();
+      });
+      if (smFwd) smFwd.addEventListener("click", ()=>{
+        ttsIndex = Math.min(ttsSentences.length-1, ttsIndex+10);
+        if (isPlaying) ttsRestart(); else updateTimeUI();
+      });
       if (fVol) fVol.addEventListener("input", ()=>{ ttsVolume = Math.max(0,Math.min(1, parseFloat(fVol.value||"1"))); if (isPlaying) ttsRestart(); });
       if (fSpeed){
         const steps = [0.8,1.0,1.2,1.5,1.75,2.0];
@@ -334,14 +346,32 @@
       audio.addEventListener("ended", ()=> setPlayUI(false));
       audio.addEventListener("volumechange", ()=>{ isMuted = audio.muted; updateMuteUI(); });
 
-      if (miniProg) miniProg.addEventListener("input", ()=>{ audio.currentTime = parseFloat(miniProg.value||"0"); });
-      if (fProg)    fProg.addEventListener("input",    ()=>{ audio.currentTime = parseFloat(fProg.value||"0"); });
+      if (miniProg) miniProg.addEventListener("input", ()=>{
+        audio.currentTime = parseFloat(miniProg.value||"0");
+        updateTimeUI();
+      });
+      if (fProg)    fProg.addEventListener("input",    ()=>{
+        audio.currentTime = parseFloat(fProg.value||"0");
+        updateTimeUI();
+      });
       if (fVol)     fVol.addEventListener("input", ()=>{ audio.volume = Math.max(0,Math.min(1, parseFloat(fVol.value||"0"))); });
 
-      if (fRew) fRew.addEventListener("click", ()=>{ audio.currentTime = Math.max(0, (audio.currentTime||0) - 10); });
-      if (fFwd) fFwd.addEventListener("click", ()=>{ audio.currentTime = Math.min(audio.duration||audio.currentTime+10, (audio.currentTime||0) + 10); });
-      if (smRew) smRew.addEventListener("click", ()=>{ audio.currentTime = Math.max(0, (audio.currentTime||0) - 10); });
-      if (smFwd) smFwd.addEventListener("click", ()=>{ audio.currentTime = Math.min(audio.duration||audio.currentTime+10, (audio.currentTime||0) + 10); });
+      if (fRew) fRew.addEventListener("click", ()=>{
+        audio.currentTime = Math.max(0, (audio.currentTime||0) - 10);
+        updateTimeUI();
+      });
+      if (fFwd) fFwd.addEventListener("click", ()=>{
+        audio.currentTime = Math.min(audio.duration||audio.currentTime+10, (audio.currentTime||0) + 10);
+        updateTimeUI();
+      });
+      if (smRew) smRew.addEventListener("click", ()=>{
+        audio.currentTime = Math.max(0, (audio.currentTime||0) - 10);
+        updateTimeUI();
+      });
+      if (smFwd) smFwd.addEventListener("click", ()=>{
+        audio.currentTime = Math.min(audio.duration||audio.currentTime+10, (audio.currentTime||0) + 10);
+        updateTimeUI();
+      });
 
       if (fSpeed){
         const steps = [0.8,1.0,1.2,1.5,1.75,2.0];
