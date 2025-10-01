@@ -1,115 +1,101 @@
 === WP Audio Reader ===
 Contributors: TavIR
+Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.6
-Stable tag: 2.08
+Requires PHP: 7.4
+Stable tag: 2.09
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Egy testreszabható WordPress plugin, amely minden cikkhez automatikusan hangalapú lejátszót ad.  
-Beépített fallback kezelés, hibahangok és lebegő / mini lejátszó UI.  
-A projekt forráskódja és naprakész változata: [GitHub - tavir/wp-audio-reader](https://github.com/tavir/wp-audio-reader)  
-WordPress.org plugin oldal: *(ha releváns, ide illeszd be a wp.org linket)*
+Adds an accessible floating audio player to WordPress posts and pages with MP3 playback and text-to-speech (TTS) options.
 
-== Leírás ==
+== Description ==
 
-A WP Audio Reader egy olyan plugin, amely lehetővé teszi, hogy minden bejegyzéshez automatikusan egy audiolejátszó kapcsolódjon.  
-Az MP3 fájlok a cikk slug-járól kapják a nevüket, és különböző helyeken lehetnek tárolva (`/uploads/`, `/uploads/audio/`, egyéni elérési út).
+### English
+WP Audio Reader automatically attaches an audio player to every post and page. It can stream pre-rendered MP3 files or fall back to text-to-speech playback with a floating controller, built-in error sounds, and debug utilities for administrators. The plugin is translation-ready and ships with an administrative help page that documents setup, troubleshooting, and roadmap items.
 
-Ha nincs található állomány, automatikusan fallback URL kerül felhasználásra.  
-A hibakezeléshez a plugin tartalmaz három beépített hibahang fájlt.
+* Floating player with play/pause, seeking, rewind/forward, speed control, and mute.
+* Embedded mini player shortcode for manual placement.
+* Automatic MP3 lookup based on the post slug with configurable storage paths.
+* Fallback URL handling and built-in error tones.
+* Debug overlay for missing audio diagnosis.
 
-**Főbb funkciók:**
-- Beágyazott mini lejátszó (play/pause, mute, seek bar, idő kijelzés)
-- Lebegő lejátszó (play/pause, rewind/forward, speed, hangerő, drag&drop mozgatás)
-- Beépített hibahangok (`assets/sound/error/`)
-- Debug mód – részletes információ a hibás vagy hiányzó fájlokról
-- Admin felületen konfigurálható path, fallback URL, hibahang választó
-- Fallback URL mentéskor validálás + tesztlejátszás
+### Magyar
+A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátszót kapcsol. Kezeli az előre legenerált MP3 fájlokat, illetve szövegfelolvasásra (TTS) vált, ha nincs elérhető MP3. A lebegő vezérlő teljeskörű (play/pause, előre-hátra ugrás, sebesség, némítás), a hibakezeléshez beépített hibahangok állnak rendelkezésre, a rendszergazdák számára pedig részletes debug információk jelennek meg. A bővítmény fordításra kész, a súgóoldal pedig magyarul és angolul is elérhető.
 
-== Telepítés ==
+* Lebegő lejátszó play/pause, csúszka, vissza/előre ugrás, sebesség állítás és némítás funkcióval.
+* Beágyazható mini lejátszó shortcode.
+* Automatikus MP3 keresés a bejegyzés slug alapján konfigurálható elérési utakkal.
+* Fallback URL kezelés és beépített hibahangok.
+* Részletes debug felület a hiányzó audiók nyomon követéséhez.
 
-1. Töltsd fel a `wp-audio-reader` mappát a `wp-content/plugins/` könyvtárba.
-2. Aktiváld a bővítményt a WordPress admin **Bővítmények** menüjében.
-3. A beállításokat a **Beállítások → Audio Reader** menüpontban éred el.
-4. Minden cikkhez add hozzá a `[audio_reader]` shortcode-ot, vagy használd automatikusan a sablonban.
+== Installation ==
 
-== Használat ==
+1. Upload the `wp-audio-reader` folder to the `wp-content/plugins/` directory.
+2. Activate the plugin through the **Plugins** screen in WordPress.
+3. Open **Audio Reader → General** to review the default paths and fallback settings.
+4. Insert the `[audio_reader]` shortcode wherever you need a fixed player, or rely on the automatic floating player.
 
-### Shortcode
+== Frequently Asked Questions ==
 
-`[audio_reader]`
+= Where can I find the documentation? =
+A bilingual (English/Hungarian) help page is bundled within the WordPress admin area under **Audio Reader → Help**. The latest version is also published on GitHub: https://github.com/tavir/wp-audio-reader
 
-Ez a cikk slug-jához keres hangfájlt (pl. `cikk-slug.mp3`).  
-Ha nincs fájl, fallback kerül lejátszásra.
+= Does the plugin support translations? =
+Yes. Place `.po`/`.mo` files inside the `languages` directory. The text domain is `wp-audio-reader`.
 
-### Admin beállítások
-- **Audio Path Mode** – hol keresi a fájlokat (uploads / uploads/audio / custom).
-- **Custom Base Path** – saját relatív, abszolút vagy teljes URL.
-- **Media Library URL** – hivatkozás a fájlkezelőre.
-- **Global Fallback URL** – fallback audio (mentéskor tesztelve).
-- **Error sounds** – beépített hibahangok gyorsválasztása.
-- **Debug mode** – részletes hibaüzenetek frontend oldalon.
-
-== File szerkezet ==
-
-wp-audio-reader/
-│
-├── assets/
-│   ├── css/
-│   │   └── frontend.css
-│   ├── js/
-│   │   └── frontend.js
-│   └── sound/
-│       └── error/
-│           ├── error-sound-1.mp3
-│           ├── error-sound-2.mp3
-│           └── error-sound-3.mp3
-│
-├── admin/
-│   ├── general.php (General settings oldal)
-│   ├── help.php (Súgó oldal)
-│   └── tts.php (TTS settings)
-│
-├── frontend/
-│   └── player.php (shortcode + player markup)
-│
-├── changelog.txt
-├── readme.txt
-└── wp-audio-reader.php (fő plugin bootstrap)
+== Screenshots ==
+1. Floating audio player with MP3 controls.
+2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
 
+= 2.09 =
+* Restored the main bootstrap file to the requested version with proper admin menu and asset loading hooks.
+* Updated documentation to align with WordPress.org and GitHub requirements.
+
 = 2.08 =
-* Hibajavítás: Rew/Fwd (-10/+10 mondat) gombok Pause (álló) állapotban is frissítik a UI csúszkát és számlálót.
+* Bug fix: Rewind/Forward buttons refresh the UI slider and counter while paused.
 
 = 2.07 =
-* Pause → Play már nem indul el az első mondattól, hanem az aktuális mondattól folytat.
-* Csúszka húzáskor: ha játszik → folytat új helytől, ha áll → csak index állítás.
-* Mute: ha áll, csak állapotot vált, nem indít lejátszást.
+* Resume playback from the current sentence when toggling from pause to play.
+* Slider dragging behavior refined for playing and paused states.
+* Muting while paused no longer starts playback.
 
 = 2.06 =
-* TTS progress bar mondatszám alapú.
-* Ha húzás közben játszik -> folytat új helytől.
-* Ha stopban van -> nem indul el, csak beállítja az indexet.
-* Mute gomb: ha áll, nem indítja el a lejátszást, csak állapotot vált.
+* TTS progress bar now sentence-based.
+* Drag-to-seek respects play/pause state.
+* Mute button while stopped keeps the player idle.
 
 = 2.05 =
-* TTS vezérlés bővítve: progress bar → mondatra ugrás, mute → újrajátszás 0 hangerővel, rew/fwd → mondatléptetés, volume slider, speed gomb, debug panel frissítés.
+* Expanded TTS controls: progress bar seeks to sentences, mute restarts muted, rewind/forward sentence navigation, speed button, debug panel refresh.
 
-[Korábbi változások: lásd changelog.txt vagy WordPress.org]
+[Earlier changes: see changelog.txt or WordPress.org]
 
-== TODO ==
+== Roadmap / TODO ==
 
-- Appearance: színek, méretek, stílus adminból konfigurálható
-- Multilang: nyelvenként külön fallback fájl (Polylang / WPML integráció)
-- Súgó oldal: plugin dokumentáció admin felületen
-- Szuper-mini player: csak play/pause + minimális UI
-- Fejezetpontok: H2/H3 alapján időbélyeg ugrás + előző/következő fejezet gomb
-- Hibalog: adminban megtekinthető hiányzó fájlok naplója
-- TTS integráció: csak akkor, ha az MP3 vonal stabil és teljes
+The following backlog items are planned or under refinement:
 
-== Licenc ==
-GNU General Public License v2 vagy újabb
+* Fix the admin-side TTS setup panel so the configuration opens properly instead of leaving only the trigger button visible.
+* Provide admin-selectable DOM filters (in `admin/tts.php`) that mirror the JavaScript `excludeSelectors` list: `.ez-toc-container`, `.wp-audio-reader`, `.ez-toc-title`, `.ez-toc-title-toggle`, `.ez-toc-list`, `.ez-toc-page`, `.ez-toc-pull-right`, `nav`, `footer`, `.post-item-metadata`, `.related-posts`, `.related-articles`, `#comments`, `#respond`, `.sidebar`, `[class*='widget']`, `.post-navigation`, `[class^='ez-toc-']`.
+* Extend sentence segmentation logic: cover punctuation such as `. ; ! ? :` (including inverted question marks), ignore decimal numbers like `3.3` or `1.000`, and respect structural breaks (e.g., list items `<li>`, unordered lists `<ul>`, code/preformatted blocks `<code>`, `<pre>`, `<class>` wrappers).
+* Improve abbreviation expansion controls beyond the default replacements (`pl.` → `például`, `kb.` → `körülbelül`, `stb.` → `és a többi`). Allow advanced options such as checkboxes for common replacements, custom free-form rules, or regex-powered mappings without breaking playback.
+* Keep the help page bilingual (English and Hungarian) with anchor navigation for language switching, and include explicit warnings that incorrect configuration may disable audio playback.
+* Ensure the TTS voice selector fits on mobile viewports (responsive width limits) and add a TTS configuration test button that plays a sample text.
+* Display a prominent warning (e.g., red notice) when the browser lacks reliable Web Speech API support (notably Firefox) so users know audio output may fail.
+* Allow administrators to curate the language dropdown (e.g., `hu`, `hu + en`, `en`, additional custom items, or an “all” option) while defaulting to English and relying on WordPress’ core localization infrastructure.
+* Provide plugin metadata links on the Plugins screen for **General**, **TTS**, **Help**, the project’s GitHub page, and a “More details” entry consistent with common WordPress plugins.
+* Show an MP3/TTS toggle button only when a matching MP3 exists; otherwise fall back to pure TTS with no MP3 switch-back option.
+* Add optional sentence highlighting during TTS playback without disturbing the surrounding HTML markup, and automatically clear highlighting on stop or mode change.
+* Explore external TTS integrations for scenarios without local MP3 files or built-in TTS (long-term enhancement).
+* Expand the help documentation with step-by-step guides on generating MP3 files: API calls, custom text transformation rules, and using tools such as the “ChatGPT MP3 extractor” in Chrome.
+* Cache sentences (e.g., in `localStorage`) for faster repeat playback, but clear stale cache data when visiting a post for the first time to avoid conflicts.
+* Implement an admin-facing log viewer that tracks playback usage (MP3 vs. TTS), error frequency, and adjustable debug levels; store logs in a shared admin log file.
+* Improve accessibility (WCAG) compliance across controls.
+* Persist user playback preferences (e.g., chosen TTS voice/mode) across page loads and visits via browser storage (cookies or `localStorage`) without tying state to logged-in accounts.
+
+== License ==
+GNU General Public License v2 or later
 https://www.gnu.org/licenses/gpl-2.0.html
