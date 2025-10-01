@@ -1,0 +1,43 @@
+=== WP Audio Reader – TODO lista ===
+
+Verzió: 1.19 utáni fejlesztési tervek
+Fájl: todo.txt
+
+
+[Magas prioritás – rövid táv]
+--------------------------------
+- Admin: Appearance konfiguráció (színek, méret, UI elemek testreszabása)
+- Multilang: nyelvenként külön fallback fájl (Polylang / WPML támogatás)
+- Szuper-mini player: ultra-kompakt lejátszó (play/pause, minimal UI)
+- Global Fallback URL validáció továbbfejlesztése (jobb hibaüzenetek)
+- Fejezetpontok: H2/H3 alapú időbélyegek + előző/következő fejezet gomb
+- Hibakezelés: minden bemenet validálása (csak szabványos audio fájl)
+
+
+[Közepes prioritás – középtáv]
+--------------------------------
+- Súgó oldal az adminban (plugin dokumentáció, tippek, képek)
+- Hibalog admin oldalon: hiányzó vagy hibás audio fájlok listázása
+- Mobil optimalizáció: mini és lebegő lejátszó még kényelmesebb mobil UI
+- Widget támogatás: audio lejátszó widget formában
+- Többféle error sound profil: adminból kiválasztható stílus (pl. rövid, hosszabb, figyelemfelhívó)
+
+
+[Alacsony prioritás – hosszú táv]
+--------------------------------
+- TTS (Text-to-Speech) integráció → csak ha az MP3 workflow teljesen stabil
+- Audio statisztikák: hányan hallgatták végig, mennyinél álltak meg
+- Fejlettebb sebesség-kezelés: külön gomb + slider
+- Playlist támogatás (egyszerre több audio fájl / epizód kezelése)
+- Gutenberg block integráció (shortcode helyett blokk)
+- Frontend skinek (pl. világos/sötét téma váltható)
+
+
+[Elvégzett főbb fejlesztések – referenciaként]
+--------------------------------
+- Mini player (play/pause, mute, seek bar, idő kijelzés)
+- Lebegő player (play/pause, rewind/forward, speed, volume, drag&drop)
+- Error sounds (3 beépített fájl, gombokkal választható)
+- Debug mód (részletes hibaüzenetek és URL-ek)
+- Global fallback URL mező validáció + tesztlejátszás
+- Fix reszponzív hibák, egységes UI stílus
