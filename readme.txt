@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.10
+Stable tag: 2.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,10 @@ Yes. Place `.po`/`.mo` files inside the `languages` directory. The text domain i
 
 == Changelog ==
 
+= 2.11 =
+* Added a test sentence playback button to the frontend TTS setup so listeners can verify the chosen voice.
+* Displayed a red warning when Firefox or an unsupported browser might prevent TTS audio output.
+
 = 2.10 =
 * Added a TTS language selector so listeners can toggle between Hungarian voices, English voices, or the full list.
 * Persisted the chosen TTS language and voice and narrowed the voice dropdown to matching options on load.
@@ -88,8 +92,6 @@ The following backlog items are planned or under refinement:
 * Extend sentence segmentation logic: cover punctuation such as `. ; ! ? :` (including inverted question marks), ignore decimal numbers like `3.3` or `1.000`, and respect structural breaks (e.g., list items `<li>`, unordered lists `<ul>`, code/preformatted blocks `<code>`, `<pre>`, `<class>` wrappers).
 * Improve abbreviation expansion controls beyond the default replacements (`pl.` → `például`, `kb.` → `körülbelül`, `stb.` → `és a többi`). Allow advanced options such as checkboxes for common replacements, custom free-form rules, or regex-powered mappings without breaking playback.
 * Keep the help page bilingual (English and Hungarian) with anchor navigation for language switching, and include explicit warnings that incorrect configuration may disable audio playback.
-* Ensure the TTS voice selector fits on mobile viewports (responsive width limits) and add a TTS configuration test button that plays a sample text.
-* Display a prominent warning (e.g., red notice) when the browser lacks reliable Web Speech API support (notably Firefox) so users know audio output may fail.
 * Allow administrators to curate the language dropdown (e.g., `hu`, `hu + en`, `en`, additional custom items, or an “all” option) while defaulting to English and relying on WordPress’ core localization infrastructure.
 * Provide plugin metadata links on the Plugins screen for **General**, **TTS**, **Help**, the project’s GitHub page, and a “More details” entry consistent with common WordPress plugins.
 * Show an MP3/TTS toggle button only when a matching MP3 exists; otherwise fall back to pure TTS with no MP3 switch-back option.

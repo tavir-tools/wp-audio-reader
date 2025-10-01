@@ -1,9 +1,10 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.10
+ * Version: 2.11
  *
  * Changelog:
+ * - v2.11: TTS setup panel: tesztmondat gomb + Firefox figyelmeztetés.
  * - v2.10: TTS nyelvválasztó (HU/EN/All) és reszponzív hanglista megjelenítés.
  * - v2.01: TTS setup panel átalakítva:
  *          - Voice és Pitch egy sorban
@@ -226,7 +227,7 @@ add_shortcode( 'audio_reader', function($atts){
 
         <?php if ($is_tts): ?>
         <!-- v2.01: TTS Setup Panel átalakítva -->
-        <div class="war-tts-setup" style="display:none;">
+        <div class="war-tts-setup" style="display:none;" data-test-sentence="<?php echo esc_attr__( 'Ez egy TTS tesztmondat: árvíztűrő tükörfúrógép.', 'wp-audio-reader' ); ?>">
             <div class="war-tts-line">
                 <label class="war-tts-voice"><?php esc_html_e('Voice','wp-audio-reader'); ?>:
                     <select id="war-tts-voice"></select>
@@ -245,6 +246,13 @@ add_shortcode( 'audio_reader', function($atts){
                     <span class="max">2.0</span>
                 </label>
             </div>
+            <div class="war-tts-test">
+                <button type="button" class="war-tts-test-btn"><?php esc_html_e('Tesztmondat lejátszása','wp-audio-reader'); ?></button>
+                <span class="war-tts-test-sample">„<?php esc_html_e('Ez egy TTS tesztmondat: árvíztűrő tükörfúrógép.','wp-audio-reader'); ?>”</span>
+            </div>
+            <p class="war-tts-warning" role="alert" style="display:none;">
+                <?php esc_html_e('Firefoxban vagy nem támogatott böngészőben előfordulhat, hogy nem hallatszik a TTS hang.','wp-audio-reader'); ?>
+            </p>
             <?php if ($debug): ?>
                 <div class="war-tts-debug"><em>TTS debug info will appear here…</em></div>
             <?php endif; ?>
