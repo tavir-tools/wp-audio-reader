@@ -1,9 +1,10 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.11
+ * Version: 2.12
  *
  * Changelog:
+ * - v2.12: Adatgyűjtéshez új data-* attribútumok (decision, post-id, slug, source url/type, locale).
  * - v2.11: TTS setup panel: tesztmondat gomb + Firefox figyelmeztetés.
  * - v2.10: TTS nyelvválasztó (HU/EN/All) és reszponzív hanglista megjelenítés.
  * - v2.01: TTS setup panel átalakítva:
@@ -169,9 +170,15 @@ add_shortcode( 'audio_reader', function($atts){
     $volume   = isset($appearance['default_volume']) ? max(0,min(100,(int)$appearance['default_volume']))/100 : 0.9;
 
     ob_start(); ?>
-    <div class="wp-audio-reader" 
-         id="<?php echo esc_attr($player_id); ?>" 
-         data-volume="<?php echo esc_attr($volume); ?>" 
+    <div class="wp-audio-reader"
+         id="<?php echo esc_attr($player_id); ?>"
+         data-volume="<?php echo esc_attr($volume); ?>"
+         data-decision="<?php echo esc_attr($decision); ?>"
+         data-post-id="<?php echo esc_attr($post->ID); ?>"
+         data-slug="<?php echo esc_attr($slug); ?>"
+         data-source-url="<?php echo esc_url($source_url); ?>"
+         data-source-type="<?php echo esc_attr($source_type); ?>"
+         data-locale="<?php echo esc_attr($locale); ?>"
          <?php if ($is_tts) echo 'data-tts="1"'; ?>>
          
         <?php if (!$is_tts): ?>

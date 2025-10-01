@@ -35,6 +35,39 @@
       $('#wp-audio-reader-media-url').val(ajaxurl.replace(/admin-ajax\.php.*/,'upload.php'));
     });
 
+    // log path helpers
+    $('.wp-audio-reader-log-path-reset').on('click', function(e){
+      e.preventDefault();
+      const target = $(this).data('target');
+      const value  = $(this).data('default');
+      if (!target) return;
+      const input = $('#' + target);
+      if (input.length && value) {
+        input.val(value);
+      }
+    });
+
+    $('.wp-audio-reader-log-path-copy').on('click', function(e){
+      e.preventDefault();
+      const btn = $(this);
+      const value = btn.data('default');
+      if (!value) return;
+      const original = btn.data('label') || btn.text();
+      btn.data('label', original);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(() => {
+          btn.text('✔ ' + original);
+          setTimeout(() => {
+            btn.text(original);
+          }, 1500);
+        }).catch(() => {
+          window.prompt('Copy path', value);
+        });
+      } else {
+        window.prompt('Copy path', value);
+      }
+    });
+
     // error sound picker
     $('.wp-audio-reader-errorpick').on('click', function(e){
       e.preventDefault();

@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.11
+Stable tag: 2.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,7 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Automatic MP3 lookup based on the post slug with configurable storage paths.
 * Fallback URL handling and built-in error tones.
 * Debug overlay for missing audio diagnosis.
+* Built-in user usage and admin audit logs with privacy controls, retention limits, e-mail alerts, and CSV exports.
 
 ### Magyar
 A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátszót kapcsol. Kezeli az előre legenerált MP3 fájlokat, illetve szövegfelolvasásra (TTS) vált, ha nincs elérhető MP3. A lebegő vezérlő teljeskörű (play/pause, előre-hátra ugrás, sebesség, némítás), a hibakezeléshez beépített hibahangok állnak rendelkezésre, a rendszergazdák számára pedig részletes debug információk jelennek meg. A bővítmény fordításra kész, a súgóoldal pedig magyarul és angolul is elérhető.
@@ -30,6 +31,7 @@ A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátsz�
 * Automatikus MP3 keresés a bejegyzés slug alapján konfigurálható elérési utakkal.
 * Fallback URL kezelés és beépített hibahangok.
 * Részletes debug felület a hiányzó audiók nyomon követéséhez.
+* Beépített használati és admin audit naplók adatvédelmi módokkal, retenciós limitekkel, e-mail riasztással és CSV exporttal.
 
 == Installation ==
 
@@ -51,6 +53,19 @@ Yes. Place `.po`/`.mo` files inside the `languages` directory. The text domain i
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.13 =
+* Split usage and admin logging with configurable upload paths, retention limits, and privacy modes (raw/hash/full).
+* Added an **Audio Reader → Admin Log** screen with filters, CSV export, and archive download/delete controls for audit events.
+* Introduced CSV export buttons on both log screens and scheduled e-mail alerts when error spikes exceed configured thresholds.
+* Hardened the log directory by regenerating index.html/.htaccess/web.config files and logging option changes with before→after diffs.
+
+= 2.12 =
+* Added a centralized, human-readable log writer that records MP3/TTS usage, volume changes, skips, and playback failures into `wp-content/uploads/wp-audio-reader-logs/wp-audio-reader-user.log` with adjustable log levels.
+* Introduced an **Audio Reader → Logs** admin page with filters, a live summary card (levels + decision counts), and download/clear controls.
+* Listed rotated log archives in the admin UI with secure download/delete actions so older traces remain accessible from WordPress.
+* Included visitor IP/user agent, logged-in user IDs, and admin archive/download actions in every entry so operational audits cover both usage and maintenance tasks.
+* Annotated the frontend player markup with additional metadata and taught the JavaScript logger to respect the selected log level before sending AJAX/beacon events.
 
 = 2.11 =
 * Added a test sentence playback button to the frontend TTS setup so listeners can verify the chosen voice.
@@ -99,7 +114,7 @@ The following backlog items are planned or under refinement:
 * Explore external TTS integrations for scenarios without local MP3 files or built-in TTS (long-term enhancement).
 * Expand the help documentation with step-by-step guides on generating MP3 files: API calls, custom text transformation rules, and using tools such as the “ChatGPT MP3 extractor” in Chrome.
 * Cache sentences (e.g., in `localStorage`) for faster repeat playback, but clear stale cache data when visiting a post for the first time to avoid conflicts.
-* Implement an admin-facing log viewer that tracks playback usage (MP3 vs. TTS), error frequency, and adjustable debug levels; store logs in a shared admin log file.
+* Extend the new admin/usage log dashboards with webhook notifications, weekly trend charts, and bulk archive management tools.
 * Improve accessibility (WCAG) compliance across controls.
 * Persist user playback preferences (e.g., chosen TTS voice/mode) across page loads and visits via browser storage (cookies or `localStorage`) without tying state to logged-in accounts.
 
