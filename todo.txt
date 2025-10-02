@@ -12,6 +12,7 @@ Fájl: todo.txt
 - Global Fallback URL validáció továbbfejlesztése (jobb hibaüzenetek)
 - Fejezetpontok: H2/H3 alapú időbélyegek + előző/következő fejezet gomb
 - Hibakezelés: minden bemenet validálása (csak szabványos audio fájl)
+- Akadálymentesítés: WCAG 2.1 audit, ARIA tagek felülvizsgálata, fókuszjelölések
 
 
 [Közepes prioritás – középtáv]
@@ -35,6 +36,7 @@ Fájl: todo.txt
 
 [Elvégzett főbb fejlesztések – referenciaként]
 --------------------------------
+- TTS konfiguráció (mondatzáró jelek, rövidítés bővítések, kizáró szelektorok, regex) – v2.30
 - Mini player (play/pause, mute, seek bar, idő kijelzés)
 - Lebegő player (play/pause, rewind/forward, speed, volume, drag&drop)
 - Error sounds (3 beépített fájl, gombokkal választható)

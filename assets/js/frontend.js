@@ -40,43 +40,107 @@
 
 (function(){
   const { __, sprintf } = wp.i18n;
+
+  const rawRuleData = window.wp_audio_reader_tts_rules || {};
+  const defaultRuleData = {
+    sentence_endings: ['.', '!', '?', '…', ':', ';'],
+    abbreviations: [
+      { search: 'pl.', replacement: __( 'például', 'wp-audio-reader' ) },
+      { search: 'kb.', replacement: __( 'körülbelül', 'wp-audio-reader' ) },
+      { search: 'stb.', replacement: __( 'és a többi', 'wp-audio-reader' ) }
+    ],
+    exclude_selectors: [
+      '.ez-toc-container',
+      '.wp-audio-reader',
+      'nav',
+      'footer',
+      '.sidebar'
+    ]
+  };
+
+  const fallbackMessages = {
+    invalid_regex: __( '⚠ Invalid regex skipped: %s', 'wp-audio-reader' ),
+    invalid_selector: __( '⚠ Invalid selector ignored: %s', 'wp-audio-reader' ),
+    warnings_title: __( 'Warnings:', 'wp-audio-reader' )
+  };
+
+  const sentenceEndings = Array.isArray(rawRuleData.sentence_endings) && rawRuleData.sentence_endings.length
+    ? rawRuleData.sentence_endings
+    : defaultRuleData.sentence_endings;
+  const sentenceEndingsSorted = sentenceEndings.slice().sort((a, b) => (b?.length || 0) - (a?.length || 0));
+
+  const abbreviationRules = (() => {
+    if (!Array.isArray(rawRuleData.abbreviations) || !rawRuleData.abbreviations.length) {
+      return defaultRuleData.abbreviations;
+    }
+    const filtered = rawRuleData.abbreviations.filter(rule => {
+      if (!rule) return false;
+      return !!String(rule.search || '').trim();
+    });
+    return filtered.length ? filtered : defaultRuleData.abbreviations;
+  })();
+
+  const regexRules = Array.isArray(rawRuleData.regex_rules)
+    ? rawRuleData.regex_rules.filter(rule => rule && rule.pattern)
+    : [];
+
+  const excludeSelectors = (() => {
+    if (!Array.isArray(rawRuleData.exclude_selectors) || !rawRuleData.exclude_selectors.length) {
+      return defaultRuleData.exclude_selectors;
+    }
+    const filtered = rawRuleData.exclude_selectors
+      .map(sel => (sel || '').trim())
+      .filter(Boolean);
+    return filtered.length ? filtered : defaultRuleData.exclude_selectors;
+  })();
+
+  const ruleMessages = Object.assign({}, fallbackMessages, rawRuleData.messages || {});
+
+  function escapeRegExp(str){
+    return String(str || '').replace(/([.*+?^${}()|[\]\\])/g, '\\$1');
+  }
+
+  function escapeHtml(str){
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function formatWarning(type, value){
+    const template = ruleMessages[type] || fallbackMessages[type];
+    if (!template) return '';
+    return template.includes('%s') ? sprintf(template, value) : template;
+  }
+
+  function addWarning(warnings, type, value){
+    if (!Array.isArray(warnings)) return;
+    const message = formatWarning(type, value);
+    if (!message) return;
+    if (!warnings.includes(message)) warnings.push(message);
+  }
   function fmt(t){
     if (!isFinite(t) || t < 0) return "00:00";
     const m = Math.floor(t/60), s = Math.floor(t%60);
     return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
   }
 
-  function extractArticleText(){
+  function extractArticleText(warnings = []){
     let root = document.querySelector("article") || document.querySelector(".entry-content") || document.querySelector("main");
     if (!root) return "";
 
     let clone = root.cloneNode(true);
 
-    const excludeSelectors = [
-      ".ez-toc-container",
-      ".wp-audio-reader",
-      ".ez-toc-title",
-      ".ez-toc-title-toggle",
-      ".ez-toc-list",
-      ".ez-toc-page",
-      ".ez-toc-pull-right",
-      "nav",
-      "footer",
-      ".post-item-metadata",
-      ".related-posts",
-      ".related-articles",
-      "#comments",
-      "#respond",
-      ".sidebar",
-      "[class*='widget']",
-      ".post-navigation",
-      "[class^='ez-toc-']",
-      ".post-item-metadata",
-      ".related-posts"
-    ];
-
     excludeSelectors.forEach(sel=>{
-      clone.querySelectorAll(sel).forEach(el=>el.remove());
+      const target = (sel || '').trim();
+      if (!target) return;
+      try {
+        clone.querySelectorAll(target).forEach(el=>el.remove());
+      } catch (err) {
+        addWarning(warnings, 'invalid_selector', target);
+      }
     });
 
     const stopEl = clone.querySelector(".post-item-metadata.entry-meta");
@@ -89,18 +153,37 @@
       }
     }
 
-    let text = clone.innerText || "";
+    return (clone.innerText || "").trim();
+  }
 
-    const replacements = {
-      "pl.": __( 'for example', 'wp-audio-reader' ),
-      "kb.": __( 'approximately', 'wp-audio-reader' ),
-      "stb.": __( 'and so on', 'wp-audio-reader' )
-    };
-    for (let k in replacements){
-      text = text.replace(new RegExp("\\b"+k+"\\b","gi"), replacements[k]);
-    }
+  function applyReplacements(input, warnings = []){
+    let output = String(input || '');
 
-    return text.trim();
+    abbreviationRules.forEach(rule => {
+      const search = (rule.search || '').trim();
+      if (!search) return;
+      const replacement = rule.replacement != null ? String(rule.replacement) : '';
+      const regex = new RegExp(`\\b${escapeRegExp(search)}\\b`, 'gi');
+      output = output.replace(regex, replacement);
+    });
+
+    regexRules.forEach(rule => {
+      const pattern = rule.pattern || '';
+      if (!pattern) return;
+      let flags = rule.flags || 'g';
+      if (typeof flags === 'string' && !flags.includes('g')) {
+        flags += 'g';
+      }
+      const replacement = rule.replacement != null ? String(rule.replacement) : '';
+      try {
+        const regex = new RegExp(pattern, flags || 'g');
+        output = output.replace(regex, replacement);
+      } catch (err) {
+        addWarning(warnings, 'invalid_regex', rule.raw || pattern);
+      }
+    });
+
+    return output;
   }
 
   function initPlayer(root){
@@ -143,6 +226,8 @@
     let userStopped = false;
 
     let ttsSentences = [];
+    let ttsWarnings = [];
+    let ttsProcessedText = '';
     let ttsIndex     = 0;
     let ttsVoice     = null;
     let ttsPitch     = 1.0;
@@ -218,9 +303,53 @@
 
     function splitIntoSentences(text){
       if (!text) return [];
-      return text.match(/[^.!?…]+(?:[.!?…]+|$)/g)
-        ?.map(s => s.trim())
-        .filter(s => s.length>0) || [];
+      const sentences = [];
+      let buffer = '';
+      let i = 0;
+      const source = String(text);
+
+      while (i < source.length){
+        let matched = null;
+        let matchLength = 0;
+        for (const ending of sentenceEndingsSorted){
+          if (!ending) continue;
+          if (source.substr(i, ending.length) === ending){
+            matched = ending;
+            matchLength = ending.length;
+            break;
+          }
+        }
+
+        if (matched){
+          const prevChar = source[i - 1] || '';
+          const nextChar = source[i + matchLength] || '';
+          if (matched === '.' && /\d/.test(prevChar) && /\d/.test(nextChar)){
+            buffer += source[i];
+            i += 1;
+            continue;
+          }
+
+          buffer += matched;
+          i += matchLength;
+
+          while (i < source.length && /\s/.test(source[i])){
+            buffer += source[i];
+            i += 1;
+          }
+
+          const trimmed = buffer.trim();
+          if (trimmed) sentences.push(trimmed);
+          buffer = '';
+          continue;
+        }
+
+        buffer += source[i];
+        i += 1;
+      }
+
+      const tail = buffer.trim();
+      if (tail) sentences.push(tail);
+      return sentences;
     }
 
     function loadVoices(){
@@ -309,12 +438,17 @@
 
         const extractedTextLabel = `<div><strong>${ __( 'Extracted Text:', 'wp-audio-reader' ) }</strong></div>`;
         const sentenceCount = `<div><strong>${ __( 'Sentence count:', 'wp-audio-reader' ) }</strong> ${ ttsSentences.length }</div>`;
+        const warningsTitle = ruleMessages.warnings_title || fallbackMessages.warnings_title;
+        const warningsBlock = ttsWarnings.length
+          ? `<div class="war-tts-warnings"><strong>${escapeHtml(warningsTitle)}</strong><ul>${ttsWarnings.map(msg => `<li>${escapeHtml(msg)}</li>`).join('')}</ul></div>`
+          : '';
 
         ttsDebugBox.innerHTML = `
           ${debugLines.join('<br>')}<br><hr>
           ${extractedTextLabel}
-          <pre style="white-space: pre-wrap; font-family: monospace;">${ttsSentences.join(" ")}</pre>
+          <pre style="white-space: pre-wrap; font-family: monospace;">${escapeHtml(ttsProcessedText || ttsSentences.join(' '))}</pre>
           ${sentenceCount}
+          ${warningsBlock}
         `;
       }
     }
@@ -325,8 +459,10 @@
         return;
       }
       if (ttsSentences.length === 0){
-        const text = extractArticleText();
-        ttsSentences = splitIntoSentences(text);
+        ttsWarnings = [];
+        const text = extractArticleText(ttsWarnings);
+        ttsProcessedText = applyReplacements(text, ttsWarnings);
+        ttsSentences = splitIntoSentences(ttsProcessedText);
       }
       ttsPitch = parseFloat(ttsPitchInp?.value||"1.0") || 1.0;
       ttsRate  = 1.0;

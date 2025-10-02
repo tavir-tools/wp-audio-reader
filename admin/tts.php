@@ -19,6 +19,15 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 function wp_audio_reader_render_tts_page() {
     $opts = get_option( 'wp_audio_reader_tts', array() );
+    $defaults = wp_audio_reader_get_default_tts_rules();
+
+    $sentence_default = implode( ' ', $defaults['sentence_endings'] );
+    $abbrev_default_lines = array();
+    foreach ( $defaults['abbreviation_replacements'] as $from => $to ) {
+        $abbrev_default_lines[] = $from . ' => ' . $to;
+    }
+    $abbrev_default = implode( "\n", $abbrev_default_lines );
+    $exclude_default = implode( ', ', $defaults['exclude_selectors'] );
 
     // defaults
     if (empty($opts['tts_lang'])) $opts['tts_lang'] = 'en-US';
@@ -26,8 +35,14 @@ function wp_audio_reader_render_tts_page() {
     if (!isset($opts['tts_pitch'])) $opts['tts_pitch'] = 1.0;
     if (!isset($opts['tts_volume'])) $opts['tts_volume'] = 1.0;
     if (empty($opts['tts_test'])) $opts['tts_test'] = '';
-    if (empty($opts['filters'])) $opts['filters'] = "";
-    if (empty($opts['sentence_rules'])) $opts['sentence_rules'] = "smart_rules"; // 1.36 default changed to smart_rules
+
+    $sentence_value = array_key_exists( 'sentence_endings', $opts ) ? $opts['sentence_endings'] : $sentence_default;
+    $abbrev_value   = array_key_exists( 'abbreviation_replacements', $opts ) ? $opts['abbreviation_replacements'] : $abbrev_default;
+    $exclude_value  = array_key_exists( 'exclude_selectors', $opts ) ? $opts['exclude_selectors'] : $exclude_default;
+    if ( ! array_key_exists( 'regex_filters', $opts ) && ! empty( $opts['filters'] ) ) {
+        $opts['regex_filters'] = $opts['filters'];
+    }
+    $regex_value    = array_key_exists( 'regex_filters', $opts ) ? $opts['regex_filters'] : '';
 
     ?>
     <div class="wrap" id="top">
@@ -111,42 +126,34 @@ function wp_audio_reader_render_tts_page() {
                     </td>
                 </tr>
 
-                <!-- === Regex Filters === -->
-                <tr><th colspan="2"><h2><?php echo esc_html__( 'Regex Filters', 'wp-audio-reader' ); ?></h2></th></tr>
+                <!-- === TTS Rules === -->
+                <tr><th colspan="2"><h2><?php echo esc_html__( 'TTS Rules', 'wp-audio-reader' ); ?></h2></th></tr>
                 <tr>
-                    <th><?php echo esc_html__( 'Custom Filters', 'wp-audio-reader' ); ?></th>
+                    <th scope="row"><label for="wp-audio-reader-sentence-endings"><?php echo esc_html__( 'Sentence segmentation rules', 'wp-audio-reader' ); ?></label></th>
                     <td>
-                        <textarea name="wp_audio_reader_tts[filters]" rows="8" style="width:100%;font-family:monospace;"><?php 
-                            echo esc_textarea($opts['filters']); 
-                        ?></textarea>
-                        <p class="description">
-                            <?php
-                            echo wp_kses_post(
-                                sprintf(
-                                    __( 'One rule per line: %s.', 'wp-audio-reader' ),
-                                    '<code>pattern => replacement</code>'
-                                )
-                            );
-                            ?><br>
-                            <code><?php echo esc_html__( '/\\d+V/ => volt', 'wp-audio-reader' ); ?></code><br>
-                            <code><?php echo esc_html__( '/km\\/h/ => kilometers per hour', 'wp-audio-reader' ); ?></code>
-                        </p>
+                        <textarea id="wp-audio-reader-sentence-endings" name="wp_audio_reader_tts[sentence_endings]" rows="2" style="width:100%;font-family:monospace;"><?php echo esc_textarea( $sentence_value ); ?></textarea>
+                        <p class="description"><?php echo esc_html__( 'List the punctuation marks that end a sentence (separate by spaces or commas). Leave empty to fall back to the default set (. ! ? … : ;). Numbers like 3.3 are treated as decimals, not sentence endings.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
-
-                <!-- === Sentence Segmentation === -->
-                <tr><th colspan="2"><h2><?php echo esc_html__( 'Sentence Segmentation', 'wp-audio-reader' ); ?></h2></th></tr>
                 <tr>
-                    <th><?php echo esc_html__( 'Segmentation Rules', 'wp-audio-reader' ); ?></th>
+                    <th scope="row"><label for="wp-audio-reader-abbreviation-rules"><?php echo esc_html__( 'Abbreviation replacements', 'wp-audio-reader' ); ?></label></th>
                     <td>
-                        <select name="wp_audio_reader_tts[sentence_rules]">
-                            <option value="smart_rules" <?php selected($opts['sentence_rules'],'smart_rules'); ?>><?php echo esc_html__( 'Smart Rules (., !, ?, … + space or HTML)', 'wp-audio-reader' ); ?></option>
-                            <option value="period_space" <?php selected($opts['sentence_rules'],'period_space'); ?>><?php echo esc_html__( 'Simple dot + space', 'wp-audio-reader' ); ?></option>
-                            <option value="custom" <?php selected($opts['sentence_rules'],'custom'); ?>><?php echo esc_html__( 'Custom regex', 'wp-audio-reader' ); ?></option>
-                        </select>
-                        <p class="description">
-                            <?php echo esc_html__( 'Smart Rules detect end of sentences with . ! ? … followed by space or HTML. If a dot is followed by a digit, it is not considered an end of sentence.', 'wp-audio-reader' ); ?>
-                        </p>
+                        <textarea id="wp-audio-reader-abbreviation-rules" name="wp_audio_reader_tts[abbreviation_replacements]" rows="6" style="width:100%;font-family:monospace;"><?php echo esc_textarea( $abbrev_value ); ?></textarea>
+                        <p class="description"><?php echo esc_html__( 'Expand abbreviations before playback. One rule per line, for example: "pl. => például". Leave empty to keep the built-in defaults.', 'wp-audio-reader' ); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="wp-audio-reader-exclude-selectors"><?php echo esc_html__( 'Exclude selectors', 'wp-audio-reader' ); ?></label></th>
+                    <td>
+                        <textarea id="wp-audio-reader-exclude-selectors" name="wp_audio_reader_tts[exclude_selectors]" rows="4" style="width:100%;font-family:monospace;"><?php echo esc_textarea( $exclude_value ); ?></textarea>
+                        <p class="description"><?php echo esc_html__( 'Comma or newline separated CSS selectors removed from the article clone before speech (e.g. table of contents, sidebars). Leave empty to use the safe defaults.', 'wp-audio-reader' ); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="wp-audio-reader-regex-rules"><?php echo esc_html__( 'Regex filters', 'wp-audio-reader' ); ?></label></th>
+                    <td>
+                        <textarea id="wp-audio-reader-regex-rules" name="wp_audio_reader_tts[regex_filters]" rows="6" style="width:100%;font-family:monospace;"><?php echo esc_textarea( $regex_value ); ?></textarea>
+                        <p class="description"><?php echo esc_html__( 'Advanced replacements using regular expressions. Use the format "/pattern/ => replacement" (flags allowed). Leave empty if unsure.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
 
@@ -159,8 +166,37 @@ function wp_audio_reader_render_tts_page() {
 
 // register settings
 add_action('admin_init', function(){
-    register_setting( 'wp_audio_reader_tts_group', 'wp_audio_reader_tts' );
+    register_setting( 'wp_audio_reader_tts_group', 'wp_audio_reader_tts', array(
+        'sanitize_callback' => 'wp_audio_reader_sanitize_tts_options',
+    ) );
 });
+
+function wp_audio_reader_sanitize_tts_options( $input ) {
+    $output = array();
+
+    $output['tts_lang'] = isset( $input['tts_lang'] ) ? sanitize_text_field( $input['tts_lang'] ) : '';
+    $output['tts_lang_custom'] = isset( $input['tts_lang_custom'] ) ? sanitize_text_field( $input['tts_lang_custom'] ) : '';
+    $output['tts_test'] = isset( $input['tts_test'] ) ? sanitize_text_field( $input['tts_test'] ) : '';
+
+    $output['tts_rate'] = isset( $input['tts_rate'] ) ? floatval( $input['tts_rate'] ) : 1.0;
+    if ( $output['tts_rate'] < 0.5 ) $output['tts_rate'] = 0.5;
+    if ( $output['tts_rate'] > 2.0 ) $output['tts_rate'] = 2.0;
+
+    $output['tts_pitch'] = isset( $input['tts_pitch'] ) ? floatval( $input['tts_pitch'] ) : 1.0;
+    if ( $output['tts_pitch'] < 0.5 ) $output['tts_pitch'] = 0.5;
+    if ( $output['tts_pitch'] > 2.0 ) $output['tts_pitch'] = 2.0;
+
+    $output['tts_volume'] = isset( $input['tts_volume'] ) ? floatval( $input['tts_volume'] ) : 1.0;
+    if ( $output['tts_volume'] < 0.0 ) $output['tts_volume'] = 0.0;
+    if ( $output['tts_volume'] > 1.0 ) $output['tts_volume'] = 1.0;
+
+    $output['sentence_endings'] = isset( $input['sentence_endings'] ) ? sanitize_textarea_field( $input['sentence_endings'] ) : '';
+    $output['abbreviation_replacements'] = isset( $input['abbreviation_replacements'] ) ? sanitize_textarea_field( $input['abbreviation_replacements'] ) : '';
+    $output['exclude_selectors'] = isset( $input['exclude_selectors'] ) ? sanitize_textarea_field( $input['exclude_selectors'] ) : '';
+    $output['regex_filters'] = isset( $input['regex_filters'] ) ? sanitize_textarea_field( $input['regex_filters'] ) : '';
+
+    return $output;
+}
 
 // enqueue script
 add_action('admin_enqueue_scripts', function($hook){

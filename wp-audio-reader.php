@@ -2,7 +2,7 @@
 /*
 Plugin Name: WP Audio Reader by TavIR
 Description: Adds MP3 audio playback to posts and pages with floating player and multilingual support.
-Version: 2.21
+Version: 2.30
 Author: TavIR (Robert Cseh)
 Text Domain: wp-audio-reader
 Domain Path: /languages
@@ -10,7 +10,7 @@ Domain Path: /languages
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.21' );
+define( 'WP_AUDIO_READER_VERSION', '2.30' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
@@ -19,6 +19,183 @@ function wp_audio_reader_load_textdomain() {
     load_plugin_textdomain( 'wp-audio-reader', false, dirname( plugin_basename(__FILE__) ) . '/languages' );
 }
 add_action( 'plugins_loaded', 'wp_audio_reader_load_textdomain' );
+
+function wp_audio_reader_get_default_tts_rules() {
+    return array(
+        'sentence_endings' => array( '.', '!', '?', '…', ':', ';' ),
+        'abbreviation_replacements' => array(
+            'pl.'  => __( 'például', 'wp-audio-reader' ),
+            'kb.'  => __( 'körülbelül', 'wp-audio-reader' ),
+            'stb.' => __( 'és a többi', 'wp-audio-reader' ),
+        ),
+        'exclude_selectors' => array(
+            '.ez-toc-container',
+            '.wp-audio-reader',
+            'nav',
+            'footer',
+            '.sidebar',
+        ),
+        'regex_filters' => array(),
+    );
+}
+
+function wp_audio_reader_normalize_sentence_endings( $raw, $defaults ) {
+    $value = is_string( $raw ) ? trim( $raw ) : '';
+    if ( '' === $value ) {
+        return array_values( $defaults );
+    }
+
+    $parts = preg_split( '/[\s,]+/', $value );
+    $parts = array_filter( array_map( 'trim', $parts ) );
+    if ( empty( $parts ) ) {
+        return array_values( $defaults );
+    }
+
+    return array_values( array_unique( $parts ) );
+}
+
+function wp_audio_reader_parse_abbreviation_rules( $raw, $defaults ) {
+    $value = is_string( $raw ) ? trim( $raw ) : '';
+    if ( '' === $value ) {
+        return $defaults;
+    }
+
+    $lines = preg_split( '/\r?\n/', $value );
+    $parsed = array();
+
+    foreach ( $lines as $line ) {
+        $line = trim( $line );
+        if ( '' === $line ) {
+            continue;
+        }
+        if ( false === strpos( $line, '=>' ) ) {
+            continue;
+        }
+        list( $from, $to ) = array_map( 'trim', explode( '=>', $line, 2 ) );
+        if ( '' === $from ) {
+            continue;
+        }
+        $parsed[ $from ] = $to;
+    }
+
+    if ( empty( $parsed ) ) {
+        return $defaults;
+    }
+
+    return $parsed;
+}
+
+function wp_audio_reader_parse_exclude_selectors( $raw, $defaults ) {
+    $value = is_string( $raw ) ? trim( $raw ) : '';
+    if ( '' === $value ) {
+        return array_values( $defaults );
+    }
+
+    $selectors = preg_split( '/\s*,\s*|\r?\n/', $value );
+    $selectors = array_filter( array_map( 'trim', $selectors ) );
+    if ( empty( $selectors ) ) {
+        return array_values( $defaults );
+    }
+
+    return array_values( array_unique( $selectors ) );
+}
+
+function wp_audio_reader_parse_regex_rules( $raw, $defaults ) {
+    $value = is_string( $raw ) ? trim( $raw ) : '';
+    if ( '' === $value ) {
+        return $defaults;
+    }
+
+    $lines = preg_split( '/\r?\n/', $value );
+    $parsed = array();
+
+    foreach ( $lines as $line ) {
+        $line = trim( $line );
+        if ( '' === $line ) {
+            continue;
+        }
+        if ( false === strpos( $line, '=>' ) ) {
+            continue;
+        }
+        list( $pattern, $replacement ) = array_map( 'trim', explode( '=>', $line, 2 ) );
+        if ( '' === $pattern ) {
+            continue;
+        }
+
+        $regex = array(
+            'pattern'     => $pattern,
+            'replacement' => $replacement,
+            'flags'       => 'g',
+            'raw'         => $pattern,
+        );
+
+        if ( preg_match( '#^/(.*?)/(\w*)$#', $pattern, $matches ) ) {
+            $regex['pattern'] = $matches[1];
+            $regex['flags']   = $matches[2] !== '' ? $matches[2] : 'g';
+        }
+
+        $parsed[] = $regex;
+    }
+
+    return $parsed;
+}
+
+function wp_audio_reader_get_tts_rules_for_frontend() {
+    $defaults = wp_audio_reader_get_default_tts_rules();
+    $options  = get_option( 'wp_audio_reader_tts', array() );
+
+    $sentence_endings = wp_audio_reader_normalize_sentence_endings(
+        $options['sentence_endings'] ?? '',
+        $defaults['sentence_endings']
+    );
+
+    $abbreviations = wp_audio_reader_parse_abbreviation_rules(
+        $options['abbreviation_replacements'] ?? '',
+        $defaults['abbreviation_replacements']
+    );
+
+    $exclude_selectors = wp_audio_reader_parse_exclude_selectors(
+        $options['exclude_selectors'] ?? '',
+        $defaults['exclude_selectors']
+    );
+
+    $raw_regex_rules = $options['regex_filters'] ?? ( $options['filters'] ?? '' );
+    $regex_rules = wp_audio_reader_parse_regex_rules(
+        $raw_regex_rules,
+        $defaults['regex_filters']
+    );
+
+    return array(
+        'sentence_endings' => $sentence_endings,
+        'abbreviations'    => array_map(
+            function( $from, $to ) {
+                return array(
+                    'search'      => $from,
+                    'replacement' => $to,
+                );
+            },
+            array_keys( $abbreviations ),
+            $abbreviations
+        ),
+        'exclude_selectors' => $exclude_selectors,
+        'regex_rules'       => array_map(
+            function( $rule ) {
+                return array(
+                    'pattern'     => $rule['pattern'],
+                    'flags'       => $rule['flags'],
+                    'replacement' => $rule['replacement'],
+                    'raw'         => $rule['raw'],
+                );
+            },
+            $regex_rules
+        ),
+        'messages' => array(
+            'invalid_regex'    => __( '⚠ Invalid regex skipped: %s', 'wp-audio-reader' ),
+            'invalid_selector' => __( '⚠ Invalid selector ignored: %s', 'wp-audio-reader' ),
+            'warnings_title'   => __( 'Warnings:', 'wp-audio-reader' ),
+        ),
+    );
+}
 
 // Fájlok
 require_once WP_AUDIO_READER_PATH . 'admin/general.php';
@@ -90,6 +267,11 @@ function wp_audio_reader_enqueue_frontend_assets() {
         array( 'wp-i18n' ),
         WP_AUDIO_READER_VERSION,
         true
+    );
+    wp_localize_script(
+        'wp-audio-reader-frontend',
+        'wp_audio_reader_tts_rules',
+        wp_audio_reader_get_tts_rules_for_frontend()
     );
     wp_set_script_translations( 'wp-audio-reader-frontend', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );
 }
