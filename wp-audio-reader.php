@@ -2,7 +2,7 @@
 /*
 Plugin Name: WP Audio Reader by TavIR
 Description: Adds MP3 audio playback to posts and pages with floating player and multilingual support.
-Version: 2.30
+Version: 2.31
 Author: TavIR (Robert Cseh)
 Text Domain: wp-audio-reader
 Domain Path: /languages
@@ -10,7 +10,7 @@ Domain Path: /languages
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.30' );
+define( 'WP_AUDIO_READER_VERSION', '2.31' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
@@ -35,7 +35,20 @@ function wp_audio_reader_get_default_tts_rules() {
             'footer',
             '.sidebar',
         ),
-        'regex_filters' => array(),
+        'regex_filters' => array(
+            array(
+                'pattern'     => '\\d+V',
+                'replacement' => __( 'volt', 'wp-audio-reader' ),
+                'flags'       => 'g',
+                'raw'         => '/\\d+V/',
+            ),
+            array(
+                'pattern'     => 'km\\/h',
+                'replacement' => __( 'kilométer per óra', 'wp-audio-reader' ),
+                'flags'       => 'g',
+                'raw'         => '/km\\/h/',
+            ),
+        ),
     );
 }
 
@@ -143,6 +156,7 @@ function wp_audio_reader_parse_regex_rules( $raw, $defaults ) {
 function wp_audio_reader_get_tts_rules_for_frontend() {
     $defaults = wp_audio_reader_get_default_tts_rules();
     $options  = get_option( 'wp_audio_reader_tts', array() );
+    $general  = get_option( 'wp_audio_reader_general', array() );
 
     $sentence_endings = wp_audio_reader_normalize_sentence_endings(
         $options['sentence_endings'] ?? '',
@@ -164,6 +178,13 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
         $raw_regex_rules,
         $defaults['regex_filters']
     );
+
+    $tts_rate   = isset( $options['tts_rate'] ) ? floatval( $options['tts_rate'] ) : ( $general['tts_rate'] ?? 1.0 );
+    $tts_pitch  = isset( $options['tts_pitch'] ) ? floatval( $options['tts_pitch'] ) : ( $general['tts_pitch'] ?? 1.0 );
+    $tts_volume = isset( $options['tts_volume'] ) ? floatval( $options['tts_volume'] ) : ( $general['tts_volume'] ?? 1.0 );
+
+    $mp3_volume_percent = isset( $general['default_volume'] ) ? max( 0, min( 100, intval( $general['default_volume'] ) ) ) : 90;
+    $mp3_volume = $mp3_volume_percent / 100;
 
     return array(
         'sentence_endings' => $sentence_endings,
@@ -193,6 +214,12 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
             'invalid_regex'    => __( '⚠ Invalid regex skipped: %s', 'wp-audio-reader' ),
             'invalid_selector' => __( '⚠ Invalid selector ignored: %s', 'wp-audio-reader' ),
             'warnings_title'   => __( 'Warnings:', 'wp-audio-reader' ),
+        ),
+        'defaults' => array(
+            'tts_rate'   => $tts_rate,
+            'tts_pitch'  => $tts_pitch,
+            'tts_volume' => $tts_volume,
+            'mp3_volume' => $mp3_volume,
         ),
     );
 }

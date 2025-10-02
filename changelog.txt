@@ -5,6 +5,17 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-04
 Language: hu-HU
 
+= 2.31 =
+* Fixed line breaks in HTML player output.
+* Extended TTS Debug panel with admin-defined rules and defaults.
+* Admin TTS settings respected as defaults for playback if user hasn’t modified them.
+* MP3 and TTS defaults separated in admin.
+* Help page restructured: bilingual content is fixed HTML (not translatable), titles remain i18n.
+* Quick TTS test panel aligned with main TTS setup layout.
+* Added beginner-friendly examples and “Reset to Defaults” option in TTS Rules admin.
+* Bugfix: Admin-defined TTS exclude selectors now propagate to the frontend extractor.
+* Debug panel now lists the active exclude selectors, sentence endings, and regex filters passed from admin.
+
 = 2.30 =
 * Added configurable TTS rules in admin (sentence segmentation, abbreviation replacements, exclude selectors, regex filters).
 * Full multilingual (i18n) coverage maintained across PHP and JavaScript.

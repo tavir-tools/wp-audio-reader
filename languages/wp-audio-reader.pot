@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.30\n"
+"Project-Id-Version: WP Audio Reader 2.31\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-audio-reader/\n"
-"POT-Creation-Date: 2025-10-07 12:00+0000\n"
+"POT-Creation-Date: 2025-10-02 19:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -530,6 +530,10 @@ msgstr ""
 msgid "⚠ Invalid selector ignored: %s"
 msgstr ""
 
+#: assets/js/frontend.js:112
+msgid "Invalid selector skipped"
+msgstr ""
+
 #: wp-audio-reader.php:208
 msgid "Warnings:"
 msgstr ""
@@ -935,3 +939,39 @@ msgstr ""
 msgid "Haladó tisztítás a \"/pattern/ => csere\" formátummal. Példa: \"/km\\/h/ => kilométer per óra\" az egységeket írja át, míg \"/(\\d{4})\\.(\\d{2})\\.(\\d{2})/ => $1-$2-$3\" a 2024.01.20 dátumot alakítja 2024-01-20 formára."
 msgstr ""
 
+
+#: assets/js/frontend.js:518
+msgid "Admin defaults"
+msgstr ""
+
+#: assets/js/frontend.js:520
+msgid "Sentence rules"
+msgstr ""
+
+#: assets/js/frontend.js:525
+msgid "Abbreviation rules"
+msgstr ""
+
+#: assets/js/frontend.js:535
+msgid "Regex rules"
+msgstr ""
+
+#: assets/js/frontend.js:513
+msgid "Default pitch (admin): %s"
+msgstr ""
+
+#: assets/js/frontend.js:514
+msgid "Default volume (admin): %s"
+msgstr ""
+
+#: assets/js/frontend.js:515
+msgid "Default speed (admin): %s"
+msgstr ""
+
+#: assets/js/frontend.js:516
+msgid "Default MP3 volume (admin): %s"
+msgstr ""
+
+#: admin/tts.php:171
+msgid "Reset to defaults"
+msgstr ""

@@ -36,6 +36,8 @@ Fájl: todo.txt
 
 [Elvégzett főbb fejlesztések – referenciaként]
 --------------------------------
+- Fix exclude selectors not passed to frontend – v2.31 (admin szabályok localize-olva JS-be, debug panel mutatja az aktív listát)
+- TTS debug, defaults, Help examples – v2.31 (HTML attribútum sorok, debug panel bővítés, alapértelmezett hangerők és szabályok szinkronja, fixált súgó tartalom, egységes gyors TTS teszt, reset gomb)
 - TTS konfiguráció (mondatzáró jelek, rövidítés bővítések, kizáró szelektorok, regex) – v2.30
 - Mini player (play/pause, mute, seek bar, idő kijelzés)
 - Lebegő player (play/pause, rewind/forward, speed, volume, drag&drop)

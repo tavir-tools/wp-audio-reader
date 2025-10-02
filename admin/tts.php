@@ -28,6 +28,12 @@ function wp_audio_reader_render_tts_page() {
     }
     $abbrev_default = implode( "\n", $abbrev_default_lines );
     $exclude_default = implode( ', ', $defaults['exclude_selectors'] );
+    $regex_default_lines = array();
+    foreach ( $defaults['regex_filters'] as $rule ) {
+        $pattern = '/' . ( $rule['pattern'] ?? '' ) . '/' . ( $rule['flags'] ?? '' );
+        $regex_default_lines[] = $pattern . ' => ' . ( $rule['replacement'] ?? '' );
+    }
+    $regex_default = implode( "\n", $regex_default_lines );
 
     // defaults
     if (empty($opts['tts_lang'])) $opts['tts_lang'] = 'en-US';
@@ -42,7 +48,10 @@ function wp_audio_reader_render_tts_page() {
     if ( ! array_key_exists( 'regex_filters', $opts ) && ! empty( $opts['filters'] ) ) {
         $opts['regex_filters'] = $opts['filters'];
     }
-    $regex_value    = array_key_exists( 'regex_filters', $opts ) ? $opts['regex_filters'] : '';
+    $regex_value    = array_key_exists( 'regex_filters', $opts ) ? $opts['regex_filters'] : $regex_default;
+
+    $quick_example_en = 'The quick brown fox jumps over the lazy dog.';
+    $quick_example_hu = 'Árvíztűrő tükörfúrógép.';
 
     ?>
     <div class="wrap" id="top">
@@ -87,8 +96,8 @@ function wp_audio_reader_render_tts_page() {
                         </button>
                         <p class="description">
                             <?php echo esc_html__( 'Enter a sentence, pick a voice and play.', 'wp-audio-reader' ); ?><br>
-                            <strong><?php echo esc_html__( 'Hungarian example:', 'wp-audio-reader' ); ?></strong> <?php echo esc_html__( 'Sample text for Hungarian voices: The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' ); ?><br>
-                            <strong><?php echo esc_html__( 'English example:', 'wp-audio-reader' ); ?></strong> <?php echo esc_html__( 'This is a TTS voice test sentence: the quick brown fox jumps over the lazy dog.', 'wp-audio-reader' ); ?>
+                            <strong><?php echo esc_html__( 'English example:', 'wp-audio-reader' ); ?></strong> <?php echo esc_html( $quick_example_en ); ?><br>
+                            <strong><?php echo esc_html__( 'Hungarian example:', 'wp-audio-reader' ); ?></strong> <?php echo esc_html( $quick_example_hu ); ?>
                         </p>
                     </td>
                 </tr>
@@ -131,29 +140,36 @@ function wp_audio_reader_render_tts_page() {
                 <tr>
                     <th scope="row"><label for="wp-audio-reader-sentence-endings"><?php echo esc_html__( 'Sentence segmentation rules', 'wp-audio-reader' ); ?></label></th>
                     <td>
-                        <textarea id="wp-audio-reader-sentence-endings" name="wp_audio_reader_tts[sentence_endings]" rows="2" style="width:100%;font-family:monospace;"><?php echo esc_textarea( $sentence_value ); ?></textarea>
+                        <textarea id="wp-audio-reader-sentence-endings" name="wp_audio_reader_tts[sentence_endings]" rows="2" style="width:100%;font-family:monospace;" data-default="<?php echo esc_attr( $sentence_default ); ?>"><?php echo esc_textarea( $sentence_value ); ?></textarea>
                         <p class="description"><?php echo esc_html__( 'List the punctuation marks that end a sentence (separate by spaces or commas). Leave empty to fall back to the default set (. ! ? … : ;). Numbers like 3.3 are treated as decimals, not sentence endings.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row"><label for="wp-audio-reader-abbreviation-rules"><?php echo esc_html__( 'Abbreviation replacements', 'wp-audio-reader' ); ?></label></th>
                     <td>
-                        <textarea id="wp-audio-reader-abbreviation-rules" name="wp_audio_reader_tts[abbreviation_replacements]" rows="6" style="width:100%;font-family:monospace;"><?php echo esc_textarea( $abbrev_value ); ?></textarea>
+                        <textarea id="wp-audio-reader-abbreviation-rules" name="wp_audio_reader_tts[abbreviation_replacements]" rows="6" style="width:100%;font-family:monospace;" data-default="<?php echo esc_attr( $abbrev_default ); ?>"><?php echo esc_textarea( $abbrev_value ); ?></textarea>
                         <p class="description"><?php echo esc_html__( 'Expand abbreviations before playback. One rule per line, for example: "pl. => például". Leave empty to keep the built-in defaults.', 'wp-audio-reader' ); ?></p>
+                        <pre><code>pl. => például
+kb. => körülbelül
+stb. => és a többi</code></pre>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row"><label for="wp-audio-reader-exclude-selectors"><?php echo esc_html__( 'Exclude selectors', 'wp-audio-reader' ); ?></label></th>
                     <td>
-                        <textarea id="wp-audio-reader-exclude-selectors" name="wp_audio_reader_tts[exclude_selectors]" rows="4" style="width:100%;font-family:monospace;"><?php echo esc_textarea( $exclude_value ); ?></textarea>
+                        <textarea id="wp-audio-reader-exclude-selectors" name="wp_audio_reader_tts[exclude_selectors]" rows="4" style="width:100%;font-family:monospace;" data-default="<?php echo esc_attr( $exclude_default ); ?>"><?php echo esc_textarea( $exclude_value ); ?></textarea>
                         <p class="description"><?php echo esc_html__( 'Comma or newline separated CSS selectors removed from the article clone before speech (e.g. table of contents, sidebars). Leave empty to use the safe defaults.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row"><label for="wp-audio-reader-regex-rules"><?php echo esc_html__( 'Regex filters', 'wp-audio-reader' ); ?></label></th>
                     <td>
-                        <textarea id="wp-audio-reader-regex-rules" name="wp_audio_reader_tts[regex_filters]" rows="6" style="width:100%;font-family:monospace;"><?php echo esc_textarea( $regex_value ); ?></textarea>
+                        <textarea id="wp-audio-reader-regex-rules" name="wp_audio_reader_tts[regex_filters]" rows="6" style="width:100%;font-family:monospace;" data-default="<?php echo esc_attr( $regex_default ); ?>"><?php echo esc_textarea( $regex_value ); ?></textarea>
                         <p class="description"><?php echo esc_html__( 'Advanced replacements using regular expressions. Use the format "/pattern/ => replacement" (flags allowed). Leave empty if unsure.', 'wp-audio-reader' ); ?></p>
+                        <pre><code>/\d+V/ => volt
+/km\/h/ => kilométer per óra</code></pre>
+                        <button type="button" class="button button-secondary wp-audio-reader-reset-rules"><?php echo esc_html__( 'Reset to defaults', 'wp-audio-reader' ); ?></button>
+                        <p class="description"><?php echo esc_html__( 'Restores the standard sentence, abbreviation, selector and regex rules.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
 

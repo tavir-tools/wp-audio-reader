@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.30\n"
+"Project-Id-Version: WP Audio Reader 2.31\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-audio-reader/\n"
-"POT-Creation-Date: 2025-10-07 12:00+0000\n"
-"PO-Revision-Date: 2025-10-07 00:00+0000\n"
+"POT-Creation-Date: 2025-10-02 19:48+0000\n"
+"PO-Revision-Date: 2025-10-02 19:48+0000\n"
 "Last-Translator: WP Audio Reader Contributors <info@example.com>\n"
 "Language-Team: Hungarian\n"
 "Language: hu\n"
@@ -630,6 +630,10 @@ msgstr "⚠ Hibás regex kihagyva: %s"
 msgid "⚠ Invalid selector ignored: %s"
 msgstr "⚠ Érvénytelen szelektor figyelmen kívül hagyva: %s"
 
+#: assets/js/frontend.js:112
+msgid "Invalid selector skipped"
+msgstr "Érvénytelen szelektor kihagyva"
+
 #: wp-audio-reader.php:208
 msgid "Warnings:"
 msgstr "Figyelmeztetések:"
@@ -1149,3 +1153,39 @@ msgstr ""
 #~ "Az intelligens szabályok a mondat végét . ! ? … jelek és szóköz vagy HTML "
 #~ "alapján ismerik fel. Ha a pontot szám követi, azt nem tekinti "
 #~ "mondatzárónak."
+
+#: assets/js/frontend.js:518
+msgid "Admin defaults"
+msgstr "Admin alapbeállítások"
+
+#: assets/js/frontend.js:520
+msgid "Sentence rules"
+msgstr "Mondatszabályok"
+
+#: assets/js/frontend.js:525
+msgid "Abbreviation rules"
+msgstr "Rövidítési szabályok"
+
+#: assets/js/frontend.js:535
+msgid "Regex rules"
+msgstr "Regex szabályok"
+
+#: assets/js/frontend.js:513
+msgid "Default pitch (admin): %s"
+msgstr "Alapértelmezett hangmagasság (admin): %s"
+
+#: assets/js/frontend.js:514
+msgid "Default volume (admin): %s"
+msgstr "Alapértelmezett hangerő (admin): %s"
+
+#: assets/js/frontend.js:515
+msgid "Default speed (admin): %s"
+msgstr "Alapértelmezett sebesség (admin): %s"
+
+#: assets/js/frontend.js:516
+msgid "Default MP3 volume (admin): %s"
+msgstr "Alapértelmezett MP3 hangerő (admin): %s"
+
+#: admin/tts.php:171
+msgid "Reset to defaults"
+msgstr "Visszaállítás alapértékekre"

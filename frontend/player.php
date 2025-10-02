@@ -46,6 +46,7 @@ add_shortcode( 'audio_reader', function($atts){
 
     $general    = get_option( 'wp_audio_reader_general', array() );
     $appearance = get_option( 'wp_audio_reader_appearance', array() );
+    $tts_opts   = get_option( 'wp_audio_reader_tts', array() );
 //    $multilang  = get_option( 'wp_audio_reader_multilang', array() );
 
     $atts = shortcode_atts(array(
@@ -166,14 +167,29 @@ add_shortcode( 'audio_reader', function($atts){
 
     // preload + volume
     $preload  = !empty($appearance['preload']) ? $appearance['preload'] : 'metadata';
-    $volume   = isset($appearance['default_volume']) ? max(0,min(100,(int)$appearance['default_volume']))/100 : 0.9;
+    $mp3_volume = isset($general['default_volume']) ? max(0, min(100, (int) $general['default_volume'])) / 100 : 0.9;
+    $tts_rate   = isset($tts_opts['tts_rate']) ? max(0.5, min(2.0, (float) $tts_opts['tts_rate'])) : 1.0;
+    $tts_pitch  = isset($tts_opts['tts_pitch']) ? max(0.5, min(2.0, (float) $tts_opts['tts_pitch'])) : 1.0;
+    $tts_volume = isset($tts_opts['tts_volume']) ? max(0.0, min(1.0, (float) $tts_opts['tts_volume'])) : 1.0;
+    $volume_value = $is_tts ? $tts_volume : $mp3_volume;
+
+    $root_attrs = array(
+        'class="wp-audio-reader"',
+        'id="' . esc_attr( $player_id ) . '"',
+        'data-volume="' . esc_attr( $volume_value ) . '"',
+        'data-mp3-default-volume="' . esc_attr( $mp3_volume ) . '"',
+    );
+
+    if ( $is_tts ) {
+        $root_attrs[] = 'data-tts="1"';
+        $root_attrs[] = 'data-tts-default-rate="' . esc_attr( $tts_rate ) . '"';
+        $root_attrs[] = 'data-tts-default-pitch="' . esc_attr( $tts_pitch ) . '"';
+        $root_attrs[] = 'data-tts-default-volume="' . esc_attr( $tts_volume ) . '"';
+    }
 
     ob_start(); ?>
-    <div class="wp-audio-reader" 
-         id="<?php echo esc_attr($player_id); ?>" 
-         data-volume="<?php echo esc_attr($volume); ?>" 
-         <?php if ($is_tts) echo 'data-tts="1"'; ?>>
-         
+    <div <?php echo implode( ' ', $root_attrs ); ?>>
+
         <?php if (!$is_tts): ?>
         <audio class="war-audio" preload="<?php echo esc_attr($preload); ?>">
             <source src="<?php echo esc_url($source_url); ?>"<?php echo $source_type ? ' type="'.esc_attr($source_type).'"' : ''; ?>>
@@ -211,7 +227,7 @@ add_shortcode( 'audio_reader', function($atts){
             <div class="bottom">
                 <input type="range" class="war-progress" value="0" min="0" max="100" step="0.1">
                 <span class="war-time"><?php echo esc_html__( '--:-- / --:--', 'wp-audio-reader' ); ?></span>
-                <input type="range" class="war-volume" min="0" max="1" step="0.01" value="<?php echo esc_attr($volume); ?>">
+                <input type="range" class="war-volume" min="0" max="1" step="0.01" value="<?php echo esc_attr($volume_value); ?>">
             </div>
             <div class="war-supermini" style="display:none;">
                 <div class="sm-mid">
@@ -227,7 +243,7 @@ add_shortcode( 'audio_reader', function($atts){
 
         <?php if ($is_tts): ?>
         <!-- v2.01: TTS Setup Panel átalakítva -->
-        <div class="war-tts-setup" style="display:none;" data-test-sentence="<?php echo esc_attr__( 'This is a TTS test sentence: The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' ); ?>">
+        <div class="war-tts-setup" style="display:none;" data-test-sentence="<?php echo esc_attr( 'The quick brown fox jumps over the lazy dog.' ); ?>">
             <div class="war-tts-line">
                 <label class="war-tts-voice"><?php echo esc_html__( 'Voice', 'wp-audio-reader' ); ?>:
                     <select id="war-tts-voice"></select>
@@ -242,7 +258,7 @@ add_shortcode( 'audio_reader', function($atts){
                 <label class="war-tts-pitch">
                     <?php echo esc_html__( 'Pitch', 'wp-audio-reader' ); ?>:
                     <span class="min">0.5</span>
-                    <input type="range" id="war-tts-pitch" min="0.5" max="2.0" step="0.1" value="1.0">
+                    <input type="range" id="war-tts-pitch" min="0.5" max="2.0" step="0.1" value="<?php echo esc_attr( $tts_pitch ); ?>">
                     <span class="max">2.0</span>
                 </label>
             </div>
