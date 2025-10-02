@@ -121,11 +121,18 @@
         return;
       }
 
-      const text = $('input[name="wp_audio_reader_general[tts_test]"]').val().trim() ||
-                   __( 'This is a TTS voice test sentence: The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' );
+      const defaultSample = 'The quick brown fox jumps over the lazy dog.';
+      const text = $('input[name="wp_audio_reader_general[tts_test]"]').val().trim() || defaultSample;
       const lang = $('select[name="wp_audio_reader_general[tts_lang]"]').val() ||
                    $('input[name="wp_audio_reader_general[tts_lang_custom]"]').val() || 'en-US';
       const voiceName = $('#wp-audio-reader-tts-test-voice').val();
+
+      const rateInput = parseFloat($('#wp-audio-reader-tts-rate').val());
+      const pitchInput = parseFloat($('#wp-audio-reader-tts-pitch').val());
+      const volumeInput = parseFloat($('#wp-audio-reader-tts-volume').val());
+      const safeRate = isNaN(rateInput) ? 1.0 : Math.min(Math.max(rateInput, 0.5), 2.0);
+      const safePitch = isNaN(pitchInput) ? 1.0 : Math.min(Math.max(pitchInput, 0.5), 2.0);
+      const safeVolume = isNaN(volumeInput) ? 1.0 : Math.min(Math.max(volumeInput, 0.0), 1.0);
 
       const voices = window.speechSynthesis.getVoices();
       if (!voices.length) {
@@ -135,6 +142,9 @@
 
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = lang;
+      utter.rate = safeRate;
+      utter.pitch = safePitch;
+      utter.volume = safeVolume;
 
       if (voiceName) {
         const match = voices.find(v => v.name === voiceName);
@@ -148,10 +158,13 @@
       // INFO ablak: minden paraméter kiírása
       alert(
         sprintf(
-          __( "Starting TTS playback\nText: %1$s\nLang: %2$s\nVoice: %3$s", 'wp-audio-reader' ),
+          __( "Starting TTS playback\nText: %1$s\nLang: %2$s\nVoice: %3$s\nRate: %4$s\nPitch: %5$s\nVolume: %6$s", 'wp-audio-reader' ),
           text,
           lang,
-          voiceName || __( '(default)', 'wp-audio-reader' )
+          voiceName || __( '(default)', 'wp-audio-reader' ),
+          safeRate,
+          safePitch,
+          safeVolume
         )
       );
 

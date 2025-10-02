@@ -34,6 +34,7 @@ add_action( 'admin_init', 'wp_audio_reader_register_general_settings' );
 
 function wp_audio_reader_render_general_page() {
     $opts = get_option( 'wp_audio_reader_general', array() );
+    $tts_opts = get_option( 'wp_audio_reader_tts', array() );
 
     // --- alap default értékek (backward kompatibilitás) ---
     if ( empty($opts['base_mode']) ) $opts['base_mode'] = 'uploads';
@@ -50,6 +51,12 @@ function wp_audio_reader_render_general_page() {
     if ( !isset($opts['tts_pitch']) ) $opts['tts_pitch'] = 1.0;
     if ( !isset($opts['tts_volume']) ) $opts['tts_volume'] = 1.0;
     if ( empty($opts['tts_test']) ) $opts['tts_test'] = '';
+
+    $quick_rate   = isset( $tts_opts['tts_rate'] ) ? max( 0.5, min( 2.0, (float) $tts_opts['tts_rate'] ) ) : 1.0;
+    $quick_pitch  = isset( $tts_opts['tts_pitch'] ) ? max( 0.5, min( 2.0, (float) $tts_opts['tts_pitch'] ) ) : 1.0;
+    $quick_volume = isset( $tts_opts['tts_volume'] ) ? max( 0.0, min( 1.0, (float) $tts_opts['tts_volume'] ) ) : 1.0;
+    $quick_example_en = 'The quick brown fox jumps over the lazy dog.';
+    $quick_example_hu = 'Árvíztűrő tükörfúrógép.';
 
     // --- error hangok listázása ---
     $error_dir = WP_AUDIO_READER_PATH . 'assets/sound/error/';
@@ -166,14 +173,32 @@ function wp_audio_reader_render_general_page() {
                     <th><?php echo esc_html__( 'TTS Test Sentence', 'wp-audio-reader' ); ?></th>
                     <td>
                         <input type="text" name="wp_audio_reader_general[tts_test]" value="<?php echo esc_attr($opts['tts_test']); ?>" class="regular-text" style="width:60%;" placeholder="">
-                        <select id="wp-audio-reader-tts-test-voice" style="min-width: 360px; margin-left: 8px;">
+                        <br><br>
+                        <select id="wp-audio-reader-tts-test-voice" style="min-width:360px;">
                             <option value=""><?php echo esc_html__( '(Default browser voice)', 'wp-audio-reader' ); ?></option>
                         </select>
-                        <button type="button" class="button" id="wp-audio-reader-tts-test-play" style="margin-left: 8px;"><?php echo esc_html__( 'Play', 'wp-audio-reader' ); ?></button>
+                        <button type="button" class="button" id="wp-audio-reader-tts-test-play" style="margin-left:8px;">
+                            <?php echo esc_html__( 'Play', 'wp-audio-reader' ); ?>
+                        </button>
+                        <br><br>
+                        <label><?php echo esc_html__( 'Rate', 'wp-audio-reader' ); ?>:
+                            <input type="number" step="0.1" min="0.5" max="2.0" id="wp-audio-reader-tts-rate" value="<?php echo esc_attr( $quick_rate ); ?>">
+                            <button type="button" class="button wp-audio-reader-reset-tts" data-target="rate"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
+                        </label>
+                        <br><br>
+                        <label><?php echo esc_html__( 'Pitch', 'wp-audio-reader' ); ?>:
+                            <input type="number" step="0.1" min="0.5" max="2.0" id="wp-audio-reader-tts-pitch" value="<?php echo esc_attr( $quick_pitch ); ?>">
+                            <button type="button" class="button wp-audio-reader-reset-tts" data-target="pitch"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
+                        </label>
+                        <br><br>
+                        <label><?php echo esc_html__( 'Volume', 'wp-audio-reader' ); ?>:
+                            <input type="number" step="0.1" min="0" max="1.0" id="wp-audio-reader-tts-volume" value="<?php echo esc_attr( $quick_volume ); ?>">
+                            <button type="button" class="button wp-audio-reader-reset-tts" data-target="volume"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
+                        </label>
                         <p class="description">
-                            <?php echo esc_html__( 'Select an available TTS voice from the dropdown, then press "Play" to hear the test sentence with that voice. If the field is empty, try one of the examples below:', 'wp-audio-reader' ); ?><br>
-                            <strong><?php echo esc_html__( 'Hungarian example:', 'wp-audio-reader' ); ?></strong> <?php echo esc_html__( 'This is a TTS voice test sentence: The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' ); ?><br>
-                            <strong><?php echo esc_html__( 'English example:', 'wp-audio-reader' ); ?></strong> <?php echo esc_html__( 'This is a TTS voice test sentence: the quick brown fox jumps over the lazy dog.', 'wp-audio-reader' ); ?>
+                            <?php echo esc_html__( 'Select an available TTS voice from the dropdown, then press "Play" to hear the test sentence with that voice.', 'wp-audio-reader' ); ?><br>
+                            <strong><?php echo esc_html__( 'English example:', 'wp-audio-reader' ); ?></strong> <?php echo esc_html( $quick_example_en ); ?><br>
+                            <strong><?php echo esc_html__( 'Hungarian example:', 'wp-audio-reader' ); ?></strong> <?php echo esc_html( $quick_example_hu ); ?>
                         </p>
                     </td>
                 </tr>

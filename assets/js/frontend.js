@@ -42,6 +42,7 @@
   const { __, sprintf } = wp.i18n;
 
   const rawRuleData = window.wp_audio_reader_tts_rules || {};
+  const defaultsData = rawRuleData.defaults || {};
   const defaultRuleData = {
     sentence_endings: ['.', '!', '?', '…', ':', ';'],
     abbreviations: [
@@ -85,14 +86,30 @@
     : [];
 
   const excludeSelectors = (() => {
-    if (!Array.isArray(rawRuleData.exclude_selectors) || !rawRuleData.exclude_selectors.length) {
-      return defaultRuleData.exclude_selectors;
-    }
-    const filtered = rawRuleData.exclude_selectors
+    const rawExclude = rawRuleData.exclude_selectors;
+
+    const toList = (value) => {
+      if (Array.isArray(value)) {
+        return value;
+      }
+      if (typeof value === 'string') {
+        return value.split(/\s*,\s*|\r?\n/);
+      }
+      return [];
+    };
+
+    const normalized = toList(rawExclude)
       .map(sel => (sel || '').trim())
       .filter(Boolean);
-    return filtered.length ? filtered : defaultRuleData.exclude_selectors;
+
+    if (normalized.length) {
+      return normalized;
+    }
+
+    return defaultRuleData.exclude_selectors.slice();
   })();
+
+  const invalidSelectorLabel = __( 'Invalid selector skipped', 'wp-audio-reader' );
 
   const ruleMessages = Object.assign({}, fallbackMessages, rawRuleData.messages || {});
 
@@ -107,6 +124,36 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#039;');
+  }
+
+  function clamp(value, min, max){
+    const num = parseFloat(value);
+    if (!Number.isFinite(num)) return min;
+    if (num < min) return min;
+    if (num > max) return max;
+    return num;
+  }
+
+  function formatNumber(value, decimals = 2){
+    const num = parseFloat(value);
+    if (!Number.isFinite(num)) return '0';
+    const fixed = num.toFixed(decimals);
+    return fixed.replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1');
+  }
+
+  function renderListSection(title, items, options = {}){
+    const { asCode = false } = options;
+    const safeItems = (items || [])
+      .map(item => String(item || '').trim())
+      .filter(Boolean);
+    if (!safeItems.length) return '';
+    const listItems = safeItems
+      .map(item => {
+        const content = escapeHtml(item);
+        return `<li>${asCode ? `<code>${content}</code>` : content}</li>`;
+      })
+      .join('');
+    return `<div class="war-tts-debug-section"><strong>${escapeHtml(title)}</strong><ul>${listItems}</ul></div>`;
   }
 
   function formatWarning(type, value){
@@ -139,6 +186,7 @@
       try {
         clone.querySelectorAll(target).forEach(el=>el.remove());
       } catch (err) {
+        console.warn(invalidSelectorLabel, target, err);
         addWarning(warnings, 'invalid_selector', target);
       }
     });
@@ -230,9 +278,6 @@
     let ttsProcessedText = '';
     let ttsIndex     = 0;
     let ttsVoice     = null;
-    let ttsPitch     = 1.0;
-    let ttsRate      = 1.0;
-    let ttsVolume    = 1.0;
     const ttsSetup    = root.querySelector(".war-tts-setup");
     const ttsVoiceSel = ttsSetup ? ttsSetup.querySelector("#war-tts-voice") : null;
     const ttsLangSel  = ttsSetup ? ttsSetup.querySelector("#war-tts-lang") : null;
@@ -242,23 +287,50 @@
     const ttsWarning  = ttsSetup ? ttsSetup.querySelector(".war-tts-warning") : null;
     const ttsTestSample = ttsSetup ? (ttsSetup.dataset.testSentence || "") : "";
 
-    const TTS_LANG_KEY  = "wp-audio-reader-tts-lang";
-    const TTS_VOICE_KEY = "wp-audio-reader-tts-voice";
+    const TTS_LANG_KEY   = "wp-audio-reader-tts-lang";
+    const TTS_VOICE_KEY  = "wp-audio-reader-tts-voice";
+    const MP3_VOLUME_KEY = "wp-audio-reader-mp3-volume";
+    const TTS_PITCH_KEY  = "wp-audio-reader-tts-pitch";
+    const TTS_VOLUME_KEY = "wp-audio-reader-tts-volume";
+    const TTS_RATE_KEY   = "wp-audio-reader-tts-rate";
 
-    function readStored(key, fallback = ""){
+    function readStored(key, fallback = null){
       try {
-        return window.localStorage.getItem(key) || fallback;
+        const value = window.localStorage.getItem(key);
+        return value === null ? fallback : value;
       } catch (err) {
         return fallback;
       }
     }
     function writeStored(key, value){
       try {
-        window.localStorage.setItem(key, value);
+        window.localStorage.setItem(key, String(value));
       } catch (err) {
         /* no-op */
       }
     }
+    function readStoredNumber(key){
+      const raw = readStored(key, null);
+      if (raw === null || raw === '') return null;
+      const num = parseFloat(raw);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    const dataset = root.dataset || {};
+    const defaultMp3Volume = clamp(dataset.mp3DefaultVolume ?? dataset.volume ?? (defaultsData.mp3_volume ?? 0.9), 0, 1);
+    const defaultTtsPitch  = clamp(dataset.ttsDefaultPitch ?? (defaultsData.tts_pitch ?? 1.0), 0.5, 2.0);
+    const defaultTtsRate   = clamp(dataset.ttsDefaultRate ?? (defaultsData.tts_rate ?? 1.0), 0.5, 2.0);
+    const defaultTtsVolume = clamp(dataset.ttsDefaultVolume ?? (defaultsData.tts_volume ?? 1.0), 0, 1);
+
+    const storedMp3Volume = readStoredNumber(MP3_VOLUME_KEY);
+    const storedTtsPitch  = readStoredNumber(TTS_PITCH_KEY);
+    const storedTtsVolume = readStoredNumber(TTS_VOLUME_KEY);
+    const storedTtsRate   = readStoredNumber(TTS_RATE_KEY);
+
+    let mp3Volume = clamp(storedMp3Volume ?? defaultMp3Volume, 0, 1);
+    let ttsPitch  = clamp(storedTtsPitch ?? defaultTtsPitch, 0.5, 2.0);
+    let ttsRate   = clamp(storedTtsRate ?? defaultTtsRate, 0.5, 2.0);
+    let ttsVolume = clamp(storedTtsVolume ?? defaultTtsVolume, 0, 1);
 
     let storedLang = readStored(TTS_LANG_KEY, "all");
     let storedVoiceName = readStored(TTS_VOICE_KEY, "");
@@ -269,6 +341,16 @@
       const hasStored = Array.from(ttsLangSel.options || []).some(opt => opt.value === storedLang);
       if (!hasStored) storedLang = "all";
       ttsLangSel.value = storedLang;
+    }
+
+    if (!isTTS && audio) {
+      audio.volume = mp3Volume;
+    }
+    if (fVol) {
+      fVol.value = String(isTTS ? ttsVolume : mp3Volume);
+    }
+    if (ttsPitchInp) {
+      ttsPitchInp.value = String(ttsPitch);
     }
 
     function setPlayUI(playing){
@@ -392,6 +474,14 @@
       ttsTestBtn.disabled = true;
     }
 
+    if (ttsPitchInp) {
+      ttsPitchInp.addEventListener("input", () => {
+        const val = clamp(ttsPitchInp.value ?? ttsPitch, 0.5, 2.0);
+        ttsPitch = val;
+        writeStored(TTS_PITCH_KEY, val);
+      });
+    }
+
     function ttsRestart(){
       if (speechSynthesis.speaking) speechSynthesis.cancel();
       if (ttsIndex < 0) ttsIndex = 0;
@@ -431,10 +521,48 @@
           sprintf( __( 'Sentence: %1$d/%2$d', 'wp-audio-reader' ), ttsIndex + 1, ttsSentences.length ),
           sprintf( __( 'Lang: %s', 'wp-audio-reader' ), utter.lang || __( '(auto)', 'wp-audio-reader' ) ),
           sprintf( __( 'Voice: %s', 'wp-audio-reader' ), ttsVoice?.name || __( '(default)', 'wp-audio-reader' ) ),
-          sprintf( __( 'Pitch: %s', 'wp-audio-reader' ), utter.pitch ),
-          sprintf( __( 'Volume: %s', 'wp-audio-reader' ), utter.volume ),
-          sprintf( __( 'Speed: %s', 'wp-audio-reader' ), utter.rate )
+          sprintf( __( 'Pitch: %s', 'wp-audio-reader' ), formatNumber(utter.pitch) ),
+          sprintf( __( 'Volume: %s', 'wp-audio-reader' ), formatNumber(utter.volume) ),
+          sprintf( __( 'Speed: %s', 'wp-audio-reader' ), formatNumber(utter.rate) )
         ];
+
+        const adminDefaultsItems = [
+          sprintf( __( 'Default pitch (admin): %s', 'wp-audio-reader' ), formatNumber(defaultTtsPitch) ),
+          sprintf( __( 'Default volume (admin): %s', 'wp-audio-reader' ), formatNumber(defaultTtsVolume) ),
+          sprintf( __( 'Default speed (admin): %s', 'wp-audio-reader' ), formatNumber(defaultTtsRate) ),
+          sprintf( __( 'Default MP3 volume (admin): %s', 'wp-audio-reader' ), formatNumber(defaultMp3Volume) )
+        ];
+        const adminDefaultsSection = renderListSection( __( 'Admin defaults', 'wp-audio-reader' ), adminDefaultsItems );
+
+        const sentenceSection = renderListSection(
+          __( 'Sentence rules', 'wp-audio-reader' ),
+          sentenceEndings,
+          { asCode: true }
+        );
+        const abbreviationSection = renderListSection(
+          __( 'Abbreviation rules', 'wp-audio-reader' ),
+          abbreviationRules.map(rule => `${rule.search || ''} → ${rule.replacement || ''}`),
+          { asCode: true }
+        );
+        const excludeSection = renderListSection(
+          __( 'Exclude selectors', 'wp-audio-reader' ),
+          excludeSelectors,
+          { asCode: true }
+        );
+        const regexSection = renderListSection(
+          __( 'Regex rules', 'wp-audio-reader' ),
+          regexRules.map(rule => {
+            const pattern = String(rule.pattern || '');
+            const flags = String(rule.flags || '');
+            const replacement = String(rule.replacement || '');
+            const regexLabel = `/${pattern}/${flags}`;
+            return `${regexLabel} → ${replacement}`;
+          }),
+          { asCode: true }
+        );
+        const rulesBlock = [sentenceSection, abbreviationSection, excludeSection, regexSection]
+          .filter(Boolean)
+          .join('');
 
         const extractedTextLabel = `<div><strong>${ __( 'Extracted Text:', 'wp-audio-reader' ) }</strong></div>`;
         const sentenceCount = `<div><strong>${ __( 'Sentence count:', 'wp-audio-reader' ) }</strong> ${ ttsSentences.length }</div>`;
@@ -445,6 +573,9 @@
 
         ttsDebugBox.innerHTML = `
           ${debugLines.join('<br>')}<br><hr>
+          ${adminDefaultsSection}
+          ${rulesBlock}
+          <hr>
           ${extractedTextLabel}
           <pre style="white-space: pre-wrap; font-family: monospace;">${escapeHtml(ttsProcessedText || ttsSentences.join(' '))}</pre>
           ${sentenceCount}
@@ -464,9 +595,14 @@
         ttsProcessedText = applyReplacements(text, ttsWarnings);
         ttsSentences = splitIntoSentences(ttsProcessedText);
       }
-      ttsPitch = parseFloat(ttsPitchInp?.value||"1.0") || 1.0;
-      ttsRate  = 1.0;
-      ttsVolume= 1.0;
+      const sliderPitch = parseFloat(ttsPitchInp?.value ?? ttsPitch);
+      if (Number.isFinite(sliderPitch)) {
+        ttsPitch = clamp(sliderPitch, 0.5, 2.0);
+      }
+      const sliderVolume = parseFloat(fVol?.value ?? ttsVolume);
+      if (Number.isFinite(sliderVolume)) {
+        ttsVolume = clamp(sliderVolume, 0, 1);
+      }
       window.speechSynthesis.cancel();
       ttsSpeakNext();
     }
@@ -530,7 +666,12 @@
         ttsIndex = Math.min(ttsSentences.length-1, ttsIndex+10);
         if (isPlaying) ttsRestart(); else updateTimeUI();
       });
-      if (fVol) fVol.addEventListener("input", ()=>{ ttsVolume = Math.max(0,Math.min(1, parseFloat(fVol.value||"1"))); if (isPlaying) ttsRestart(); });
+      if (fVol) fVol.addEventListener("input", ()=>{
+        const val = clamp(fVol.value ?? ttsVolume, 0, 1);
+        ttsVolume = val;
+        writeStored(TTS_VOLUME_KEY, val);
+        if (isPlaying) ttsRestart();
+      });
       if (fSpeed){
         const steps = [0.8,1.0,1.2,1.5,1.75,2.0];
         fSpeed.addEventListener("click", ()=>{
@@ -538,6 +679,7 @@
           const next = steps[(cur+1)%steps.length];
           ttsRate = next;
           fSpeed.textContent = (String(next).replace('.0','')) + "×";
+          writeStored(TTS_RATE_KEY, next);
           if (isPlaying) ttsRestart();
         });
         fSpeed.textContent = (String(ttsRate).replace('.0','')) + "×";
@@ -551,7 +693,15 @@
       audio.addEventListener("play",  ()=> setPlayUI(true));
       audio.addEventListener("pause", ()=> setPlayUI(false));
       audio.addEventListener("ended", ()=> setPlayUI(false));
-      audio.addEventListener("volumechange", ()=>{ isMuted = audio.muted; updateMuteUI(); });
+      audio.addEventListener("volumechange", ()=>{
+        isMuted = audio.muted;
+        if (!audio.muted) {
+          mp3Volume = clamp(audio.volume, 0, 1);
+          if (fVol) fVol.value = String(mp3Volume);
+          writeStored(MP3_VOLUME_KEY, mp3Volume);
+        }
+        updateMuteUI();
+      });
 
       if (miniProg) miniProg.addEventListener("input", ()=>{
         audio.currentTime = parseFloat(miniProg.value||"0");
@@ -561,7 +711,12 @@
         audio.currentTime = parseFloat(fProg.value||"0");
         updateTimeUI();
       });
-      if (fVol)     fVol.addEventListener("input", ()=>{ audio.volume = Math.max(0,Math.min(1, parseFloat(fVol.value||"0"))); });
+      if (fVol)     fVol.addEventListener("input", ()=>{
+        const val = clamp(fVol.value ?? mp3Volume, 0, 1);
+        mp3Volume = val;
+        audio.volume = mp3Volume;
+        writeStored(MP3_VOLUME_KEY, mp3Volume);
+      });
 
       if (fRew) fRew.addEventListener("click", ()=>{
         audio.currentTime = Math.max(0, (audio.currentTime||0) - 10);
@@ -666,7 +821,7 @@
             alert( __( 'Your browser does not support TTS playback.', 'wp-audio-reader' ) );
             return;
           }
-          const sample = ttsTestSample || __( 'This is a TTS sample sentence.', 'wp-audio-reader' );
+          const sample = ttsTestSample || 'The quick brown fox jumps over the lazy dog.';
           if (!sample.trim()) return;
           if (isPlaying) {
             ttsPause();

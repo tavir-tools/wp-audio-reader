@@ -46,6 +46,21 @@
       if (t==='volume') $('#wp-audio-reader-tts-volume').val('1.0');
     });
 
+    $('.wp-audio-reader-reset-rules').on('click', function(e){
+      e.preventDefault();
+      ['#wp-audio-reader-sentence-endings', '#wp-audio-reader-abbreviation-rules', '#wp-audio-reader-exclude-selectors', '#wp-audio-reader-regex-rules']
+        .forEach(selector => {
+          const field = $(selector);
+          if (!field.length) return;
+          const defaultVal = field.data('default');
+          if (typeof defaultVal === 'undefined') {
+            field.val('');
+          } else {
+            field.val(defaultVal);
+          }
+        });
+    });
+
     // === play test ===
     $('#wp-audio-reader-tts-test-play').on('click', function(e){
       e.preventDefault();
@@ -54,8 +69,9 @@
         return;
       }
 
+      const defaultSample = 'The quick brown fox jumps over the lazy dog.';
       const text = $('input[name="wp_audio_reader_tts[tts_test]"]').val().trim() ||
-                   __( 'This is a TTS voice test sentence.', 'wp-audio-reader' );
+                   defaultSample;
       const lang = $('select[name="wp_audio_reader_tts[tts_lang]"]').val() ||
                    $('input[name="wp_audio_reader_tts[tts_lang_custom]"]').val() || 'en-US';
       const voiceName = $('#wp-audio-reader-tts-test-voice').val();

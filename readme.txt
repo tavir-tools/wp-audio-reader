@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.30
+Stable tag: 2.31
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,16 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.31 =
+* Fixed line breaks in HTML player output.
+* Extended TTS Debug panel with admin-defined rules and defaults.
+* Admin TTS settings respected as defaults for playback if user hasn’t modified them.
+* MP3 and TTS defaults separated in admin.
+* Help page restructured: bilingual content is fixed HTML (not translatable), titles remain i18n.
+* Quick TTS test panel aligned with main TTS setup layout.
+* Added beginner-friendly examples and “Reset to Defaults” option in TTS Rules admin.
+* Bugfix: Admin-configured exclude selectors now load on the frontend and appear in the debug panel summary.
 
 = 2.30 =
 * Added configurable TTS rules in admin (sentence segmentation, abbreviation replacements, exclude selectors, regex filters).
@@ -110,6 +120,7 @@ The following backlog items are planned or under refinement:
 * ~~Extend sentence segmentation logic: cover punctuation such as `. ; ! ? :` (including inverted question marks), ignore decimal numbers like `3.3` or `1.000`, and respect structural breaks (e.g., list items `<li>`, unordered lists `<ul>`, code/preformatted blocks `<code>`, `<pre>`, `<class>` wrappers).~~ (Done in 2.30 with custom sentence endings and decimal-safe parsing.)
 * ~~Improve abbreviation expansion controls beyond the default replacements (`pl.` → `például`, `kb.` → `körülbelül`, `stb.` → `és a többi`). Allow advanced options such as checkboxes for common replacements, custom free-form rules, or regex-powered mappings without breaking playback.~~ (Done in 2.30 using editable rules.)
 * ~~Keep the help page bilingual (English and Hungarian) with anchor navigation for language switching, and include explicit warnings that incorrect configuration may disable audio playback.~~ (Done in 2.30 with the updated help page.)
+* ~~Debug panel and admin defaults~~ (Done in 2.31 with admin rule visibility and separate playback defaults.)
 * Allow administrators to curate the language dropdown (e.g., `hu`, `hu + en`, `en`, additional custom items, or an “all” option) while defaulting to English and relying on WordPress’ core localization infrastructure.
 * Provide plugin metadata links on the Plugins screen for **General**, **TTS**, **Help**, the project’s GitHub page, and a “More details” entry consistent with common WordPress plugins.
 * Show an MP3/TTS toggle button only when a matching MP3 exists; otherwise fall back to pure TTS with no MP3 switch-back option.
