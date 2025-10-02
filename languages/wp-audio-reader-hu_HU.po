@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.31\n"
+"Project-Id-Version: WP Audio Reader 2.31.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-audio-reader/\n"
-"POT-Creation-Date: 2025-10-02 19:48+0000\n"
-"PO-Revision-Date: 2025-10-02 19:48+0000\n"
+"POT-Creation-Date: 2025-10-02 20:40+0000\n"
+"PO-Revision-Date: 2025-10-02 20:40+0000\n"
 "Last-Translator: WP Audio Reader Contributors <info@example.com>\n"
 "Language-Team: Hungarian\n"
 "Language: hu\n"
@@ -40,14 +40,6 @@ msgstr "(automatikus)"
 #: assets/js/frontend.js:304 admin/tts.js:86 admin/general.js:154
 msgid "(default)"
 msgstr "(alapértelmezett)"
-
-#: frontend/player.php:207 frontend/player.php:219
-msgid "+10s"
-msgstr "+10 mp"
-
-#: frontend/player.php:206 frontend/player.php:218
-msgid "-10s"
-msgstr "-10 mp"
 
 #: frontend/player.php:189 frontend/player.php:213
 msgid "--:-- / --:--"
@@ -836,9 +828,33 @@ msgstr "A TTS hangerőnek 0,0 és 1,0 között kell lennie"
 msgid "TTS debug info will appear here…"
 msgstr "A TTS hibakeresési információi itt jelennek meg…"
 
-#: frontend/player.php:192
-msgid "TTS settings"
-msgstr "TTS beállítások"
+#: frontend/player.php:193
+msgid "Open TTS setup"
+msgstr "TTS beállítások megnyitása"
+
+#: frontend/player.php:196
+msgid "Close floating player"
+msgstr "Lebegő lejátszó bezárása"
+
+#: frontend/player.php:197 frontend/player.php:236 frontend/player.php:248
+msgid "Rewind 10 seconds"
+msgstr "Vissza 10 másodpercet"
+
+#: frontend/player.php:198 frontend/player.php:237 frontend/player.php:249
+msgid "Forward 10 seconds"
+msgstr "Előre 10 másodpercet"
+
+#: frontend/player.php:199 frontend/player.php:238
+msgid "Change playback speed"
+msgstr "Lejátszási sebesség módosítása"
+
+#: frontend/player.php:200 frontend/player.php:218 frontend/player.php:242
+msgid "Progress bar"
+msgstr "Folyamatjelző sáv"
+
+#: frontend/player.php:201 frontend/player.php:244
+msgid "Volume control"
+msgstr "Hangerő szabályzó"
 
 #: admin/tts.js:83
 #, javascript-format
@@ -886,9 +902,9 @@ msgid ""
 msgstr ""
 "Ez egy TTS hangteszt mondat: a gyors barna róka átugrik a lusta kutyán."
 
-#: frontend/player.php:201
-msgid "Toggle supermini / normal"
-msgstr "Szupermini / normál váltása"
+#: frontend/player.php:195
+msgid "Toggle compact player mode"
+msgstr "Kompakt lejátszó mód váltása"
 
 #: frontend/player.php:158 frontend/player.php:275
 msgid "Tried URLs:"
