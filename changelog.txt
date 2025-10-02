@@ -5,6 +5,12 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-04
 Language: hu-HU
 
+= 2.30 =
+* Added configurable TTS rules in admin (sentence segmentation, abbreviation replacements, exclude selectors, regex filters).
+* Full multilingual (i18n) coverage maintained across PHP and JavaScript.
+* Frontend JS updated to apply admin-defined rules before playback.
+* Extended Help page with bilingual documentation, inline examples, and warnings.
+
 Megjegyzés:
 - Ez a változásnapló a beszélgetésben megvalósított/verziózott módosításokat tartalmazza.
 - A verziók fájlonként vannak csoportosítva (frontend.js, frontend.css, player.php).

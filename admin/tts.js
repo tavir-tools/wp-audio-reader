@@ -95,11 +95,28 @@
     $('#wp-audio-reader-tts-form').on('submit', function(e){
       let valid = true;
 
-      // regex filters
-      const filters = $('textarea[name="wp_audio_reader_tts[filters]"]').val().split("\n");
-      filters.forEach((line, idx)=>{
-        if (line.trim() && !line.includes("=>")) {
-          alert( sprintf( __( "Filter rule at line %d must contain '=>'.", 'wp-audio-reader' ), idx + 1 ) );
+      const abbrRules = $('textarea[name="wp_audio_reader_tts[abbreviation_replacements]"]').val().split("\n");
+      abbrRules.forEach((line, idx)=>{
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        if (!trimmed.includes("=>")) {
+          alert( sprintf( __( "Abbreviation rule at line %d must contain '=>'.", 'wp-audio-reader' ), idx + 1 ) );
+          valid = false;
+        }
+      });
+
+      const regexRules = $('textarea[name="wp_audio_reader_tts[regex_filters]"]').val().split("\n");
+      regexRules.forEach((line, idx)=>{
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        if (!trimmed.includes("=>")) {
+          alert( sprintf( __( "Regex rule at line %d must contain '=>'.", 'wp-audio-reader' ), idx + 1 ) );
+          valid = false;
+          return;
+        }
+        const left = trimmed.split('=>')[0].trim();
+        if (left && left.startsWith('/') && !left.endsWith('/')) {
+          alert( sprintf( __( "Regex rule at line %d should close the pattern with '/'.", 'wp-audio-reader' ), idx + 1 ) );
           valid = false;
         }
       });

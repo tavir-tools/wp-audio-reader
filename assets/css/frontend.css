@@ -341,6 +341,21 @@
   max-height: 150px;
   overflow-y: auto;
 }
+.wp-audio-reader .war-tts-debug .war-tts-warnings {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background: #ffeaea;
+  border: 1px solid #d33;
+  color: #b00000;
+}
+.wp-audio-reader .war-tts-debug .war-tts-warnings ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+.wp-audio-reader .war-tts-debug .war-tts-warnings li {
+  margin: 0.25rem 0;
+}
 
 @media (max-width: 600px) {
   .wp-audio-reader .war-tts-setup .war-tts-line {

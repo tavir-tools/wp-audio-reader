@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.21\n"
+"Project-Id-Version: WP Audio Reader 2.30\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-audio-reader/\n"
-"POT-Creation-Date: 2025-10-01 20:58+0000\n"
-"PO-Revision-Date: 2025-10-01 20:58+0000\n"
+"POT-Creation-Date: 2025-10-07 12:00+0000\n"
+"PO-Revision-Date: 2025-10-07 00:00+0000\n"
 "Last-Translator: WP Audio Reader Contributors <info@example.com>\n"
 "Language-Team: Hungarian\n"
 "Language: hu\n"
@@ -16,6 +16,18 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: assets/js/frontend.js:48 wp-audio-reader.php:27
+msgid "például"
+msgstr "például"
+
+#: assets/js/frontend.js:49 wp-audio-reader.php:28
+msgid "körülbelül"
+msgstr "körülbelül"
+
+#: assets/js/frontend.js:50 wp-audio-reader.php:29
+msgid "és a többi"
+msgstr "és a többi"
 
 #: admin/general.php:170 admin/tts.php:68
 msgid "(Default browser voice)"
@@ -82,7 +94,9 @@ msgstr "Válassza ki, mi történjen, ha hiányzik az MP3."
 msgid ""
 "Choose where the plugin looks for MP3 files (uploads, uploads/audio, or a "
 "custom path)."
-msgstr "Válassza ki, hol keresse a bővítmény az MP3 fájlokat (uploads, uploads/audio vagy egyéni útvonal)."
+msgstr ""
+"Válassza ki, hol keresse a bővítmény az MP3 fájlokat (uploads, uploads/audio "
+"vagy egyéni útvonal)."
 
 #: admin/general.php:89
 msgid "Custom Base Path"
@@ -202,10 +216,21 @@ msgstr "Fallback és hibakeresés"
 msgid "Fallback before TTS"
 msgstr "Fallback TTS előtt"
 
-#: admin/tts.js:102
+#: admin/tts.js:103
 #, javascript-format
-msgid "Filter rule at line %d must contain '=>'."
-msgstr "A(z) %d. sorban lévő szűrőszabálynak tartalmaznia kell egy '=>' jelet."
+msgid "Abbreviation rule at line %d must contain '=>'."
+msgstr ""
+"A(z) %d. sorban lévő rövidítési szabálynak tartalmaznia kell a '=>' jelet."
+
+#: admin/tts.js:113
+#, javascript-format
+msgid "Regex rule at line %d must contain '=>'."
+msgstr "A(z) %d. sorban lévő regex szabálynak tartalmaznia kell a '=>' jelet."
+
+#: admin/tts.js:119
+#, javascript-format
+msgid "Regex rule at line %d should close the pattern with '/'."
+msgstr "A(z) %d. sorban lévő regex mintát '/' jellel kell lezárni."
 
 #: wp-audio-reader.php:45 wp-audio-reader.php:46
 msgid "General"
@@ -253,7 +278,9 @@ msgstr "Az /uploads/audio/ almappában"
 
 #: frontend/player.php:254
 msgid "In Firefox or unsupported browsers, the TTS voice may not be audible."
-msgstr "Firefoxban vagy nem támogatott böngészőkben előfordulhat, hogy a TTS hang nem hallható."
+msgstr ""
+"Firefoxban vagy nem támogatott böngészőkben előfordulhat, hogy a TTS hang "
+"nem hallható."
 
 #: admin/general.php:142
 msgid "Initial player volume (0–100%)."
@@ -263,7 +290,10 @@ msgstr "A lejátszó induló hangerője (0–100%)."
 msgid ""
 "Insert the shortcode [audio_reader] into your posts or pages. The plugin "
 "looks for /wp-content/uploads/audio/{slug}.mp3 by default."
-msgstr "Illessze be az [audio_reader] rövidkódot a bejegyzésekbe vagy oldalakba. A bővítmény alapértelmezés szerint a /wp-content/uploads/audio/{slug}.mp3 fájlt keresi."
+msgstr ""
+"Illessze be az [audio_reader] rövidkódot a bejegyzésekbe vagy oldalakba. A "
+"bővítmény alapértelmezés szerint a /wp-content/uploads/audio/{slug}.mp3 "
+"fájlt keresi."
 
 #: admin/general.js:173
 msgid "Invalid file type. Only audio files are allowed."
@@ -326,18 +356,283 @@ msgstr "Nem érhető el hangforrás."
 msgid "No voices available for the selected language."
 msgstr "A kiválasztott nyelvhez nem érhető el hang."
 
-#: admin/tts.php:126
+#: admin/tts.php:130
+msgid "TTS Rules"
+msgstr "TTS szabályok"
+
+#: admin/tts.php:132 admin/help.php:26
+msgid "Sentence segmentation rules"
+msgstr "Mondatbontási szabályok"
+
+#: admin/tts.php:135
+msgid ""
+"List the punctuation marks that end a sentence (separate by spaces or "
+"commas). Leave empty to fall back to the default set (. ! ? … : ;). Numbers "
+"like 3.3 are treated as decimals, not sentence endings."
+msgstr ""
+"Sorold fel azokat az írásjeleket, amelyek mondatzárónak számítanak "
+"(például: . ! ? … : ;). Szóközzel vagy vesszővel elválasztva add meg őket. "
+"Ha egy pont számok között áll (pl. 3.3), azt a rendszer nem tekinti "
+"mondatzárónak."
+
+#: admin/tts.php:139 admin/help.php:29
+msgid "Abbreviation replacements"
+msgstr "Rövidítés bővítések"
+
+#: admin/tts.php:142
+msgid ""
+"Expand abbreviations before playback. One rule per line, for example: \"pl. "
+"=> például\". Leave empty to keep the built-in defaults."
+msgstr ""
+"A felolvasás előtt bővíti a rövidítéseket. Egy sor = egy szabály, például: "
+"\"pl. => például\". Üresen hagyva megmaradnak az alapértelmezett szabályok."
+
+#: admin/tts.php:146 admin/help.php:32
+msgid "Exclude selectors"
+msgstr "Kizárandó szelektorok"
+
+#: admin/tts.php:149
+msgid ""
+"Comma or newline separated CSS selectors removed from the article clone "
+"before speech (e.g. table of contents, sidebars). Leave empty to use the "
+"safe defaults."
+msgstr ""
+"Vesszővel vagy új sorral elválasztott CSS szelektorok, amelyeket a rendszer "
+"eltávolít a klónozott cikkből felolvasás előtt (pl. tartalomjegyzék, "
+"oldalsáv). Üresen hagyva az alapbeállítások maradnak."
+
+#: admin/tts.php:153 admin/help.php:35
+msgid "Regex filters"
+msgstr "Regex szűrők"
+
+#: admin/help.php:38
+msgid "Examples and Guidance"
+msgstr "Példák és útmutató"
+
+#: admin/help.php:39
+msgid ""
+"Regex (regular expressions) describe complex text patterns. Wrap the pattern "
+"in forward slashes such as \"/pattern/\" and link the replacement with the "
+"\"=>\" arrow. Test each rule slowly and roll back to defaults if anything "
+"sounds broken."
+msgstr ""
+"A reguláris kifejezések (regex) összetett mintákat írnak le. Mindig perjelekkel határozd meg a mintát, például \"/minta/\", majd a \"=>\" nyíllal add meg a cserét. Lépésenként tesztelj, és ha gond adódik, állítsd vissza az alapértelmezett beállításokat."
+
+#: admin/help.php:40
+msgid ""
+"Escape literal dots as \"\\.\" because an unescaped dot matches any "
+"character. Invalid or unclosed patterns are skipped and noted in the debug "
+"log so playback can continue."
+msgstr ""
+"A pont karaktert „\\.” alakban írd, mert az egyszerű pont bármilyen karakterrel egyezik. A hibás vagy le nem zárt minták kimaradnak, és a naplóban figyelmeztetést kapsz, miközben a lejátszás folytatódik."
+
+#: admin/help.php:41
+msgid ""
+"Syntax reminder: /pattern/ => replacement. Examples: /Dr\\./ => Doctor keeps "
+"the title dot safe, /\\d+V/ => volt expands voltages, and /km\\/h/ => "
+"kilometers per hour rewrites speed units."
+msgstr ""
+"Formátum emlékeztető: /minta/ => csere. Példák: /Dr\\./ => Doctor megőrzi a cím utáni pontot, /\\d+V/ => volt kibővíti a feszültség rövidítést, a /km\\/h/ => kilométer per óra pedig kiírja a sebesség mértékegységét."
+
+#: admin/help.php:43
+msgid "Sentence splitting examples"
+msgstr "Mondatbontási példák"
+
+#: admin/help.php:45
+msgid "\"The fox jumps. The dog sleeps.\" → 2 sentences"
+msgstr "„The fox jumps. The dog sleeps.” → 2 mondat"
+
+#: admin/help.php:46
+msgid "\"Value is 3.3 meters.\" → 1 sentence (dot after number is not end)"
+msgstr "„Value is 3.3 meters.” → 1 mondat (a szám utáni pont nem lezárás)"
+
+#: admin/help.php:49
+msgid "Abbreviation mapping examples"
+msgstr "Rövidítés példa beállítások"
+
+#: admin/help.php:50 admin/help.php:95
+msgid ""
+"pl. => például\n"
+"kb. => körülbelül\n"
+"stb. => és a többi"
+msgstr ""
+"pl. => például"
+"kb. => körülbelül"
+"stb. => és a többi"
+
+#: admin/help.php:52
+msgid "Regex mapping examples"
+msgstr "Regex példa beállítások"
+
+#: admin/help.php:53
+msgid ""
+"/\\d+V/ => volt\n"
+"/km\\/h/ => kilometers per hour\n"
+"/etc\\./ => et cetera\n"
+"/Dr\\./ => Doctor"
+msgstr ""
+"/\\d+V/ => volt"
+"/km\\/h/ => kilométer per óra"
+"/etc\\./ => et cetera"
+"/Dr\\./ => Doctor"
+
+#: admin/help.php:98
+msgid ""
+"/\\d+V/ => volt\n"
+"/km\\/h/ => kilométer per óra\n"
+"/etc\\./ => et cetera\n"
+"/Dr\\./ => Doctor"
+msgstr ""
+"/\\d+V/ => volt"
+"/km\\/h/ => kilométer per óra"
+"/etc\\./ => et cetera"
+"/Dr\\./ => Doctor"
+
+#: admin/help.php:55
+msgid "Practical replacements"
+msgstr "Gyakorlati cserék"
+
+#: admin/help.php:57
+msgid "Numbers and units: 230V → 230 volt, 120 km/h → 120 kilometers per hour"
+msgstr "Számok és mértékegységek: 230V → 230 volt, 120 km/h → 120 kilométer per óra"
+
+#: admin/help.php:58
+msgid "Medical units: 5mg → 5 milligrams"
+msgstr "Orvosi egységek: 5mg → 5 milligramm"
+
+#: admin/help.php:59
+msgid ""
+"Common abbreviations: etc. → et cetera, pl. → például, stb. → és a többi, "
+"Dr. → Doctor"
+msgstr ""
+"Gyakori rövidítések: etc. → et cetera, pl. → például, stb. → és a többi, Dr. → Doctor"
+
+#: admin/help.php:62
+msgid "Exclude selector examples"
+msgstr "Kizárandó szelektor példák"
+
+#: admin/help.php:63
+msgid ""
+"Use selectors such as .sidebar, .related-posts, #comments to remove these "
+"blocks before playback. Matching DOM elements are stripped so the narration "
+"focuses on the main article."
+msgstr ""
+"Használj olyan szelektorokat, mint a .sidebar, .related-posts, #comments, hogy ezek a blokkok ne kerüljenek felolvasásra. A találó DOM elemeket a rendszer eltávolítja, így a hang a fő tartalomra koncentrál."
+
+#: admin/help.php:64
+msgid ""
+"Invalid selectors or aggressive removal may hide required content. Review "
+"the page after updating the list."
+msgstr ""
+"A hibás szelektorok vagy túl szigorú szabályok fontos tartalmat rejthetnek el, ezért módosítás után ellenőrizd az oldalt."
+
+#: admin/help.php:83
+msgid "Példák és útmutató"
+msgstr "Példák és útmutató"
+
+#: admin/help.php:84
+msgid ""
+"A reguláris kifejezések (regex) összetett mintákat írnak le. Mindig "
+"perjelekkel határozd meg a mintát, például \"/minta/\", majd a \"=>\" "
+"nyíllal add meg a cserét. Lépésenként tesztelj, és ha gond adódik, állítsd "
+"vissza az alapértelmezett beállításokat."
+msgstr ""
+"A reguláris kifejezések (regex) összetett mintákat írnak le. Mindig perjelekkel határozd meg a mintát, például \"/minta/\", majd a \"=>\" nyíllal add meg a cserét. Lépésenként tesztelj, és ha gond adódik, állítsd vissza az alapértelmezett beállításokat."
+
+#: admin/help.php:85
+msgid ""
+"Ha egy pontot szó szerint szeretnél keresni, használd a \"\\.\" formát, mert "
+"az egyszerű pont bármilyen karakterrel egyezik. A hibás vagy le nem zárt "
+"minták kimaradnak, és figyelmeztetés jelenhet meg a naplóban."
+msgstr ""
+"Ha egy pontot szó szerint szeretnél keresni, használd a \"\\.\" formát, mert az egyszerű pont bármilyen karakterrel egyezik. A hibás vagy le nem zárt minták kimaradnak, és figyelmeztetés jelenhet meg a naplóban."
+
+#: admin/help.php:86
+msgid ""
+"Formátum emlékeztető: /minta/ => csere. Példák: /Dr\\./ => Doctor a \"Dr.\" "
+"rövidítést bővíti, /\\d+V/ => volt a feszültségeket írja át, míg /km\\/h/ => "
+"kilométer per óra a sebességmértékegységet fejti ki."
+msgstr ""
+"Formátum emlékeztető: /minta/ => csere. Példák: /Dr\\./ => Doctor a \"Dr.\" rövidítést bővíti, /\\d+V/ => volt a feszültségeket írja át, míg /km\\/h/ => kilométer per óra a sebességmértékegységet fejti ki."
+
+#: admin/help.php:88
+msgid "Mondatbontási példák"
+msgstr "Mondatbontási példák"
+
+#: admin/help.php:90
+msgid "\"The fox jumps. The dog sleeps.\" → 2 mondat"
+msgstr "„The fox jumps. The dog sleeps.” → 2 mondat"
+
+#: admin/help.php:91
+msgid "\"Value is 3.3 meters.\" → 1 mondat (a szám utáni pont nem lezárás)"
+msgstr "„Value is 3.3 meters.” → 1 mondat (a szám utáni pont nem lezárás)"
+
+#: admin/help.php:94
+msgid "Rövidítés példa beállítások"
+msgstr "Rövidítés példa beállítások"
+
+#: admin/help.php:97
+msgid "Regex példa beállítások"
+msgstr "Regex példa beállítások"
+
+#: admin/help.php:100
+msgid "Gyakorlati cserék"
+msgstr "Gyakorlati cserék"
+
+#: admin/help.php:102
+msgid ""
+"Számok és mértékegységek: 230V → 230 volt, 120 km/h → 120 kilométer per óra"
+msgstr "Számok és mértékegységek: 230V → 230 volt, 120 km/h → 120 kilométer per óra"
+
+#: admin/help.php:103
+msgid "Orvosi egységek: 5mg → 5 milligramm"
+msgstr "Orvosi egységek: 5mg → 5 milligramm"
+
+#: admin/help.php:104
+msgid "Gyakori rövidítések: stb. → és a többi, Dr. → Doctor, Mr. → Mister"
+msgstr "Gyakori rövidítések: stb. → és a többi, Dr. → Doctor, Mr. → Mister"
+
+#: admin/help.php:107
+msgid "Kizárandó szelektor példák"
+msgstr "Kizárandó szelektor példák"
+
+#: admin/help.php:108
+msgid ""
+"Használj olyan szelektorokat, mint a .sidebar, .related-posts, #comments, "
+"hogy ezek a blokkok ne kerüljenek felolvasásra. A találó DOM elemeket a "
+"rendszer eltávolítja, így a hang a fő tartalomra koncentrál."
+msgstr ""
+"Használj olyan szelektorokat, mint a .sidebar, .related-posts, #comments, hogy ezek a blokkok ne kerüljenek felolvasásra. A találó DOM elemeket a rendszer eltávolítja, így a hang a fő tartalomra koncentrál."
+
+#: admin/help.php:109
+msgid ""
+"A hibás szelektorok vagy túl szigorú szabályok fontos tartalmat rejthetnek "
+"el, ezért módosítás után ellenőrizd az oldalt."
+msgstr ""
+"A hibás szelektorok vagy túl szigorú szabályok fontos tartalmat rejthetnek el, ezért módosítás után ellenőrizd az oldalt."
+
+#: admin/tts.php:156
+msgid ""
+"Advanced replacements using regular expressions. Use the format \"/pattern/ "
+"=> replacement\" (flags allowed). Leave empty if unsure."
+msgstr ""
+"Haladó cserék reguláris kifejezésekkel. Formátum: \"/pattern/ => "
+"replacement\" (flag-ek megengedettek). Ha nem vagy biztos benne, hagyd "
+"üresen."
+
+#: wp-audio-reader.php:206
 #, php-format
-msgid "One rule per line: %s."
-msgstr "Soronkénként egy szabály: %s."
+msgid "⚠ Invalid regex skipped: %s"
+msgstr "⚠ Hibás regex kihagyva: %s"
 
-#: admin/tts.php:131
-msgid "/\\d+V/ => volt"
-msgstr "/\\d+V/ => volt"
+#: wp-audio-reader.php:207
+#, php-format
+msgid "⚠ Invalid selector ignored: %s"
+msgstr "⚠ Érvénytelen szelektor figyelmen kívül hagyva: %s"
 
-#: admin/tts.php:132
-msgid "/km\\/h/ => kilometers per hour"
-msgstr "/km\\/h/ => kilométer per óra"
+#: wp-audio-reader.php:208
+msgid "Warnings:"
+msgstr "Figyelmeztetések:"
 
 #: admin/general.js:60
 msgid "Only audio files are allowed!"
@@ -383,7 +678,8 @@ msgstr "Elsődleges nyelv"
 
 #: admin/tts.php:53
 msgid "Primary TTS language (choose from dropdown or custom code)."
-msgstr "Elsődleges TTS-nyelv (válassza a listából vagy adjon meg egyéni kódot)."
+msgstr ""
+"Elsődleges TTS-nyelv (válassza a listából vagy adjon meg egyéni kódot)."
 
 #: admin/general.php:164
 msgid "Quick TTS test"
@@ -405,11 +701,9 @@ msgstr "Sebesség = tempó, Hangmagasság = tónus, Hangerő = hangerősség."
 msgid ""
 "Recommended for development. Reveals why the player selects a given audio "
 "source."
-msgstr "Fejlesztéshez ajánlott. Megmutatja, miért választotta a lejátszó az adott hangforrást."
-
-#: admin/tts.php:115
-msgid "Regex Filters"
-msgstr "Reguláris szűrők"
+msgstr ""
+"Fejlesztéshez ajánlott. Megmutatja, miért választotta a lejátszó az adott "
+"hangforrást."
 
 #: admin/tts.php:90 admin/tts.php:98 admin/tts.php:106
 msgid "Reset"
@@ -425,20 +719,15 @@ msgid ""
 "dog."
 msgstr "Mintamondat magyar hangokhoz: Gyors barna róka átugrik a lusta kutyán."
 
-#: admin/tts.php:140
-msgid "Segmentation Rules"
-msgstr "Mondatbontási szabályok"
-
 #: admin/general.php:174
 msgid ""
 "Select an available TTS voice from the dropdown, then press \"Play\" to hear "
 "the test sentence with that voice. If the field is empty, try one of the "
 "examples below:"
-msgstr "Válasszon egy elérhető TTS-hangot a listából, majd kattintson a „Lejátszás” gombra, hogy meghallgassa a mintamondatot. Ha a mező üres, próbálja ki az alábbi példák egyikét:"
-
-#: admin/tts.php:138
-msgid "Sentence Segmentation"
-msgstr "Mondatbontás"
+msgstr ""
+"Válasszon egy elérhető TTS-hangot a listából, majd kattintson a „Lejátszás” "
+"gombra, hogy meghallgassa a mintamondatot. Ha a mező üres, próbálja ki az "
+"alábbi példák egyikét:"
 
 #: assets/js/frontend.js:311
 msgid "Sentence count:"
@@ -448,16 +737,6 @@ msgstr "Mondatok száma:"
 #, javascript-format
 msgid "Sentence: %1$d/%2$d"
 msgstr "Mondat: %1$d/%2$d"
-
-#: admin/help.php:13
-msgid ""
-"Set a global or language-specific fallback MP3 URL in settings to avoid "
-"silent failures."
-msgstr "Adjon meg globális vagy nyelvspecifikus fallback MP3 URL-t a beállításokban, hogy elkerülje a néma hibákat."
-
-#: admin/tts.php:144
-msgid "Simple dot + space"
-msgstr "Egyszerű pont + szóköz"
 
 #: admin/general.php:120
 msgid "Skip TTS and immediately play the error sound"
@@ -474,16 +753,6 @@ msgstr "Előre/hátra ugrás időtartama másodpercben (pl. 10 mp)."
 #: frontend/player.php:154 frontend/player.php:265
 msgid "Slug:"
 msgstr "Slug:"
-
-#: admin/tts.php:143
-msgid "Smart Rules (., !, ?, … + space or HTML)"
-msgstr "Intelligens szabályok (., !, ?, … + szóköz vagy HTML)"
-
-#: admin/tts.php:148
-msgid ""
-"Smart Rules detect end of sentences with . ! ? … followed by space or HTML. "
-"If a dot is followed by a digit, it is not considered an end of sentence."
-msgstr "Az intelligens szabályok a mondat végét . ! ? … jelek és szóköz vagy HTML alapján ismerik fel. Ha a pontot szám követi, azt nem tekinti mondatzárónak."
 
 #: frontend/player.php:268 frontend/player.php:270
 msgid "Source:"
@@ -603,13 +872,15 @@ msgstr "Ez egy TTS hangteszt mondat."
 msgid ""
 "This is a TTS voice test sentence: The quick brown fox jumps over the lazy "
 "dog."
-msgstr "Ez egy TTS hangteszt mondat: A gyors barna róka átugrik a lusta kutyán."
+msgstr ""
+"Ez egy TTS hangteszt mondat: A gyors barna róka átugrik a lusta kutyán."
 
 #: admin/general.php:176 admin/tts.php:76
 msgid ""
 "This is a TTS voice test sentence: the quick brown fox jumps over the lazy "
 "dog."
-msgstr "Ez egy TTS hangteszt mondat: a gyors barna róka átugrik a lusta kutyán."
+msgstr ""
+"Ez egy TTS hangteszt mondat: a gyors barna róka átugrik a lusta kutyán."
 
 #: frontend/player.php:201
 msgid "Toggle supermini / normal"
@@ -634,7 +905,9 @@ msgstr "Az admin médiatár URL-je (új lapon nyílik meg)."
 #: admin/help.php:14
 msgid ""
 "Use Appearance settings to choose Inline (📌) or Floating (⇔) default mode."
-msgstr "A Megjelenés beállításoknál válassza ki az Alapértelmezett módot: beágyazott (📌) vagy lebegő (⇔)."
+msgstr ""
+"A Megjelenés beállításoknál válassza ki az Alapértelmezett módot: beágyazott "
+"(📌) vagy lebegő (⇔)."
 
 #: admin/general.php:132
 msgid "Use the fallback audio before or after TTS if one is provided."
@@ -706,3 +979,173 @@ msgstr "pl. https://example.com/uploads/"
 #: assets/js/frontend.js:95
 msgid "for example"
 msgstr "például"
+
+#: admin/help.php:14 admin/help.php:23
+msgid "English"
+msgstr "Angol"
+
+#: admin/help.php:15 admin/help.php:40
+msgid "Magyar"
+msgstr "Magyar"
+
+#: admin/help.php:19
+msgid ""
+"⚠ Invalid regex or exclude selector may break playback. Reset to defaults if "
+"broken."
+msgstr ""
+"⚠ Érvénytelen regex vagy kizáró szelektor leállíthatja a lejátszást. Ha gond "
+"van, állítsd vissza az alapértelmezéseket."
+
+#: admin/help.php:24
+msgid ""
+"Configure the Text-to-Speech (TTS) rules under Audio Reader → TTS Settings. "
+"Each textarea accepts one entry per line and falls back to safe defaults "
+"when left empty."
+msgstr ""
+"A TTS (Text-to-Speech) szabályokat az Audio Reader → TTS Settings oldalon "
+"állíthatod be. Minden szövegmező soronként várja a bejegyzéseket, üresen "
+"hagyva pedig biztonságos alapértékekre áll vissza."
+
+#: admin/help.php:30
+msgid ""
+"Use one rule per line in the format \"pl. => például\". These replacements "
+"expand common abbreviations before playback, which is useful for Hungarian "
+"texts: e.g. \"pl.\" becomes \"például\" and \"stb.\" becomes \"és a többi\"."
+msgstr ""
+"Egy sor = egy szabály, például: \"pl. => például\". A felolvasás előtt "
+"kibővíti a gyakori rövidítéseket, így a \"pl.\" → \"például\", a \"stb.\" → "
+"\"és a többi\" lesz."
+
+#: admin/help.php:33
+msgid ""
+"Enter CSS selectors (comma or newline separated) that should be removed from "
+"the cloned article before speech. Typical examples include navigation bars, "
+"sidebars, related post widgets, or table-of-contents blocks."
+msgstr ""
+"Adj meg CSS szelektorokat (vesszővel vagy új sorral elválasztva), amelyeket "
+"a klónozott cikkből el kell távolítani felolvasás előtt. Tipikus példák: "
+"navigációs sáv, oldalsáv, kapcsolódó bejegyzések, tartalomjegyzék."
+
+#: admin/help.php:36
+msgid ""
+"Advanced clean-up uses the syntax \"/pattern/ => replacement\". Example: \"/"
+"km\\/h/ => kilometers per hour\" converts speed abbreviations, while \"/"
+"(\\d{4})\\.(\\d{2})\\.(\\d{2})/ => $1-$2-$3\" rewrites dates from 2024.01.20 "
+"to 2024-01-20."
+msgstr ""
+"Haladó tisztítás a \"/pattern/ => replacement\" formátummal. Példa: \"/km\\/"
+"h/ => kilométer per óra\" az egységeket írja át, míg \"/(\\d{4})\\."
+"(\\d{2})\\.(\\d{2})/ => $1-$2-$3\" a 2024.01.20 formátumú dátumot 2024-01-20 "
+"alakra cseréli."
+
+#: admin/help.php:41
+msgid ""
+"A TTS szabályok az Audio Reader → TTS Settings oldalon állíthatók be. A "
+"mezők soronként várják a bejegyzéseket, és üresen hagyva automatikusan a "
+"biztonságos alapértelmezésre esnek vissza."
+msgstr ""
+"A TTS szabályok az Audio Reader → TTS Settings oldalon állíthatók be. A "
+"mezők soronként várják a bejegyzéseket, és üresen hagyva automatikusan a "
+"biztonságos alapértelmezésre esnek vissza."
+
+#: admin/help.php:43
+msgid "Mondatbontási szabályok"
+msgstr "Mondatbontási szabályok"
+
+#: admin/help.php:44
+msgid ""
+"Sorold fel, mely írásjelek zárják le a mondatot (például: . ! ? … : ;). "
+"Szóközzel vagy vesszővel elválasztva add meg őket. A 3.3 vagy 12.5 formátumú "
+"tizedestörtek együtt maradnak, a pont nem számít mondatzárónak."
+msgstr ""
+"Sorold fel, mely írásjelek zárják le a mondatot (például: . ! ? … : ;). "
+"Szóközzel vagy vesszővel elválasztva add meg őket. A 3.3 vagy 12.5 formátumú "
+"tizedestörtek együtt maradnak, a pont nem számít mondatzárónak."
+
+#: admin/help.php:46
+msgid "Rövidítés bővítések"
+msgstr "Rövidítés bővítések"
+
+#: admin/help.php:47
+msgid ""
+"Egy sor = egy szabály, például: \"pl. => például\". A bővítések a felolvasás "
+"előtt cserélik le a rövidítéseket: a \"pl.\" → \"például\", a \"stb.\" → "
+"\"és a többi\"."
+msgstr ""
+"Egy sor = egy szabály, például: \"pl. => például\". A bővítések a felolvasás "
+"előtt cserélik le a rövidítéseket: a \"pl.\" → \"például\", a \"stb.\" → "
+"\"és a többi\"."
+
+#: admin/help.php:49
+msgid "Kizárandó szelektorok"
+msgstr "Kizárandó szelektorok"
+
+#: admin/help.php:50
+msgid ""
+"Adj meg CSS szelektorokat (vesszővel vagy új sorral elválasztva), amelyeket "
+"a rendszer eltávolít a klónozott cikkből felolvasás előtt. Tipikus példák: "
+"navigációs menü, oldalsáv, kapcsolódó cikkek vagy tartalomjegyzék."
+msgstr ""
+"Adj meg CSS szelektorokat (vesszővel vagy új sorral elválasztva), amelyeket "
+"a rendszer eltávolít a klónozott cikkből felolvasás előtt. Tipikus példák: "
+"navigációs menü, oldalsáv, kapcsolódó cikkek vagy tartalomjegyzék."
+
+#: admin/help.php:52
+msgid "Regex szűrők"
+msgstr "Regex szűrők"
+
+#: admin/help.php:53
+msgid ""
+"Haladó tisztítás a \"/pattern/ => csere\" formátummal. Példa: \"/km\\/h/ => "
+"kilométer per óra\" az egységeket írja át, míg \"/(\\d{4})\\.(\\d{2})\\."
+"(\\d{2})/ => $1-$2-$3\" a 2024.01.20 dátumot alakítja 2024-01-20 formára."
+msgstr ""
+"Haladó tisztítás a \"/pattern/ => csere\" formátummal. Példa: \"/km\\/h/ => "
+"kilométer per óra\" az egységeket írja át, míg \"/(\\d{4})\\.(\\d{2})\\."
+"(\\d{2})/ => $1-$2-$3\" a 2024.01.20 dátumot alakítja 2024-01-20 formára."
+
+#, javascript-format
+#~ msgid "Filter rule at line %d must contain '=>'."
+#~ msgstr ""
+#~ "A(z) %d. sorban lévő szűrőszabálynak tartalmaznia kell egy '=>' jelet."
+
+#, php-format
+#~ msgid "One rule per line: %s."
+#~ msgstr "Soronkénként egy szabály: %s."
+
+#~ msgid "/\\d+V/ => volt"
+#~ msgstr "/\\d+V/ => volt"
+
+#~ msgid "/km\\/h/ => kilometers per hour"
+#~ msgstr "/km\\/h/ => kilométer per óra"
+
+#~ msgid "Regex Filters"
+#~ msgstr "Reguláris szűrők"
+
+#~ msgid "Segmentation Rules"
+#~ msgstr "Mondatbontási szabályok"
+
+#~ msgid "Sentence Segmentation"
+#~ msgstr "Mondatbontás"
+
+#~ msgid ""
+#~ "Set a global or language-specific fallback MP3 URL in settings to avoid "
+#~ "silent failures."
+#~ msgstr ""
+#~ "Adjon meg globális vagy nyelvspecifikus fallback MP3 URL-t a "
+#~ "beállításokban, hogy elkerülje a néma hibákat."
+
+#~ msgid "Simple dot + space"
+#~ msgstr "Egyszerű pont + szóköz"
+
+#~ msgid "Smart Rules (., !, ?, … + space or HTML)"
+#~ msgstr "Intelligens szabályok (., !, ?, … + szóköz vagy HTML)"
+
+#~ msgid ""
+#~ "Smart Rules detect end of sentences with . ! ? … followed by space or "
+#~ "HTML. If a dot is followed by a digit, it is not considered an end of "
+#~ "sentence."
+#~ msgstr ""
+#~ "Az intelligens szabályok a mondat végét . ! ? … jelek és szóköz vagy HTML "
+#~ "alapján ismerik fel. Ha a pontot szám követi, azt nem tekinti "
+#~ "mondatzárónak."

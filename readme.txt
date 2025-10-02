@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.21
+Stable tag: 2.30
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,8 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Automatic MP3 lookup based on the post slug with configurable storage paths.
 * Fallback URL handling and built-in error tones.
 * Debug overlay for missing audio diagnosis.
+* Configurable TTS rules: sentence splitting, abbreviation expansion, exclusion selectors, and regex-based clean-up directly from the admin.
+* Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Full multilingual (i18n) support across PHP and JavaScript with translation-ready strings, a bundled POT template, a hu_HU translation, and guidance to generate `.mo` files locally when needed.
 
 ### Magyar
@@ -53,6 +55,12 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.30 =
+* Added configurable TTS rules in admin (sentence segmentation, abbreviation replacements, exclude selectors, regex filters).
+* Full multilingual (i18n) coverage maintained across PHP and JavaScript.
+* Frontend JS updated to apply admin-defined rules before playback.
+* Extended Help page with bilingual documentation, inline examples, and warnings.
 
 = 2.21 =
 * Documented full internationalization coverage across PHP templates and JavaScript controllers, ensuring every user-facing string loads through translation helpers.
@@ -98,10 +106,10 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 The following backlog items are planned or under refinement:
 
 * Fix the admin-side TTS setup panel so the configuration opens properly instead of leaving only the trigger button visible.
-* Provide admin-selectable DOM filters (in `admin/tts.php`) that mirror the JavaScript `excludeSelectors` list: `.ez-toc-container`, `.wp-audio-reader`, `.ez-toc-title`, `.ez-toc-title-toggle`, `.ez-toc-list`, `.ez-toc-page`, `.ez-toc-pull-right`, `nav`, `footer`, `.post-item-metadata`, `.related-posts`, `.related-articles`, `#comments`, `#respond`, `.sidebar`, `[class*='widget']`, `.post-navigation`, `[class^='ez-toc-']`.
-* Extend sentence segmentation logic: cover punctuation such as `. ; ! ? :` (including inverted question marks), ignore decimal numbers like `3.3` or `1.000`, and respect structural breaks (e.g., list items `<li>`, unordered lists `<ul>`, code/preformatted blocks `<code>`, `<pre>`, `<class>` wrappers).
-* Improve abbreviation expansion controls beyond the default replacements (`pl.` → `például`, `kb.` → `körülbelül`, `stb.` → `és a többi`). Allow advanced options such as checkboxes for common replacements, custom free-form rules, or regex-powered mappings without breaking playback.
-* Keep the help page bilingual (English and Hungarian) with anchor navigation for language switching, and include explicit warnings that incorrect configuration may disable audio playback.
+* ~~Provide admin-selectable DOM filters (in `admin/tts.php`) that mirror the JavaScript `excludeSelectors` list: `.ez-toc-container`, `.wp-audio-reader`, `.ez-toc-title`, `.ez-toc-title-toggle`, `.ez-toc-list`, `.ez-toc-page`, `.ez-toc-pull-right`, `nav`, `footer`, `.post-item-metadata`, `.related-posts`, `.related-articles`, `#comments`, `#respond`, `.sidebar`, `[class*='widget']`, `.post-navigation`, `[class^='ez-toc-']`.~~ (Done in 2.30 via configurable exclude selectors.)
+* ~~Extend sentence segmentation logic: cover punctuation such as `. ; ! ? :` (including inverted question marks), ignore decimal numbers like `3.3` or `1.000`, and respect structural breaks (e.g., list items `<li>`, unordered lists `<ul>`, code/preformatted blocks `<code>`, `<pre>`, `<class>` wrappers).~~ (Done in 2.30 with custom sentence endings and decimal-safe parsing.)
+* ~~Improve abbreviation expansion controls beyond the default replacements (`pl.` → `például`, `kb.` → `körülbelül`, `stb.` → `és a többi`). Allow advanced options such as checkboxes for common replacements, custom free-form rules, or regex-powered mappings without breaking playback.~~ (Done in 2.30 using editable rules.)
+* ~~Keep the help page bilingual (English and Hungarian) with anchor navigation for language switching, and include explicit warnings that incorrect configuration may disable audio playback.~~ (Done in 2.30 with the updated help page.)
 * Allow administrators to curate the language dropdown (e.g., `hu`, `hu + en`, `en`, additional custom items, or an “all” option) while defaulting to English and relying on WordPress’ core localization infrastructure.
 * Provide plugin metadata links on the Plugins screen for **General**, **TTS**, **Help**, the project’s GitHub page, and a “More details” entry consistent with common WordPress plugins.
 * Show an MP3/TTS toggle button only when a matching MP3 exists; otherwise fall back to pure TTS with no MP3 switch-back option.
