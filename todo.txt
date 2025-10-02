@@ -1,47 +1,27 @@
-=== WP Audio Reader – TODO lista ===
-
 Verzió: 1.19 utáni fejlesztési tervek
 Fájl: todo.txt
 
 
-[Magas prioritás – rövid táv]
+[Roadmap – nyitott feladatok]
 --------------------------------
-- Admin: Appearance konfiguráció (színek, méret, UI elemek testreszabása)
-- Multilang: nyelvenként külön fallback fájl (Polylang / WPML támogatás)
-- Szuper-mini player: ultra-kompakt lejátszó (play/pause, minimal UI)
-- Global Fallback URL validáció továbbfejlesztése (jobb hibaüzenetek)
-- Fejezetpontok: H2/H3 alapú időbélyegek + előző/következő fejezet gomb
-- Hibakezelés: minden bemenet validálása (csak szabványos audio fájl)
-- Akadálymentesítés: WCAG 2.1 audit, ARIA tagek felülvizsgálata, fókuszjelölések
-
-
-[Közepes prioritás – középtáv]
---------------------------------
-- Súgó oldal az adminban (plugin dokumentáció, tippek, képek)
-- Hibalog admin oldalon: hiányzó vagy hibás audio fájlok listázása
-- Mobil optimalizáció: mini és lebegő lejátszó még kényelmesebb mobil UI
-- Widget támogatás: audio lejátszó widget formában
-- Többféle error sound profil: adminból kiválasztható stílus (pl. rövid, hosszabb, figyelemfelhívó)
-
-
-[Alacsony prioritás – hosszú táv]
---------------------------------
-- TTS (Text-to-Speech) integráció → csak ha az MP3 workflow teljesen stabil
-- Audio statisztikák: hányan hallgatták végig, mennyinél álltak meg
-- Fejlettebb sebesség-kezelés: külön gomb + slider
-- Playlist támogatás (egyszerre több audio fájl / epizód kezelése)
-- Gutenberg block integráció (shortcode helyett blokk)
-- Frontend skinek (pl. világos/sötét téma váltható)
+- Shortcode paraméter felülírások az [audio_reader] shortcode-ban (beágyazásonként választható MP3/TTS/fallback logika).
+- MP3 ↔︎ TTS váltógomb, ha egy adott bejegyzéshez mindkét forrás elérhető.
+- Külső TTS szolgáltató integráció (OpenAI/Google stb.) opcionális fallbackként.
+- Automatikus MP3 generálási folyamat (batch feldolgozás + admin vezérlőfelület).
+- Lebegő/floating widget változat, amely oldalváltáskor is elérhető marad.
+- Lejátszási naplózás és diagnosztikai felület (admin riportok, hibatrendek).
+- Teljes WCAG 2.1 akadálymentesítési audit, ARIA/fókusz viselkedés felülvizsgálata.
 
 
 [Elvégzett főbb fejlesztések – referenciaként]
 --------------------------------
-- Fix exclude selectors not passed to frontend – v2.31 (admin szabályok localize-olva JS-be, debug panel mutatja az aktív listát)
-- TTS debug, defaults, Help examples – v2.31 (HTML attribútum sorok, debug panel bővítés, alapértelmezett hangerők és szabályok szinkronja, fixált súgó tartalom, egységes gyors TTS teszt, reset gomb)
-- TTS konfiguráció (mondatzáró jelek, rövidítés bővítések, kizáró szelektorok, regex) – v2.30
-- Mini player (play/pause, mute, seek bar, idő kijelzés)
-- Lebegő player (play/pause, rewind/forward, speed, volume, drag&drop)
-- Error sounds (3 beépített fájl, gombokkal választható)
-- Debug mód (részletes hibaüzenetek és URL-ek)
-- Global fallback URL mező validáció + tesztlejátszás
-- Fix reszponzív hibák, egységes UI stílus
+- Docs/i18n audit + súgó példák bővítése – v2.31.1 (rögzített kétnyelvű súgó, részletes kezdőbarát példák, fordítható gombfeliratok és ARIA címkék).
+- Fix exclude selectors not passed to frontend – v2.31 (admin szabályok localize-olva JS-be, debug panel mutatja az aktív listát).
+- TTS debug, defaults, Help examples – v2.31 (HTML attribútum sorok, debug panel bővítés, alapértelmezett hangerők és szabályok szinkronja, egységes TTS teszt gomb, reset funkció).
+- TTS konfiguráció (mondatzáró jelek, rövidítés bővítések, kizáró szelektorok, regex) – v2.30.
+- Mini player (play/pause, mute, seek bar, idő kijelzés).
+- Lebegő player (play/pause, rewind/forward, speed, volume, drag&drop).
+- Error sounds (3 beépített fájl, gombokkal választható).
+- Debug mód (részletes hibaüzenetek és URL-ek).
+- Global fallback URL mező validáció + tesztlejátszás.
+- Fix reszponzív hibák, egységes UI stílus.

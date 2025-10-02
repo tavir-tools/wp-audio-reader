@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.31\n"
+"Project-Id-Version: WP Audio Reader 2.31.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-audio-reader/\n"
-"POT-Creation-Date: 2025-10-02 19:48+0000\n"
+"POT-Creation-Date: 2025-10-02 20:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,14 +26,6 @@ msgstr ""
 
 #: assets/js/frontend.js:304 admin/tts.js:86 admin/general.js:154
 msgid "(default)"
-msgstr ""
-
-#: frontend/player.php:207 frontend/player.php:219
-msgid "+10s"
-msgstr ""
-
-#: frontend/player.php:206 frontend/player.php:218
-msgid "-10s"
 msgstr ""
 
 #: frontend/player.php:189 frontend/player.php:213
@@ -726,8 +718,32 @@ msgstr ""
 msgid "TTS debug info will appear here…"
 msgstr ""
 
-#: frontend/player.php:192
-msgid "TTS settings"
+#: frontend/player.php:193
+msgid "Open TTS setup"
+msgstr ""
+
+#: frontend/player.php:196
+msgid "Close floating player"
+msgstr ""
+
+#: frontend/player.php:197 frontend/player.php:236 frontend/player.php:248
+msgid "Rewind 10 seconds"
+msgstr ""
+
+#: frontend/player.php:198 frontend/player.php:237 frontend/player.php:249
+msgid "Forward 10 seconds"
+msgstr ""
+
+#: frontend/player.php:199 frontend/player.php:238
+msgid "Change playback speed"
+msgstr ""
+
+#: frontend/player.php:200 frontend/player.php:218 frontend/player.php:242
+msgid "Progress bar"
+msgstr ""
+
+#: frontend/player.php:201 frontend/player.php:244
+msgid "Volume control"
 msgstr ""
 
 #: admin/tts.js:83
@@ -767,8 +783,8 @@ msgid ""
 "dog."
 msgstr ""
 
-#: frontend/player.php:201
-msgid "Toggle supermini / normal"
+#: frontend/player.php:195
+msgid "Toggle compact player mode"
 msgstr ""
 
 #: frontend/player.php:158 frontend/player.php:275

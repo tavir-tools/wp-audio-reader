@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.31
+Stable tag: 2.31.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,15 +56,18 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 
 == Changelog ==
 
+= 2.31.1 =
+* Docs & i18n improvements (expanded bilingual Help page, refreshed button labels, regenerated POT/PO files).
+
 = 2.31 =
 * Fixed line breaks in HTML player output.
-* Extended TTS Debug panel with admin-defined rules and defaults.
-* Admin TTS settings respected as defaults for playback if user hasn’t modified them.
-* MP3 and TTS defaults separated in admin.
-* Help page restructured: bilingual content is fixed HTML (not translatable), titles remain i18n.
-* Quick TTS test panel aligned with main TTS setup layout.
-* Added beginner-friendly examples and “Reset to Defaults” option in TTS Rules admin.
-* Bugfix: Admin-configured exclude selectors now load on the frontend and appear in the debug panel summary.
+* Extended the TTS debug panel with admin-defined rules, defaults, and active selector listings.
+* Admin TTS settings respected as defaults for playback if listeners haven’t modified them.
+* MP3 and TTS defaults separated on the admin screens to avoid unintended overrides.
+* Help page restructured with fixed bilingual HTML, beginner-friendly examples, and reset guidance.
+* Quick TTS test panel aligned with the main TTS setup layout for consistency.
+* Added “Reset to Defaults” shortcuts on the TTS Rules admin screen.
+* Bugfix: Admin-defined TTS exclude selectors now propagate to the frontend extractor.
 
 = 2.30 =
 * Added configurable TTS rules in admin (sentence segmentation, abbreviation replacements, exclude selectors, regex filters).
@@ -115,22 +118,13 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 
 The following backlog items are planned or under refinement:
 
-* Fix the admin-side TTS setup panel so the configuration opens properly instead of leaving only the trigger button visible.
-* ~~Provide admin-selectable DOM filters (in `admin/tts.php`) that mirror the JavaScript `excludeSelectors` list: `.ez-toc-container`, `.wp-audio-reader`, `.ez-toc-title`, `.ez-toc-title-toggle`, `.ez-toc-list`, `.ez-toc-page`, `.ez-toc-pull-right`, `nav`, `footer`, `.post-item-metadata`, `.related-posts`, `.related-articles`, `#comments`, `#respond`, `.sidebar`, `[class*='widget']`, `.post-navigation`, `[class^='ez-toc-']`.~~ (Done in 2.30 via configurable exclude selectors.)
-* ~~Extend sentence segmentation logic: cover punctuation such as `. ; ! ? :` (including inverted question marks), ignore decimal numbers like `3.3` or `1.000`, and respect structural breaks (e.g., list items `<li>`, unordered lists `<ul>`, code/preformatted blocks `<code>`, `<pre>`, `<class>` wrappers).~~ (Done in 2.30 with custom sentence endings and decimal-safe parsing.)
-* ~~Improve abbreviation expansion controls beyond the default replacements (`pl.` → `például`, `kb.` → `körülbelül`, `stb.` → `és a többi`). Allow advanced options such as checkboxes for common replacements, custom free-form rules, or regex-powered mappings without breaking playback.~~ (Done in 2.30 using editable rules.)
-* ~~Keep the help page bilingual (English and Hungarian) with anchor navigation for language switching, and include explicit warnings that incorrect configuration may disable audio playback.~~ (Done in 2.30 with the updated help page.)
-* ~~Debug panel and admin defaults~~ (Done in 2.31 with admin rule visibility and separate playback defaults.)
-* Allow administrators to curate the language dropdown (e.g., `hu`, `hu + en`, `en`, additional custom items, or an “all” option) while defaulting to English and relying on WordPress’ core localization infrastructure.
-* Provide plugin metadata links on the Plugins screen for **General**, **TTS**, **Help**, the project’s GitHub page, and a “More details” entry consistent with common WordPress plugins.
-* Show an MP3/TTS toggle button only when a matching MP3 exists; otherwise fall back to pure TTS with no MP3 switch-back option.
-* Add optional sentence highlighting during TTS playback without disturbing the surrounding HTML markup, and automatically clear highlighting on stop or mode change.
-* Explore external TTS integrations for scenarios without local MP3 files or built-in TTS (long-term enhancement).
-* Expand the help documentation with step-by-step guides on generating MP3 files: API calls, custom text transformation rules, and using tools such as the “ChatGPT MP3 extractor” in Chrome.
-* Cache sentences (e.g., in `localStorage`) for faster repeat playback, but clear stale cache data when visiting a post for the first time to avoid conflicts.
-* Implement an admin-facing log viewer that tracks playback usage (MP3 vs. TTS), error frequency, and adjustable debug levels; store logs in a shared admin log file.
-* Improve accessibility (WCAG) compliance across controls.
-* Persist user playback preferences (e.g., chosen TTS voice/mode) across page loads and visits via browser storage (cookies or `localStorage`) without tying state to logged-in accounts.
+* Shortcode parameter overrides for the `[audio_reader]` shortcode so each embed can tweak MP3/TTS/fallback behaviour.
+* Listener-facing MP3 ↔︎ TTS toggle button whenever both sources are available for a post.
+* Optional external TTS provider integrations (OpenAI/Google, etc.) as a fallback when local audio is missing.
+* Automated MP3 generation workflow (batch jobs plus an admin controller).
+* Floating widget / persistent mini player that survives page navigation.
+* Playback logging and diagnostics dashboard for administrators.
+* Full WCAG 2.1 accessibility audit covering ARIA roles, focus handling, and contrast checks.
 
 == License ==
 GNU General Public License v2 or later
