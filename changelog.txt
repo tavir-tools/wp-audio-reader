@@ -6,7 +6,9 @@ Generated: 2025-10-04
 Language: hu-HU
 
 = 2.32 =
-* Docs & i18n improvements (fixed two-column bilingual Help with copy-paste examples, translation audit for button labels, regenerated POT/PO files).
+* Help page reorganized into stacked English and Hungarian sections with anchor navigation, back-to-top links, and prominent warnings.
+* Added comprehensive TTS rule documentation with sentence segmentation guidance, abbreviation lists, regex examples, and selector tips.
+* Completed button and tooltip i18n audit across PHP/JS, refreshed default TTS rule exports for the debug panel, and regenerated the POT template.
 
 = 2.31.1 =
 * Interim docs & i18n improvements (expanded bilingual Help page, refreshed button labels, regenerated POT/PO files).

@@ -55,8 +55,8 @@ function wp_audio_reader_render_general_page() {
     $quick_rate   = isset( $tts_opts['tts_rate'] ) ? max( 0.5, min( 2.0, (float) $tts_opts['tts_rate'] ) ) : 1.0;
     $quick_pitch  = isset( $tts_opts['tts_pitch'] ) ? max( 0.5, min( 2.0, (float) $tts_opts['tts_pitch'] ) ) : 1.0;
     $quick_volume = isset( $tts_opts['tts_volume'] ) ? max( 0.0, min( 1.0, (float) $tts_opts['tts_volume'] ) ) : 1.0;
-    $quick_example_en = 'The quick brown fox jumps over the lazy dog.';
-    $quick_example_hu = 'Árvíztűrő tükörfúrógép.';
+    $quick_example_en = __( 'The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' );
+    $quick_example_hu = __( 'Árvíztűrő tükörfúrógép.', 'wp-audio-reader' );
 
     // --- error hangok listázása ---
     $error_dir = WP_AUDIO_READER_PATH . 'assets/sound/error/';
