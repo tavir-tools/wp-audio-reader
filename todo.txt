@@ -15,7 +15,7 @@ Fájl: todo.txt
 
 [Elvégzett főbb fejlesztések – referenciaként]
 --------------------------------
-- Docs/i18n audit + súgó példák bővítése – v2.31.1 (rögzített kétnyelvű súgó, részletes kezdőbarát példák, fordítható gombfeliratok és ARIA címkék).
+- Docs/i18n audit + súgó példák bővítése – v2.32 (rögzített kétnyelvű súgó, részletes kezdőbarát példák, fordítható gombfeliratok és ARIA címkék).
 - Fix exclude selectors not passed to frontend – v2.31 (admin szabályok localize-olva JS-be, debug panel mutatja az aktív listát).
 - TTS debug, defaults, Help examples – v2.31 (HTML attribútum sorok, debug panel bővítés, alapértelmezett hangerők és szabályok szinkronja, egységes TTS teszt gomb, reset funkció).
 - TTS konfiguráció (mondatzáró jelek, rövidítés bővítések, kizáró szelektorok, regex) – v2.30.
