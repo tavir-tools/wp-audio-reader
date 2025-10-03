@@ -76,6 +76,19 @@ Exclude selectors:
 #comments
 </code></pre>
 </section>
+
+<section>
+    <h3>Logging, security &amp; privacy</h3>
+    <p>The Logs page stores separate admin and user activity. Configure the storage path, monthly retention, and manual tools under Audio Reader → Logs.</p>
+    <ul>
+        <li><strong>Rotation &amp; retention:</strong> set the maximum file size and months to keep. Use “Rotate now” or “Clean old logs” to run maintenance on demand.</li>
+        <li><strong>Security alerts:</strong> suspicious patterns (PHP tags, script blocks, traversal, base64, unsafe regex) trigger a warning, admin notice, and optional email. The rate limit prevents mail floods.</li>
+        <li><strong>Privacy:</strong> enable IP anonymization and redact sensitive query parameters (for example <code>token</code> or <code>key</code>) from logged URLs.</li>
+        <li><strong>Viewer &amp; downloads:</strong> filter the last 500 lines by level or month, download full files, and delete months you no longer need.</li>
+    </ul>
+    <p>Use the “Test email alert” button to verify that notifications reach the configured recipients.</p>
+</section>
+
 HTML;
 
     $help_hu = <<<'HTML'
@@ -128,26 +141,38 @@ etc. => et cetera
     <h4>Kizárandó elemek</h4>
     <p>Távolítsd el az oldalsávot, kapcsolódó cikkeket vagy a hozzászólásokat, hogy a fő tartalom maradjon.</p>
     <pre><code>.sidebar
-.related-posts
-#comments
-aside.widget-area
-</code></pre>
+    .related-posts
+    #comments
+    aside.widget-area
+    </code></pre>
     <h4>Visszaállítás alapértékekre</h4>
     <p>Ha a felolvasás hibás lesz, használd a TTS Settings oldalon a reset gombot. Az alapbeállítások biztonságos kiindulópontot adnak.</p>
     <pre><code>Mondatvégek:
-. ! ? … : ;
+    . ! ? … : ;
+    
+    Rövidítések:
+    pl. => például
+    kb. => körülbelül
+    stb. => és a többi
+    
+    Kizárások:
+    .ez-toc-container
+    .sidebar
+    .related-posts
+    #comments
+    </code></pre>
+</section>
 
-Rövidítések:
-pl. => például
-kb. => körülbelül
-stb. => és a többi
-
-Kizárások:
-.ez-toc-container
-.sidebar
-.related-posts
-#comments
-</code></pre>
+<section>
+    <h3>Naplózás, biztonság és adatvédelem</h3>
+    <p>A Logs oldal külön admin és felhasználói naplókat kezel. Itt állítható a tárolási útvonal, a havi megőrzés és a kézi karbantartás.</p>
+    <ul>
+        <li><strong>Rotáció és megőrzés:</strong> add meg a maximális fájlméretet és a megőrzési hónapok számát. A „Rotate now” és „Clean old logs” gomb azonnali karbantartást indít.</li>
+        <li><strong>Biztonsági riasztások:</strong> gyanús minták (PHP tagek, script blokkok, könyvtárbejárás, base64, veszélyes regex) figyelmeztetést, piros admin értesítést és – ha engedélyezett – e-mailt küldenek. A riasztás limit megakadályozza a levélszemetet.</li>
+        <li><strong>Adatvédelem:</strong> kapcsold be az IP anonimizálást és a kényes lekérdezési paraméterek (például <code>token</code> vagy <code>key</code>) maszkolását a naplókban.</li>
+        <li><strong>Nézegető és letöltés:</strong> szűrd az utolsó 500 sort szint vagy hónap szerint, töltsd le a teljes fájlokat, és töröld a már felesleges hónapokat.</li>
+    </ul>
+    <p>A „Test email alert” gombbal ellenőrizheted, hogy a riasztások eljutnak-e a megadott címekre.</p>
 </section>
 HTML;
 
