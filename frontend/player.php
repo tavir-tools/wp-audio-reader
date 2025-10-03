@@ -170,7 +170,12 @@ add_shortcode( 'audio_reader', function($atts){
     $mp3_volume = isset($general['default_volume']) ? max(0, min(100, (int) $general['default_volume'])) / 100 : 0.9;
     $tts_rate   = isset($tts_opts['tts_rate']) ? max(0.5, min(2.0, (float) $tts_opts['tts_rate'])) : 1.0;
     $tts_pitch  = isset($tts_opts['tts_pitch']) ? max(0.5, min(2.0, (float) $tts_opts['tts_pitch'])) : 1.0;
-    $tts_volume = isset($tts_opts['tts_volume']) ? max(0.0, min(1.0, (float) $tts_opts['tts_volume'])) : 1.0;
+
+    if ( isset( $general['tts_volume'] ) ) {
+        $tts_volume = max( 0.0, min( 1.0, (float) $general['tts_volume'] ) );
+    } else {
+        $tts_volume = $mp3_volume;
+    }
     $volume_value = $is_tts ? $tts_volume : $mp3_volume;
 
     $root_attrs = array(

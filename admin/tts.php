@@ -5,7 +5,7 @@
  *
  * Provides detailed configuration for TTS:
  * - Language selection
- * - Rate / Pitch / Volume
+ * - Rate / Pitch
  * - Sample sentence playback
  * - Regex filters
  * - Sentence segmentation rules
@@ -39,7 +39,6 @@ function wp_audio_reader_render_tts_page() {
     if (empty($opts['tts_lang'])) $opts['tts_lang'] = 'en-US';
     if (!isset($opts['tts_rate'])) $opts['tts_rate'] = 1.0;
     if (!isset($opts['tts_pitch'])) $opts['tts_pitch'] = 1.0;
-    if (!isset($opts['tts_volume'])) $opts['tts_volume'] = 1.0;
     if (empty($opts['tts_test'])) $opts['tts_test'] = '';
 
     $sentence_value = array_key_exists( 'sentence_endings', $opts ) ? $opts['sentence_endings'] : $sentence_default;
@@ -102,9 +101,9 @@ function wp_audio_reader_render_tts_page() {
                     </td>
                 </tr>
 
-                <!-- === Rate / Pitch / Volume === -->
+                <!-- === Rate / Pitch === -->
                 <tr>
-                    <th><?php echo esc_html__( 'Rate / Pitch / Volume', 'wp-audio-reader' ); ?></th>
+                    <th><?php echo esc_html__( 'Rate / Pitch', 'wp-audio-reader' ); ?></th>
                     <td>
                         <label><?php echo esc_html__( 'Rate', 'wp-audio-reader' ); ?>:
                             <input type="number" step="0.1" min="0.5" max="2.0"
@@ -121,16 +120,8 @@ function wp_audio_reader_render_tts_page() {
                                    value="<?php echo esc_attr($opts['tts_pitch']); ?>">
                             <button type="button" class="button wp-audio-reader-reset-tts" data-target="pitch"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
                         </label>
-                        <br><br>
-                        <label><?php echo esc_html__( 'Volume', 'wp-audio-reader' ); ?>:
-                            <input type="number" step="0.1" min="0" max="1.0"
-                                   id="wp-audio-reader-tts-volume"
-                                   name="wp_audio_reader_tts[tts_volume]"
-                                   value="<?php echo esc_attr($opts['tts_volume']); ?>">
-                            <button type="button" class="button wp-audio-reader-reset-tts" data-target="volume"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
-                        </label>
                         <p class="description">
-                            <?php echo esc_html__( 'Rate = speed, Pitch = tone, Volume = loudness.', 'wp-audio-reader' ); ?>
+                            <?php echo esc_html__( 'Rate = speed, Pitch = tone. Volume follows the General settings page.', 'wp-audio-reader' ); ?>
                         </p>
                     </td>
                 </tr>
@@ -203,10 +194,6 @@ function wp_audio_reader_sanitize_tts_options( $input ) {
     $output['tts_pitch'] = isset( $input['tts_pitch'] ) ? floatval( $input['tts_pitch'] ) : 1.0;
     if ( $output['tts_pitch'] < 0.5 ) $output['tts_pitch'] = 0.5;
     if ( $output['tts_pitch'] > 2.0 ) $output['tts_pitch'] = 2.0;
-
-    $output['tts_volume'] = isset( $input['tts_volume'] ) ? floatval( $input['tts_volume'] ) : 1.0;
-    if ( $output['tts_volume'] < 0.0 ) $output['tts_volume'] = 0.0;
-    if ( $output['tts_volume'] > 1.0 ) $output['tts_volume'] = 1.0;
 
     $output['sentence_endings'] = isset( $input['sentence_endings'] ) ? sanitize_textarea_field( $input['sentence_endings'] ) : '';
     $output['abbreviation_replacements'] = isset( $input['abbreviation_replacements'] ) ? sanitize_textarea_field( $input['abbreviation_replacements'] ) : '';

@@ -6,10 +6,10 @@
  * - Voice list loading
  * - Test playback (with debug alert)
  * - Input reset
- * - Validation (regex filters + rate/pitch/volume ranges)
+ * - Validation (regex filters + rate/pitch ranges)
  *
  * Changelog:
- * - v1.36M: Added validation for Rate / Pitch / Volume ranges (0.5–2.0 for rate/pitch, 0.0–1.0 for volume).
+ * - v1.36M: Added validation for Rate / Pitch ranges (0.5–2.0).
  * - v1.36: Removed fallback validation (field removed from PHP).
  */
 (function($){
@@ -43,7 +43,6 @@
       const t = $(this).data('target');
       if (t==='rate') $('#wp-audio-reader-tts-rate').val('1.0');
       if (t==='pitch') $('#wp-audio-reader-tts-pitch').val('1.0');
-      if (t==='volume') $('#wp-audio-reader-tts-volume').val('1.0');
     });
 
     $('.wp-audio-reader-reset-rules').on('click', function(e){
@@ -77,13 +76,10 @@
       const voiceName = $('#wp-audio-reader-tts-test-voice').val();
       const rate = parseFloat($('#wp-audio-reader-tts-rate').val()) || 1.0;
       const pitch = parseFloat($('#wp-audio-reader-tts-pitch').val()) || 1.0;
-      const volume = parseFloat($('#wp-audio-reader-tts-volume').val()) || 1.0;
-
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = lang;
       utter.rate = rate;
       utter.pitch = pitch;
-      utter.volume = volume;
 
       const voices = window.speechSynthesis.getVoices();
       if (voiceName) {
@@ -96,13 +92,12 @@
 
       alert(
         sprintf(
-          __( 'TTS test started!\nText: %1$s\nLang: %2$s\nVoice: %3$s\nRate: %4$s\nPitch: %5$s\nVolume: %6$s', 'wp-audio-reader' ),
+          __( 'TTS test started!\nText: %1$s\nLang: %2$s\nVoice: %3$s\nRate: %4$s\nPitch: %5$s', 'wp-audio-reader' ),
           text,
           lang,
           voiceName || __( '(default)', 'wp-audio-reader' ),
           rate,
-          pitch,
-          volume
+          pitch
         )
       );
     });
@@ -137,21 +132,15 @@
         }
       });
 
-      // 1.36M: rate/pitch/volume range check
+      // 1.36M: rate/pitch range check
       const rate = parseFloat($('#wp-audio-reader-tts-rate').val());
       const pitch = parseFloat($('#wp-audio-reader-tts-pitch').val());
-      const vol = parseFloat($('#wp-audio-reader-tts-volume').val());
-
       if (isNaN(rate) || rate < 0.5 || rate > 2.0) {
         alert( __( 'TTS Rate must be between 0.5 and 2.0', 'wp-audio-reader' ) );
         valid = false;
       }
       if (isNaN(pitch) || pitch < 0.5 || pitch > 2.0) {
         alert( __( 'TTS Pitch must be between 0.5 and 2.0', 'wp-audio-reader' ) );
-        valid = false;
-      }
-      if (isNaN(vol) || vol < 0.0 || vol > 1.0) {
-        alert( __( 'TTS Volume must be between 0.0 and 1.0', 'wp-audio-reader' ) );
         valid = false;
       }
 
