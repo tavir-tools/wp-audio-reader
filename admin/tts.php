@@ -50,8 +50,8 @@ function wp_audio_reader_render_tts_page() {
     }
     $regex_value    = array_key_exists( 'regex_filters', $opts ) ? $opts['regex_filters'] : $regex_default;
 
-    $quick_example_en = 'The quick brown fox jumps over the lazy dog.';
-    $quick_example_hu = 'Árvíztűrő tükörfúrógép.';
+    $quick_example_en = __( 'The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' );
+    $quick_example_hu = __( 'Árvíztűrő tükörfúrógép.', 'wp-audio-reader' );
 
     ?>
     <div class="wrap" id="top">
@@ -166,8 +166,10 @@ stb. => és a többi</code></pre>
                     <td>
                         <textarea id="wp-audio-reader-regex-rules" name="wp_audio_reader_tts[regex_filters]" rows="6" style="width:100%;font-family:monospace;" data-default="<?php echo esc_attr( $regex_default ); ?>"><?php echo esc_textarea( $regex_value ); ?></textarea>
                         <p class="description"><?php echo esc_html__( 'Advanced replacements using regular expressions. Use the format "/pattern/ => replacement" (flags allowed). Leave empty if unsure.', 'wp-audio-reader' ); ?></p>
-                        <pre><code>/\d+V/ => volt
-/km\/h/ => kilométer per óra</code></pre>
+                        <pre><code>/\d+V/ => <?php echo esc_html__( 'volt', 'wp-audio-reader' ); ?>
+/\d+mg/ => <?php echo esc_html__( 'milligram', 'wp-audio-reader' ); ?>
+/km\/h/ => <?php echo esc_html__( 'kilometers per hour', 'wp-audio-reader' ); ?>
+/Dr\./ => <?php echo esc_html__( 'Doctor', 'wp-audio-reader' ); ?></code></pre>
                         <button type="button" class="button button-secondary wp-audio-reader-reset-rules"><?php echo esc_html__( 'Reset to defaults', 'wp-audio-reader' ); ?></button>
                         <p class="description"><?php echo esc_html__( 'Restores the standard sentence, abbreviation, selector and regex rules.', 'wp-audio-reader' ); ?></p>
                     </td>

@@ -46,16 +46,31 @@
   const defaultRuleData = {
     sentence_endings: ['.', '!', '?', '…', ':', ';'],
     abbreviations: [
+      { search: 'etc.', replacement: __( 'et cetera', 'wp-audio-reader' ) },
       { search: 'pl.', replacement: __( 'például', 'wp-audio-reader' ) },
       { search: 'kb.', replacement: __( 'körülbelül', 'wp-audio-reader' ) },
-      { search: 'stb.', replacement: __( 'és a többi', 'wp-audio-reader' ) }
+      { search: 'stb.', replacement: __( 'és a többi', 'wp-audio-reader' ) },
+      { search: 'Dr.', replacement: __( 'Doctor', 'wp-audio-reader' ) },
+      { search: 'Mr.', replacement: __( 'Mister', 'wp-audio-reader' ) }
     ],
     exclude_selectors: [
       '.ez-toc-container',
       '.wp-audio-reader',
       'nav',
       'footer',
-      '.sidebar'
+      '.sidebar',
+      '.related-posts',
+      '#comments',
+      '.oldalsáv',
+      '.kapcsolodo-cikkek',
+      '#hozzaszolasok'
+    ],
+    regex_rules: [
+      { pattern: '\\d+V', replacement: __( 'volt', 'wp-audio-reader' ), flags: 'g', raw: '/\\d+V/' },
+      { pattern: '\\d+mg', replacement: __( 'milligram', 'wp-audio-reader' ), flags: 'g', raw: '/\\d+mg/' },
+      { pattern: 'km\\/h', replacement: __( 'kilometers per hour', 'wp-audio-reader' ), flags: 'g', raw: '/km\\/h/' },
+      { pattern: 'Dr\\.', replacement: __( 'Doctor', 'wp-audio-reader' ), flags: 'g', raw: '/Dr\\./' },
+      { pattern: 'Mr\\.', replacement: __( 'Mister', 'wp-audio-reader' ), flags: 'g', raw: '/Mr\\./' }
     ]
   };
 
@@ -81,9 +96,12 @@
     return filtered.length ? filtered : defaultRuleData.abbreviations;
   })();
 
-  const regexRules = Array.isArray(rawRuleData.regex_rules)
-    ? rawRuleData.regex_rules.filter(rule => rule && rule.pattern)
-    : [];
+  const regexRules = (() => {
+    if (Array.isArray(rawRuleData.regex_rules) && rawRuleData.regex_rules.length) {
+      return rawRuleData.regex_rules.filter(rule => rule && rule.pattern);
+    }
+    return Array.isArray(defaultRuleData.regex_rules) ? defaultRuleData.regex_rules : [];
+  })();
 
   const excludeSelectors = (() => {
     const rawExclude = rawRuleData.exclude_selectors;
@@ -821,7 +839,7 @@
             alert( __( 'Your browser does not support TTS playback.', 'wp-audio-reader' ) );
             return;
           }
-          const sample = ttsTestSample || 'The quick brown fox jumps over the lazy dog.';
+          const sample = ttsTestSample || __( 'The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' );
           if (!sample.trim()) return;
           if (isPlaying) {
             ttsPause();

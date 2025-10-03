@@ -3,7 +3,7 @@ Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
-Tested up to: 6.6
+Tested up to: 6.7
 Requires PHP: 7.4
 Stable tag: 2.32
 License: GPLv2 or later
@@ -22,6 +22,7 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Fallback URL handling and built-in error tones.
 * Debug overlay for missing audio diagnosis.
 * Configurable TTS rules: sentence splitting, abbreviation expansion, exclusion selectors, and regex-based clean-up directly from the admin.
+* Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, and quick reset guidance.
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Full multilingual (i18n) support across PHP and JavaScript with translation-ready strings, a bundled POT template, a hu_HU translation, and guidance to generate `.mo` files locally when needed.
 
@@ -34,6 +35,7 @@ A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátsz�
 * Fallback URL kezelés és beépített hibahangok.
 * Részletes debug felület a hiányzó audiók nyomon követéséhez.
 * Többnyelvű (i18n) támogatás teljes PHP/JavaScript lefedettséggel: POT sablon, `wp-audio-reader` szövegdomainek, valamint helyben generálható `.mo` fájlok.
+* Kétnyelvű súgóoldal részletes TTS szabálygyűjteménnyel, regex és szelektor példákkal, valamint gyors visszaállítási útmutatóval.
 
 == Installation ==
 
@@ -57,7 +59,9 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 == Changelog ==
 
 = 2.32 =
-* Docs & i18n improvements (fixed two-column bilingual Help with copy-paste examples, translation audit for button labels, regenerated POT/PO files).
+* Help page reorganized into stacked English/Hungarian sections with anchor navigation, back-to-top links, and warnings.
+* Added detailed TTS rule cookbook content (sentence splits, abbreviations, regex, selectors) plus updated defaults for the debug panel.
+* Completed UI string i18n audit and refreshed the bundled POT template.
 
 = 2.31.1 =
 * Interim docs & i18n improvements (expanded bilingual Help page, refreshed button labels, regenerated POT/PO files).
@@ -121,12 +125,16 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 
 The following backlog items are planned or under refinement:
 
-* Shortcode parameter overrides for the `[audio_reader]` shortcode so each embed can tweak MP3/TTS/fallback behaviour.
-* Listener-facing MP3 ↔︎ TTS toggle button whenever both sources are available for a post.
-* Optional external TTS provider integrations (OpenAI/Google, etc.) as a fallback when local audio is missing.
-* Automated MP3 generation workflow (batch jobs plus an admin controller).
-* Floating widget / persistent mini player that survives page navigation.
-* Playback logging and diagnostics dashboard for administrators.
+* Appearance customization for the player skin plus floating vs inline placement controls.
+* Chapter markers generated from H2/H3 headings so listeners can jump between sections.
+* Optional external TTS provider integrations (OpenAI/Google, etc.) as fallback voices.
+* MP3 generation API integration with storage management for generated audio.
+* Audio blog library/archive to surface generated MP3 episodes.
+* Per-article admin toggle to choose MP3 or TTS defaults.
+* Usage and error logging dashboard for administrators (targeting v2.40).
+* Security hardening to validate file access paths and prevent injection.
+* User permission tiers controlling playback for guests vs registered listeners.
+* Shortcode parameter overrides for the `[audio_reader]` shortcode to adjust defaults per embed.
 * Full WCAG 2.1 accessibility audit covering ARIA roles, focus handling, and contrast checks.
 
 == License ==

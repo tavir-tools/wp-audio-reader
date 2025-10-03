@@ -4,18 +4,23 @@ Fájl: todo.txt
 
 [Roadmap – nyitott feladatok]
 --------------------------------
-- Shortcode paraméter felülírások az [audio_reader] shortcode-ban (beágyazásonként választható MP3/TTS/fallback logika).
-- MP3 ↔︎ TTS váltógomb, ha egy adott bejegyzéshez mindkét forrás elérhető.
+- Appearance customization (player skin options, floating vs inline placement finomhangolása).
+- Fejezetjelölők (H2/H3 alapján) a lejátszóban használható tartalomjegyzékhez.
 - Külső TTS szolgáltató integráció (OpenAI/Google stb.) opcionális fallbackként.
-- Automatikus MP3 generálási folyamat (batch feldolgozás + admin vezérlőfelület).
-- Lebegő/floating widget változat, amely oldalváltáskor is elérhető marad.
-- Lejátszási naplózás és diagnosztikai felület (admin riportok, hibatrendek).
+- MP3 generáló API integráció és tárhelykezelés a legenerált fájlokhoz.
+- Audio blog könyvtár / archívum a legenerált MP3 epizódok listázásához.
+- Bejegyzésenként állítható MP3 ↔︎ TTS alapértelmezett váltó az adminban.
+- Lejátszási naplózás és hibastatisztika (2.40-es cél).
+- Biztonsági ellenőrzések fájlelérésekre és injekciók elleni védelemre.
+- Felhasználói jogosultságok kezelése (vendég vs regisztrált hallgatók).
+- Shortcode paraméter felülírások az [audio_reader] shortcode-ban (beágyazásonként választható alapbeállítások).
 - Teljes WCAG 2.1 akadálymentesítési audit, ARIA/fókusz viselkedés felülvizsgálata.
 
 
 [Elvégzett főbb fejlesztések – referenciaként]
 --------------------------------
-- Docs/i18n audit + súgó példák bővítése – v2.32 (rögzített kétnyelvű súgó, részletes kezdőbarát példák, fordítható gombfeliratok és ARIA címkék).
+- Help: detailed TTS rules with examples – v2.32 (kétnyelvű, egymás alatt megjelenő súgóoldal, horgonylinkek, részletes mondat-, rövidítés-, regex- és szelektor-útmutató).
+- i18n audit of buttons – v2.32 (PHP és JS gombfeliratok, tooltippek, hibajelzések egységesen a `wp-audio-reader` szövegdomaindal, frissített POT sablon).
 - Fix exclude selectors not passed to frontend – v2.31 (admin szabályok localize-olva JS-be, debug panel mutatja az aktív listát).
 - TTS debug, defaults, Help examples – v2.31 (HTML attribútum sorok, debug panel bővítés, alapértelmezett hangerők és szabályok szinkronja, egységes TTS teszt gomb, reset funkció).
 - TTS konfiguráció (mondatzáró jelek, rövidítés bővítések, kizáró szelektorok, regex) – v2.30.

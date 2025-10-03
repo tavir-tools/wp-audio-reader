@@ -257,7 +257,7 @@ add_shortcode( 'audio_reader', function($atts){
 
         <?php if ($is_tts): ?>
         <!-- v2.01: TTS Setup Panel átalakítva -->
-        <div class="war-tts-setup" style="display:none;" data-test-sentence="<?php echo esc_attr( 'The quick brown fox jumps over the lazy dog.' ); ?>">
+        <div class="war-tts-setup" style="display:none;" data-test-sentence="<?php echo esc_attr__( 'The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' ); ?>">
             <div class="war-tts-line">
                 <label class="war-tts-voice"><?php echo esc_html__( 'Voice', 'wp-audio-reader' ); ?>:
                     <select id="war-tts-voice"></select>

@@ -24,9 +24,12 @@ function wp_audio_reader_get_default_tts_rules() {
     return array(
         'sentence_endings' => array( '.', '!', '?', '…', ':', ';' ),
         'abbreviation_replacements' => array(
+            'etc.' => __( 'et cetera', 'wp-audio-reader' ),
             'pl.'  => __( 'például', 'wp-audio-reader' ),
             'kb.'  => __( 'körülbelül', 'wp-audio-reader' ),
             'stb.' => __( 'és a többi', 'wp-audio-reader' ),
+            'Dr.'  => __( 'Doctor', 'wp-audio-reader' ),
+            'Mr.'  => __( 'Mister', 'wp-audio-reader' ),
         ),
         'exclude_selectors' => array(
             '.ez-toc-container',
@@ -34,6 +37,11 @@ function wp_audio_reader_get_default_tts_rules() {
             'nav',
             'footer',
             '.sidebar',
+            '.related-posts',
+            '#comments',
+            '.oldalsáv',
+            '.kapcsolodo-cikkek',
+            '#hozzaszolasok',
         ),
         'regex_filters' => array(
             array(
@@ -43,10 +51,28 @@ function wp_audio_reader_get_default_tts_rules() {
                 'raw'         => '/\\d+V/',
             ),
             array(
+                'pattern'     => '\\d+mg',
+                'replacement' => __( 'milligram', 'wp-audio-reader' ),
+                'flags'       => 'g',
+                'raw'         => '/\\d+mg/',
+            ),
+            array(
                 'pattern'     => 'km\\/h',
-                'replacement' => __( 'kilométer per óra', 'wp-audio-reader' ),
+                'replacement' => __( 'kilometers per hour', 'wp-audio-reader' ),
                 'flags'       => 'g',
                 'raw'         => '/km\\/h/',
+            ),
+            array(
+                'pattern'     => 'Dr\\.',
+                'replacement' => __( 'Doctor', 'wp-audio-reader' ),
+                'flags'       => 'g',
+                'raw'         => '/Dr\\./',
+            ),
+            array(
+                'pattern'     => 'Mr\\.',
+                'replacement' => __( 'Mister', 'wp-audio-reader' ),
+                'flags'       => 'g',
+                'raw'         => '/Mr\\./',
             ),
         ),
     );
@@ -205,7 +231,7 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
                     'pattern'     => $rule['pattern'],
                     'flags'       => $rule['flags'],
                     'replacement' => $rule['replacement'],
-                    'raw'         => $rule['raw'],
+                    'raw'         => $rule['raw'] ?? $rule['pattern'],
                 );
             },
             $regex_rules
