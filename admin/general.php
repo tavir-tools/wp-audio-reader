@@ -49,12 +49,16 @@ function wp_audio_reader_render_general_page() {
     if ( empty($opts['tts_lang']) ) $opts['tts_lang'] = 'en-US';
     if ( !isset($opts['tts_rate']) ) $opts['tts_rate'] = 1.0;
     if ( !isset($opts['tts_pitch']) ) $opts['tts_pitch'] = 1.0;
-    if ( !isset($opts['tts_volume']) ) $opts['tts_volume'] = 1.0;
     if ( empty($opts['tts_test']) ) $opts['tts_test'] = '';
 
-    $quick_rate   = isset( $tts_opts['tts_rate'] ) ? max( 0.5, min( 2.0, (float) $tts_opts['tts_rate'] ) ) : 1.0;
-    $quick_pitch  = isset( $tts_opts['tts_pitch'] ) ? max( 0.5, min( 2.0, (float) $tts_opts['tts_pitch'] ) ) : 1.0;
-    $quick_volume = isset( $tts_opts['tts_volume'] ) ? max( 0.0, min( 1.0, (float) $tts_opts['tts_volume'] ) ) : 1.0;
+    $quick_rate  = isset( $tts_opts['tts_rate'] ) ? max( 0.5, min( 2.0, (float) $tts_opts['tts_rate'] ) ) : 1.0;
+    $quick_pitch = isset( $tts_opts['tts_pitch'] ) ? max( 0.5, min( 2.0, (float) $tts_opts['tts_pitch'] ) ) : 1.0;
+
+    if ( isset( $opts['tts_volume'] ) ) {
+        $quick_volume = max( 0.0, min( 1.0, (float) $opts['tts_volume'] ) );
+    } else {
+        $quick_volume = max( 0, min( 100, (int) $opts['default_volume'] ) ) / 100;
+    }
     $quick_example_en = __( 'The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' );
     $quick_example_hu = __( 'Árvíztűrő tükörfúrógép.', 'wp-audio-reader' );
 

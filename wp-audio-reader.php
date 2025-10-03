@@ -205,9 +205,16 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
         $defaults['regex_filters']
     );
 
-    $tts_rate   = isset( $options['tts_rate'] ) ? floatval( $options['tts_rate'] ) : ( $general['tts_rate'] ?? 1.0 );
-    $tts_pitch  = isset( $options['tts_pitch'] ) ? floatval( $options['tts_pitch'] ) : ( $general['tts_pitch'] ?? 1.0 );
-    $tts_volume = isset( $options['tts_volume'] ) ? floatval( $options['tts_volume'] ) : ( $general['tts_volume'] ?? 1.0 );
+    $tts_rate  = isset( $options['tts_rate'] ) ? floatval( $options['tts_rate'] ) : ( $general['tts_rate'] ?? 1.0 );
+    $tts_pitch = isset( $options['tts_pitch'] ) ? floatval( $options['tts_pitch'] ) : ( $general['tts_pitch'] ?? 1.0 );
+
+    if ( isset( $general['tts_volume'] ) ) {
+        $tts_volume = max( 0.0, min( 1.0, floatval( $general['tts_volume'] ) ) );
+    } elseif ( isset( $general['default_volume'] ) ) {
+        $tts_volume = max( 0, min( 100, intval( $general['default_volume'] ) ) ) / 100;
+    } else {
+        $tts_volume = 1.0;
+    }
 
     $mp3_volume_percent = isset( $general['default_volume'] ) ? max( 0, min( 100, intval( $general['default_volume'] ) ) ) : 90;
     $mp3_volume = $mp3_volume_percent / 100;
