@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – General Settings JS
- * Version: 1.36m
+ * Version: 2.34
  *
  * Changelog:
  * - v1.36m: (JAVÍTÁS)
@@ -30,6 +30,26 @@
   $(document).ready(function(){   // 1.34d: DOM ready wrapper
 
     let audioTester = null;
+
+    function enforceOneDecimal($input, min, max, fallback){
+      if (!$input || !$input.length) return;
+      const clampValue = (value) => {
+        const num = parseFloat(value);
+        if (!Number.isFinite(num)) return fallback;
+        const limited = Math.min(Math.max(num, min), max);
+        return Math.round(limited * 10) / 10;
+      };
+      const apply = () => {
+        const value = clampValue($input.val());
+        $input.val(value.toFixed(1));
+      };
+      apply();
+      $input.on('change blur', apply);
+    }
+
+    enforceOneDecimal($('#wp-audio-reader-tts-rate'), 0.5, 2.0, 1.0);
+    enforceOneDecimal($('#wp-audio-reader-tts-pitch'), 0.5, 2.0, 1.0);
+    enforceOneDecimal($('#wp-audio-reader-tts-volume'), 0.0, 1.0, 1.0);
 
     // reset media url
     $('#wp-audio-reader-reset-media-url').on('click', function(e){

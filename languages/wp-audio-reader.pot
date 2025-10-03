@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.32\n"
+"Project-Id-Version: WP Audio Reader 2.34\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-audio-reader/\n"
 "POT-Creation-Date: 2025-10-03 19:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -68,12 +68,20 @@ msgstr ""
 msgid "Close floating player"
 msgstr ""
 
-#: frontend/player.php:202
-msgid "Rewind 10 seconds"
+#: frontend/player.php:259 frontend/player.php:260 frontend/player.php:271 frontend/player.php:272
+msgid "Skip backward %ss"
 msgstr ""
 
-#: frontend/player.php:203
-msgid "Forward 10 seconds"
+#: frontend/player.php:259 frontend/player.php:260 frontend/player.php:271 frontend/player.php:272
+msgid "Skip forward %ss"
+msgstr ""
+
+#: frontend/player.php:259 frontend/player.php:260 frontend/player.php:271 frontend/player.php:272
+msgid "Skip backward %1$ss (TTS)"
+msgstr ""
+
+#: frontend/player.php:259 frontend/player.php:260 frontend/player.php:271 frontend/player.php:272
+msgid "Skip forward %1$ss (TTS)"
 msgstr ""
 
 #: frontend/player.php:204
@@ -749,6 +757,10 @@ msgstr ""
 
 #: wp-audio-reader.php:282 wp-audio-reader.php:283
 msgid "General"
+msgstr ""
+
+#: wp-audio-reader.php:315 wp-audio-reader.php:327
+msgid "Settings"
 msgstr ""
 
 #: wp-audio-reader.php:303 wp-audio-reader.php:304

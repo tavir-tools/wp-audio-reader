@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 2.32
+Stable tag: 2.34
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,13 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Full multilingual (i18n) support across PHP and JavaScript with translation-ready strings, a bundled POT template, a hu_HU translation, and guidance to generate `.mo` files locally when needed.
 
+== Highlights in 2.34 ==
+
+* Admin volume, pitch, and rate inputs now display and validate with a single decimal place for consistent precision.
+* Frontend playback initializes with the admin defaults whenever listeners have not stored personal overrides.
+* Floating player skip buttons follow the configured MP3 skip interval, halve it for TTS playback, and surface the exact seconds in tooltips.
+* The WordPress plugins list entry now includes a direct **General Settings** link for quicker navigation.
+
 ### Magyar
 A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátszót kapcsol. Kezeli az előre legenerált MP3 fájlokat, illetve szövegfelolvasásra (TTS) vált, ha nincs elérhető MP3. A lebegő vezérlő teljeskörű (play/pause, előre-hátra ugrás, sebesség, némítás), a hibakezeléshez beépített hibahangok állnak rendelkezésre, a rendszergazdák számára pedig részletes debug információk jelennek meg. A 2.21-es verziótól kezdődően a teljes felület fordítható (PHP és JavaScript rétegben egyaránt), mellékeljük a POT sablont és az első, hu_HU fordítást, miközben a lefordított `.mo` fájlok nem kerülnek verziókövetés alá, mert a WordPress telepítéskor előállítja őket.
 
@@ -41,7 +48,7 @@ A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátsz�
 
 1. Upload the `wp-audio-reader` folder to the `wp-content/plugins/` directory.
 2. Activate the plugin through the **Plugins** screen in WordPress.
-3. Open **Audio Reader → General** to review the default paths and fallback settings.
+3. Open **Audio Reader → General Settings** to review the default paths and fallback settings.
 4. Insert the `[audio_reader]` shortcode wherever you need a fixed player, or rely on the automatic floating player.
 
 == Frequently Asked Questions ==
@@ -57,6 +64,12 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.34 =
+* Admin rate, pitch, and volume inputs now normalize to a single decimal place for clarity and validation.
+* Frontend playback honors admin defaults on first load and synchronizes skip buttons with the configured MP3 interval (TTS uses half the value).
+* Floating player tooltips display precise skip seconds, with dedicated icons for TTS skip controls.
+* Plugin list entry now includes a direct General Settings link for faster navigation.
 
 = 2.32 =
 * Help page reorganized into stacked English/Hungarian sections with anchor navigation, back-to-top links, and warnings.

@@ -1,11 +1,28 @@
-Verzió: 1.19 utáni fejlesztési tervek
-Fájl: todo.txt
+WP Audio Reader — Roadmap / TODO
+=================================
+Last updated for v2.34 (preparing the v2.35 planning cycle)
 
-
-[Roadmap – nyitott feladatok]
+[Near-term ideas]
 --------------------------------
-- Appearance customization (player skin options, floating vs inline placement finomhangolása).
-- Fejezetjelölők (H2/H3 alapján) a lejátszóban használható tartalomjegyzékhez.
+- Player appearance customization (themes and floating vs inline layout presets).
+- Chapter markers generated from post headings to enable quick jumps inside the player.
+- Optional external TTS provider integrations (OpenAI, Google, etc.) as fallback voices.
+
+[Backlog]
+--------------------------------
+- MP3 generation API integration with storage management for generated audio assets.
+- Audio archive view that lists generated MP3 episodes for long-form content.
+- Per-post toggle to choose MP3 or TTS as the default playback source.
+- Playback analytics and error logging dashboard (targeting v2.40).
+- Hardened path validation and additional security checks around audio lookups.
+- Role-based playback permissions (guest vs. registered listeners).
+- Shortcode parameters to override defaults per `[audio_reader]` embed.
+- Full WCAG 2.1 accessibility audit covering ARIA roles, focus states, and contrast.
+
+[Hungarian summary – nyitott feladatok]
+--------------------------------
+- Appearance customization (player skin opciók, lebegő vs. beágyazott elrendezés finomhangolása).
+- Fejezetjelölők H2/H3 címsorok alapján, hogy a lejátszó tartalomjegyzékként működhessen.
 - Külső TTS szolgáltató integráció (OpenAI/Google stb.) opcionális fallbackként.
 - MP3 generáló API integráció és tárhelykezelés a legenerált fájlokhoz.
 - Audio blog könyvtár / archívum a legenerált MP3 epizódok listázásához.
@@ -15,7 +32,6 @@ Fájl: todo.txt
 - Felhasználói jogosultságok kezelése (vendég vs regisztrált hallgatók).
 - Shortcode paraméter felülírások az [audio_reader] shortcode-ban (beágyazásonként választható alapbeállítások).
 - Teljes WCAG 2.1 akadálymentesítési audit, ARIA/fókusz viselkedés felülvizsgálata.
-
 
 [Elvégzett főbb fejlesztések – referenciaként]
 --------------------------------
