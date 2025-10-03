@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.31.1
+Stable tag: 2.32
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,8 +56,11 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 
 == Changelog ==
 
+= 2.32 =
+* Docs & i18n improvements (fixed two-column bilingual Help with copy-paste examples, translation audit for button labels, regenerated POT/PO files).
+
 = 2.31.1 =
-* Docs & i18n improvements (expanded bilingual Help page, refreshed button labels, regenerated POT/PO files).
+* Interim docs & i18n improvements (expanded bilingual Help page, refreshed button labels, regenerated POT/PO files).
 
 = 2.31 =
 * Fixed line breaks in HTML player output.

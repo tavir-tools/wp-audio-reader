@@ -5,8 +5,11 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-04
 Language: hu-HU
 
+= 2.32 =
+* Docs & i18n improvements (fixed two-column bilingual Help with copy-paste examples, translation audit for button labels, regenerated POT/PO files).
+
 = 2.31.1 =
-* Docs & i18n improvements (expanded bilingual Help page, refreshed button labels, regenerated POT/PO files).
+* Interim docs & i18n improvements (expanded bilingual Help page, refreshed button labels, regenerated POT/PO files).
 
 = 2.31 =
 * Fixed line breaks in HTML player output.
