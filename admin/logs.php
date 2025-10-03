@@ -34,7 +34,7 @@ function wp_audio_reader_sanitize_logs_settings( $input ) {
                     esc_html__( 'The provided logs directory is not valid or cannot be written. Using the default uploads directory instead.', 'wp-audio-reader' ),
                     'error'
                 );
-                $output['path'] = '';
+                $output['path'] = wp_audio_reader_get_default_logs_dir();
             } else {
                 $output['path'] = $validated;
             }
@@ -63,6 +63,7 @@ function wp_audio_reader_sanitize_logs_settings( $input ) {
     }
 
     $output['anonymize_ips'] = ! empty( $input['anonymize_ips'] );
+    $output['size_alert_email'] = ! empty( $input['size_alert_email'] );
 
     if ( isset( $input['debug_level'] ) ) {
         $level  = strtoupper( sanitize_text_field( wp_unslash( $input['debug_level'] ) ) );
@@ -167,6 +168,27 @@ function wp_audio_reader_render_logs_page() {
         delete_transient( 'wp_audio_reader_logs_notice' );
     }
 
+    $size_notices = wp_audio_reader_get_log_size_notices();
+    if ( ! empty( $size_notices ) ) {
+        foreach ( $size_notices as $entry ) {
+            $stream_label = 'admin' === ( $entry['stream'] ?? '' )
+                ? __( 'Admin log', 'wp-audio-reader' )
+                : __( 'User log', 'wp-audio-reader' );
+            $size_mb  = isset( $entry['size'] ) ? number_format_i18n( (int) $entry['size'] / 1048576, 2 ) : '0';
+            $limit_mb = isset( $entry['limit'] ) ? number_format_i18n( (int) $entry['limit'] / 1048576, 2 ) : '0';
+            $month    = isset( $entry['month'] ) ? $entry['month'] : '';
+            $message  = sprintf(
+                /* translators: 1: log stream label, 2: month, 3: file size, 4: limit */
+                __( '%1$s (%2$s) exceeded the size limit: %3$s MB / %4$s MB. Rotate or download the file to clear this warning.', 'wp-audio-reader' ),
+                $stream_label,
+                $month ? wp_date( 'F Y', strtotime( $month . '-01' ) ) : __( 'Current month', 'wp-audio-reader' ),
+                $size_mb,
+                $limit_mb
+            );
+            echo '<div class="notice notice-error"><p>' . esc_html( $message ) . '</p></div>';
+        }
+    }
+
     settings_errors( 'wp_audio_reader_logs' );
 
     $stream       = isset( $_GET['stream'] ) ? sanitize_key( wp_unslash( $_GET['stream'] ) ) : 'admin';
@@ -253,6 +275,15 @@ function wp_audio_reader_render_logs_page() {
                         <label>
                             <input type="checkbox" name="wp_audio_reader_logs[anonymize_ips]" value="1" <?php checked( ! empty( $settings['anonymize_ips'] ) ); ?> />
                             <?php echo esc_html__( 'Mask visitor IP addresses in stored log entries.', 'wp-audio-reader' ); ?>
+                        </label>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php echo esc_html__( 'Email warnings for oversize logs', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <label>
+                            <input type="checkbox" name="wp_audio_reader_logs[size_alert_email]" value="1" <?php checked( ! empty( $settings['size_alert_email'] ) ); ?> />
+                            <?php echo esc_html__( 'Notify the site administrator when a log file stays above the configured size limit.', 'wp-audio-reader' ); ?>
                         </label>
                     </td>
                 </tr>
@@ -448,6 +479,44 @@ function wp_audio_reader_get_log_levels_labels() {
     );
 }
 
+function wp_audio_reader_parse_plain_log_line( $line ) {
+    $pattern = '/^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) \| ([^|]+) \| ([^|]+) \| event=([^|]+) \| player=([^|]+)(?: \| value=([^|]+))?(?: \| client_ts=([^|]+))?$/';
+
+    if ( ! preg_match( $pattern, $line, $matches ) ) {
+        return null;
+    }
+
+    $timestamp = $matches[1];
+    $ip        = trim( $matches[2] );
+    $role      = trim( $matches[3] );
+    $event     = trim( $matches[4] );
+    $player    = trim( $matches[5] );
+    $value     = isset( $matches[6] ) ? trim( $matches[6] ) : '';
+    $client_ts = isset( $matches[7] ) ? trim( $matches[7] ) : '';
+
+    $meta = array(
+        'ip'     => $ip,
+        'role'   => $role,
+        'event'  => $event,
+        'player' => $player,
+    );
+
+    if ( '' !== $value ) {
+        $meta['value'] = $value;
+    }
+
+    if ( '' !== $client_ts ) {
+        $meta['client_ts'] = $client_ts;
+    }
+
+    return array(
+        'timestamp' => $timestamp,
+        'level'     => 'INFO',
+        'message'   => sprintf( __( 'User event: %s', 'wp-audio-reader' ), $event ),
+        'meta'      => $meta,
+    );
+}
+
 function wp_audio_reader_read_log_entries( $stream, $month, $level_filter = 'ALL', $limit = 500 ) {
     $months_map = wp_audio_reader_get_available_log_months();
     if ( ! isset( $months_map[ $stream ] ) || ! isset( $months_map[ $stream ][ $month ] ) ) {
@@ -492,7 +561,10 @@ function wp_audio_reader_read_log_entries( $stream, $month, $level_filter = 'ALL
 
             $decoded = json_decode( $line, true );
             if ( ! is_array( $decoded ) ) {
-                continue;
+                $decoded = wp_audio_reader_parse_plain_log_line( $line );
+                if ( ! is_array( $decoded ) ) {
+                    continue;
+                }
             }
 
             $entry_level = strtoupper( $decoded['level'] ?? '' );
@@ -740,6 +812,18 @@ function wp_audio_reader_handle_logs_action() {
                         'removed' => $count,
                     )
                 );
+                if ( 'user' === $stream ) {
+                    war_log_admin(
+                        'INFO',
+                        __( 'User activity log cleared by administrator.', 'wp-audio-reader' ),
+                        array(
+                            'action'  => 'delete',
+                            'stream'  => $stream,
+                            'month'   => $month,
+                            'user_id' => get_current_user_id(),
+                        )
+                    );
+                }
             }
             break;
         default:

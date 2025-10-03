@@ -2,7 +2,7 @@
 /*
 Plugin Name: WP Audio Reader by TavIR
 Description: Adds MP3 audio playback to posts and pages with floating player and multilingual support.
-Version: 2.31.1
+Version: 2.41
 Author: TavIR (Robert Cseh)
 Text Domain: wp-audio-reader
 Domain Path: /languages
@@ -10,7 +10,7 @@ Domain Path: /languages
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.31.1' );
+define( 'WP_AUDIO_READER_VERSION', '2.41' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
@@ -314,6 +314,15 @@ function wp_audio_reader_enqueue_frontend_assets() {
         'wp-audio-reader-frontend',
         'wp_audio_reader_tts_rules',
         wp_audio_reader_get_tts_rules_for_frontend()
+    );
+    wp_localize_script(
+        'wp-audio-reader-frontend',
+        'wpAudioReaderLogging',
+        array(
+            'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
+            'nonce'    => wp_create_nonce( 'wp_audio_reader_log_action' ),
+            'userRole' => wp_audio_reader_get_current_user_role_label(),
+        )
     );
     wp_set_script_translations( 'wp-audio-reader-frontend', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );
 }

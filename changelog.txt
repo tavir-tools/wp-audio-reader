@@ -5,6 +5,14 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-04
 Language: hu-HU
 
+= 2.41 =
+* Fixed critical bug: replaced deprecated wp_is_absolute_path() with path_is_absolute().
+* Implemented user activity logging (play, pause, volume, speed, toggle, skip).
+* Added AJAX endpoint for user events, with sanitization and anonymization options.
+* Introduced monthly log rotation, retention policy, and file size warnings.
+* Expanded admin log/user log separation and download/delete options.
+* Updated Help page with detailed bilingual (EN/HU) explanation of logging system.
+
 = 2.31.1 =
 * Docs & i18n improvements (expanded bilingual Help page, refreshed button labels, regenerated POT/PO files).
 

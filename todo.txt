@@ -9,13 +9,16 @@ Fájl: todo.txt
 - Külső TTS szolgáltató integráció (OpenAI/Google stb.) opcionális fallbackként.
 - Automatikus MP3 generálási folyamat (batch feldolgozás + admin vezérlőfelület).
 - Lebegő/floating widget változat, amely oldalváltáskor is elérhető marad.
-- Lejátszási naplózás és diagnosztikai felület (admin riportok, hibatrendek).
+- Felhasználói naplók analitikai dashboard (grafikonok, statisztikák, szűrés).
+- Naplók exportálása CSV/JSON formátumban.
+- Integráció külső monitoring / SIEM szolgáltatásokkal.
 - Teljes WCAG 2.1 akadálymentesítési audit, ARIA/fókusz viselkedés felülvizsgálata.
 
 
 [Elvégzett főbb fejlesztések – referenciaként]
 --------------------------------
 - Docs/i18n audit + súgó példák bővítése – v2.31.1 (rögzített kétnyelvű súgó, részletes kezdőbarát példák, fordítható gombfeliratok és ARIA címkék).
+- Logging system (admin + user logs) – v2.41 (abszolút útvonal ellenőrzés, anonymizált IP hash, frontend esemény naplózás, méretlimit figyelmeztetések, e-mail riasztás opció).
 - Fix exclude selectors not passed to frontend – v2.31 (admin szabályok localize-olva JS-be, debug panel mutatja az aktív listát).
 - TTS debug, defaults, Help examples – v2.31 (HTML attribútum sorok, debug panel bővítés, alapértelmezett hangerők és szabályok szinkronja, egységes TTS teszt gomb, reset funkció).
 - TTS konfiguráció (mondatzáró jelek, rövidítés bővítések, kizáró szelektorok, regex) – v2.30.

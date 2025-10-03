@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.31.1\n"
+"Project-Id-Version: WP Audio Reader 2.41\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-audio-reader/\n"
-"POT-Creation-Date: 2025-10-02 20:40+0000\n"
+"POT-Creation-Date: 2025-10-03 03:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,978 +16,1237 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: admin/general.php:170 admin/tts.php:68
-msgid "(Default browser voice)"
+#: assets/js/frontend.js:670
+msgid "Default pitch (admin): %s"
 msgstr ""
 
-#: assets/js/frontend.js:303
-msgid "(auto)"
+#: frontend/player.php:164
+msgid "Audio player prepared with a media source."
 msgstr ""
 
-#: assets/js/frontend.js:304 admin/tts.js:86 admin/general.js:154
-msgid "(default)"
-msgstr ""
-
-#: frontend/player.php:189 frontend/player.php:213
-msgid "--:-- / --:--"
-msgstr ""
-
-#: frontend/player.php:237
-msgid "All languages"
-msgstr ""
-
-#: admin/general.php:80
-msgid "Audio Path Mode"
-msgstr ""
-
-#: wp-audio-reader.php:34 wp-audio-reader.php:35
-msgid "Audio Reader"
-msgstr ""
-
-#: frontend/player.php:200
-#, php-format
-msgid "Audio Reader – %s"
-msgstr ""
-
-#: admin/help.php:11
-msgid "Audio Reader – Help"
-msgstr ""
-
-#: admin/general.php:146
-msgid "Autoplay"
-msgstr ""
-
-#: frontend/player.php:155
-msgid "Base mode:"
-msgstr ""
-
-#: frontend/player.php:156
-msgid "Base path:"
-msgstr ""
-
-#: admin/general.php:121
-msgid "Choose what should happen when an MP3 file is missing."
-msgstr ""
-
-#: admin/general.php:85
-msgid ""
-"Choose where the plugin looks for MP3 files (uploads, uploads/audio, or a "
-"custom path)."
-msgstr ""
-
-#: admin/general.php:89
-msgid "Custom Base Path"
-msgstr ""
-
-#: admin/tts.php:117
-msgid "Custom Filters"
-msgstr ""
-
-#: admin/general.php:84
-msgid "Custom path (set below)"
-msgstr ""
-
-#: admin/tts.php:145
-msgid "Custom regex"
-msgstr ""
-
-#: frontend/player.php:264
-msgid "DEBUG INFO"
-msgstr ""
-
-#: admin/general.php:200
+#: admin/general.php:225
 msgid "Debug Mode"
 msgstr ""
 
-#: frontend/player.php:153 frontend/player.php:266
-msgid "Decision:"
+#: admin/general.js:67
+#: admin/general.js:75
+#: admin/general.js:81
+#: admin/general.php:181
+#: admin/general.php:212
+#: admin/tts.php:95
+msgid "Play"
 msgstr ""
 
-#: admin/general.php:139
-msgid "Default Volume"
+#: admin/tts.js:68
+msgid "Your browser does not support TTS."
 msgstr ""
 
-#: admin/general.js:180
-msgid "Default volume must be between 0 and 100."
+#: frontend/player.php:195
+#: frontend/player.php:341
+msgid "Tried URLs:"
 msgstr ""
 
-#: admin/general.php:82
-msgid "Directly in /uploads/"
+#: admin/logs.php:241
+msgid "Settings"
 msgstr ""
 
-#: admin/general.php:128
-msgid "Disabled"
+#: admin/tts.js:150
+msgid "TTS Pitch must be between 0.5 and 2.0"
 msgstr ""
 
-#: admin/general.php:202
-msgid "Display errors and the decision tree on the frontend"
+#: admin/tts.php:66
+msgid "Primary Language"
 msgstr ""
 
-#: frontend/player.php:239
-msgid "English voices"
+#: frontend/player.php:232
+msgid "Close floating player"
 msgstr ""
 
-#: admin/general.php:176 admin/tts.php:76
-msgid "English example:"
+#: assets/js/frontend.js:997
+msgid "Your browser does not support TTS playback."
 msgstr ""
 
-#: admin/general.js:162
-#, javascript-format
-msgid ""
-"ERROR: Failed to start TTS.\n"
-"%s"
+#: admin/tts.js:146
+msgid "TTS Rate must be between 0.5 and 2.0"
 msgstr ""
 
-#: admin/general.js:132
-msgid "ERROR: The browser did not return any available TTS voices."
-msgstr ""
-
-#: admin/general.js:142
-#, javascript-format
-msgid "ERROR: The selected voice (%s) is not available in this browser."
-msgstr ""
-
-#: admin/general.js:120
-msgid "ERROR: This browser does not support TTS."
-msgstr ""
-
-#: admin/general.php:110
-msgid "Enable TTS when there is no MP3."
-msgstr ""
-
-#: admin/tts.php:47
-msgid "English – UK (en-GB)"
-msgstr ""
-
-#: admin/tts.php:46
-msgid "English – US (en-US)"
-msgstr ""
-
-#: admin/tts.php:74
-msgid "Enter a sentence, pick a voice and play."
-msgstr ""
-
-#: frontend/player.php:151
-msgid "Error:"
-msgstr ""
-
-#: assets/js/frontend.js:310
-msgid "Extracted Text:"
-msgstr ""
-
-#: admin/general.php:125
-msgid "Fallback Audio Order"
-msgstr ""
-
-#: admin/general.php:130
-msgid "Fallback after TTS"
-msgstr ""
-
-#: admin/general.php:182
-msgid "Fallback and debug"
-msgstr ""
-
-#: admin/general.php:129
-msgid "Fallback before TTS"
-msgstr ""
-
-#: admin/tts.js:103
-#, javascript-format
-msgid "Abbreviation rule at line %d must contain '=>'."
-msgstr ""
-
-#: admin/tts.js:113
-#, javascript-format
-msgid "Regex rule at line %d must contain '=>'."
-msgstr ""
-
-#: admin/tts.js:119
-#, javascript-format
-msgid "Regex rule at line %d should close the pattern with '/'."
-msgstr ""
-
-#: wp-audio-reader.php:45 wp-audio-reader.php:46
-msgid "General"
-msgstr ""
-
-#: admin/general.php:78
-msgid "General Options"
-msgstr ""
-
-#: admin/general.php:72
-msgid "General Settings"
-msgstr ""
-
-#: admin/general.php:184
-msgid "Global Fallback URL"
-msgstr ""
-
-#: admin/general.php:189
-msgid "Global fallback audio URL if nothing else is available."
-msgstr ""
-
-#: frontend/player.php:238
-msgid "Hungarian voices"
-msgstr ""
-
-#: admin/general.php:175 admin/tts.php:75
+#: admin/general.php:201
+#: admin/tts.php:100
 msgid "Hungarian example:"
 msgstr ""
 
-#: wp-audio-reader.php:66 wp-audio-reader.php:67
-msgid "Help"
-msgstr ""
-
-#: admin/tts.php:45
-msgid "Hungarian (hu-HU)"
-msgstr ""
-
-#: admin/general.php:92
-msgid "If \"Custom\" is selected above, enter the base URL here."
-msgstr ""
-
-#: admin/general.php:83
-msgid "In /uploads/audio/ subfolder"
-msgstr ""
-
-#: frontend/player.php:254
-msgid "In Firefox or unsupported browsers, the TTS voice may not be audible."
-msgstr ""
-
-#: admin/general.php:142
-msgid "Initial player volume (0–100%)."
-msgstr ""
-
-#: admin/help.php:12
-msgid ""
-"Insert the shortcode [audio_reader] into your posts or pages. The plugin "
-"looks for /wp-content/uploads/audio/{slug}.mp3 by default."
-msgstr ""
-
-#: admin/general.js:173
-msgid "Invalid file type. Only audio files are allowed."
-msgstr ""
-
-#: frontend/player.php:272
-msgid "Lang:"
-msgstr ""
-
-#: assets/js/frontend.js:303
-#, javascript-format
-msgid "Lang: %s"
-msgstr ""
-
-#: frontend/player.php:235
-msgid "Language"
-msgstr ""
-
-#: admin/general.php:106
-msgid "MP3 / TTS logic"
-msgstr ""
-
-#: admin/general.php:117
-msgid "MP3 only (hide the player if missing)"
-msgstr ""
-
-#: admin/general.php:154
-msgid "MP3-specific settings"
-msgstr ""
-
-#: admin/general.php:96
-msgid "Media Library / File Manager URL"
-msgstr ""
-
-#: admin/general.php:115
-msgid "Missing MP3 Policy"
-msgstr ""
-
-#: frontend/player.php:194
+#: frontend/player.php:230
 msgid "More details (floating player)"
 msgstr ""
 
-#: frontend/player.php:187
-msgid "Mute / Unmute"
+#: frontend/player.php:298
+msgid "Voice"
 msgstr ""
 
-#: assets/js/frontend.js:475
-msgid "No TTS voices available."
+#: frontend/player.php:338
+msgid "Lang:"
 msgstr ""
 
-#: admin/general.js:56
-msgid "No URL provided."
+#: admin/tts.php:98
+msgid "Enter a sentence, pick a voice and play."
 msgstr ""
 
-#: frontend/player.php:151
-msgid "No audio source available."
+#: admin/logs.php:282
+msgid "Email warnings for oversize logs"
 msgstr ""
 
-#: assets/js/frontend.js:476
-msgid "No voices available for the selected language."
+#: includes/logging.php:647
+msgid "Unknown log stream."
 msgstr ""
 
-#: admin/tts.php:130
-msgid "TTS Rules"
+#: admin/general.php:132
+msgid "Fallback Audio Order"
 msgstr ""
 
-#: admin/tts.php:132 admin/help.php:26
-msgid "Sentence segmentation rules"
+#: admin/logs.php:286
+msgid "Notify the site administrator when a log file stays above the configured size limit."
 msgstr ""
 
-#: admin/tts.php:135
-msgid "List the punctuation marks that end a sentence (separate by spaces or commas). Leave empty to fall back to the default set (. ! ? … : ;). Numbers like 3.3 are treated as decimals, not sentence endings."
+#: admin/general.php:227
+msgid "Display errors and the decision tree on the frontend"
 msgstr ""
 
-#: admin/tts.php:139 admin/help.php:29
-msgid "Abbreviation replacements"
+#: frontend/player.php:304
+msgid "Hungarian voices"
 msgstr ""
 
-#: admin/tts.php:142
-msgid "Expand abbreviations before playback. One rule per line, for example: \"pl. => például\". Leave empty to keep the built-in defaults."
+#: admin/logs.php:344
+msgid "Test email alert"
 msgstr ""
 
-#: admin/tts.php:146 admin/help.php:32
-msgid "Exclude selectors"
+#: admin/logs.php:266
+msgid "Max file size (MB)"
 msgstr ""
 
-#: admin/tts.php:149
-msgid "Comma or newline separated CSS selectors removed from the article clone before speech (e.g. table of contents, sidebars). Leave empty to use the safe defaults."
+#: frontend/player.php:317
+msgid "This is a TTS test sentence: The quick brown fox jumps over the lazy dog."
 msgstr ""
 
-#: admin/tts.php:153 admin/help.php:35
-msgid "Regex filters"
+#: admin/logs.php:735
+msgid "Test alert email failed to send."
 msgstr ""
 
-#: admin/help.php:38
-msgid "Examples and Guidance"
+#: admin/logs.php:277
+msgid "Mask visitor IP addresses in stored log entries."
 msgstr ""
 
-#: admin/help.php:39
-msgid "Regex (regular expressions) describe complex text patterns. Wrap the pattern in forward slashes such as \"/pattern/\" and link the replacement with the \"=>\" arrow. Test each rule slowly and roll back to defaults if anything sounds broken."
+#: admin/logs.php:691
+msgid "Email alerts are currently disabled. Increase the rate limit to enable alerts."
 msgstr ""
 
-#: admin/help.php:40
-msgid "Escape literal dots as \"\\.\" because an unescaped dot matches any character. Invalid or unclosed patterns are skipped and noted in the debug log so playback can continue."
+#: admin/general.php:128
+msgid "Choose what should happen when an MP3 file is missing."
 msgstr ""
 
-#: admin/help.php:41
-msgid "Syntax reminder: /pattern/ => replacement. Examples: /Dr\\./ => Doctor keeps the title dot safe, /\\d+V/ => volt expands voltages, and /km\\/h/ => kilometers per hour rewrites speed units."
+#: admin/general.php:127
+msgid "Skip TTS and immediately play the error sound"
 msgstr ""
 
-#: admin/help.php:43
-msgid "Sentence splitting examples"
+#: frontend/player.php:237
+msgid "Volume control"
 msgstr ""
 
-#: admin/help.php:45
-msgid "\"The fox jumps. The dog sleeps.\" → 2 sentences"
+#: frontend/player.php:188
+msgid "Error:"
 msgstr ""
 
-#: admin/help.php:46
-msgid "\"Value is 3.3 meters.\" → 1 sentence (dot after number is not end)"
+#: admin/general.php:122
+msgid "Missing MP3 Policy"
 msgstr ""
 
-#: admin/help.php:49
-msgid "Abbreviation mapping examples"
+#: assets/js/frontend.js:683
+msgid "Abbreviation rules"
 msgstr ""
 
-#: admin/help.php:50 admin/help.php:95
-msgid ""
-"pl. => például\n"
-"kb. => körülbelül\n"
-"stb. => és a többi"
+#: admin/general.php:156
+msgid "When enabled, playback starts as soon as the page loads."
 msgstr ""
 
-#: admin/help.php:52
-msgid "Regex mapping examples"
+#: admin/general.php:89
+msgid "Directly in /uploads/"
 msgstr ""
 
-#: admin/help.php:53
-msgid ""
-"/\\d+V/ => volt\n"
-"/km\\/h/ => kilometers per hour\n"
-"/etc\\./ => et cetera\n"
-"/Dr\\./ => Doctor"
-msgstr ""
-
-#: admin/help.php:98
-msgid ""
-"/\\d+V/ => volt\n"
-"/km\\/h/ => kilométer per óra\n"
-"/etc\\./ => et cetera\n"
-"/Dr\\./ => Doctor"
-msgstr ""
-
-#: admin/help.php:55
-msgid "Practical replacements"
-msgstr ""
-
-#: admin/help.php:57
-msgid "Numbers and units: 230V → 230 volt, 120 km/h → 120 kilometers per hour"
-msgstr ""
-
-#: admin/help.php:58
-msgid "Medical units: 5mg → 5 milligrams"
-msgstr ""
-
-#: admin/help.php:59
-msgid "Common abbreviations: etc. → et cetera, pl. → például, stb. → és a többi, Dr. → Doctor"
-msgstr ""
-
-#: admin/help.php:62
-msgid "Exclude selector examples"
-msgstr ""
-
-#: admin/help.php:63
-msgid "Use selectors such as .sidebar, .related-posts, #comments to remove these blocks before playback. Matching DOM elements are stripped so the narration focuses on the main article."
-msgstr ""
-
-#: admin/help.php:64
-msgid "Invalid selectors or aggressive removal may hide required content. Review the page after updating the list."
-msgstr ""
-
-#: admin/help.php:83
-msgid "Példák és útmutató"
-msgstr ""
-
-#: admin/help.php:84
-msgid "A reguláris kifejezések (regex) összetett mintákat írnak le. Mindig perjelekkel határozd meg a mintát, például \"/minta/\", majd a \"=>\" nyíllal add meg a cserét. Lépésenként tesztelj, és ha gond adódik, állítsd vissza az alapértelmezett beállításokat."
-msgstr ""
-
-#: admin/help.php:85
-msgid "Ha egy pontot szó szerint szeretnél keresni, használd a \"\\.\" formát, mert az egyszerű pont bármilyen karakterrel egyezik. A hibás vagy le nem zárt minták kimaradnak, és figyelmeztetés jelenhet meg a naplóban."
-msgstr ""
-
-#: admin/help.php:86
-msgid "Formátum emlékeztető: /minta/ => csere. Példák: /Dr\\./ => Doctor a \"Dr.\" rövidítést bővíti, /\\d+V/ => volt a feszültségeket írja át, míg /km\\/h/ => kilométer per óra a sebességmértékegységet fejti ki."
-msgstr ""
-
-#: admin/help.php:88
-msgid "Mondatbontási példák"
-msgstr ""
-
-#: admin/help.php:90
-msgid "\"The fox jumps. The dog sleeps.\" → 2 mondat"
-msgstr ""
-
-#: admin/help.php:91
-msgid "\"Value is 3.3 meters.\" → 1 mondat (a szám utáni pont nem lezárás)"
-msgstr ""
-
-#: admin/help.php:94
-msgid "Rövidítés példa beállítások"
-msgstr ""
-
-#: admin/help.php:97
-msgid "Regex példa beállítások"
-msgstr ""
-
-#: admin/help.php:100
-msgid "Gyakorlati cserék"
-msgstr ""
-
-#: admin/help.php:102
-msgid "Számok és mértékegységek: 230V → 230 volt, 120 km/h → 120 kilométer per óra"
-msgstr ""
-
-#: admin/help.php:103
-msgid "Orvosi egységek: 5mg → 5 milligramm"
-msgstr ""
-
-#: admin/help.php:104
-msgid "Gyakori rövidítések: stb. → és a többi, Dr. → Doctor, Mr. → Mister"
-msgstr ""
-
-#: admin/help.php:107
-msgid "Kizárandó szelektor példák"
-msgstr ""
-
-#: admin/help.php:108
-msgid "Használj olyan szelektorokat, mint a .sidebar, .related-posts, #comments, hogy ezek a blokkok ne kerüljenek felolvasásra. A találó DOM elemeket a rendszer eltávolítja, így a hang a fő tartalomra koncentrál."
-msgstr ""
-
-#: admin/help.php:109
-msgid "A hibás szelektorok vagy túl szigorú szabályok fontos tartalmat rejthetnek el, ezért módosítás után ellenőrizd az oldalt."
-msgstr ""
-
-#: admin/tts.php:156
-msgid "Advanced replacements using regular expressions. Use the format \"/pattern/ => replacement\" (flags allowed). Leave empty if unsure."
-msgstr ""
-
-#: wp-audio-reader.php:206
-#, php-format
-msgid "⚠ Invalid regex skipped: %s"
-msgstr ""
-
-#: wp-audio-reader.php:207
-#, php-format
-msgid "⚠ Invalid selector ignored: %s"
-msgstr ""
-
-#: assets/js/frontend.js:112
-msgid "Invalid selector skipped"
-msgstr ""
-
-#: wp-audio-reader.php:208
-msgid "Warnings:"
+#: admin/logs.php:401
+msgid "Timestamp"
 msgstr ""
 
 #: admin/general.js:60
 msgid "Only audio files are allowed!"
 msgstr ""
 
-#: admin/general.php:99
-msgid "Open"
+#: admin/logs.php:387
+msgid "Filter"
 msgstr ""
 
-#: frontend/player.php:243 admin/tts.php:93
-msgid "Pitch"
+#: admin/logs.php:800
+msgid "Deleted %d log file."
+msgid_plural "Deleted %d log files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/frontend.js:116
+#: wp-audio-reader.php:217
+msgid "⚠ Invalid selector ignored: %s"
 msgstr ""
 
-#: assets/js/frontend.js:305
-#, javascript-format
+#: admin/logs.php:364
+msgid "Are you sure you want to delete the selected log file?"
+msgstr ""
+
+#: admin/tts.php:172
+msgid "Restores the standard sentence, abbreviation, selector and regex rules."
+msgstr ""
+
+#: frontend/player.php:173
+msgid "No audio source available and no fallback configured."
+msgstr ""
+
+#: admin/logs.php:721
+msgid "[WP Audio Reader] Test security alert for %s"
+msgstr ""
+
+#: admin/general.php:135
+msgid "Disabled"
+msgstr ""
+
+#: admin/tts.js:119
+msgid "Abbreviation rule at line %d must contain '=>'."
+msgstr ""
+
+#: admin/logs.php:34
+msgid "The provided logs directory is not valid or cannot be written. Using the default uploads directory instead."
+msgstr ""
+
+#: admin/logs.php:371
+msgid "Stream"
+msgstr ""
+
+#: admin/general.php:124
+msgid "MP3 only (hide the player if missing)"
+msgstr ""
+
+#: admin/tts.php:151
+msgid "Expand abbreviations before playback. One rule per line, for example: \"pl. => például\". Leave empty to keep the built-in defaults."
+msgstr ""
+
+#: frontend/player.php:177
+msgid "Audio player could not determine a source."
+msgstr ""
+
+#: assets/js/frontend.js:664
 msgid "Pitch: %s"
 msgstr ""
 
-#: admin/general.php:172 admin/general.php:187 admin/tts.php:71
-msgid "Play"
-msgstr ""
-
-#: frontend/player.php:186
-msgid "Play / Pause"
-msgstr ""
-
-#: frontend/player.php:250
-msgid "Play test sentence"
-msgstr ""
-
-#: admin/general.js:79
-#, javascript-format
-msgid "Playback failed: %s"
-msgstr ""
-
-#: admin/general.php:137
-msgid "Player defaults"
-msgstr ""
-
-#: admin/tts.php:42
-msgid "Primary Language"
-msgstr ""
-
-#: admin/tts.php:53
-msgid "Primary TTS language (choose from dropdown or custom code)."
-msgstr ""
-
-#: admin/general.php:164
-msgid "Quick TTS test"
-msgstr ""
-
-#: admin/tts.php:85
-msgid "Rate"
-msgstr ""
-
-#: admin/tts.php:83
-msgid "Rate / Pitch / Volume"
-msgstr ""
-
-#: admin/tts.php:109
-msgid "Rate = speed, Pitch = tone, Volume = loudness."
-msgstr ""
-
-#: admin/general.php:203
-msgid ""
-"Recommended for development. Reveals why the player selects a given audio "
-"source."
-msgstr ""
-
-#: admin/tts.php:90 admin/tts.php:98 admin/tts.php:106
+#: admin/general.php:186
+#: admin/general.php:191
+#: admin/general.php:196
+#: admin/tts.php:114
+#: admin/tts.php:122
+#: admin/tts.php:130
 msgid "Reset"
 msgstr ""
 
-#: admin/general.php:100
+#: admin/general.js:93
+#: admin/general.php:178
+#: admin/tts.js:28
+#: admin/tts.php:92
+msgid "(Default browser voice)"
+msgstr ""
+
+#: admin/tts.js:154
+msgid "TTS Volume must be between 0.0 and 1.0"
+msgstr ""
+
+#: admin/logs.php:326
+msgid "Controls"
+msgstr ""
+
+#: admin/logs.php:291
+msgid "Redacted query parameters"
+msgstr ""
+
+#: admin/general.js:193
+msgid "Default volume must be between 0 and 100."
+msgstr ""
+
+#: admin/logs.php:390
+msgid "Download full log"
+msgstr ""
+
+#: admin/logs.php:706
+msgid "No valid alert recipients are configured."
+msgstr ""
+
+#: admin/general.php:107
 msgid "Reset to default"
 msgstr ""
 
-#: admin/tts.php:75
-msgid ""
-"Sample text for Hungarian voices: The quick brown fox jumps over the lazy "
-"dog."
+#: admin/general.php:137
+msgid "Fallback after TTS"
 msgstr ""
 
-#: admin/general.php:174
-msgid ""
-"Select an available TTS voice from the dropdown, then press \"Play\" to hear "
-"the test sentence with that voice. If the field is empty, try one of the "
-"examples below:"
-msgstr ""
-
-#: assets/js/frontend.js:311
-msgid "Sentence count:"
-msgstr ""
-
-#: assets/js/frontend.js:302
-#, javascript-format
-msgid "Sentence: %1$d/%2$d"
-msgstr ""
-
-#: admin/general.php:120
-msgid "Skip TTS and immediately play the error sound"
-msgstr ""
-
-#: admin/general.php:156
+#: admin/general.php:163
 msgid "Skip Time (seconds)"
 msgstr ""
 
-#: admin/general.php:159
-msgid "Skip interval in seconds for forward/back jumps (e.g. 10s)."
+#: admin/logs.php:175
+#: admin/logs.php:450
+msgid "Admin log"
 msgstr ""
 
-#: frontend/player.php:154 frontend/player.php:265
-msgid "Slug:"
+#: admin/help.php:206
+msgid "⚠ Invalid regex or exclude selector may break playback. Reset to defaults if broken."
 msgstr ""
 
-#: frontend/player.php:268 frontend/player.php:270
-msgid "Source:"
+#: admin/logs.php:246
+msgid "Logs directory"
 msgstr ""
 
-#: assets/js/frontend.js:324
-msgid "Speech synthesis is not supported."
+#: admin/logs.php:239
+#: wp-audio-reader.php:274
+#: wp-audio-reader.php:275
+msgid "Logs"
 msgstr ""
 
-#: frontend/player.php:208
-msgid "Speed"
+#: admin/logs.php:305
+msgid "Choose the minimum severity that will be recorded. Lower levels include all higher severities."
 msgstr ""
 
-#: assets/js/frontend.js:307
-#, javascript-format
-msgid "Speed: %s"
+#: admin/logs.php:350
+#: admin/logs.php:360
+msgid "Log file"
 msgstr ""
 
-#: admin/general.php:148
+#: admin/logs.php:332
+msgid "Rotate now"
+msgstr ""
+
+#: includes/logging.php:418
+msgid "Month: %s"
+msgstr ""
+
+#: admin/tts.php:70
+msgid "English – UK (en-GB)"
+msgstr ""
+
+#: admin/logs.php:710
+msgid "Test alert email failed: no recipients configured."
+msgstr ""
+
+#: frontend/player.php:235
+msgid "Change playback speed"
+msgstr ""
+
+#: admin/tts.php:144
+msgid "List the punctuation marks that end a sentence (separate by spaces or commas). Leave empty to fall back to the default set (. ! ? … : ;). Numbers like 3.3 are treated as decimals, not sentence endings."
+msgstr ""
+
+#: assets/js/frontend.js:661
+msgid "Sentence: %1$d/%2$d"
+msgstr ""
+
+#: admin/logs.php:818
+msgid "User activity log cleared by administrator."
+msgstr ""
+
+#: assets/js/frontend.js:102
+#: wp-audio-reader.php:30
+msgid "körülbelül"
+msgstr ""
+
+#: admin/logs.php:885
+msgid "Unable to access the requested log file."
+msgstr ""
+
+#: admin/tts.php:133
+msgid "Rate = speed, Pitch = tone, Volume = loudness."
+msgstr ""
+
+#: admin/general.php:126
+msgid "Try TTS, hide the player if it fails"
+msgstr ""
+
+#: admin/logs.php:319
+msgid "Maximum number of security alert emails sent within one hour. Set to 0 to disable email alerts."
+msgstr ""
+
+#: assets/js/frontend.js:678
+msgid "Sentence rules"
+msgstr ""
+
+#: includes/logging.php:395
+msgid "Log file exceeded the configured size limit."
+msgstr ""
+
+#: admin/tts.js:99
+msgid "TTS test started!\nText: %1$s\nLang: %2$s\nVoice: %3$s\nRate: %4$s\nPitch: %5$s\nVolume: %6$s"
+msgstr ""
+
+#: assets/js/frontend.js:663
+msgid "Voice: %s"
+msgstr ""
+
+#: assets/js/frontend.js:672
+msgid "Default speed (admin): %s"
+msgstr ""
+
+#: admin/logs.php:619
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: frontend/player.php:167
+msgid "TTS playback requested for the current post."
+msgstr ""
+
+#: admin/logs.php:764
+msgid "Please select a log file to download."
+msgstr ""
+
+#: admin/logs.php:141
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: admin/general.php:207
+msgid "Fallback and debug"
+msgstr ""
+
+#: admin/general.php:108
+msgid "URL of the admin media library (opens the library in a new tab)."
+msgstr ""
+
+#: admin/general.js:56
+msgid "No URL provided."
+msgstr ""
+
+#: admin/general.js:120
+msgid "ERROR: This browser does not support TTS."
+msgstr ""
+
+#: includes/logging.php:1315
+msgid "Level: %s"
+msgstr ""
+
+#: includes/logging.php:802
+msgid "Log settings updated."
+msgstr ""
+
+#: admin/logs.php:182
+msgid "%1$s (%2$s) exceeded the size limit: %3$s MB / %4$s MB. Rotate or download the file to clear this warning."
+msgstr ""
+
+#: includes/logging.php:1271
+msgid "Security alert in %1$s log (%2$s)."
+msgstr ""
+
+#: frontend/player.php:316
+msgid "Play test sentence"
+msgstr ""
+
+#: frontend/player.php:236
+msgid "Progress bar"
+msgstr ""
+
+#: admin/general.php:199
+msgid "Select an available TTS voice from the dropdown, then press \"Play\" to hear the test sentence with that voice."
+msgstr ""
+
+#: includes/logging.php:1317
+msgid "Detected indicators:"
+msgstr ""
+
+#: admin/logs.php:396
+msgid "No log entries found for the selected criteria."
+msgstr ""
+
+#: admin/logs.php:466
+msgid "No log files available"
+msgstr ""
+
+#: includes/logging.php:1313
+#: includes/logging.php:417
+msgid "Stream: %s"
+msgstr ""
+
+#: admin/general.js:139
+msgid "ERROR: The browser did not return any available TTS voices."
+msgstr ""
+
+#: admin/logs.php:657
+msgid "Manual log rotation executed."
+msgstr ""
+
+#: admin/tts.php:161
+msgid "Comma or newline separated CSS selectors removed from the article clone before speech (e.g. table of contents, sidebars). Leave empty to use the safe defaults."
+msgstr ""
+
+#: frontend/player.php:305
+msgid "English voices"
+msgstr ""
+
+#: frontend/player.php:266
+msgid "Audio Reader – %s"
+msgstr ""
+
+#: assets/js/frontend.js:164
+msgid "Invalid selector skipped"
+msgstr ""
+
+#: admin/logs.php:294
+msgid "Enter query parameter names to mask in log entries (e.g. token, key, password)."
+msgstr ""
+
+#: admin/logs.php:854
+msgid "You do not have permission to download logs."
+msgstr ""
+
+#: admin/general.js:164
+#: admin/tts.js:102
+#: assets/js/frontend.js:663
+msgid "(default)"
+msgstr ""
+
+#: frontend/player.php:301
+msgid "Language"
+msgstr ""
+
+#: admin/logs.php:262
+msgid "Automatically remove log files older than the selected number of months."
+msgstr ""
+
+#: includes/logging.php:660
+msgid "Unable to access the filesystem."
+msgstr ""
+
+#: admin/general.php:136
+msgid "Fallback before TTS"
+msgstr ""
+
+#: admin/logs.php:368
+msgid "Log viewer"
+msgstr ""
+
+#: admin/general.php:194
+#: admin/tts.php:125
+msgid "Volume"
+msgstr ""
+
+#: admin/general.php:115
+msgid "TTS Enabled"
+msgstr ""
+
+#: admin/logs.php:259
+msgid "Retention (months)"
+msgstr ""
+
+#: includes/logging.php:133
+msgid "A suspicious logs directory path was blocked on %s."
+msgstr ""
+
+#: assets/js/frontend.js:707
+msgid "Extracted Text:"
+msgstr ""
+
+#: admin/general.php:171
+msgid "Quick TTS test"
+msgstr ""
+
+#: admin/general.php:106
+msgid "Open"
+msgstr ""
+
+#: frontend/player.php:233
+msgid "Rewind 10 seconds"
+msgstr ""
+
+#: admin/general.php:155
 msgid "Start playing automatically"
 msgstr ""
 
-#: admin/general.js:151
-#, javascript-format
-msgid ""
-"Starting TTS playback\n"
-"Text: %1$s\n"
-"Lang: %2$s\n"
-"Voice: %3$s"
+#: admin/general.js:96
+#: admin/tts.js:31
+#: assets/js/frontend.js:958
+msgid "default"
+msgstr ""
+
+#: frontend/player.php:234
+msgid "Forward 10 seconds"
+msgstr ""
+
+#: frontend/player.php:190
+#: frontend/player.php:332
+msgid "Decision:"
+msgstr ""
+
+#: admin/general.php:117
+msgid "Enable TTS when there is no MP3."
+msgstr ""
+
+#: admin/logs.php:250
+msgid "Effective path:"
+msgstr ""
+
+#: admin/general.php:79
+msgid "General Settings"
+msgstr ""
+
+#: assets/js/frontend.js:660
+msgid "TTS Debug"
+msgstr ""
+
+#: admin/logs.php:724
+msgid "This is a test security alert from WP Audio Reader. If you received this email, alerts are configured correctly."
+msgstr ""
+
+#: admin/general.php:161
+msgid "MP3-specific settings"
+msgstr ""
+
+#: admin/general.php:166
+msgid "Skip interval in seconds for forward/back jumps (e.g. 10s)."
+msgstr ""
+
+#: admin/logs.php:176
+#: admin/logs.php:450
+msgid "User log"
+msgstr ""
+
+#: assets/js/frontend.js:693
+msgid "Regex rules"
+msgstr ""
+
+#: includes/logging.php:134
+msgid "Rejected path: %s"
+msgstr ""
+
+#: admin/logs.php:680
+msgid "Manual log cleanup executed."
+msgstr ""
+
+#: frontend/player.php:323
+msgid "TTS debug info will appear here…"
+msgstr ""
+
+#: admin/general.js:186
+msgid "Invalid file type. Only audio files are allowed."
+msgstr ""
+
+#: assets/js/frontend.js:729
+msgid "Speech synthesis is not supported."
+msgstr ""
+
+#: admin/general.php:96
+msgid "Custom Base Path"
+msgstr ""
+
+#: admin/logs.php:298
+msgid "Debug level"
+msgstr ""
+
+#: assets/js/frontend.js:665
+msgid "Volume: %s"
+msgstr ""
+
+#: includes/logging.php:738
+msgid "Automated log maintenance completed."
+msgstr ""
+
+#: admin/general.php:118
+msgid "When enabled, the system attempts text-to-speech if no MP3 is available."
+msgstr ""
+
+#: admin/logs.php:476
+msgid "Warning"
+msgstr ""
+
+#: includes/logging.php:778
+msgid "General settings updated."
+msgstr ""
+
+#: admin/logs.php:338
+msgid "Clean old logs"
+msgstr ""
+
+#: frontend/player.php:228
+msgid "Mute / Unmute"
+msgstr ""
+
+#: admin/logs.php:201
+msgid "All levels"
+msgstr ""
+
+#: admin/help.php:215
+msgid "Magyar"
+msgstr ""
+
+#: admin/logs.php:515
+msgid "User event: %s"
+msgstr ""
+
+#: includes/logging.php:1341
+msgid "Security alert email suppressed due to rate limiting or disabled alerts."
+msgstr ""
+
+#: admin/logs.php:354
+msgid "Download logs"
+msgstr ""
+
+#: frontend/player.php:246
+msgid "Your browser does not support the audio element."
+msgstr ""
+
+#: assets/js/frontend.js:117
+#: wp-audio-reader.php:218
+msgid "Warnings:"
+msgstr ""
+
+#: admin/tts.php:71
+msgid "Hungarian (hu-HU)"
+msgstr ""
+
+#: admin/logs.php:403
+msgid "Message"
+msgstr ""
+
+#: frontend/player.php:227
+msgid "Play / Pause"
+msgstr ""
+
+#: frontend/player.php:193
+msgid "Base path:"
+msgstr ""
+
+#: admin/tts.php:139
+msgid "TTS Rules"
+msgstr ""
+
+#: frontend/player.php:255
+#: frontend/player.php:279
+msgid "--:-- / --:--"
+msgstr ""
+
+#: admin/logs.php:478
+msgid "Debug"
+msgstr ""
+
+#: wp-audio-reader.php:285
+#: wp-audio-reader.php:286
+msgid "Help"
+msgstr ""
+
+#: admin/tts.php:58
+#: wp-audio-reader.php:265
+#: wp-audio-reader.php:266
+msgid "TTS Settings"
+msgstr ""
+
+#: includes/logging.php:651
+msgid "Invalid month format."
+msgstr ""
+
+#: admin/tts.php:64
+msgid "TTS Language"
+msgstr ""
+
+#: admin/logs.php:415
+msgid "View"
+msgstr ""
+
+#: admin/tts.php:107
+msgid "Rate / Pitch / Volume"
+msgstr ""
+
+#: admin/logs.php:673
+msgid "Removed %d log file based on retention policy."
+msgid_plural "Removed %d log files based on retention policy."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/logs.php:316
+msgid "Alert rate limit (per hour)"
+msgstr ""
+
+#: admin/logs.php:867
+msgid "The selected log file could not be found."
+msgstr ""
+
+#: includes/logging.php:412
+msgid "[WP Audio Reader] Log size warning on %s"
+msgstr ""
+
+#: assets/js/frontend.js:671
+msgid "Default volume (admin): %s"
+msgstr ""
+
+#: admin/general.php:153
+msgid "Autoplay"
+msgstr ""
+
+#: includes/logging.php:1330
+msgid "Message excerpt:"
+msgstr ""
+
+#: admin/tts.php:82
+msgid "Voice & Playback Test"
+msgstr ""
+
+#: assets/js/frontend.js:103
+#: wp-audio-reader.php:31
+msgid "és a többi"
+msgstr ""
+
+#: frontend/player.php:334
+#: frontend/player.php:336
+msgid "Source:"
+msgstr ""
+
+#: admin/general.php:228
+msgid "Recommended for development. Reveals why the player selects a given audio source."
+msgstr ""
+
+#: admin/logs.php:364
+msgid "Delete logs"
+msgstr ""
+
+#: includes/logging.php:676
+msgid "Unable to delete the requested log file."
+msgstr ""
+
+#: admin/logs.php:377
+msgid "Month"
+msgstr ""
+
+#: admin/logs.php:184
+msgid "Current month"
+msgstr ""
+
+#: admin/general.php:98
+msgid "e.g. https://example.com/uploads/"
+msgstr ""
+
+#: assets/js/frontend.js:942
+msgid "No TTS voices available."
+msgstr ""
+
+#: admin/general.php:189
+#: admin/tts.php:117
+#: frontend/player.php:309
+msgid "Pitch"
+msgstr ""
+
+#: frontend/player.php:192
+msgid "Base mode:"
+msgstr ""
+
+#: includes/logging.php:420
+msgid "Limit: %s MB"
+msgstr ""
+
+#: assets/js/frontend.js:666
+msgid "Speed: %s"
+msgstr ""
+
+#: admin/logs.php:834
+msgid "Invalid logs action attempted."
+msgstr ""
+
+#: includes/logging.php:1307
+msgid "[WP Audio Reader] Security alert on %s"
+msgstr ""
+
+#: frontend/player.php:191
+#: frontend/player.php:331
+msgid "Slug:"
+msgstr ""
+
+#: admin/logs.php:668
+msgid "No log files were removed."
+msgstr ""
+
+#: includes/logging.php:790
+msgid "TTS settings updated."
+msgstr ""
+
+#: admin/tts.php:148
+msgid "Abbreviation replacements"
+msgstr ""
+
+#: admin/general.js:175
+msgid "ERROR: Failed to start TTS.\n%s"
+msgstr ""
+
+#: admin/logs.php:830
+msgid "Invalid logs action."
+msgstr ""
+
+#: admin/logs.php:477
+msgid "Info"
+msgstr ""
+
+#: wp-audio-reader.php:43
+msgid "volt"
+msgstr ""
+
+#: wp-audio-reader.php:49
+msgid "kilométer per óra"
+msgstr ""
+
+#: frontend/player.php:229
+msgid "Open TTS setup"
+msgstr ""
+
+#: frontend/player.php:188
+msgid "No audio source available."
+msgstr ""
+
+#: admin/general.php:92
+msgid "Choose where the plugin looks for MP3 files (uploads, uploads/audio, or a custom path)."
+msgstr ""
+
+#: admin/general.js:79
+msgid "Playback failed: %s"
+msgstr ""
+
+#: includes/logging.php:665
+msgid "Log file not found."
+msgstr ""
+
+#: assets/js/frontend.js:943
+msgid "No voices available for the selected language."
+msgstr ""
+
+#: admin/tts.php:141
+msgid "Sentence segmentation rules"
+msgstr ""
+
+#: admin/logs.php:404
+msgid "Meta"
+msgstr ""
+
+#: admin/logs.php:106
+msgid "Some alert email addresses were invalid and have been ignored."
+msgstr ""
+
+#: admin/help.php:203
+msgid "Audio Reader – Help"
+msgstr ""
+
+#: admin/tts.php:158
+#: assets/js/frontend.js:688
+msgid "Exclude selectors"
+msgstr ""
+
+#: admin/logs.php:769
+msgid "Please choose a log file to delete."
+msgstr ""
+
+#: admin/general.php:103
+msgid "Media Library / File Manager URL"
+msgstr ""
+
+#: admin/logs.php:727
+#: admin/logs.php:730
+msgid "Test alert email sent successfully."
+msgstr ""
+
+#: assets/js/frontend.js:662
+msgid "(auto)"
+msgstr ""
+
+#: wp-audio-reader.php:255
+#: wp-audio-reader.php:256
+msgid "General"
+msgstr ""
+
+#: admin/general.js:152
+msgid "ERROR: The selected voice (%s) is not available in this browser."
+msgstr ""
+
+#: admin/logs.php:273
+msgid "Anonymize IP addresses"
+msgstr ""
+
+#: admin/logs.php:645
+msgid "No log files needed rotation."
+msgstr ""
+
+#: admin/general.php:184
+#: admin/tts.php:109
+msgid "Rate"
+msgstr ""
+
+#: admin/logs.php:309
+msgid "Alert email recipients"
+msgstr ""
+
+#: frontend/player.php:336
+msgid "TTS (frontend)"
+msgstr ""
+
+#: admin/logs.php:695
+msgid "Test alert email skipped because alerts are disabled."
+msgstr ""
+
+#: admin/tts.js:135
+msgid "Regex rule at line %d should close the pattern with '/'."
+msgstr ""
+
+#: includes/logging.php:128
+msgid "[WP Audio Reader] Suspicious logs path on %s"
+msgstr ""
+
+#: admin/general.php:125
+msgid "Try TTS, play the error sound if it fails"
+msgstr ""
+
+#: includes/logging.php:655
+msgid "Log directory is not available."
+msgstr ""
+
+#: admin/logs.php:253
+msgid "The configured directory was not usable. The default uploads path is used instead."
+msgstr ""
+
+#: admin/general.js:161
+msgid "Starting TTS playback\nText: %1$s\nLang: %2$s\nVoice: %3$s\nRate: %4$s\nPitch: %5$s\nVolume: %6$s"
+msgstr ""
+
+#: admin/logs.php:249
+msgid "Absolute path or an uploads subdirectory for storing log files. Leave empty to use the default uploads location."
+msgstr ""
+
+#: admin/general.php:139
+msgid "Use the fallback audio before or after TTS if one is provided."
+msgstr ""
+
+#: includes/logging.php:419
+msgid "Current size: %s MB"
+msgstr ""
+
+#: admin/logs.php:475
+msgid "Error"
+msgstr ""
+
+#: admin/general.php:149
+msgid "Initial player volume (0–100%)."
+msgstr ""
+
+#: admin/logs.php:650
+msgid "Rotated %d log file."
+msgid_plural "Rotated %d log files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: wp-audio-reader.php:244
+#: wp-audio-reader.php:245
+msgid "Audio Reader"
 msgstr ""
 
 #: admin/general.js:73
 msgid "Stop"
 msgstr ""
 
-#: frontend/player.php:270
-msgid "TTS (frontend)"
+#: includes/logging.php:1298
+msgid "Security alert detected: %s"
 msgstr ""
 
-#: assets/js/frontend.js:301
-msgid "TTS Debug"
-msgstr ""
-
-#: admin/general.php:108
-msgid "TTS Enabled"
-msgstr ""
-
-#: admin/tts.php:40
-msgid "TTS Language"
-msgstr ""
-
-#: admin/tts.js:117
-msgid "TTS Pitch must be between 0.5 and 2.0"
-msgstr ""
-
-#: admin/tts.js:113
-msgid "TTS Rate must be between 0.5 and 2.0"
-msgstr ""
-
-#: wp-audio-reader.php:55 wp-audio-reader.php:56 admin/tts.php:34
-msgid "TTS Settings"
-msgstr ""
-
-#: admin/general.php:166 admin/tts.php:60
-msgid "TTS Test Sentence"
-msgstr ""
-
-#: admin/tts.js:121
-msgid "TTS Volume must be between 0.0 and 1.0"
-msgstr ""
-
-#: frontend/player.php:257
-msgid "TTS debug info will appear here…"
-msgstr ""
-
-#: frontend/player.php:193
-msgid "Open TTS setup"
-msgstr ""
-
-#: frontend/player.php:196
-msgid "Close floating player"
-msgstr ""
-
-#: frontend/player.php:197 frontend/player.php:236 frontend/player.php:248
-msgid "Rewind 10 seconds"
-msgstr ""
-
-#: frontend/player.php:198 frontend/player.php:237 frontend/player.php:249
-msgid "Forward 10 seconds"
-msgstr ""
-
-#: frontend/player.php:199 frontend/player.php:238
-msgid "Change playback speed"
-msgstr ""
-
-#: frontend/player.php:200 frontend/player.php:218 frontend/player.php:242
-msgid "Progress bar"
-msgstr ""
-
-#: frontend/player.php:201 frontend/player.php:244
-msgid "Volume control"
-msgstr ""
-
-#: admin/tts.js:83
-#, javascript-format
-msgid ""
-"TTS test started!\n"
-"Text: %1$s\n"
-"Lang: %2$s\n"
-"Voice: %3$s\n"
-"Rate: %4$s\n"
-"Pitch: %5$s\n"
-"Volume: %6$s"
-msgstr ""
-
-#: assets/js/frontend.js:533
-msgid "This is a TTS sample sentence."
-msgstr ""
-
-#: frontend/player.php:230 frontend/player.php:251
-msgid ""
-"This is a TTS test sentence: The quick brown fox jumps over the lazy dog."
-msgstr ""
-
-#: admin/tts.js:58
-msgid "This is a TTS voice test sentence."
-msgstr ""
-
-#: admin/general.php:175
-msgid ""
-"This is a TTS voice test sentence: The quick brown fox jumps over the lazy "
-"dog."
-msgstr ""
-
-#: admin/general.php:176 admin/tts.php:76
-msgid ""
-"This is a TTS voice test sentence: the quick brown fox jumps over the lazy "
-"dog."
-msgstr ""
-
-#: frontend/player.php:195
-msgid "Toggle compact player mode"
-msgstr ""
-
-#: frontend/player.php:158 frontend/player.php:275
-msgid "Tried URLs:"
-msgstr ""
-
-#: admin/general.php:119
-msgid "Try TTS, hide the player if it fails"
-msgstr ""
-
-#: admin/general.php:118
-msgid "Try TTS, play the error sound if it fails"
-msgstr ""
-
-#: admin/general.php:101
-msgid "URL of the admin media library (opens the library in a new tab)."
-msgstr ""
-
-#: admin/help.php:14
-msgid ""
-"Use Appearance settings to choose Inline (📌) or Floating (⇔) default mode."
-msgstr ""
-
-#: admin/general.php:132
-msgid "Use the fallback audio before or after TTS if one is provided."
-msgstr ""
-
-#: frontend/player.php:232
-msgid "Voice"
-msgstr ""
-
-#: admin/tts.php:58
-msgid "Voice & Playback Test"
-msgstr ""
-
-#: assets/js/frontend.js:304
-#, javascript-format
-msgid "Voice: %s"
-msgstr ""
-
-#: admin/tts.php:101
-msgid "Volume"
-msgstr ""
-
-#: assets/js/frontend.js:306
-#, javascript-format
-msgid "Volume: %s"
-msgstr ""
-
-#: admin/general.php:149
-msgid "When enabled, playback starts as soon as the page loads."
-msgstr ""
-
-#: admin/general.php:111
-msgid ""
-"When enabled, the system attempts text-to-speech if no MP3 is available."
-msgstr ""
-
-#: assets/js/frontend.js:530
-msgid "Your browser does not support TTS playback."
-msgstr ""
-
-#: admin/tts.js:53
-msgid "Your browser does not support TTS."
-msgstr ""
-
-#: frontend/player.php:180
-msgid "Your browser does not support the audio element."
-msgstr ""
-
-#: assets/js/frontend.js:97
-msgid "and so on"
-msgstr ""
-
-#: assets/js/frontend.js:96
-msgid "approximately"
-msgstr ""
-
-#: assets/js/frontend.js:491 admin/tts.js:31 admin/general.js:96
-msgid "default"
-msgstr ""
-
-#: admin/tts.php:52
-msgid "e.g. de-DE"
-msgstr ""
-
-#: admin/general.php:91
-msgid "e.g. https://example.com/uploads/"
-msgstr ""
-
-#: assets/js/frontend.js:95
-msgid "for example"
-msgstr ""
-
-#: admin/help.php:14 admin/help.php:23
+#: admin/help.php:211
 msgid "English"
 msgstr ""
 
-#: admin/help.php:15 admin/help.php:40
-msgid "Magyar"
+#: frontend/player.php:303
+msgid "All languages"
 msgstr ""
 
-#: admin/help.php:19
-msgid "⚠ Invalid regex or exclude selector may break playback. Reset to defaults if broken."
+#: admin/general.php:173
+#: admin/tts.php:84
+msgid "TTS Test Sentence"
 msgstr ""
 
-#: admin/help.php:24
-msgid "Configure the Text-to-Speech (TTS) rules under Audio Reader → TTS Settings. Each textarea accepts one entry per line and falls back to safe defaults when left empty."
+#: admin/tts.js:129
+msgid "Regex rule at line %d must contain '=>'."
 msgstr ""
 
-#: admin/help.php:30
-msgid "Use one rule per line in the format \"pl. => például\". These replacements expand common abbreviations before playback, which is useful for Hungarian texts: e.g. \"pl.\" becomes \"például\" and \"stb.\" becomes \"és a többi\"."
+#: admin/logs.php:806
+msgid "Log file deleted."
 msgstr ""
 
-#: admin/help.php:33
-msgid "Enter CSS selectors (comma or newline separated) that should be removed from the cloned article before speech. Typical examples include navigation bars, sidebars, related post widgets, or table-of-contents blocks."
+#: admin/logs.php:312
+msgid "Separate multiple email addresses with commas or new lines. Leave empty to use the site admin email."
 msgstr ""
 
-#: assets/js/frontend.js:48 wp-audio-reader.php:27
-msgid "például"
+#: frontend/player.php:170
+msgid "Player hidden because no audio source was available."
 msgstr ""
 
-#: assets/js/frontend.js:49 wp-audio-reader.php:28
-msgid "körülbelül"
+#: assets/js/frontend.js:708
+msgid "Sentence count:"
 msgstr ""
 
-#: assets/js/frontend.js:50 wp-audio-reader.php:29
-msgid "és a többi"
+#: admin/tts.php:165
+msgid "Regex filters"
 msgstr ""
 
-#: admin/help.php:36
-msgid "Advanced clean-up uses the syntax \"/pattern/ => replacement\". Example: \"/km\\/h/ => kilometers per hour\" converts speed abbreviations, while \"/(\\d{4})\\.(\\d{2})\\.(\\d{2})/ => $1-$2-$3\" rewrites dates from 2024.01.20 to 2024-01-20."
+#: admin/logs.php:323
+msgid "Save settings"
 msgstr ""
 
-#: admin/help.php:41
-msgid "A TTS szabályok az Audio Reader → TTS Settings oldalon állíthatók be. A mezők soronként várják a bejegyzéseket, és üresen hagyva automatikusan a biztonságos alapértelmezésre esnek vissza."
+#: admin/general.php:209
+msgid "Global Fallback URL"
 msgstr ""
 
-#: admin/help.php:43
-msgid "Mondatbontási szabályok"
-msgstr ""
-
-#: admin/help.php:44
-msgid "Sorold fel, mely írásjelek zárják le a mondatot (például: . ! ? … : ;). Szóközzel vagy vesszővel elválasztva add meg őket. A 3.3 vagy 12.5 formátumú tizedestörtek együtt maradnak, a pont nem számít mondatzárónak."
-msgstr ""
-
-#: admin/help.php:46
-msgid "Rövidítés bővítések"
-msgstr ""
-
-#: admin/help.php:47
-msgid "Egy sor = egy szabály, például: \"pl. => például\". A bővítések a felolvasás előtt cserélik le a rövidítéseket: a \"pl.\" → \"például\", a \"stb.\" → \"és a többi\"."
-msgstr ""
-
-#: admin/help.php:49
-msgid "Kizárandó szelektorok"
-msgstr ""
-
-#: admin/help.php:50
-msgid "Adj meg CSS szelektorokat (vesszővel vagy új sorral elválasztva), amelyeket a rendszer eltávolít a klónozott cikkből felolvasás előtt. Tipikus példák: navigációs menü, oldalsáv, kapcsolódó cikkek vagy tartalomjegyzék."
-msgstr ""
-
-#: admin/help.php:52
-msgid "Regex szűrők"
-msgstr ""
-
-#: admin/help.php:53
-msgid "Haladó tisztítás a \"/pattern/ => csere\" formátummal. Példa: \"/km\\/h/ => kilométer per óra\" az egységeket írja át, míg \"/(\\d{4})\\.(\\d{2})\\.(\\d{2})/ => $1-$2-$3\" a 2024.01.20 dátumot alakítja 2024-01-20 formára."
-msgstr ""
-
-
-#: assets/js/frontend.js:518
-msgid "Admin defaults"
-msgstr ""
-
-#: assets/js/frontend.js:520
-msgid "Sentence rules"
-msgstr ""
-
-#: assets/js/frontend.js:525
-msgid "Abbreviation rules"
-msgstr ""
-
-#: assets/js/frontend.js:535
-msgid "Regex rules"
-msgstr ""
-
-#: assets/js/frontend.js:513
-msgid "Default pitch (admin): %s"
-msgstr ""
-
-#: assets/js/frontend.js:514
-msgid "Default volume (admin): %s"
-msgstr ""
-
-#: assets/js/frontend.js:515
-msgid "Default speed (admin): %s"
-msgstr ""
-
-#: assets/js/frontend.js:516
-msgid "Default MP3 volume (admin): %s"
+#: frontend/player.php:320
+msgid "In Firefox or unsupported browsers, the TTS voice may not be audible."
 msgstr ""
 
 #: admin/tts.php:171
 msgid "Reset to defaults"
+msgstr ""
+
+#: admin/logs.php:269
+msgid "When a log file exceeds this size, it will rotate into a new file."
+msgstr ""
+
+#: frontend/player.php:330
+msgid "DEBUG INFO"
+msgstr ""
+
+#: admin/general.php:99
+msgid "If \"Custom\" is selected above, enter the base URL here."
+msgstr ""
+
+#: includes/logging.php:117
+msgid "Suspicious logs directory path rejected."
+msgstr ""
+
+#: admin/logs.php:77
+msgid "Invalid log level selected. Falling back to INFO."
+msgstr ""
+
+#: assets/js/frontend.js:101
+#: wp-audio-reader.php:29
+msgid "például"
+msgstr ""
+
+#: admin/tts.php:77
+msgid "Primary TTS language (choose from dropdown or custom code)."
+msgstr ""
+
+#: admin/general.php:144
+msgid "Player defaults"
+msgstr ""
+
+#: admin/logs.php:591
+msgid "(no metadata)"
+msgstr ""
+
+#: admin/tts.php:69
+msgid "English – US (en-US)"
+msgstr ""
+
+#: admin/general.php:113
+msgid "MP3 / TTS logic"
+msgstr ""
+
+#: assets/js/frontend.js:673
+msgid "Default MP3 volume (admin): %s"
+msgstr ""
+
+#: admin/logs.php:732
+msgid "Failed to send the test alert email. Check your mail configuration."
+msgstr ""
+
+#: includes/logging.php:1314
+msgid "Timestamp: %s"
+msgstr ""
+
+#: includes/logging.php:1312
+msgid "Site: %s"
+msgstr ""
+
+#: admin/general.php:85
+msgid "General Options"
+msgstr ""
+
+#: admin/logs.php:788
+msgid "Log deletion failed."
+msgstr ""
+
+#: includes/logging.php:421
+msgid "The system attempted to rotate the file but it is still above the threshold."
+msgstr ""
+
+#: assets/js/frontend.js:115
+#: wp-audio-reader.php:216
+msgid "⚠ Invalid regex skipped: %s"
+msgstr ""
+
+#: admin/general.php:146
+msgid "Default Volume"
+msgstr ""
+
+#: admin/general.php:214
+msgid "Global fallback audio URL if nothing else is available."
+msgstr ""
+
+#: admin/tts.php:168
+msgid "Advanced replacements using regular expressions. Use the format \"/pattern/ => replacement\" (flags allowed). Leave empty if unsure."
+msgstr ""
+
+#: admin/logs.php:381
+#: admin/logs.php:402
+msgid "Level"
+msgstr ""
+
+#: admin/general.php:87
+msgid "Audio Path Mode"
+msgstr ""
+
+#: includes/logging.php:210
+msgid "The configured logs directory is invalid or not writable. Falling back to default uploads directory."
+msgstr ""
+
+#: admin/general.php:91
+msgid "Custom path (set below)"
+msgstr ""
+
+#: admin/general.php:200
+#: admin/tts.php:99
+msgid "English example:"
+msgstr ""
+
+#: admin/logs.php:899
+msgid "Unable to read the requested log file."
+msgstr ""
+
+#: assets/js/frontend.js:675
+msgid "Admin defaults"
+msgstr ""
+
+#: admin/logs.php:773
+msgid "Log deletion requested without selecting a file."
+msgstr ""
+
+#: admin/tts.php:76
+msgid "e.g. de-DE"
+msgstr ""
+
+#: frontend/player.php:231
+msgid "Toggle compact player mode"
+msgstr ""
+
+#: admin/logs.php:474
+msgid "Off"
+msgstr ""
+
+#: admin/general.php:90
+msgid "In /uploads/audio/ subfolder"
+msgstr ""
+
+#: assets/js/frontend.js:662
+msgid "Lang: %s"
 msgstr ""

@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.31.1
+Stable tag: 2.41
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,13 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Full multilingual (i18n) support across PHP and JavaScript with translation-ready strings, a bundled POT template, a hu_HU translation, and guidance to generate `.mo` files locally when needed.
 
+#### Logging system (since 2.41)
+* Admin log entries cover configuration changes, path updates, manual maintenance actions, and security alerts.
+* User log entries capture listener interactions (play, pause, stop, volume, speed, source toggle, chapter skip) alongside player IDs and anonymized IP hashes.
+* Monthly log rotation obeys the retention window (default 2 months) and raises warnings when files exceed the size limit, with optional email alerts to the site owner.
+* Dedicated **Audio Reader → Logs** admin screen exposes path, retention, anonymization, download, and delete controls together with size warnings.
+* Hardened storage: absolute-path validation, automatic `.htaccess`/`index.php` guards, and suspicious path detection that writes to admin.log and emails administrators.
+
 ### Magyar
 A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátszót kapcsol. Kezeli az előre legenerált MP3 fájlokat, illetve szövegfelolvasásra (TTS) vált, ha nincs elérhető MP3. A lebegő vezérlő teljeskörű (play/pause, előre-hátra ugrás, sebesség, némítás), a hibakezeléshez beépített hibahangok állnak rendelkezésre, a rendszergazdák számára pedig részletes debug információk jelennek meg. A 2.21-es verziótól kezdődően a teljes felület fordítható (PHP és JavaScript rétegben egyaránt), mellékeljük a POT sablont és az első, hu_HU fordítást, miközben a lefordított `.mo` fájlok nem kerülnek verziókövetés alá, mert a WordPress telepítéskor előállítja őket.
 
@@ -34,6 +41,13 @@ A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátsz�
 * Fallback URL kezelés és beépített hibahangok.
 * Részletes debug felület a hiányzó audiók nyomon követéséhez.
 * Többnyelvű (i18n) támogatás teljes PHP/JavaScript lefedettséggel: POT sablon, `wp-audio-reader` szövegdomainek, valamint helyben generálható `.mo` fájlok.
+
+#### Napló rendszer (2.41-től)
+* Az admin napló rögzíti a beállítások módosítását, az útvonalfrissítéseket, a kézi karbantartási műveleteket és a biztonsági riasztásokat.
+* A felhasználói napló a hallgatói műveleteket gyűjti (play, pause, stop, hangerő, sebesség, forrásváltás, fejezetléptetés) a lejátszó azonosítójával és anonimizált IP hash-sel együtt.
+* A havi rotáció figyeli a megőrzési ablakot (alapértelmezés: 2 hónap) és figyelmeztet, ha egy fájl túllépi a méretkorlátot; kérésre e-mail értesítés is küldhető a webhely tulajdonosának.
+* Az **Audio Reader → Logs** admin oldal kezeli az útvonalat, megőrzést, anonimizálást, letöltési/ törlési funkciókat és a méretfigyelmeztetéseket.
+* Megerősített tárolás: abszolút útvonal ellenőrzés, automatikus `.htaccess`/`index.php` védelem, valamint gyanús útvonalak blokkolása admin.log bejegyzéssel és e-mail értesítéssel.
 
 == Installation ==
 
@@ -55,6 +69,14 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.41 =
+* Fixed critical bug: replaced deprecated wp_is_absolute_path() with path_is_absolute().
+* Implemented user activity logging (play, pause, volume, speed, toggle, skip).
+* Added AJAX endpoint for user events, with sanitization and anonymization options.
+* Introduced monthly log rotation, retention policy, and file size warnings.
+* Expanded admin log/user log separation and download/delete options.
+* Updated Help page with detailed bilingual (EN/HU) explanation of logging system.
 
 = 2.31.1 =
 * Docs & i18n improvements (expanded bilingual Help page, refreshed button labels, regenerated POT/PO files).
@@ -123,7 +145,7 @@ The following backlog items are planned or under refinement:
 * Optional external TTS provider integrations (OpenAI/Google, etc.) as a fallback when local audio is missing.
 * Automated MP3 generation workflow (batch jobs plus an admin controller).
 * Floating widget / persistent mini player that survives page navigation.
-* Playback logging and diagnostics dashboard for administrators.
+* Analytics UI for log data (charts, filters, aggregates) built on top of the new logging system.
 * Full WCAG 2.1 accessibility audit covering ARIA roles, focus handling, and contrast checks.
 
 == License ==

@@ -89,6 +89,17 @@ Exclude selectors:
     <p>Use the “Test email alert” button to verify that notifications reach the configured recipients.</p>
 </section>
 
+<section class="war-logs-summary">
+    <h3>Logging system (since 2.41)</h3>
+    <p>Admin and listener activity is written to monthly files (<code>admin-YYYY-MM.log</code>, <code>user-YYYY-MM.log</code>). The user log now records player interactions triggered on the frontend.</p>
+    <ul>
+        <li><strong>Separate streams:</strong> admin actions (saving settings, changing paths, clearing files) stay in <code>admin.log</code>, while play, pause, volume, speed, toggle, and chapter skip events go to <code>user.log</code>.</li>
+        <li><strong>Collected fields:</strong> each entry stores the UTC timestamp, anonymized IP (hash), user role label (guest / subscriber / admin), player ID, event type, and optional value such as the new playback speed.</li>
+        <li><strong>Rotation &amp; retention:</strong> logs rotate per month and honour the retention window (default 2 months). Size limits trigger a red banner, an admin.log warning, and—if enabled—an email to the site owner.</li>
+        <li><strong>Security:</strong> the plugin protects the directory with <code>.htaccess</code> and <code>index.php</code>, validates absolute paths, blocks traversal attempts, and emails the admin about suspicious injection tries.</li>
+    </ul>
+</section>
+
 HTML;
 
     $help_hu = <<<'HTML'
@@ -173,6 +184,17 @@ etc. => et cetera
         <li><strong>Nézegető és letöltés:</strong> szűrd az utolsó 500 sort szint vagy hónap szerint, töltsd le a teljes fájlokat, és töröld a már felesleges hónapokat.</li>
     </ul>
     <p>A „Test email alert” gombbal ellenőrizheted, hogy a riasztások eljutnak-e a megadott címekre.</p>
+</section>
+
+<section class="war-logs-summary">
+    <h3>Napló rendszer (2.41-től)</h3>
+    <p>Az adminisztrációs és a hallgatói események havi fájlokba kerülnek (<code>admin-ÉÉÉÉ-HH.log</code>, <code>user-ÉÉÉÉ-HH.log</code>). A felhasználói napló mostantól rögzíti a lejátszó minden gombnyomását a frontendről.</p>
+    <ul>
+        <li><strong>Külön adatfolyamok:</strong> az admin műveletek (beállítás mentése, útvonal módosítása, napló törlése) az <code>admin.log</code> fájlban maradnak, míg a play/pause, hangerő, sebesség, módváltás és fejezetléptetés események a <code>user.log</code>-ba kerülnek.</li>
+        <li><strong>Rögzített mezők:</strong> minden sor tartalmazza az UTC időbélyeget, az anonimizált IP hash értéket, a szerepkör címkét (vendég / előfizető / admin), a lejátszó azonosítóját, az esemény típusát és – ha van – az új értéket (például 1.25× sebesség).</li>
+        <li><strong>Rotáció és megőrzés:</strong> a naplók havonta váltanak és betartják a megőrzési ablakot (alapértelmezés 2 hónap). A méretlimit túllépése piros figyelmeztetést, admin.log bejegyzést és – ha engedélyezed – e-mailt küld a webhely tulajdonosának.</li>
+        <li><strong>Biztonság:</strong> a bővítmény <code>.htaccess</code> és <code>index.php</code> fájlokkal védi a könyvtárat, csak abszolút útvonalat fogad el, blokkolja a könyvtárbejárási kísérleteket, és e-mailt küld a gyanús próbálkozásokról.</li>
+    </ul>
 </section>
 HTML;
 
