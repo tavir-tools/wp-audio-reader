@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – General settings
- * Version: 1.36
+ * Version: 2.34
  *
  * Changelog:
  * - v1.36:
@@ -28,9 +28,66 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function wp_audio_reader_register_general_settings() {
-    register_setting( 'wp_audio_reader_general_group', 'wp_audio_reader_general' );
+    register_setting(
+        'wp_audio_reader_general_group',
+        'wp_audio_reader_general',
+        array(
+            'sanitize_callback' => 'wp_audio_reader_sanitize_general_options',
+        )
+    );
 }
 add_action( 'admin_init', 'wp_audio_reader_register_general_settings' );
+
+function wp_audio_reader_sanitize_general_options( $input ) {
+    $output = array();
+
+    $base_mode = isset( $input['base_mode'] ) ? $input['base_mode'] : 'uploads';
+    $allowed_modes = array( 'uploads', 'uploads_audio', 'custom' );
+    $output['base_mode'] = in_array( $base_mode, $allowed_modes, true ) ? $base_mode : 'uploads';
+
+    $output['base_path'] = isset( $input['base_path'] ) ? sanitize_text_field( $input['base_path'] ) : '';
+    $output['media_url'] = isset( $input['media_url'] ) ? esc_url_raw( $input['media_url'] ) : admin_url( 'upload.php' );
+
+    $output['tts_enabled'] = ! empty( $input['tts_enabled'] ) ? 1 : 0;
+
+    $missing_policy = isset( $input['missing_policy'] ) ? $input['missing_policy'] : 'mp3_only';
+    $allowed_missing = array( 'mp3_only', 'tts_error', 'tts_hide', 'error_only' );
+    $output['missing_policy'] = in_array( $missing_policy, $allowed_missing, true ) ? $missing_policy : 'mp3_only';
+
+    $fallback_order = isset( $input['fallback_order'] ) ? $input['fallback_order'] : 'disabled';
+    $allowed_fallback = array( 'disabled', 'before_tts', 'after_tts' );
+    $output['fallback_order'] = in_array( $fallback_order, $allowed_fallback, true ) ? $fallback_order : 'disabled';
+
+    $output['default_volume'] = isset( $input['default_volume'] )
+        ? max( 0, min( 100, intval( $input['default_volume'] ) ) )
+        : 90;
+
+    $output['autoplay'] = ! empty( $input['autoplay'] ) ? 1 : 0;
+
+    $output['mp3_skip'] = isset( $input['mp3_skip'] )
+        ? max( 1, min( 120, intval( $input['mp3_skip'] ) ) )
+        : 10;
+
+    if ( isset( $input['tts_volume'] ) ) {
+        $output['tts_volume'] = max( 0.0, min( 1.0, round( floatval( $input['tts_volume'] ), 1 ) ) );
+    }
+
+    if ( isset( $input['tts_rate'] ) ) {
+        $rate = max( 0.5, min( 2.0, floatval( $input['tts_rate'] ) ) );
+        $output['tts_rate'] = round( $rate, 1 );
+    }
+
+    if ( isset( $input['tts_pitch'] ) ) {
+        $pitch = max( 0.5, min( 2.0, floatval( $input['tts_pitch'] ) ) );
+        $output['tts_pitch'] = round( $pitch, 1 );
+    }
+
+    $output['tts_test'] = isset( $input['tts_test'] ) ? sanitize_text_field( $input['tts_test'] ) : '';
+    $output['fallback_global'] = isset( $input['fallback_global'] ) ? esc_url_raw( $input['fallback_global'] ) : '';
+    $output['debug'] = ! empty( $input['debug'] ) ? 1 : 0;
+
+    return $output;
+}
 
 function wp_audio_reader_render_general_page() {
     $opts = get_option( 'wp_audio_reader_general', array() );
@@ -59,6 +116,10 @@ function wp_audio_reader_render_general_page() {
     } else {
         $quick_volume = max( 0, min( 100, (int) $opts['default_volume'] ) ) / 100;
     }
+
+    $quick_rate    = round( $quick_rate, 1 );
+    $quick_pitch   = round( $quick_pitch, 1 );
+    $quick_volume  = round( $quick_volume, 1 );
     $quick_example_en = __( 'The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' );
     $quick_example_hu = __( 'Árvíztűrő tükörfúrógép.', 'wp-audio-reader' );
 
@@ -186,17 +247,17 @@ function wp_audio_reader_render_general_page() {
                         </button>
                         <br><br>
                         <label><?php echo esc_html__( 'Rate', 'wp-audio-reader' ); ?>:
-                            <input type="number" step="0.1" min="0.5" max="2.0" id="wp-audio-reader-tts-rate" value="<?php echo esc_attr( $quick_rate ); ?>">
+                            <input type="number" step="0.1" min="0.5" max="2.0" id="wp-audio-reader-tts-rate" value="<?php echo esc_attr( wp_audio_reader_format_decimal( $quick_rate, 1 ) ); ?>">
                             <button type="button" class="button wp-audio-reader-reset-tts" data-target="rate"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
                         </label>
                         <br><br>
                         <label><?php echo esc_html__( 'Pitch', 'wp-audio-reader' ); ?>:
-                            <input type="number" step="0.1" min="0.5" max="2.0" id="wp-audio-reader-tts-pitch" value="<?php echo esc_attr( $quick_pitch ); ?>">
+                            <input type="number" step="0.1" min="0.5" max="2.0" id="wp-audio-reader-tts-pitch" value="<?php echo esc_attr( wp_audio_reader_format_decimal( $quick_pitch, 1 ) ); ?>">
                             <button type="button" class="button wp-audio-reader-reset-tts" data-target="pitch"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
                         </label>
                         <br><br>
                         <label><?php echo esc_html__( 'Volume', 'wp-audio-reader' ); ?>:
-                            <input type="number" step="0.1" min="0" max="1.0" id="wp-audio-reader-tts-volume" value="<?php echo esc_attr( $quick_volume ); ?>">
+                            <input type="number" step="0.1" min="0" max="1.0" id="wp-audio-reader-tts-volume" value="<?php echo esc_attr( wp_audio_reader_format_decimal( $quick_volume, 1 ) ); ?>">
                             <button type="button" class="button wp-audio-reader-reset-tts" data-target="volume"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
                         </label>
                         <p class="description">
@@ -241,7 +302,8 @@ function wp_audio_reader_render_general_page() {
 
 // enqueue admin js
 add_action('admin_enqueue_scripts', function($hook){
-    if (isset($_GET['page']) && $_GET['page']==='wp_audio_reader') {
+    $page = isset($_GET['page']) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
+    if (in_array($page, array('wp_audio_reader', 'wp_audio_reader_settings'), true)) {
         wp_enqueue_script(
             'wp-audio-reader-general',
             WP_AUDIO_READER_URL.'admin/general.js',

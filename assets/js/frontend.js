@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.11
+ * Version: 2.34
  *
  * Changelog:
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
@@ -157,6 +157,17 @@
     if (!Number.isFinite(num)) return '0';
     const fixed = num.toFixed(decimals);
     return fixed.replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1');
+  }
+
+  function formatOneDecimal(value){
+    const num = parseFloat(value);
+    if (!Number.isFinite(num)) return '0.0';
+    return (Math.round(num * 10) / 10).toFixed(1);
+  }
+
+  function clampOneDecimal(value, min, max){
+    const clamped = clamp(value, min, max);
+    return parseFloat(formatOneDecimal(clamped));
   }
 
   function renderListSection(title, items, options = {}){
@@ -336,9 +347,11 @@
 
     const dataset = root.dataset || {};
     const defaultMp3Volume = clamp(dataset.mp3DefaultVolume ?? dataset.volume ?? (defaultsData.mp3_volume ?? 0.9), 0, 1);
-    const defaultTtsPitch  = clamp(dataset.ttsDefaultPitch ?? (defaultsData.tts_pitch ?? 1.0), 0.5, 2.0);
-    const defaultTtsRate   = clamp(dataset.ttsDefaultRate ?? (defaultsData.tts_rate ?? 1.0), 0.5, 2.0);
-    const defaultTtsVolume = clamp(dataset.ttsDefaultVolume ?? (defaultsData.tts_volume ?? 1.0), 0, 1);
+    const defaultTtsPitch  = clampOneDecimal(dataset.ttsDefaultPitch ?? (defaultsData.tts_pitch ?? 1.0), 0.5, 2.0);
+    const defaultTtsRate   = clampOneDecimal(dataset.ttsDefaultRate ?? (defaultsData.tts_rate ?? 1.0), 0.5, 2.0);
+    const defaultTtsVolume = clampOneDecimal(dataset.ttsDefaultVolume ?? (defaultsData.tts_volume ?? 1.0), 0, 1);
+    const defaultMp3Skip   = clamp(dataset.mp3Skip ?? (defaultsData.mp3_skip ?? 10), 1, 600);
+    const defaultTtsSkip   = clampOneDecimal(dataset.ttsSkip ?? (defaultsData.tts_skip ?? (defaultMp3Skip / 2)), 0.5, 600);
 
     const storedMp3Volume = readStoredNumber(MP3_VOLUME_KEY);
     const storedTtsPitch  = readStoredNumber(TTS_PITCH_KEY);
@@ -346,9 +359,27 @@
     const storedTtsRate   = readStoredNumber(TTS_RATE_KEY);
 
     let mp3Volume = clamp(storedMp3Volume ?? defaultMp3Volume, 0, 1);
-    let ttsPitch  = clamp(storedTtsPitch ?? defaultTtsPitch, 0.5, 2.0);
-    let ttsRate   = clamp(storedTtsRate ?? defaultTtsRate, 0.5, 2.0);
-    let ttsVolume = clamp(storedTtsVolume ?? defaultTtsVolume, 0, 1);
+    if (storedMp3Volume === null) {
+      writeStored(MP3_VOLUME_KEY, mp3Volume);
+    }
+
+    let ttsPitch = clampOneDecimal(storedTtsPitch ?? defaultTtsPitch, 0.5, 2.0);
+    if (storedTtsPitch === null || formatOneDecimal(storedTtsPitch) !== formatOneDecimal(ttsPitch)) {
+      writeStored(TTS_PITCH_KEY, formatOneDecimal(ttsPitch));
+    }
+
+    let ttsRate = clamp(storedTtsRate ?? defaultTtsRate, 0.5, 2.0);
+    if (storedTtsRate === null) {
+      writeStored(TTS_RATE_KEY, formatOneDecimal(ttsRate));
+    }
+
+    let ttsVolume = clampOneDecimal(storedTtsVolume ?? defaultTtsVolume, 0, 1);
+    if (storedTtsVolume === null || formatOneDecimal(storedTtsVolume) !== formatOneDecimal(ttsVolume)) {
+      writeStored(TTS_VOLUME_KEY, formatOneDecimal(ttsVolume));
+    }
+
+    const mp3SkipSeconds = defaultMp3Skip;
+    const ttsSkipSeconds = defaultTtsSkip;
 
     let storedLang = readStored(TTS_LANG_KEY, "all");
     let storedVoiceName = readStored(TTS_VOICE_KEY, "");
@@ -365,10 +396,10 @@
       audio.volume = mp3Volume;
     }
     if (fVol) {
-      fVol.value = String(isTTS ? ttsVolume : mp3Volume);
+      fVol.value = String(isTTS ? formatOneDecimal(ttsVolume) : mp3Volume);
     }
     if (ttsPitchInp) {
-      ttsPitchInp.value = String(ttsPitch);
+      ttsPitchInp.value = formatOneDecimal(ttsPitch);
     }
 
     function setPlayUI(playing){
@@ -493,11 +524,62 @@
     }
 
     if (ttsPitchInp) {
-      ttsPitchInp.addEventListener("input", () => {
-        const val = clamp(ttsPitchInp.value ?? ttsPitch, 0.5, 2.0);
+      const syncPitchInput = () => {
+        const val = clampOneDecimal(ttsPitchInp.value ?? ttsPitch, 0.5, 2.0);
         ttsPitch = val;
-        writeStored(TTS_PITCH_KEY, val);
+        ttsPitchInp.value = formatOneDecimal(val);
+        writeStored(TTS_PITCH_KEY, formatOneDecimal(val));
+      };
+      ["input", "change", "blur"].forEach(evt => {
+        ttsPitchInp.addEventListener(evt, syncPitchInput);
       });
+    }
+
+    function estimateSentenceSeconds(index){
+      const sentence = ttsSentences[index] || '';
+      if (!sentence) return 0.5;
+      const words = sentence.trim().split(/\s+/).filter(Boolean).length;
+      const approxWords = words || Math.max(1, Math.ceil(sentence.length / 5));
+      const baseSeconds = approxWords / 2.5;
+      const rateFactor = ttsRate > 0 ? ttsRate : 1;
+      const estimated = baseSeconds / rateFactor;
+      return Math.max(0.5, estimated);
+    }
+
+    function adjustTtsIndexBySeconds(deltaSeconds){
+      if (!ttsSentences.length) return;
+      const direction = deltaSeconds >= 0 ? 1 : -1;
+      let remaining = Math.abs(deltaSeconds);
+      let targetIndex = ttsIndex;
+
+      if (direction > 0) {
+        while (remaining > 0 && targetIndex < ttsSentences.length - 1) {
+          const nextIndex = targetIndex + 1;
+          remaining -= estimateSentenceSeconds(nextIndex);
+          targetIndex = nextIndex;
+        }
+      } else {
+        while (remaining > 0 && targetIndex > 0) {
+          const prevIndex = targetIndex - 1;
+          remaining -= estimateSentenceSeconds(prevIndex);
+          targetIndex = prevIndex;
+        }
+      }
+
+      targetIndex = Math.max(0, Math.min(targetIndex, ttsSentences.length - 1));
+      if (targetIndex === ttsIndex) {
+        if (!isPlaying) {
+          updateTimeUI();
+        }
+        return;
+      }
+
+      ttsIndex = targetIndex;
+      if (isPlaying) {
+        ttsRestart();
+      } else {
+        updateTimeUI();
+      }
     }
 
     function ttsRestart(){
@@ -615,11 +697,21 @@
       }
       const sliderPitch = parseFloat(ttsPitchInp?.value ?? ttsPitch);
       if (Number.isFinite(sliderPitch)) {
-        ttsPitch = clamp(sliderPitch, 0.5, 2.0);
+        const normalizedPitch = clampOneDecimal(sliderPitch, 0.5, 2.0);
+        ttsPitch = normalizedPitch;
+        if (ttsPitchInp) {
+          ttsPitchInp.value = formatOneDecimal(normalizedPitch);
+        }
+        writeStored(TTS_PITCH_KEY, formatOneDecimal(normalizedPitch));
       }
       const sliderVolume = parseFloat(fVol?.value ?? ttsVolume);
       if (Number.isFinite(sliderVolume)) {
-        ttsVolume = clamp(sliderVolume, 0, 1);
+        const normalizedVolume = clampOneDecimal(sliderVolume, 0, 1);
+        ttsVolume = normalizedVolume;
+        if (fVol) {
+          fVol.value = formatOneDecimal(normalizedVolume);
+        }
+        writeStored(TTS_VOLUME_KEY, formatOneDecimal(normalizedVolume));
       }
       window.speechSynthesis.cancel();
       ttsSpeakNext();
@@ -669,25 +761,22 @@
       if (miniProg) miniProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(miniProg.value||"0")); });
       if (fProg)    fProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(fProg.value||"0")); });
       if (fRew) fRew.addEventListener("click", ()=>{
-        ttsIndex = Math.max(0, ttsIndex-10);
-        if (isPlaying) ttsRestart(); else updateTimeUI();
+        adjustTtsIndexBySeconds(-ttsSkipSeconds);
       });
       if (fFwd) fFwd.addEventListener("click", ()=>{
-        ttsIndex = Math.min(ttsSentences.length-1, ttsIndex+10);
-        if (isPlaying) ttsRestart(); else updateTimeUI();
+        adjustTtsIndexBySeconds(ttsSkipSeconds);
       });
       if (smRew) smRew.addEventListener("click", ()=>{
-        ttsIndex = Math.max(0, ttsIndex-10);
-        if (isPlaying) ttsRestart(); else updateTimeUI();
+        adjustTtsIndexBySeconds(-ttsSkipSeconds);
       });
       if (smFwd) smFwd.addEventListener("click", ()=>{
-        ttsIndex = Math.min(ttsSentences.length-1, ttsIndex+10);
-        if (isPlaying) ttsRestart(); else updateTimeUI();
+        adjustTtsIndexBySeconds(ttsSkipSeconds);
       });
       if (fVol) fVol.addEventListener("input", ()=>{
-        const val = clamp(fVol.value ?? ttsVolume, 0, 1);
+        const val = clampOneDecimal(fVol.value ?? ttsVolume, 0, 1);
         ttsVolume = val;
-        writeStored(TTS_VOLUME_KEY, val);
+        fVol.value = formatOneDecimal(val);
+        writeStored(TTS_VOLUME_KEY, formatOneDecimal(val));
         if (isPlaying) ttsRestart();
       });
       if (fSpeed){
@@ -737,19 +826,25 @@
       });
 
       if (fRew) fRew.addEventListener("click", ()=>{
-        audio.currentTime = Math.max(0, (audio.currentTime||0) - 10);
+        const current = audio.currentTime || 0;
+        audio.currentTime = Math.max(0, current - mp3SkipSeconds);
         updateTimeUI();
       });
       if (fFwd) fFwd.addEventListener("click", ()=>{
-        audio.currentTime = Math.min(audio.duration||audio.currentTime+10, (audio.currentTime||0) + 10);
+        const current = audio.currentTime || 0;
+        const duration = Number.isFinite(audio.duration) ? audio.duration : current + mp3SkipSeconds;
+        audio.currentTime = Math.min(duration, current + mp3SkipSeconds);
         updateTimeUI();
       });
       if (smRew) smRew.addEventListener("click", ()=>{
-        audio.currentTime = Math.max(0, (audio.currentTime||0) - 10);
+        const current = audio.currentTime || 0;
+        audio.currentTime = Math.max(0, current - mp3SkipSeconds);
         updateTimeUI();
       });
       if (smFwd) smFwd.addEventListener("click", ()=>{
-        audio.currentTime = Math.min(audio.duration||audio.currentTime+10, (audio.currentTime||0) + 10);
+        const current = audio.currentTime || 0;
+        const duration = Number.isFinite(audio.duration) ? audio.duration : current + mp3SkipSeconds;
+        audio.currentTime = Math.min(duration, current + mp3SkipSeconds);
         updateTimeUI();
       });
 

@@ -5,6 +5,20 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-04
 Language: hu-HU
 
+= 2.35 (unreleased) =
+* Documentation cleanup: merged Markdown changelog, readme, and roadmap entries into the canonical text files.
+* Documentation cleanup (HU): A Markdown fájlok tartalma a szöveges changelog/readme/todo fájlokba költözött, duplikáció nélkül.
+
+= 2.34 =
+* Admin hangerő, hangmagasság és sebesség mezők egységesen 1 tizedesre kerekítve jelennek meg és mentődnek.
+* A frontend első betöltéskor az admin alapértelmezéseket alkalmazza, ha nincs felhasználói felülírás, és az ugrás gombok a beállított MP3 értéket (TTS esetén annak felét) veszik figyelembe.
+* Lebegő lejátszó tooltipjei pontos másodperceket mutatnak, a TTS ágon klasszikus előre/vissza ikonok jelennek meg.
+* A bővítmény listanézetében közvetlen „General Settings” hivatkozás segíti a navigációt.
+* English summary: Admin volume, pitch, and rate inputs now enforce one-decimal formatting and validation.
+* English summary: Frontend playback seeds defaults from the admin configuration whenever listeners have not stored overrides.
+* English summary: Floating player skip buttons inherit the MP3 interval, halve it for TTS playback, and expose precise tooltip text.
+* English summary: The plugins list entry includes a quick link to the General Settings screen.
+
 = 2.32 =
 * Help page reorganized into stacked English and Hungarian sections with anchor navigation, back-to-top links, and prominent warnings.
 * Added comprehensive TTS rule documentation with sentence segmentation guidance, abbreviation lists, regex examples, and selector tips.

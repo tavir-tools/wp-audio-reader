@@ -2,7 +2,7 @@
 /*
 Plugin Name: WP Audio Reader by TavIR
 Description: Adds MP3 audio playback to posts and pages with floating player and multilingual support.
-Version: 2.32
+Version: 2.34
 Author: TavIR (Robert Cseh)
 Text Domain: wp-audio-reader
 Domain Path: /languages
@@ -10,7 +10,7 @@ Domain Path: /languages
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.32' );
+define( 'WP_AUDIO_READER_VERSION', '2.34' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
@@ -76,6 +76,19 @@ function wp_audio_reader_get_default_tts_rules() {
             ),
         ),
     );
+}
+
+function wp_audio_reader_format_decimal( $value, $precision = 1 ) {
+    $precision = max( 0, (int) $precision );
+    $float     = (float) $value;
+    $rounded   = round( $float, $precision );
+
+    if ( 0 === $precision ) {
+        return number_format( $rounded, 0, '.', '' );
+    }
+
+    $formatted = number_format( $rounded, $precision, '.', '' );
+    return rtrim( rtrim( $formatted, '0' ), '.' );
 }
 
 function wp_audio_reader_normalize_sentence_endings( $raw, $defaults ) {
@@ -219,6 +232,9 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
     $mp3_volume_percent = isset( $general['default_volume'] ) ? max( 0, min( 100, intval( $general['default_volume'] ) ) ) : 90;
     $mp3_volume = $mp3_volume_percent / 100;
 
+    $mp3_skip = isset( $general['mp3_skip'] ) ? max( 1, min( 120, intval( $general['mp3_skip'] ) ) ) : 10;
+    $tts_skip = round( max( 0.5, $mp3_skip / 2 ), 1 );
+
     return array(
         'sentence_endings' => $sentence_endings,
         'abbreviations'    => array_map(
@@ -253,6 +269,8 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
             'tts_pitch'  => $tts_pitch,
             'tts_volume' => $tts_volume,
             'mp3_volume' => $mp3_volume,
+            'mp3_skip'   => $mp3_skip,
+            'tts_skip'   => $tts_skip,
         ),
     );
 }
@@ -271,24 +289,24 @@ function wp_audio_reader_add_admin_menu() {
         esc_html__( 'Audio Reader', 'wp-audio-reader' ),
         esc_html__( 'Audio Reader', 'wp-audio-reader' ),
         'manage_options',
-        'wp_audio_reader', // top-level slug
+        'wp_audio_reader_settings',
         'wp_audio_reader_render_general_page',
         'dashicons-megaphone'
     );
 
     // General (a top-levelre mutató első almenü)
     add_submenu_page(
-        'wp_audio_reader',
-        esc_html__( 'General', 'wp-audio-reader' ),
-        esc_html__( 'General', 'wp-audio-reader' ),
+        'wp_audio_reader_settings',
+        esc_html__( 'General Settings', 'wp-audio-reader' ),
+        esc_html__( 'General Settings', 'wp-audio-reader' ),
         'manage_options',
-        'wp_audio_reader',
+        'wp_audio_reader_settings',
         'wp_audio_reader_render_general_page'
     );
 
     // 1.35: Új almenü a TTS Settings oldalhoz
     add_submenu_page(
-        'wp_audio_reader',
+        'wp_audio_reader_settings',
         esc_html__( 'TTS Settings', 'wp-audio-reader' ),
         esc_html__( 'TTS Settings', 'wp-audio-reader' ),
         'manage_options',
@@ -299,7 +317,7 @@ function wp_audio_reader_add_admin_menu() {
 
     // Help
     add_submenu_page(
-        'wp_audio_reader',
+        'wp_audio_reader_settings',
         esc_html__( 'Help', 'wp-audio-reader' ),
         esc_html__( 'Help', 'wp-audio-reader' ),
         'manage_options',
@@ -308,6 +326,13 @@ function wp_audio_reader_add_admin_menu() {
     );
 }
 add_action( 'admin_menu', 'wp_audio_reader_add_admin_menu' );
+
+add_action( 'admin_init', function() {
+    if ( isset( $_GET['page'] ) && $_GET['page'] === 'wp_audio_reader' ) {
+        wp_safe_redirect( admin_url( 'admin.php?page=wp_audio_reader_settings' ) );
+        exit;
+    }
+} );
 
 // Admin assetek
 function wp_audio_reader_enqueue_admin_assets($hook) {
@@ -336,3 +361,23 @@ function wp_audio_reader_enqueue_frontend_assets() {
     wp_set_script_translations( 'wp-audio-reader-frontend', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );
 }
 add_action('wp_enqueue_scripts','wp_audio_reader_enqueue_frontend_assets');
+
+function wp_audio_reader_plugin_action_links( $links ) {
+    $settings_url = admin_url( 'admin.php?page=wp_audio_reader_settings' );
+    $settings_link = '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Settings', 'wp-audio-reader' ) . '</a>';
+    array_unshift( $links, $settings_link );
+    return $links;
+}
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'wp_audio_reader_plugin_action_links' );
+
+function wp_audio_reader_plugin_row_meta( $links, $file ) {
+    if ( plugin_basename( __FILE__ ) !== $file ) {
+        return $links;
+    }
+
+    $general_settings_url = admin_url( 'admin.php?page=wp_audio_reader_settings' );
+    $links[] = '<a href="' . esc_url( $general_settings_url ) . '">' . esc_html__( 'General Settings', 'wp-audio-reader' ) . '</a>';
+
+    return $links;
+}
+add_filter( 'plugin_row_meta', 'wp_audio_reader_plugin_row_meta', 10, 2 );

@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.32\n"
+"Project-Id-Version: WP Audio Reader 2.34\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-audio-reader/\n"
 "POT-Creation-Date: 2025-10-07 12:00+0000\n"
 "PO-Revision-Date: 2025-10-07 12:05+0000\n"
@@ -251,6 +251,10 @@ msgstr "Magyar hangok"
 #: admin/general.php:175 admin/tts.php:75
 msgid "Hungarian example:"
 msgstr "Magyar példa:"
+
+#: wp-audio-reader.php:315 wp-audio-reader.php:327
+msgid "Settings"
+msgstr "Beállítások"
 
 #: wp-audio-reader.php:66 wp-audio-reader.php:67
 msgid "Help"
@@ -836,13 +840,21 @@ msgstr "TTS beállítások megnyitása"
 msgid "Close floating player"
 msgstr "Lebegő lejátszó bezárása"
 
-#: frontend/player.php:197 frontend/player.php:236 frontend/player.php:248
-msgid "Rewind 10 seconds"
-msgstr "Vissza 10 másodpercet"
+#: frontend/player.php:259 frontend/player.php:260 frontend/player.php:271 frontend/player.php:272
+msgid "Skip backward %ss"
+msgstr "Ugrás vissza %s mp-et"
 
-#: frontend/player.php:198 frontend/player.php:237 frontend/player.php:249
-msgid "Forward 10 seconds"
-msgstr "Előre 10 másodpercet"
+#: frontend/player.php:259 frontend/player.php:260 frontend/player.php:271 frontend/player.php:272
+msgid "Skip forward %ss"
+msgstr "Ugrás előre %s mp-et"
+
+#: frontend/player.php:259 frontend/player.php:260 frontend/player.php:271 frontend/player.php:272
+msgid "Skip backward %1$ss (TTS)"
+msgstr "Ugrás vissza %1$s mp-et (TTS)"
+
+#: frontend/player.php:259 frontend/player.php:260 frontend/player.php:271 frontend/player.php:272
+msgid "Skip forward %1$ss (TTS)"
+msgstr "Ugrás előre %1$s mp-et (TTS)"
 
 #: frontend/player.php:199 frontend/player.php:238
 msgid "Change playback speed"

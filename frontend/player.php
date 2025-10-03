@@ -1,7 +1,7 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.11
+ * Version: 2.34
  *
  * Changelog:
  * - v2.11: TTS setup panel: tesztmondat gomb + Firefox figyelmeztetés.
@@ -170,6 +170,11 @@ add_shortcode( 'audio_reader', function($atts){
     $mp3_volume = isset($general['default_volume']) ? max(0, min(100, (int) $general['default_volume'])) / 100 : 0.9;
     $tts_rate   = isset($tts_opts['tts_rate']) ? max(0.5, min(2.0, (float) $tts_opts['tts_rate'])) : 1.0;
     $tts_pitch  = isset($tts_opts['tts_pitch']) ? max(0.5, min(2.0, (float) $tts_opts['tts_pitch'])) : 1.0;
+    $mp3_skip   = isset($general['mp3_skip']) ? max(1, min(120, (int) $general['mp3_skip'])) : 10;
+    $tts_skip   = max(0.5, round($mp3_skip / 2, 1));
+
+    $mp3_skip_label = wp_audio_reader_format_decimal( $mp3_skip, 1 );
+    $tts_skip_label = wp_audio_reader_format_decimal( $tts_skip, 1 );
 
     if ( isset( $general['tts_volume'] ) ) {
         $tts_volume = max( 0.0, min( 1.0, (float) $general['tts_volume'] ) );
@@ -183,6 +188,7 @@ add_shortcode( 'audio_reader', function($atts){
         'id="' . esc_attr( $player_id ) . '"',
         'data-volume="' . esc_attr( $volume_value ) . '"',
         'data-mp3-default-volume="' . esc_attr( $mp3_volume ) . '"',
+        'data-mp3-skip="' . esc_attr( $mp3_skip ) . '"',
     );
 
     if ( $is_tts ) {
@@ -190,6 +196,15 @@ add_shortcode( 'audio_reader', function($atts){
         $root_attrs[] = 'data-tts-default-rate="' . esc_attr( $tts_rate ) . '"';
         $root_attrs[] = 'data-tts-default-pitch="' . esc_attr( $tts_pitch ) . '"';
         $root_attrs[] = 'data-tts-default-volume="' . esc_attr( $tts_volume ) . '"';
+        $root_attrs[] = 'data-tts-skip="' . esc_attr( $tts_skip ) . '"';
+    }
+
+    $rewind_label = sprintf( esc_html__( 'Skip backward %ss', 'wp-audio-reader' ), $mp3_skip_label );
+    $forward_label = sprintf( esc_html__( 'Skip forward %ss', 'wp-audio-reader' ), $mp3_skip_label );
+
+    if ( $is_tts ) {
+        $rewind_label = sprintf( esc_html__( 'Skip backward %1$ss (TTS)', 'wp-audio-reader' ), $tts_skip_label );
+        $forward_label = sprintf( esc_html__( 'Skip forward %1$ss (TTS)', 'wp-audio-reader' ), $tts_skip_label );
     }
 
     $button_labels = array(
@@ -199,12 +214,15 @@ add_shortcode( 'audio_reader', function($atts){
         'more'       => esc_attr__( 'More details (floating player)', 'wp-audio-reader' ),
         'toggle'     => esc_attr__( 'Toggle compact player mode', 'wp-audio-reader' ),
         'close'      => esc_attr__( 'Close floating player', 'wp-audio-reader' ),
-        'rewind'     => esc_attr__( 'Rewind 10 seconds', 'wp-audio-reader' ),
-        'forward'    => esc_attr__( 'Forward 10 seconds', 'wp-audio-reader' ),
+        'rewind'     => $rewind_label,
+        'forward'    => $forward_label,
         'speed'      => esc_attr__( 'Change playback speed', 'wp-audio-reader' ),
         'progress'   => esc_attr__( 'Progress bar', 'wp-audio-reader' ),
         'volume'     => esc_attr__( 'Volume control', 'wp-audio-reader' ),
     );
+
+    $rew_text = $is_tts ? '⏪' : '«' . $mp3_skip_label;
+    $fwd_text = $is_tts ? '⏩' : $mp3_skip_label . '»';
 
     ob_start(); ?>
     <div <?php echo implode( ' ', $root_attrs ); ?>>
@@ -218,44 +236,44 @@ add_shortcode( 'audio_reader', function($atts){
 
         <!-- MINI UI -->
         <div class="war-mini">
-            <button type="button" class="war-btn war-btn-play" aria-pressed="false" title="<?php echo $button_labels['play_pause']; ?>" aria-label="<?php echo $button_labels['play_pause']; ?>">▶</button>
-            <button type="button" class="war-btn war-btn-mute" title="<?php echo $button_labels['mute']; ?>" aria-label="<?php echo $button_labels['mute']; ?>">🔊</button>
-            <input type="range" class="war-progress" value="0" min="0" max="100" step="0.1" title="<?php echo $button_labels['progress']; ?>" aria-label="<?php echo $button_labels['progress']; ?>">
+            <button type="button" class="war-btn war-btn-play" aria-pressed="false" title="<?php echo esc_attr( $button_labels['play_pause'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['play_pause'] ); ?>">▶</button>
+            <button type="button" class="war-btn war-btn-mute" title="<?php echo esc_attr( $button_labels['mute'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['mute'] ); ?>">🔊</button>
+            <input type="range" class="war-progress" value="0" min="0" max="100" step="0.1" title="<?php echo esc_attr( $button_labels['progress'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['progress'] ); ?>">
             <span class="war-time"><?php echo esc_html__( '--:-- / --:--', 'wp-audio-reader' ); ?></span>
             <?php if ($is_tts): ?>
                 <!-- v2.0: TTS setup ikon -->
-                <button type="button" class="war-btn war-btn-setup" title="<?php echo $button_labels['setup']; ?>" aria-label="<?php echo $button_labels['setup']; ?>">⚙</button>
+                <button type="button" class="war-btn war-btn-setup" title="<?php echo esc_attr( $button_labels['setup'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['setup'] ); ?>">⚙</button>
             <?php endif; ?>
-            <button type="button" class="war-btn war-btn-more" title="<?php echo $button_labels['more']; ?>" aria-label="<?php echo $button_labels['more']; ?>">ⓘ</button>
+            <button type="button" class="war-btn war-btn-more" title="<?php echo esc_attr( $button_labels['more'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['more'] ); ?>">ⓘ</button>
         </div>
 
         <!-- LEBEGŐ PANEL -->
         <div class="war-float" aria-hidden="true">
             <header>
                 <strong class="war-float-title"><?php printf( esc_html__( 'Audio Reader – %s', 'wp-audio-reader' ), esc_html( get_the_title( $post ) ) ); ?></strong>
-                <button type="button" class="war-float-toggle" title="<?php echo $button_labels['toggle']; ?>" aria-label="<?php echo $button_labels['toggle']; ?>">⇆</button>
-                <button type="button" class="war-float-close" title="<?php echo $button_labels['close']; ?>" aria-label="<?php echo $button_labels['close']; ?>">✕</button>
+                <button type="button" class="war-float-toggle" title="<?php echo esc_attr( $button_labels['toggle'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['toggle'] ); ?>">⇆</button>
+                <button type="button" class="war-float-close" title="<?php echo esc_attr( $button_labels['close'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['close'] ); ?>">✕</button>
             </header>
             <div class="controls">
-                <button type="button" class="war-btn war-btn-play" aria-pressed="false" title="<?php echo $button_labels['play_pause']; ?>" aria-label="<?php echo $button_labels['play_pause']; ?>">▶</button>
-                <button type="button" class="war-btn war-btn-rew" title="<?php echo $button_labels['rewind']; ?>" aria-label="<?php echo $button_labels['rewind']; ?>">«10</button>
-                <button type="button" class="war-btn war-btn-fwd" title="<?php echo $button_labels['forward']; ?>" aria-label="<?php echo $button_labels['forward']; ?>">10»</button>
-                <button type="button" class="war-btn war-btn-speed" title="<?php echo $button_labels['speed']; ?>" aria-label="<?php echo $button_labels['speed']; ?>">1×</button>
-                <button type="button" class="war-btn war-btn-mute" title="<?php echo $button_labels['mute']; ?>" aria-label="<?php echo $button_labels['mute']; ?>">🔊</button>
+                <button type="button" class="war-btn war-btn-play" aria-pressed="false" title="<?php echo esc_attr( $button_labels['play_pause'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['play_pause'] ); ?>">▶</button>
+                <button type="button" class="war-btn war-btn-rew" title="<?php echo esc_attr( $button_labels['rewind'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['rewind'] ); ?>"><?php echo esc_html( $rew_text ); ?></button>
+                <button type="button" class="war-btn war-btn-fwd" title="<?php echo esc_attr( $button_labels['forward'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['forward'] ); ?>"><?php echo esc_html( $fwd_text ); ?></button>
+                <button type="button" class="war-btn war-btn-speed" title="<?php echo esc_attr( $button_labels['speed'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['speed'] ); ?>">1×</button>
+                <button type="button" class="war-btn war-btn-mute" title="<?php echo esc_attr( $button_labels['mute'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['mute'] ); ?>">🔊</button>
             </div>
             <div class="bottom">
-                <input type="range" class="war-progress" value="0" min="0" max="100" step="0.1" title="<?php echo $button_labels['progress']; ?>" aria-label="<?php echo $button_labels['progress']; ?>">
+                <input type="range" class="war-progress" value="0" min="0" max="100" step="0.1" title="<?php echo esc_attr( $button_labels['progress'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['progress'] ); ?>">
                 <span class="war-time"><?php echo esc_html__( '--:-- / --:--', 'wp-audio-reader' ); ?></span>
-                <input type="range" class="war-volume" min="0" max="1" step="0.01" value="<?php echo esc_attr($volume_value); ?>" title="<?php echo $button_labels['volume']; ?>" aria-label="<?php echo $button_labels['volume']; ?>">
+                <input type="range" class="war-volume" min="0" max="1" step="0.01" value="<?php echo esc_attr($volume_value); ?>" title="<?php echo esc_attr( $button_labels['volume'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['volume'] ); ?>">
             </div>
             <div class="war-supermini" style="display:none;">
                 <div class="sm-mid">
-                    <button type="button" class="war-btn war-btn-rew" title="<?php echo $button_labels['rewind']; ?>" aria-label="<?php echo $button_labels['rewind']; ?>">«10</button>
-                    <button type="button" class="war-btn war-btn-fwd" title="<?php echo $button_labels['forward']; ?>" aria-label="<?php echo $button_labels['forward']; ?>">10»</button>
+                    <button type="button" class="war-btn war-btn-rew" title="<?php echo esc_attr( $button_labels['rewind'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['rewind'] ); ?>"><?php echo esc_html( $rew_text ); ?></button>
+                    <button type="button" class="war-btn war-btn-fwd" title="<?php echo esc_attr( $button_labels['forward'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['forward'] ); ?>"><?php echo esc_html( $fwd_text ); ?></button>
                 </div>
                 <div class="sm-bottom">
-                    <button type="button" class="war-btn war-btn-play" aria-pressed="false" title="<?php echo $button_labels['play_pause']; ?>" aria-label="<?php echo $button_labels['play_pause']; ?>">▶</button>
-                    <button type="button" class="war-btn war-btn-mute" title="<?php echo $button_labels['mute']; ?>" aria-label="<?php echo $button_labels['mute']; ?>">🔊</button>
+                    <button type="button" class="war-btn war-btn-play" aria-pressed="false" title="<?php echo esc_attr( $button_labels['play_pause'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['play_pause'] ); ?>">▶</button>
+                    <button type="button" class="war-btn war-btn-mute" title="<?php echo esc_attr( $button_labels['mute'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['mute'] ); ?>">🔊</button>
                 </div>
             </div>
         </div>

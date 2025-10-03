@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – TTS Settings
- * Version: 1.36
+ * Version: 2.34
  *
  * Provides detailed configuration for TTS:
  * - Language selection
@@ -39,6 +39,9 @@ function wp_audio_reader_render_tts_page() {
     if (empty($opts['tts_lang'])) $opts['tts_lang'] = 'en-US';
     if (!isset($opts['tts_rate'])) $opts['tts_rate'] = 1.0;
     if (!isset($opts['tts_pitch'])) $opts['tts_pitch'] = 1.0;
+
+    $opts['tts_rate']  = round( max( 0.5, min( 2.0, (float) $opts['tts_rate'] ) ), 1 );
+    $opts['tts_pitch'] = round( max( 0.5, min( 2.0, (float) $opts['tts_pitch'] ) ), 1 );
     if (empty($opts['tts_test'])) $opts['tts_test'] = '';
 
     $sentence_value = array_key_exists( 'sentence_endings', $opts ) ? $opts['sentence_endings'] : $sentence_default;
@@ -109,7 +112,7 @@ function wp_audio_reader_render_tts_page() {
                             <input type="number" step="0.1" min="0.5" max="2.0"
                                    id="wp-audio-reader-tts-rate"
                                    name="wp_audio_reader_tts[tts_rate]"
-                                   value="<?php echo esc_attr($opts['tts_rate']); ?>">
+                                   value="<?php echo esc_attr( wp_audio_reader_format_decimal( $opts['tts_rate'], 1 ) ); ?>">
                             <button type="button" class="button wp-audio-reader-reset-tts" data-target="rate"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
                         </label>
                         <br><br>
@@ -117,7 +120,7 @@ function wp_audio_reader_render_tts_page() {
                             <input type="number" step="0.1" min="0.5" max="2.0"
                                    id="wp-audio-reader-tts-pitch"
                                    name="wp_audio_reader_tts[tts_pitch]"
-                                   value="<?php echo esc_attr($opts['tts_pitch']); ?>">
+                                   value="<?php echo esc_attr( wp_audio_reader_format_decimal( $opts['tts_pitch'], 1 ) ); ?>">
                             <button type="button" class="button wp-audio-reader-reset-tts" data-target="pitch"><?php echo esc_html__( 'Reset', 'wp-audio-reader' ); ?></button>
                         </label>
                         <p class="description">
@@ -190,10 +193,12 @@ function wp_audio_reader_sanitize_tts_options( $input ) {
     $output['tts_rate'] = isset( $input['tts_rate'] ) ? floatval( $input['tts_rate'] ) : 1.0;
     if ( $output['tts_rate'] < 0.5 ) $output['tts_rate'] = 0.5;
     if ( $output['tts_rate'] > 2.0 ) $output['tts_rate'] = 2.0;
+    $output['tts_rate'] = round( $output['tts_rate'], 1 );
 
     $output['tts_pitch'] = isset( $input['tts_pitch'] ) ? floatval( $input['tts_pitch'] ) : 1.0;
     if ( $output['tts_pitch'] < 0.5 ) $output['tts_pitch'] = 0.5;
     if ( $output['tts_pitch'] > 2.0 ) $output['tts_pitch'] = 2.0;
+    $output['tts_pitch'] = round( $output['tts_pitch'], 1 );
 
     $output['sentence_endings'] = isset( $input['sentence_endings'] ) ? sanitize_textarea_field( $input['sentence_endings'] ) : '';
     $output['abbreviation_replacements'] = isset( $input['abbreviation_replacements'] ) ? sanitize_textarea_field( $input['abbreviation_replacements'] ) : '';
@@ -210,7 +215,7 @@ add_action('admin_enqueue_scripts', function($hook){
             'wp-audio-reader-tts',
             WP_AUDIO_READER_URL.'admin/tts.js',
             array('jquery', 'wp-i18n'),
-            '1.36', // 1.36 updated
+            WP_AUDIO_READER_VERSION,
             true
         );
         wp_set_script_translations( 'wp-audio-reader-tts', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );

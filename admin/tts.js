@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – TTS Settings JS
- * Version: 1.36M
+ * Version: 2.34
  *
  * Provides:
  * - Voice list loading
@@ -16,6 +16,25 @@
   const { __, sprintf } = wp.i18n;
 
   $(document).ready(function(){
+
+    function enforceOneDecimal($input, min, max, fallback){
+      if (!$input || !$input.length) return;
+      const clampValue = (value) => {
+        const num = parseFloat(value);
+        if (!Number.isFinite(num)) return fallback;
+        const limited = Math.min(Math.max(num, min), max);
+        return Math.round(limited * 10) / 10;
+      };
+      const apply = () => {
+        const value = clampValue($input.val());
+        $input.val(value.toFixed(1));
+      };
+      apply();
+      $input.on('change blur', apply);
+    }
+
+    enforceOneDecimal($('#wp-audio-reader-tts-rate'), 0.5, 2.0, 1.0);
+    enforceOneDecimal($('#wp-audio-reader-tts-pitch'), 0.5, 2.0, 1.0);
 
     // === voice loading ===
     function loadVoices(){
