@@ -14,6 +14,8 @@ define( 'WP_AUDIO_READER_VERSION', '2.31.1' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
+require_once WP_AUDIO_READER_PATH . 'includes/logging.php';
+
 // Nyelvi fájlok betöltése
 function wp_audio_reader_load_textdomain() {
     load_plugin_textdomain( 'wp-audio-reader', false, dirname( plugin_basename(__FILE__) ) . '/languages' );
@@ -226,10 +228,14 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
 
 // Fájlok
 require_once WP_AUDIO_READER_PATH . 'admin/general.php';
+require_once WP_AUDIO_READER_PATH . 'admin/logs.php';
 require_once WP_AUDIO_READER_PATH . 'admin/help.php';
 require_once WP_AUDIO_READER_PATH . 'frontend/player.php';
 // 1.35: Új TTS admin oldal
 require_once WP_AUDIO_READER_PATH . 'admin/tts.php';
+
+register_activation_hook( __FILE__, 'wp_audio_reader_schedule_logs_cron' );
+register_deactivation_hook( __FILE__, 'wp_audio_reader_unschedule_logs_cron' );
 
 // Admin menü (központilag)
 function wp_audio_reader_add_admin_menu() {
@@ -261,6 +267,15 @@ function wp_audio_reader_add_admin_menu() {
         'manage_options',
         'wp_audio_reader_tts',
         'wp_audio_reader_render_tts_page'
+    );
+
+    add_submenu_page(
+        'wp_audio_reader',
+        esc_html__( 'Logs', 'wp-audio-reader' ),
+        esc_html__( 'Logs', 'wp-audio-reader' ),
+        'manage_options',
+        'wp_audio_reader_logs',
+        'wp_audio_reader_render_logs_page'
     );
 
 

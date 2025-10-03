@@ -143,6 +143,42 @@ add_shortcode( 'audio_reader', function($atts){
         }
     }
 
+    $log_meta = array(
+        'post_id'     => $post->ID,
+        'slug'        => $slug,
+        'decision'    => $decision,
+        'is_tts'      => $is_tts,
+        'source_type' => $source_type,
+        'tried_count' => count( $tried ),
+    );
+
+    if ( $source_url ) {
+        $log_meta['source_url'] = $source_url;
+    }
+
+    switch ( $decision ) {
+        case 'mp3':
+        case 'fallback_before_tts':
+        case 'fallback_after_tts':
+        case 'error_sound':
+            war_log_user( 'INFO', __( 'Audio player prepared with a media source.', 'wp-audio-reader' ), $log_meta );
+            break;
+        case 'tts_attempt':
+            war_log_user( 'INFO', __( 'TTS playback requested for the current post.', 'wp-audio-reader' ), $log_meta );
+            break;
+        case 'hide_player':
+            war_log_user( 'WARN', __( 'Player hidden because no audio source was available.', 'wp-audio-reader' ), $log_meta );
+            break;
+        case 'error_missing':
+            war_log_user( 'ERROR', __( 'No audio source available and no fallback configured.', 'wp-audio-reader' ), $log_meta );
+            break;
+        default:
+            if ( empty( $source_url ) && ! $is_tts ) {
+                war_log_user( 'WARN', __( 'Audio player could not determine a source.', 'wp-audio-reader' ), $log_meta );
+            }
+            break;
+    }
+
     // --- végső kimenet ---
     if (empty($source_url) && !$is_tts) {
         if ($decision==='hide_player') {
