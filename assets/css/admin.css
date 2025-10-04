@@ -1,0 +1,112 @@
+/*
+ * WP Audio Reader – Admin styles
+ * Version: 2.39
+ */
+
+.wp-audio-reader-admin-header {
+  margin-bottom: 1.5rem;
+}
+
+.wp-audio-reader-admin-header h1 {
+  margin: 0 0 .25rem;
+}
+
+.wp-audio-reader-admin-meta {
+  margin: 0 0 1rem;
+  color: #555;
+  font-size: 14px;
+}
+
+.wp-audio-reader-admin-meta a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wp-audio-reader-admin-nav {
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.wp-audio-reader-admin-nav a {
+  text-decoration: none;
+}
+
+.wp-audio-reader-admin-nav .current {
+  font-weight: 700;
+}
+
+.wp-audio-reader-admin-nav .separator {
+  margin: 0 .65rem;
+  color: #888;
+}
+
+.wp-audio-reader-log-actions {
+  margin: 1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+
+.wp-audio-reader-log-filters {
+  margin-top: 2rem;
+}
+
+.wp-audio-reader-log-filters .form-table th {
+  width: 180px;
+}
+
+.wp-audio-reader-filter-separator {
+  margin: 0 .5rem;
+  display: inline-block;
+  color: #666;
+}
+
+.wp-audio-reader-log-table td,
+.wp-audio-reader-log-table th {
+  vertical-align: top;
+}
+
+.wp-audio-reader-log-row.status-success td {
+  border-left: 4px solid #46b450;
+}
+
+.wp-audio-reader-log-row.status-warning td {
+  border-left: 4px solid #ffb900;
+}
+
+.wp-audio-reader-log-row.status-error td {
+  border-left: 4px solid #dc3232;
+}
+
+.wp-audio-reader-log-table td {
+  word-break: break-word;
+}
+
+.wp-audio-reader-log-table td:nth-child(6) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.wp-audio-reader-log-table .status-success td,
+.wp-audio-reader-log-table .status-warning td,
+.wp-audio-reader-log-table .status-error td {
+  background-color: rgba(70, 180, 80, 0.06);
+}
+
+.wp-audio-reader-log-table .status-warning td {
+  background-color: rgba(255, 185, 0, 0.08);
+}
+
+.wp-audio-reader-log-table .status-error td {
+  background-color: rgba(220, 50, 50, 0.08);
+}
+
+.wp-audio-reader-log-table tr.current td {
+  font-weight: 600;
+}
+
+.wp-audio-reader-log-archive tr.current td {
+  font-weight: 600;
+  border-left: 4px solid #2271b1;
+}

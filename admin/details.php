@@ -19,8 +19,8 @@ function wp_audio_reader_get_plugin_details_sections() {
     ob_start();
     ?>
     <ul>
-        <li><?php echo esc_html__( '2.38: Admin log subsystem with retention controls, alerts, and secure viewer tools.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( '2.38: Admin naplórendszer megőrzéssel, riasztásokkal és biztonságos megtekintéssel.', 'wp-audio-reader' ); ?></li>
-        <li><?php echo esc_html__( '2.38: Built-in EN/HU i18n audit with refreshed bilingual help navigation.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( '2.38: Beépített EN/HU i18n ellenőrzés frissített kétnyelvű súgónavigációval.', 'wp-audio-reader' ); ?></li>
+        <li><?php echo esc_html__( '2.39: Unified admin header with shared navigation and automatic locale detection.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( '2.39: Egységes admin fejlécek megosztott navigációval és automatikus nyelvfelismeréssel.', 'wp-audio-reader' ); ?></li>
+        <li><?php echo esc_html__( '2.39: Enhanced Admin Log with filters, retention, size limits, and alerts.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( '2.39: Bővített admin napló szűrőkkel, megőrzéssel, méretkorláttal és riasztásokkal.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( 'Floating player with configurable title, animations, and compact “supermini” mode.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Lebegő lejátszó konfigurálható címmel, animációval és szupermini nézettel.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( 'MP3 playback with global skip controls and volume defaults.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'MP3 lejátszás globális ugrásvezérléssel és alapértelmezett hangerővel.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( 'SpeechSynthesis based TTS fallback with sentence level navigation and setup panel.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'SpeechSynthesis alapú TTS tartalék mondatszintű navigációval és beállítópanellel.', 'wp-audio-reader' ); ?></li>
@@ -34,8 +34,8 @@ function wp_audio_reader_get_plugin_details_sections() {
     ?>
     <p><strong><?php echo esc_html__( 'Version', 'wp-audio-reader' ); ?></strong>: <?php echo esc_html( WP_AUDIO_READER_VERSION ); ?></p>
     <ul>
-        <li><?php echo esc_html__( '2.38: Admin log subsystem with retention controls, alerts, and secure viewer tools.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( '2.38: Admin naplórendszer megőrzéssel, riasztásokkal és biztonságos megtekintéssel.', 'wp-audio-reader' ); ?></li>
-        <li><?php echo esc_html__( '2.38: Built-in EN/HU i18n audit with refreshed bilingual help navigation.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( '2.38: Beépített EN/HU i18n ellenőrzés frissített kétnyelvű súgónavigációval.', 'wp-audio-reader' ); ?></li>
+        <li><?php echo esc_html__( '2.39: Unified admin header with shared navigation and automatic locale detection.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( '2.39: Egységes admin fejlécek megosztott navigációval és automatikus nyelvfelismeréssel.', 'wp-audio-reader' ); ?></li>
+        <li><?php echo esc_html__( '2.39: Enhanced Admin Log with filters, retention, size limits, and alerts.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( '2.39: Bővített admin napló szűrőkkel, megőrzéssel, méretkorláttal és riasztásokkal.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( '2.36: Independent TTS sentence skip configuration and unified button styling.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( '2.36: Önálló TTS mondatléptetés és egységesített gombstílus.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( '2.36: Global playback speed presets configurable for MP3 and TTS.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( '2.36: Globálisan állítható lejátszási sebességek MP3-hoz és TTS-hez.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( '2.36: Floating player title customization with scroll and marquee modes.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( '2.36: Lebegő lejátszó címsor testreszabása gördüléssel és futószöveggel.', 'wp-audio-reader' ); ?></li>

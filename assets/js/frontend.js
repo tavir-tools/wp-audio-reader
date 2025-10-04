@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.38
+ * Version: 2.39
  *
  * Changelog:
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
@@ -132,6 +132,18 @@
   const ruleMessages = Object.assign({}, fallbackMessages, rawRuleData.messages || {});
   const DEFAULT_SPEED_STEPS = [0.75, 1.0, 1.25, 1.5, 2.0];
 
+  const floatingTitleBehaviorRaw = typeof rawRuleData.floating_title_behavior === 'string'
+    ? rawRuleData.floating_title_behavior
+    : 'truncate';
+  const floatingTitleBehavior = ['truncate', 'scroll_left', 'scroll_right', 'none'].includes(floatingTitleBehaviorRaw)
+    ? floatingTitleBehaviorRaw
+    : 'truncate';
+  const floatingTitleLength = clampInt(
+    rawRuleData.title_length === undefined ? 40 : rawRuleData.title_length,
+    20,
+    120
+  );
+
   function escapeRegExp(str){
     return String(str || '').replace(/([.*+?^${}()|[\]\\])/g, '\\$1');
   }
@@ -177,6 +189,46 @@
     if (num < min) return min;
     if (num > max) return max;
     return num;
+  }
+
+  function applyFloatingTitleBehavior(titleWrap, behavior, limit){
+    if (!titleWrap) return;
+    const titleTextNode = titleWrap.querySelector('.war-float-title-text') || titleWrap;
+    const original = titleWrap.dataset.originalTitle || titleTextNode.textContent || '';
+
+    titleWrap.dataset.originalTitle = original;
+    titleTextNode.textContent = original;
+
+    titleWrap.style.maxWidth = `${limit}ch`;
+    titleWrap.style.whiteSpace = '';
+    titleWrap.style.overflow = '';
+    titleTextNode.style.whiteSpace = '';
+    titleWrap.classList.remove('war-title-scroll-enabled');
+
+    if (!original) {
+      return;
+    }
+
+    if (behavior === 'none') {
+      titleWrap.style.maxWidth = '100%';
+      titleWrap.style.whiteSpace = 'normal';
+      titleWrap.style.overflow = 'visible';
+      titleTextNode.style.whiteSpace = 'normal';
+      return;
+    }
+
+    if (behavior === 'truncate') {
+      if (original.length > limit) {
+        const sliceIndex = Math.max(0, limit - 1);
+        titleTextNode.textContent = `${original.slice(0, sliceIndex)}…`;
+      }
+      return;
+    }
+
+    const shouldScroll = original.length > limit;
+    if (shouldScroll) {
+      titleWrap.classList.add('war-title-scroll-enabled');
+    }
   }
 
   function parseSpeedSteps(raw, fallback = DEFAULT_SPEED_STEPS){
@@ -373,8 +425,8 @@
     const smMute     = smBox ? smBox.querySelector(".sm-bottom .war-btn-mute") : null;
 
     const fTitle     = root.querySelector(".war-float-title");
-    if (fTitle && fTitle.textContent.length > 60) {
-      fTitle.textContent = fTitle.textContent.substring(0, 57) + "...";
+    if (fTitle) {
+      applyFloatingTitleBehavior(fTitle, floatingTitleBehavior, floatingTitleLength);
     }
 
     let isPlaying = false;

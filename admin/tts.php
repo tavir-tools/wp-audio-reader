@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – TTS Settings
- * Version: 2.38
+ * Version: 2.39
  *
  * Provides detailed configuration for TTS:
  * - Language selection
@@ -145,6 +145,7 @@ function wp_audio_reader_render_tts_page() {
 
     ?>
     <div class="wrap" id="top">
+        <?php wp_audio_reader_admin_header( 'tts' ); ?>
         <h1><?php echo esc_html__( 'TTS Settings', 'wp-audio-reader' ); ?></h1>
         <div class="notice notice-warning is-dismissible wp-audio-reader-tts-warning" role="alert">
             <p><?php echo esc_html__( '⚠ Incorrect regex or selector may break playback. Use Reset to defaults if broken.', 'wp-audio-reader' ); ?></p>

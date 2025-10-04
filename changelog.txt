@@ -5,6 +5,14 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-04
 Language: hu-HU
 
+= 2.39 =
+* Unified header/navigation across all admin pages.
+* Complete Admin Log system – automatic tracking of all setting changes.
+* Added filtering, file size limit, and log rotation.
+* Floating player title length configurable via General Settings.
+* Automatic language detection (EN/HU) implemented.
+* Security improvements and admin email alerts for log write errors.
+
 = 2.38 =
 * Added Admin Log subsystem (enable/disable, monthly rotation, retention, alerts).
 * Added multilingual i18n audit with missing translation detection.

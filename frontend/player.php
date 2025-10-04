@@ -1,7 +1,7 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.38
+ * Version: 2.39
  *
  * Changelog:
  * - v2.11: TTS setup panel: tesztmondat gomb + Firefox figyelmeztetés.
@@ -262,7 +262,7 @@ add_shortcode( 'audio_reader', function($atts){
         $floating_mode = 'title';
     }
 
-    $allowed_behaviors = array( 'truncate', 'scroll_left', 'scroll_right', 'marquee' );
+    $allowed_behaviors = array( 'truncate', 'scroll_left', 'scroll_right', 'none' );
     if ( ! in_array( $floating_behavior, $allowed_behaviors, true ) ) {
         $floating_behavior = 'truncate';
     }
