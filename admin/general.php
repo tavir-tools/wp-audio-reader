@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – General settings
- * Version: 2.38
+ * Version: 2.39
  *
  * Changelog:
  * - v1.36:
@@ -92,12 +92,20 @@ function wp_audio_reader_sanitize_general_options( $input ) {
     }
     $output['floating_title_mode'] = $title_mode;
 
-    $allowed_behaviors = array( 'truncate', 'scroll_left', 'scroll_right', 'marquee' );
+    $allowed_behaviors = array( 'truncate', 'scroll_left', 'scroll_right', 'none' );
     $behavior = isset( $input['floating_title_behavior'] ) ? sanitize_text_field( $input['floating_title_behavior'] ) : 'truncate';
     if ( ! in_array( $behavior, $allowed_behaviors, true ) ) {
         $behavior = 'truncate';
     }
     $output['floating_title_behavior'] = $behavior;
+
+    $length = isset( $input['floating_title_length'] ) ? intval( $input['floating_title_length'] ) : 40;
+    if ( $length < 20 ) {
+        $length = 20;
+    } elseif ( $length > 120 ) {
+        $length = 120;
+    }
+    $output['floating_title_length'] = $length;
 
     $output['floating_title_custom_text'] = isset( $input['floating_title_custom_text'] )
         ? sanitize_text_field( $input['floating_title_custom_text'] )
@@ -126,12 +134,17 @@ function wp_audio_reader_render_general_page() {
     if ( empty( $opts['floating_title_mode'] ) || ! in_array( $opts['floating_title_mode'], $allowed_title_modes, true ) ) {
         $opts['floating_title_mode'] = 'title';
     }
-    $allowed_behaviors = array( 'truncate', 'scroll_left', 'scroll_right', 'marquee' );
+    $allowed_behaviors = array( 'truncate', 'scroll_left', 'scroll_right', 'none' );
     if ( empty( $opts['floating_title_behavior'] ) || ! in_array( $opts['floating_title_behavior'], $allowed_behaviors, true ) ) {
         $opts['floating_title_behavior'] = 'truncate';
     }
     if ( ! isset( $opts['floating_title_custom_text'] ) ) {
         $opts['floating_title_custom_text'] = '';
+    }
+    if ( ! isset( $opts['floating_title_length'] ) ) {
+        $opts['floating_title_length'] = 40;
+    } else {
+        $opts['floating_title_length'] = max( 20, min( 120, intval( $opts['floating_title_length'] ) ) );
     }
     // --- error hangok listázása ---
     $error_dir = WP_AUDIO_READER_PATH . 'assets/sound/error/';
@@ -151,6 +164,7 @@ function wp_audio_reader_render_general_page() {
     }
     ?>
     <div class="wrap" id="top">
+        <?php wp_audio_reader_admin_header( 'general' ); ?>
         <h1><?php echo esc_html__( 'General Settings', 'wp-audio-reader' ); ?></h1>
         <form method="post" action="options.php" id="wp-audio-reader-general-form">
             <?php settings_fields( 'wp_audio_reader_general_group' ); ?>
@@ -257,16 +271,24 @@ function wp_audio_reader_render_general_page() {
                     </td>
                 </tr>
                 <tr>
+                    <th><label for="wp-audio-reader-floating-title-length"><?php echo esc_html__( 'Floating player title length', 'wp-audio-reader' ); ?></label></th>
+                    <td>
+                        <input type="number" id="wp-audio-reader-floating-title-length" name="wp_audio_reader_general[floating_title_length]" value="<?php echo esc_attr( $opts['floating_title_length'] ); ?>" min="20" max="120" />
+                        <p class="description"><?php echo esc_html__( 'Maximum number of characters to display before truncation or scrolling applies (20–120).', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Ennyi karakter jelenjen meg a címben, mielőtt a levágás vagy a görgetés életbe lép (20–120).', 'wp-audio-reader' ); ?></p>
+                    </td>
+                </tr>
+                <tr>
                     <th><?php echo esc_html__( 'Title behavior', 'wp-audio-reader' ); ?></th>
                     <td>
                         <select name="wp_audio_reader_general[floating_title_behavior]">
                             <option value="truncate" <?php selected( $opts['floating_title_behavior'], 'truncate' ); ?>><?php echo esc_html__( 'Truncate', 'wp-audio-reader' ); ?></option>
-                            <option value="scroll_left" <?php selected( $opts['floating_title_behavior'], 'scroll_left' ); ?>><?php echo esc_html__( 'Scroll left', 'wp-audio-reader' ); ?></option>
-                            <option value="scroll_right" <?php selected( $opts['floating_title_behavior'], 'scroll_right' ); ?>><?php echo esc_html__( 'Scroll right', 'wp-audio-reader' ); ?></option>
-                            <option value="marquee" <?php selected( $opts['floating_title_behavior'], 'marquee' ); ?>><?php echo esc_html__( 'Marquee (continuous scroll)', 'wp-audio-reader' ); ?></option>
+                            <option value="scroll_left" <?php selected( $opts['floating_title_behavior'], 'scroll_left' ); ?>><?php echo esc_html__( 'Scroll Left', 'wp-audio-reader' ); ?></option>
+                            <option value="scroll_right" <?php selected( $opts['floating_title_behavior'], 'scroll_right' ); ?>><?php echo esc_html__( 'Scroll Right', 'wp-audio-reader' ); ?></option>
+                            <option value="none" <?php selected( $opts['floating_title_behavior'], 'none' ); ?>><?php echo esc_html__( 'None', 'wp-audio-reader' ); ?></option>
                         </select>
-                        <p class="description"><?php echo esc_html__( 'Controls how longer titles behave (truncate, scroll once, or continuous marquee).', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( 'Beállítja, hogyan viselkedjenek a hosszabb címek (levágás, egyszeri görgetés, folyamatos futószöveg).', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Choose how long titles behave: truncate to the limit, scroll left or right, or disable special effects.', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Válaszd ki, hogyan viselkedjenek a hosszú címek: levágás, balra/jobbra futtatás vagy hatás kikapcsolása.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
 

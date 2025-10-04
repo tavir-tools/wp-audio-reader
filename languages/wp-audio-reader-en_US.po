@@ -1,889 +1,1891 @@
+# English translations for WP Audio Reader package.
+# Copyright (C) 2025 THE WP Audio Reader'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the WP Audio Reader package.
+# Automatically generated, 2025.
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.38\n"
-"POT-Creation-Date: 2025-10-04 08:28:44 UTC\n"
+"Project-Id-Version: WP Audio Reader 2.39\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-04 09:44+0000\n"
+"PO-Revision-Date: 2025-10-04 09:44+0000\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: wp-audio-reader i18n audit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: frontend/player.php:152
+msgid "Error:"
+msgstr "Error:"
+
+#: frontend/player.php:152
+msgid "No audio source available."
+msgstr "No audio source available."
+
+#: frontend/player.php:154 frontend/player.php:405
+msgid "Decision:"
+msgstr "Decision:"
+
+#: frontend/player.php:155 frontend/player.php:404
+msgid "Slug:"
+msgstr "Slug:"
+
+#: frontend/player.php:156
+msgid "Base mode:"
+msgstr "Base mode:"
+
+#: frontend/player.php:157
+msgid "Base path:"
+msgstr "Base path:"
+
+#: frontend/player.php:159 frontend/player.php:414
+msgid "Tried URLs:"
+msgstr "Tried URLs:"
+
+#: frontend/player.php:214
+#, php-format
+msgid "Skip backward %ss"
+msgstr "Skip backward %ss"
+
+#: frontend/player.php:215
+#, php-format
+msgid "Skip forward %ss"
+msgstr "Skip forward %ss"
+
+#: frontend/player.php:220
+#, php-format
+msgid "Skip backward %s sentence"
+msgid_plural "Skip backward %s sentences"
+msgstr[0] "Skip backward %s sentence"
+msgstr[1] "Skip backward %s sentences"
+
+#: frontend/player.php:229
+#, php-format
+msgid "Skip forward %s sentence"
+msgid_plural "Skip forward %s sentences"
+msgstr[0] "Skip forward %s sentence"
+msgstr[1] "Skip forward %s sentences"
+
+#: frontend/player.php:239
+msgid "Play / Pause"
+msgstr "Play / Pause"
+
+#: frontend/player.php:240
+msgid "Mute / Unmute"
+msgstr "Mute / Unmute"
+
+#: frontend/player.php:241
+msgid "Open TTS setup"
+msgstr "Open TTS setup"
+
+#: frontend/player.php:242
+msgid "More details (floating player)"
+msgstr "More details (floating player)"
+
+#: frontend/player.php:243
+msgid "Toggle compact player mode"
+msgstr "Toggle compact player mode"
+
+#: frontend/player.php:244
+msgid "Close floating player"
+msgstr "Close floating player"
+
+#: frontend/player.php:247
+msgid "Change playback speed"
+msgstr "Change playback speed"
+
+#: frontend/player.php:248
+msgid "Progress bar"
+msgstr "Progress bar"
+
+#: frontend/player.php:249
+msgid "Volume control"
+msgstr "Volume control"
+
+#: frontend/player.php:255 wp-audio-reader.php:411 wp-audio-reader.php:412
+msgid "Audio Reader"
+msgstr "Audio Reader"
+
+#: frontend/player.php:319
+msgid "Your browser does not support the audio element."
+msgstr "Your browser does not support the audio element."
+
+#: frontend/player.php:328 frontend/player.php:352
+msgid "--:-- / --:--"
+msgstr "--:-- / --:--"
 
-msgid "(Default browser voice)"
-msgstr "(Default browser voice)"
-
-msgid "(auto)"
-msgstr "(auto)"
-
-msgid "(default)"
-msgstr "(default)"
-
-msgid "2.36: Floating player title customization with scroll and marquee modes."
-msgstr "2.36: Floating player title customization with scroll and marquee modes."
-
-msgid "2.36: Global playback speed presets configurable for MP3 and TTS."
-msgstr "2.36: Global playback speed presets configurable for MP3 and TTS."
-
-msgid "2.36: Globálisan állítható lejátszási sebességek MP3-hoz és TTS-hez."
-msgstr "2.36: Globálisan állítható lejátszási sebességek MP3-hoz és TTS-hez."
-
-msgid "2.36: Independent TTS sentence skip configuration and unified button styling."
-msgstr "2.36: Independent TTS sentence skip configuration and unified button styling."
-
-msgid "2.36: Lebegő lejátszó címsor testreszabása gördüléssel és futószöveggel."
-msgstr "2.36: Lebegő lejátszó címsor testreszabása gördüléssel és futószöveggel."
-
-msgid "2.36: Önálló TTS mondatléptetés és egységesített gombstílus."
-msgstr "2.36: Önálló TTS mondatléptetés és egységesített gombstílus."
-
-msgid "2.38: Admin log subsystem with retention controls, alerts, and secure viewer tools."
-msgstr "2.38: Admin log subsystem with retention controls, alerts, and secure viewer tools."
-
-msgid "2.38: Admin naplórendszer megőrzéssel, riasztásokkal és biztonságos megtekintéssel."
-msgstr "2.38: Admin naplórendszer megőrzéssel, riasztásokkal és biztonságos megtekintéssel."
-
-msgid "2.38: Beépített EN/HU i18n ellenőrzés frissített kétnyelvű súgónavigációval."
-msgstr "2.38: Beépített EN/HU i18n ellenőrzés frissített kétnyelvű súgónavigációval."
-
-msgid "2.38: Built-in EN/HU i18n audit with refreshed bilingual help navigation."
-msgstr "2.38: Built-in EN/HU i18n audit with refreshed bilingual help navigation."
-
-msgid "A TTS lejátszó előre- és visszaugró gombjai ennyi mondatot léptetnek (minimum 1)."
-msgstr "A TTS lejátszó előre- és visszaugró gombjai ennyi mondatot léptetnek (minimum 1)."
-
-msgid "A TTS szabályok az Audio Reader → TTS Settings menüpont alatt állíthatók. Minden szövegmező soronként várja a bejegyzéseket, az üres sorokat kihagyja, a Reset to defaults gomb pedig bármikor visszaállítja a biztonságos alapbeállításokat."
-msgstr "A TTS szabályok az Audio Reader → TTS Settings menüpont alatt állíthatók. Minden szövegmező soronként várja a bejegyzéseket, az üres sorokat kihagyja, a Reset to defaults gomb pedig bármikor visszaállítja a biztonságos alapbeállításokat."
-
-msgid "A WP Audio Reader lebegő és beágyazott lejátszókat biztosít MP3 és TTS támogatással, javítva a hozzáférhetőséget."
-msgstr "A WP Audio Reader lebegő és beágyazott lejátszókat biztosít MP3 és TTS támogatással, javítva a hozzáférhetőséget."
-
-msgid "A fenti blokkot másold a Rövidítések mezőbe, ha gyorsan szeretnéd visszaállítani az alapértékeket."
-msgstr "A fenti blokkot másold a Rövidítések mezőbe, ha gyorsan szeretnéd visszaállítani az alapértékeket."
-
-msgid "A haladó tisztítás a \"/minta/ => csere\" formátumot használja. A pontot \\. formában írd, a csere értékében pedig dupla visszaperjelet használj, ha szükséges. Törekedj minél rövidebb mintákra, hogy ne töröld véletlenül egész bekezdéseket."
-msgstr "A haladó tisztítás a \"/minta/ => csere\" formátumot használja. A pontot \\. formában írd, a csere értékében pedig dupla visszaperjelet használj, ha szükséges. Törekedj minél rövidebb mintákra, hogy ne töröld véletlenül egész bekezdéseket."
-
-msgid "A plugin a cikk HTML másolatát készíti el, majd eltávolítja az összes olyan elemet, amely illeszkedik a felsorolt szelektorokra. A szelektorokat vesszővel vagy új sorral válaszd el."
-msgstr "A plugin a cikk HTML másolatát készíti el, majd eltávolítja az összes olyan elemet, amely illeszkedik a felsorolt szelektorokra. A szelektorokat vesszővel vagy új sorral válaszd el."
-
-msgid "A szabályok a felolvasás előtt futnak le, ezért a hang a teljes szavakat mondja ki a betűzés helyett. Használj teljes, ékezetes szavakat, és csak olyan rövidítéseket adj hozzá, amelyek valóban szerepelnek a cikkeidben."
-msgstr "A szabályok a felolvasás előtt futnak le, ezért a hang a teljes szavakat mondja ki a betűzés helyett. Használj teljes, ékezetes szavakat, és csak olyan rövidítéseket adj hozzá, amelyek valóban szerepelnek a cikkeidben."
-
-msgid "Abbreviation replacements"
-msgstr "Abbreviation replacements"
-
-msgid "Abbreviation rule at line %d must contain '=>'."
-msgstr "Abbreviation rule at line %d must contain '=>'."
-
-msgid "Abbreviation rules"
-msgstr "Abbreviation rules"
-
-msgid "Absolute directory inside wp-content/uploads or the plugin folder. Protected automatically with .htaccess."
-msgstr "Absolute directory inside wp-content/uploads or the plugin folder. Protected automatically with .htaccess."
-
-msgid "Action"
-msgstr "Action"
-
-msgid "Admin Logs"
-msgstr "Admin Logs"
-
-msgid "Admin defaults"
-msgstr "Admin defaults"
-
-msgid "Admin felület nyelvi szabályokkal, léptetési értékekkel, lejátszási sebességekkel és globális alapbeállításokkal."
-msgstr "Admin felület nyelvi szabályokkal, léptetési értékekkel, lejátszási sebességekkel és globális alapbeállításokkal."
-
-msgid "Admin log file does not exist yet."
-msgstr "Admin log file does not exist yet."
-
-msgid "Admin log file reached the configured size limit (%s)."
-msgstr "Admin log file reached the configured size limit (%s)."
-
-msgid "Admin log protection file was modified and has been restored."
-msgstr "Admin log protection file was modified and has been restored."
-
-msgid "Admin settings for language rules, skip counts, playback speeds, and global defaults."
-msgstr "Admin settings for language rules, skip counts, playback speeds, and global defaults."
-
-msgid "Advanced cleanup uses the format \"/pattern/ => replacement\". Escape literal dots with \\., double backslashes inside replacements, and keep patterns as small as possible to avoid deleting whole paragraphs."
-msgstr "Advanced cleanup uses the format \"/pattern/ => replacement\". Escape literal dots with \\., double backslashes inside replacements, and keep patterns as small as possible to avoid deleting whole paragraphs."
-
-msgid "Advanced replacements using regular expressions. Use the format \"/pattern/ => replacement\" (flags allowed). Leave empty if unsure."
-msgstr "Advanced replacements using regular expressions. Use the format \"/pattern/ => replacement\" (flags allowed). Leave empty if unsure."
-
-msgid "Ajánlott alaplista (ha bizonytalan vagy, ezt illeszd be a Sentence segmentation mezőbe):"
-msgstr "Ajánlott alaplista (ha bizonytalan vagy, ezt illeszd be a Sentence segmentation mezőbe):"
-
-msgid "Angol és magyar fordítások, súgószövegek a felületen."
-msgstr "Angol és magyar fordítások, súgószövegek a felületen."
-
-msgid "Anonymize IPs"
-msgstr "Anonymize IPs"
-
-msgid "Audio Path Mode"
-msgstr "Audio Path Mode"
-
-msgid "Audio Reader – Help"
-msgstr "Audio Reader – Help"
-
-msgid "Author + date"
-msgstr "Author + date"
-
-msgid "Autoplay"
-msgstr "Autoplay"
-
-msgid "Available playback speeds"
-msgstr "Available playback speeds"
-
-msgid "Az alábbi blokkokkal pillanatok alatt visszaállíthatod a biztonságos beállításokat, vagy saját sablont készíthetsz belőlük."
-msgstr "Az alábbi blokkokkal pillanatok alatt visszaállíthatod a biztonságos beállításokat, vagy saját sablont készíthetsz belőlük."
-
-msgid "Back to top ↑"
-msgstr "Back to top ↑"
-
-msgid "Before pruning:\narticle\n ├─ header.site-header\n ├─ nav.breadcrumbs\n ├─ div.article-body\n │   ├─ p.intro\n │   └─ div.summary\n └─ footer.site-footer\n\nAfter excluding .site-header, nav, and footer only div.article-body remains for playback."
-msgstr "Before pruning:\narticle\n ├─ header.site-header\n ├─ nav.breadcrumbs\n ├─ div.article-body\n │   ├─ p.intro\n │   └─ div.summary\n └─ footer.site-footer\n\nAfter excluding .site-header, nav, and footer only div.article-body remains for playback."
-
-msgid "Beállítja, hogyan viselkedjenek a hosszabb címek (levágás, egyszeri görgetés, folyamatos futószöveg)."
-msgstr "Beállítja, hogyan viselkedjenek a hosszabb címek (levágás, egyszeri görgetés, folyamatos futószöveg)."
-
-msgid "Change"
-msgstr "Change"
-
-msgid "Choose what should appear in the floating player title bar."
-msgstr "Choose what should appear in the floating player title bar."
-
-msgid "Choose what should happen when an MP3 file is missing."
-msgstr "Choose what should happen when an MP3 file is missing."
-
-msgid "Choose where the plugin looks for MP3 files (uploads, uploads/audio, or a custom path)."
-msgstr "Choose where the plugin looks for MP3 files (uploads, uploads/audio, or a custom path)."
-
-msgid "Comma or newline separated CSS selectors removed from the article clone before speech (e.g. table of contents, sidebars). Leave empty to use the safe defaults."
-msgstr "Comma or newline separated CSS selectors removed from the article clone before speech (e.g. table of contents, sidebars). Leave empty to use the safe defaults."
-
-msgid "Comma separated playback speed presets (0.5 – 3.0, one decimal). Applies to both MP3 and TTS players."
-msgstr "Comma separated playback speed presets (0.5 – 3.0, one decimal). Applies to both MP3 and TTS players."
-
-msgid "Configure every Text-to-Speech (TTS) rule under Audio Reader → TTS Settings. Each textarea accepts one entry per line, trims empty rows, and the Reset to defaults button restores the safe presets whenever experiments misbehave."
-msgstr "Configure every Text-to-Speech (TTS) rule under Audio Reader → TTS Settings. Each textarea accepts one entry per line, trims empty rows, and the Reset to defaults button restores the safe presets whenever experiments misbehave."
-
-msgid "Context"
-msgstr "Context"
-
-msgid "Controls how longer titles behave (truncate, scroll once, or continuous marquee)."
-msgstr "Controls how longer titles behave (truncate, scroll once, or continuous marquee)."
-
-msgid "Controls how many sentences are skipped when pressing forward or backward in the TTS player (minimum 1)."
-msgstr "Controls how many sentences are skipped when pressing forward or backward in the TTS player (minimum 1)."
-
-msgid "Copy the block above into the Abbreviation replacements textarea to restore the defaults quickly."
-msgstr "Copy the block above into the Abbreviation replacements textarea to restore the defaults quickly."
-
-msgid "Copy-ready defaults"
-msgstr "Copy-ready defaults"
-
-msgid "Covered strings"
-msgstr "Covered strings"
-
-msgid "Csak azokat az írásjeleket sorold fel, amelyek valóban mondatzárók. A feldolgozás automatikusan eltávolítja a duplikált karaktereket, és a tizedeseket (például 3.3 vagy 12,5%) egyben tartja, így a számok pontjai nem vágják ketté a szöveget."
-msgstr "Csak azokat az írásjeleket sorold fel, amelyek valóban mondatzárók. A feldolgozás automatikusan eltávolítja a duplikált karaktereket, és a tizedeseket (például 3.3 vagy 12,5%) egyben tartja, így a számok pontjai nem vágják ketté a szöveget."
-
-msgid "Current admin log file deleted."
-msgstr "Current admin log file deleted."
-
-msgid "Current file"
-msgstr "Current file"
-
-msgid "Custom Base Path"
-msgstr "Custom Base Path"
-
-msgid "Custom path (set below)"
-msgstr "Custom path (set below)"
-
-msgid "Custom text"
-msgstr "Custom text"
-
-msgid "Custom title text"
-msgstr "Custom title text"
-
-msgid "Debug Mode"
-msgstr "Debug Mode"
-
-msgid "Default MP3 volume (admin): %s"
-msgstr "Default MP3 volume (admin): %s"
-
-msgid "Default Volume"
-msgstr "Default Volume"
-
-msgid "Default pitch (admin): %s"
-msgstr "Default pitch (admin): %s"
-
-msgid "Default speed (admin): %s"
-msgstr "Default speed (admin): %s"
-
-msgid "Default volume (admin): %s"
-msgstr "Default volume (admin): %s"
-
-msgid "Default volume must be between 0 and 100."
-msgstr "Default volume must be between 0 and 100."
-
-msgid "Delete all log files older than the retention period?"
-msgstr "Delete all log files older than the retention period?"
-
-msgid "Delete current log"
-msgstr "Delete current log"
-
-msgid "Delete old logs"
-msgstr "Delete old logs"
-
-msgid "Delete the current log file?"
-msgstr "Delete the current log file?"
-
-msgid "Deleted %d old admin log file(s)."
-msgstr "Deleted %d old admin log file(s)."
-
-msgid "Directly in /uploads/"
-msgstr "Directly in /uploads/"
-
-msgid "Disabled"
-msgstr "Disabled"
-
-msgid "Dismiss this notice."
-msgstr "Dismiss this notice."
-
-msgid "Display errors and the decision tree on the frontend"
-msgstr "Display errors and the decision tree on the frontend"
-
-msgid "Doctor"
-msgstr "Doctor"
-
-msgid "Download current log"
-msgstr "Download current log"
-
-msgid "Dr. => Doctor"
-msgstr "Dr. => Doctor"
-
-msgid "Először a navigációt, az oldalsávot és az akciógombokat érdemes kizárni. Ha egy környező konténert törölsz, a teljes tartalma is eltűnik, ezért ellenőrizd, hogy a cikk szövege elejétől a végéig megmarad."
-msgstr "Először a navigációt, az oldalsávot és az akciógombokat érdemes kizárni. Ha egy környező konténert törölsz, a teljes tartalma is eltűnik, ezért ellenőrizd, hogy a cikk szövege elejétől a végéig megmarad."
-
-msgid "Email alert on error/limit"
-msgstr "Email alert on error/limit"
-
-msgid "Enable TTS when there is no MP3."
-msgstr "Enable TTS when there is no MP3."
-
-msgid "Enable i18n Audit"
-msgstr "Enable i18n Audit"
-
-msgid "Enable logging"
-msgstr "Enable logging"
-
-msgid "English"
-msgstr "English"
-
-msgid "English example:"
-msgstr "English example:"
-
-msgid "English – UK (en-GB)"
-msgstr "English – UK (en-GB)"
-
-msgid "English – US (en-US)"
-msgstr "English – US (en-US)"
-
-msgid "Enter a sentence, pick a voice and play."
-msgstr "Enter a sentence, pick a voice and play."
-
-msgid "Eredeti: A róka ugrik. A kutya alszik.\nEredmény: 2 mondat\n\nEredeti: Az érték 3.3 méter.\nEredmény: egy mondat marad"
-msgstr "Eredeti: A róka ugrik. A kutya alszik.\nEredmény: 2 mondat\n\nEredeti: Az érték 3.3 méter.\nEredmény: egy mondat marad"
-
-msgid "Example: %1$s uses %2$s so the dot in %3$s is treated literally. Without the backslash the dot would match any trailing character."
-msgstr "Example: %1$s uses %2$s so the dot in %3$s is treated literally. Without the backslash the dot would match any trailing character."
-
-msgid "Exclude selectors"
-msgstr "Exclude selectors"
-
-msgid "Expand abbreviations before playback. One rule per line, for example: \"pl. => például\". Leave empty to keep the built-in defaults."
-msgstr "Expand abbreviations before playback. One rule per line, for example: \"pl. => például\". Leave empty to keep the built-in defaults."
-
-msgid "Extracted Text:"
-msgstr "Extracted Text:"
-
-msgid "Failed to delete admin log file: %s"
-msgstr "Failed to delete admin log file: %s"
-
-msgid "Failed to delete the current admin log file."
-msgstr "Failed to delete the current admin log file."
-
-msgid "Failed to write to the WP Audio Reader admin log file."
-msgstr "Failed to write to the WP Audio Reader admin log file."
-
-msgid "Fallback Audio Order"
-msgstr "Fallback Audio Order"
-
-msgid "Fallback after TTS"
-msgstr "Fallback after TTS"
-
-msgid "Fallback and debug"
-msgstr "Fallback and debug"
-
-msgid "Fallback before TTS"
-msgstr "Fallback before TTS"
-
-msgid "Field"
-msgstr "Field"
-
-msgid "File size"
-msgstr "File size"
-
-msgid "Floating player title"
-msgstr "Floating player title"
-
-msgid "Floating player title display mode"
-msgstr "Floating player title display mode"
-
-msgid "Floating player with configurable title, animations, and compact “supermini” mode."
-msgstr "Floating player with configurable title, animations, and compact “supermini” mode."
-
-msgid "General Options"
-msgstr "General Options"
-
-msgid "General Settings"
-msgstr "General Settings"
-
-msgid "Global Fallback URL"
-msgstr "Global Fallback URL"
-
-msgid "Global fallback audio URL if nothing else is available."
-msgstr "Global fallback audio URL if nothing else is available."
-
-msgid "Ha a kísérletezés során gond adódik, hagyd üresen a problémás mezőt, majd kattints a Reset to defaults gombra a TTS Settings oldalon."
-msgstr "Ha a kísérletezés során gond adódik, hagyd üresen a problémás mezőt, majd kattints a Reset to defaults gombra a TTS Settings oldalon."
-
-msgid "Help language shortcuts"
-msgstr "Help language shortcuts"
-
-msgid "Hungarian"
-msgstr "Hungarian"
-
-msgid "Hungarian (hu-HU)"
-msgstr "Hungarian (hu-HU)"
-
-msgid "Hungarian example:"
-msgstr "Hungarian example:"
-
-msgid "IP"
-msgstr "IP"
-
-msgid "If \"Custom\" is selected above, enter the base URL here."
-msgstr "If \"Custom\" is selected above, enter the base URL here."
-
-msgid "In /uploads/audio/ subfolder"
-msgstr "In /uploads/audio/ subfolder"
-
-msgid "Initial player volume (0–100%)."
-msgstr "Initial player volume (0–100%)."
-
-msgid "Invalid file type. Only audio files are allowed."
-msgstr "Invalid file type. Only audio files are allowed."
-
-msgid "Invalid selector skipped"
-msgstr "Invalid selector skipped"
-
-msgid "Kizárandó szelektorok"
-msgstr "Kizárandó szelektorok"
-
-msgid "Lang: %s"
-msgstr "Lang: %s"
-
-msgid "Last 100 entries"
-msgstr "Last 100 entries"
-
-msgid "Leave any textarea empty and press Reset to defaults on the TTS Settings page if playback breaks while experimenting."
-msgstr "Leave any textarea empty and press Reset to defaults on the TTS Settings page if playback breaks while experimenting."
-
-msgid "Lebegő lejátszó konfigurálható címmel, animációval és szupermini nézettel."
-msgstr "Lebegő lejátszó konfigurálható címmel, animációval és szupermini nézettel."
-
-msgid "List only punctuation that should end a sentence. The parser automatically removes duplicates and keeps decimals such as 3.3 or 12.5% intact, so dots inside numbers never split the text."
-msgstr "List only punctuation that should end a sentence. The parser automatically removes duplicates and keeps decimals such as 3.3 or 12.5% intact, so dots inside numbers never split the text."
-
-msgid "List the punctuation marks that end a sentence (separate by spaces or commas). Leave empty to fall back to the default set (. ! ? … : ;). Numbers like 3.3 are treated as decimals, not sentence endings."
-msgstr "List the punctuation marks that end a sentence (separate by spaces or commas). Leave empty to fall back to the default set (. ! ? … : ;). Numbers like 3.3 are treated as decimals, not sentence endings."
-
-msgid "Locale"
-msgstr "Locale"
-
-msgid "Log directory"
-msgstr "Log directory"
-
-msgid "Log status"
-msgstr "Log status"
-
-msgid "Log storage path"
-msgstr "Log storage path"
-
-msgid "Logs older than the selected number of months are deleted automatically."
-msgstr "Logs older than the selected number of months are deleted automatically."
-
-msgid "MP3 / TTS logic"
-msgstr "MP3 / TTS logic"
-
-msgid "MP3 lejátszás globális ugrásvezérléssel és alapértelmezett hangerővel."
-msgstr "MP3 lejátszás globális ugrásvezérléssel és alapértelmezett hangerővel."
-
-msgid "MP3 only (hide the player if missing)"
-msgstr "MP3 only (hide the player if missing)"
-
-msgid "MP3 playback with global skip controls and volume defaults."
-msgstr "MP3 playback with global skip controls and volume defaults."
-
-msgid "MP3-specific settings"
-msgstr "MP3-specific settings"
-
-msgid "Magyar"
-msgstr "Magyar"
-
-msgid "Marquee (continuous scroll)"
-msgstr "Marquee (continuous scroll)"
-
-msgid "Mask the last segment of IPv4/IPv6 addresses in the log."
-msgstr "Mask the last segment of IPv4/IPv6 addresses in the log."
-
-msgid "Max log file size (MB)"
-msgstr "Max log file size (MB)"
-
-msgid "Media Library / File Manager URL"
-msgstr "Media Library / File Manager URL"
-
-msgid "Minden sorban 'rövidítés => teljes alak' formátumban add meg a szabályt. A rendszer automatikusan kezeli a szóközöket a nyíl körül, így a 'Dr.=>Doctor' és a 'Dr. => Doctor' ugyanazt jelenti."
-msgstr "Minden sorban 'rövidítés => teljes alak' formátumban add meg a szabályt. A rendszer automatikusan kezeli a szóközöket a nyíl körül, így a 'Dr.=>Doctor' és a 'Dr. => Doctor' ugyanazt jelenti."
-
-msgid "Minden új mintát tesztelj online regex eszközben. Egy elgépelés teljesen megakaszthatja a felolvasást, amíg meg nem nyomod a Reset to defaults gombot."
-msgstr "Minden új mintát tesztelj online regex eszközben. Egy elgépelés teljesen megakaszthatja a felolvasást, amíg meg nem nyomod a Reset to defaults gombot."
-
-msgid "Missing"
-msgstr "Missing"
-
-msgid "Missing MP3 Policy"
-msgstr "Missing MP3 Policy"
-
-msgid "Mister"
-msgstr "Mister"
-
-msgid "Mondatszétválasztás"
-msgstr "Mondatszétválasztás"
-
-msgid "Mondatzáró írásjelek"
-msgstr "Mondatzáró írásjelek"
-
-msgid "Mr. => Mister"
-msgstr "Mr. => Mister"
-
-msgid "Másolható alapértékek"
-msgstr "Másolható alapértékek"
-
-msgid "Next rotation"
-msgstr "Next rotation"
-
-msgid "No TTS voices available."
-msgstr "No TTS voices available."
-
-msgid "No URL provided."
-msgstr "No URL provided."
-
-msgid "No voices available for the selected language."
-msgstr "No voices available for the selected language."
-
-msgid "None"
-msgstr "None"
-
-msgid "Not created yet"
-msgstr "Not created yet"
-
-msgid "Only audio files are allowed!"
-msgstr "Only audio files are allowed!"
-
-msgid "Open"
-msgstr "Open"
-
-msgid "Original: The fox jumps. The dog sleeps.\nResult: 2 sentences\n\nOriginal: Value is 3.3 meters.\nResult: stays one sentence"
-msgstr "Original: The fox jumps. The dog sleeps.\nResult: 2 sentences\n\nOriginal: Value is 3.3 meters.\nResult: stays one sentence"
-
-msgid "Page title"
-msgstr "Page title"
-
-msgid "Pitch"
-msgstr "Pitch"
-
-msgid "Pitch: %s"
-msgstr "Pitch: %s"
-
-msgid "Play"
-msgstr "Play"
-
-msgid "Playback failed: %s"
-msgstr "Playback failed: %s"
-
-msgid "Player defaults"
-msgstr "Player defaults"
-
-msgid "Plugin name only"
-msgstr "Plugin name only"
-
-msgid "Primary Language"
-msgstr "Primary Language"
-
-msgid "Primary TTS language (choose from dropdown or custom code)."
-msgstr "Primary TTS language (choose from dropdown or custom code)."
-
-msgid "Példa: a %1$s minta a %2$s miatt kezeli pontosan a %3$s rövidítést. A visszaperjel nélkül a pont bármilyen karakterre illeszkedne."
-msgstr "Példa: a %1$s minta a %2$s miatt kezeli pontosan a %3$s rövidítést. A visszaperjel nélkül a pont bármilyen karakterre illeszkedne."
-
-msgid "Rate"
-msgstr "Rate"
-
-msgid "Rate / Pitch"
-msgstr "Rate / Pitch"
-
-msgid "Rate = speed, Pitch = tone. Volume follows the General settings page."
-msgstr "Rate = speed, Pitch = tone. Volume follows the General settings page."
-
-msgid "Recommended baseline list (copy into the Sentence segmentation field when unsure):"
-msgstr "Recommended baseline list (copy into the Sentence segmentation field when unsure):"
-
-msgid "Recommended for development. Reveals why the player selects a given audio source."
-msgstr "Recommended for development. Reveals why the player selects a given audio source."
-
-msgid "Record administrative actions to the secure log file."
-msgstr "Record administrative actions to the secure log file."
-
-msgid "Regex filters"
-msgstr "Regex filters"
-
-msgid "Regex rule at line %d must contain '=>'."
-msgstr "Regex rule at line %d must contain '=>'."
-
-msgid "Regex rule at line %d should close the pattern with '/'."
-msgstr "Regex rule at line %d should close the pattern with '/'."
-
-msgid "Regex rules"
-msgstr "Regex rules"
-
-msgid "Regex szűrők"
-msgstr "Regex szűrők"
-
-msgid "Reset"
-msgstr "Reset"
-
-msgid "Reset to default"
-msgstr "Reset to default"
-
-msgid "Reset to defaults"
-msgstr "Reset to defaults"
-
-msgid "Restores the standard sentence, abbreviation, selector and regex rules."
-msgstr "Restores the standard sentence, abbreviation, selector and regex rules."
-
-msgid "Result"
-msgstr "Result"
-
-msgid "Retention (months)"
-msgstr "Retention (months)"
-
-msgid "Retention cleanup"
-msgstr "Retention cleanup"
-
-msgid "Rules run before playback so the voice reads the expanded text instead of spelling letters. Use full words, keep accents, and add only the abbreviations you actually publish."
-msgstr "Rules run before playback so the voice reads the expanded text instead of spelling letters. Use full words, keep accents, and add only the abbreviations you actually publish."
-
-msgid "Rövidítés bővítések"
-msgstr "Rövidítés bővítések"
-
-msgid "Rövidítések bővítése"
-msgstr "Rövidítések bővítése"
-
-msgid "Save Log Settings"
-msgstr "Save Log Settings"
-
-msgid "Save small edits frequently and keep a copy of your favourite rules locally so you can roll back quickly."
-msgstr "Save small edits frequently and keep a copy of your favourite rules locally so you can roll back quickly."
-
-msgid "Scan plugin strings and warn when English or Hungarian translations are missing."
-msgstr "Scan plugin strings and warn when English or Hungarian translations are missing."
-
-msgid "Scroll left"
-msgstr "Scroll left"
-
-msgid "Scroll right"
-msgstr "Scroll right"
-
-msgid "Send an email to the site administrator when the log cannot be written or reaches the size limit."
-msgstr "Send an email to the site administrator when the log cannot be written or reaches the size limit."
-
-msgid "Sentence count:"
-msgstr "Sentence count:"
-
-msgid "Sentence endings"
-msgstr "Sentence endings"
-
-msgid "Sentence rules"
-msgstr "Sentence rules"
-
-msgid "Sentence segmentation rules"
-msgstr "Sentence segmentation rules"
-
-msgid "Sentence splitting"
-msgstr "Sentence splitting"
-
-msgid "Sentence: %1$d/%2$d"
-msgstr "Sentence: %1$d/%2$d"
-
-msgid "Skip Backward (sentences)"
-msgstr "Skip Backward (sentences)"
-
-msgid "Skip Forward (sentences)"
-msgstr "Skip Forward (sentences)"
-
-msgid "Skip TTS and immediately play the error sound"
-msgstr "Skip TTS and immediately play the error sound"
-
-msgid "Skip Time (seconds)"
-msgstr "Skip Time (seconds)"
-
-msgid "Skip interval in seconds for forward/back jumps (e.g. 10s)."
-msgstr "Skip interval in seconds for forward/back jumps (e.g. 10s)."
-
-msgid "Skip sentences"
-msgstr "Skip sentences"
-
-msgid "Speech synthesis is not supported."
-msgstr "Speech synthesis is not supported."
-
-msgid "SpeechSynthesis alapú TTS tartalék mondatszintű navigációval és beállítópanellel."
-msgstr "SpeechSynthesis alapú TTS tartalék mondatszintű navigációval és beállítópanellel."
-
-msgid "SpeechSynthesis based TTS fallback with sentence level navigation and setup panel."
-msgstr "SpeechSynthesis based TTS fallback with sentence level navigation and setup panel."
-
-msgid "Speed: %s"
-msgstr "Speed: %s"
-
-msgid "Start playing automatically"
-msgstr "Start playing automatically"
-
-msgid "Start with navigation, sidebars, or call-to-action blocks. Removing a wrapper element trims everything inside it, so verify the article body still plays from start to finish."
-msgstr "Start with navigation, sidebars, or call-to-action blocks. Removing a wrapper element trims everything inside it, so verify the article body still plays from start to finish."
-
-msgid "Stop"
-msgstr "Stop"
-
-msgid "TTS Debug"
-msgstr "TTS Debug"
-
-msgid "TTS Enabled"
-msgstr "TTS Enabled"
-
-msgid "TTS Language"
-msgstr "TTS Language"
-
-msgid "TTS Pitch must be between 0.5 and 2.0"
-msgstr "TTS Pitch must be between 0.5 and 2.0"
-
-msgid "TTS Rate must be between 0.5 and 2.0"
-msgstr "TTS Rate must be between 0.5 and 2.0"
-
-msgid "TTS Rules"
-msgstr "TTS Rules"
-
-msgid "TTS Settings"
-msgstr "TTS Settings"
-
-msgid "TTS Test Sentence"
-msgstr "TTS Test Sentence"
-
-msgid "TTS test started!\nText: %1$s\nLang: %2$s\nVoice: %3$s\nRate: %4$s\nPitch: %5$s"
-msgstr "TTS test started!\nText: %1$s\nLang: %2$s\nVoice: %3$s\nRate: %4$s\nPitch: %5$s"
-
-msgid "Test new expressions in an online regex tester first. A typo can stop playback until you press Reset to defaults."
-msgstr "Test new expressions in an online regex tester first. A typo can stop playback until you press Reset to defaults."
-
-msgid "The log file is currently empty."
-msgstr "The log file is currently empty."
-
-msgid "The plugin clones the article content and removes any nodes matching the selectors before speech begins. Separate selectors with commas or new lines."
-msgstr "The plugin clones the article content and removes any nodes matching the selectors before speech begins. Separate selectors with commas or new lines."
-
+#: frontend/player.php:369 admin/tts.php:143 assets/js/frontend.js:1063
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "The quick brown fox jumps over the lazy dog."
 
-msgid "Timestamp"
-msgstr "Timestamp"
+#: frontend/player.php:371
+msgid "Voice"
+msgstr "Voice"
 
-msgid "Tisztítás előtt:\narticle\n ├─ header.site-header\n ├─ nav.breadcrumbs\n ├─ div.article-body\n │   ├─ p.intro\n │   └─ div.summary\n └─ footer.site-footer\n\nA .site-header, nav és footer kizárása után csak a div.article-body marad a felolvasáshoz."
-msgstr "Tisztítás előtt:\narticle\n ├─ header.site-header\n ├─ nav.breadcrumbs\n ├─ div.article-body\n │   ├─ p.intro\n │   └─ div.summary\n └─ footer.site-footer\n\nA .site-header, nav és footer kizárása után csak a div.article-body marad a felolvasáshoz."
+#: frontend/player.php:374
+msgid "Language"
+msgstr "Language"
 
-msgid "Title behavior"
-msgstr "Title behavior"
+#: frontend/player.php:376
+msgid "All languages"
+msgstr "All languages"
 
-msgid "Translatable interface with English and Hungarian strings and help hints."
-msgstr "Translatable interface with English and Hungarian strings and help hints."
+#: frontend/player.php:377
+msgid "Hungarian voices"
+msgstr "Hungarian voices"
 
-msgid "Truncate"
-msgstr "Truncate"
+#: frontend/player.php:378
+msgid "English voices"
+msgstr "English voices"
 
-msgid "Try TTS, hide the player if it fails"
-msgstr "Try TTS, hide the player if it fails"
+#: frontend/player.php:382 admin/tts.php:215
+msgid "Pitch"
+msgstr "Pitch"
 
-msgid "Try TTS, play the error sound if it fails"
-msgstr "Try TTS, play the error sound if it fails"
+#: frontend/player.php:389
+msgid "Play test sentence"
+msgstr "Play test sentence"
 
-msgid "URL of the admin media library (opens the library in a new tab)."
-msgstr "URL of the admin media library (opens the library in a new tab)."
+#: frontend/player.php:390
+msgid ""
+"This is a TTS test sentence: The quick brown fox jumps over the lazy dog."
+msgstr ""
+"This is a TTS test sentence: The quick brown fox jumps over the lazy dog."
 
-msgid "Use the fallback audio before or after TTS if one is provided."
-msgstr "Use the fallback audio before or after TTS if one is provided."
+#: frontend/player.php:393
+msgid "In Firefox or unsupported browsers, the TTS voice may not be audible."
+msgstr "In Firefox or unsupported browsers, the TTS voice may not be audible."
 
-msgid "Use these starter blocks when you need to restore the safe configuration or build your own preset bundle."
-msgstr "Use these starter blocks when you need to restore the safe configuration or build your own preset bundle."
+#: frontend/player.php:396
+msgid "TTS debug info will appear here…"
+msgstr "TTS debug info will appear here…"
 
-msgid "Used when “Custom text” is selected. Placeholders: {title}, {author}, {date}, {plugin}, {custom}."
-msgstr "Used when “Custom text” is selected. Placeholders: {title}, {author}, {date}, {plugin}, {custom}."
+#: frontend/player.php:403
+msgid "DEBUG INFO"
+msgstr "DEBUG INFO"
 
-msgid "User"
-msgstr "User"
+#: frontend/player.php:407 frontend/player.php:409
+msgid "Source:"
+msgstr "Source:"
 
-msgid "Version"
-msgstr "Version"
+#: frontend/player.php:409
+msgid "TTS (frontend)"
+msgstr "TTS (frontend)"
 
-msgid "Vesszővel elválasztott lejátszási sebességek (0,5 – 3,0; egy tizedesjegy). MP3 és TTS lejátszóra is érvényes."
-msgstr "Vesszővel elválasztott lejátszási sebességek (0,5 – 3,0; egy tizedesjegy). MP3 és TTS lejátszóra is érvényes."
+#: frontend/player.php:411
+msgid "Lang:"
+msgstr "Lang:"
 
-msgid "View last 100 entries"
-msgstr "View last 100 entries"
-
-msgid "Vissza a tetejére ↑"
-msgstr "Vissza a tetejére ↑"
-
-msgid "Voice & Playback Test"
-msgstr "Voice & Playback Test"
-
-msgid "Voice: %s"
-msgstr "Voice: %s"
-
-msgid "Volume: %s"
-msgstr "Volume: %s"
-
-msgid "Válaszd ki, mi jelenjen meg a lebegő lejátszó címsorában."
-msgstr "Válaszd ki, mi jelenjen meg a lebegő lejátszó címsorában."
-
-msgid "WP Audio Reader admin log error"
-msgstr "WP Audio Reader admin log error"
-
-msgid "WP Audio Reader admin log limit reached"
-msgstr "WP Audio Reader admin log limit reached"
-
-msgid "WP Audio Reader admin log warning"
-msgstr "WP Audio Reader admin log warning"
-
-msgid "WP Audio Reader could not create the admin log directory."
-msgstr "WP Audio Reader could not create the admin log directory."
-
-msgid "WP Audio Reader could not write the .htaccess protection for admin logs."
-msgstr "WP Audio Reader could not write the .htaccess protection for admin logs."
-
-msgid "WP Audio Reader enhances accessibility by adding floating and embedded audio players with MP3 and TTS support."
-msgstr "WP Audio Reader enhances accessibility by adding floating and embedded audio players with MP3 and TTS support."
-
-msgid "Warnings:"
-msgstr "Warnings:"
-
-msgid "When enabled, playback starts as soon as the page loads."
-msgstr "When enabled, playback starts as soon as the page loads."
-
-msgid "When enabled, the system attempts text-to-speech if no MP3 is available."
-msgstr "When enabled, the system attempts text-to-speech if no MP3 is available."
-
-msgid "When the file reaches this size the plugin stops writing and sends an alert."
-msgstr "When the file reaches this size the plugin stops writing and sends an alert."
-
-msgid "Write one rule per line using the format 'abbr. => replacement'. The engine normalises whitespace around the arrow, so 'Dr.=>Doctor' and 'Dr. => Doctor' behave the same."
-msgstr "Write one rule per line using the format 'abbr. => replacement'. The engine normalises whitespace around the arrow, so 'Dr.=>Doctor' and 'Dr. => Doctor' behave the same."
-
-msgid "You do not have permission to access this page."
-msgstr "You do not have permission to access this page."
-
-msgid "Your browser does not support TTS playback."
-msgstr "Your browser does not support TTS playback."
-
-msgid "Your browser does not support TTS."
-msgstr "Your browser does not support TTS."
-
-msgid "default"
-msgstr "default"
-
-msgid "e.g. de-DE"
-msgstr "e.g. de-DE"
-
-msgid "e.g. https://example.com/uploads/"
-msgstr "e.g. https://example.com/uploads/"
-
+#: wp-audio-reader.php:39 assets/js/frontend.js:49
 msgid "et cetera"
 msgstr "et cetera"
 
-msgid "etc. => et cetera"
-msgstr "etc. => et cetera"
-
-msgid "i18n audit summary"
-msgstr "i18n audit summary"
-
-msgid "kb. => körülbelül"
-msgstr "kb. => körülbelül"
-
-msgid "kilometers per hour"
-msgstr "kilometers per hour"
-
-msgid "körülbelül"
-msgstr "körülbelül"
-
-msgid "milligram"
-msgstr "milligram"
-
-msgid "pl. => például"
-msgstr "pl. => például"
-
+#: wp-audio-reader.php:40 assets/js/frontend.js:50
 msgid "például"
 msgstr "például"
 
-msgid "stb. => és a többi"
-msgstr "stb. => és a többi"
+#: wp-audio-reader.php:41 assets/js/frontend.js:51
+msgid "körülbelül"
+msgstr "körülbelül"
 
-msgid "volt"
-msgstr "volt"
-
-msgid "Árvíztűrő tükörfúrógép."
-msgstr "Árvíztűrő tükörfúrógép."
-
-msgid "Érdemes gyakran menteni a kisebb módosításokat, és egy másolatot megtartani a saját kedvenc szabályaidból, hogy gyorsan vissza tudj térni."
-msgstr "Érdemes gyakran menteni a kisebb módosításokat, és egy másolatot megtartani a saját kedvenc szabályaidból, hogy gyorsan vissza tudj térni."
-
+#: wp-audio-reader.php:42 assets/js/frontend.js:52
 msgid "és a többi"
 msgstr "és a többi"
 
-msgid "“Custom text” módnál használható. A fenti változók érhetők el: {title}, {author}, {date}, {plugin}, {custom}."
-msgstr "“Custom text” módnál használható. A fenti változók érhetők el: {title}, {author}, {date}, {plugin}, {custom}."
+#: wp-audio-reader.php:43 wp-audio-reader.php:79 admin/help.php:44
+#: admin/help.php:89 admin/help.php:140 admin/help.php:185 admin/tts.php:284
+#: assets/js/frontend.js:53 assets/js/frontend.js:72
+msgid "Doctor"
+msgstr "Doctor"
 
-msgid "⚠ Hibás regex vagy szelektor tönkreteheti a lejátszást. Ha gond van, kattints a Reset to defaults gombra."
-msgstr "⚠ Hibás regex vagy szelektor tönkreteheti a lejátszást. Ha gond van, kattints a Reset to defaults gombra."
+#: wp-audio-reader.php:44 wp-audio-reader.php:85 assets/js/frontend.js:54
+#: assets/js/frontend.js:73
+msgid "Mister"
+msgstr "Mister"
 
-msgid "⚠ Incorrect regex or selector may break playback. Use Reset to defaults if broken."
-msgstr "⚠ Incorrect regex or selector may break playback. Use Reset to defaults if broken."
+#: wp-audio-reader.php:61 admin/help.php:41 admin/help.php:86
+#: admin/help.php:137 admin/help.php:182 admin/tts.php:281
+#: assets/js/frontend.js:69
+msgid "volt"
+msgstr "volt"
 
+#: wp-audio-reader.php:67 admin/help.php:42 admin/help.php:87
+#: admin/help.php:138 admin/help.php:183 admin/tts.php:282
+#: assets/js/frontend.js:70
+msgid "milligram"
+msgstr "milligram"
+
+#: wp-audio-reader.php:73 admin/help.php:43 admin/help.php:88
+#: admin/help.php:139 admin/help.php:184 admin/tts.php:283
+#: assets/js/frontend.js:71
+msgid "kilometers per hour"
+msgstr "kilometers per hour"
+
+#: wp-audio-reader.php:377 assets/js/frontend.js:78
+#, javascript-format, php-format
 msgid "⚠ Invalid regex skipped: %s"
 msgstr "⚠ Invalid regex skipped: %s"
 
+#: wp-audio-reader.php:378 assets/js/frontend.js:79
+#, javascript-format, php-format
 msgid "⚠ Invalid selector ignored: %s"
 msgstr "⚠ Invalid selector ignored: %s"
 
-msgid "⚠ WP Audio Reader: Missing %1$d translation(s) for %2$s. Example: %3$s"
-msgstr "⚠ WP Audio Reader: Missing %1$d translation(s) for %2$s. Example: %3$s"
+#: wp-audio-reader.php:379 assets/js/frontend.js:80
+msgid "Warnings:"
+msgstr "Warnings:"
 
+#: wp-audio-reader.php:422 wp-audio-reader.php:423 wp-audio-reader.php:536
+#: admin/general.php:168 includes/admin-common.php:20
+#: includes/admin-log.php:928
+msgid "General Settings"
+msgstr "General Settings"
+
+#: wp-audio-reader.php:432 wp-audio-reader.php:433 admin/tts.php:149
+#: includes/admin-common.php:24 includes/admin-log.php:932
+msgid "TTS Settings"
+msgstr "TTS Settings"
+
+#: wp-audio-reader.php:443 wp-audio-reader.php:444 admin/logs.php:88
+#: includes/admin-log.php:794 includes/admin-log.php:823
+#: includes/admin-log.php:826 includes/admin-log.php:844
+#: includes/admin-log.php:857 includes/admin-log.php:878
+#: includes/admin-log.php:902 includes/admin-log.php:936
+msgid "Admin Logs"
+msgstr "Admin Logs"
+
+#: wp-audio-reader.php:453 wp-audio-reader.php:454 includes/admin-common.php:32
+msgid "Help"
+msgstr "Help"
+
+#: wp-audio-reader.php:474
+msgid "WP Audio Reader by TavIR"
+msgstr "WP Audio Reader by TavIR"
+
+#: wp-audio-reader.php:477
+msgid "TavIR (Robert Cseh)"
+msgstr "TavIR (Robert Cseh)"
+
+#: wp-audio-reader.php:524
+msgid "Settings"
+msgstr "Settings"
+
+#: wp-audio-reader.php:542
+msgid "View details"
+msgstr "View details"
+
+#: admin/help.php:12 admin/help.php:208
+msgid "English"
+msgstr "English"
+
+#: admin/help.php:13
+msgid ""
+"Configure every Text-to-Speech (TTS) rule under Audio Reader → TTS Settings. "
+"Each textarea accepts one entry per line, trims empty rows, and the Reset to "
+"defaults button restores the safe presets whenever experiments misbehave."
+msgstr ""
+"Configure every Text-to-Speech (TTS) rule under Audio Reader → TTS Settings. "
+"Each textarea accepts one entry per line, trims empty rows, and the Reset to "
+"defaults button restores the safe presets whenever experiments misbehave."
+
+#: admin/help.php:14
+msgid ""
+"Save small edits frequently and keep a copy of your favourite rules locally "
+"so you can roll back quickly."
+msgstr ""
+"Save small edits frequently and keep a copy of your favourite rules locally "
+"so you can roll back quickly."
+
+#: admin/help.php:16
+msgid "Sentence splitting"
+msgstr "Sentence splitting"
+
+#: admin/help.php:17
+msgid ""
+"List only punctuation that should end a sentence. The parser automatically "
+"removes duplicates and keeps decimals such as 3.3 or 12.5% intact, so dots "
+"inside numbers never split the text."
+msgstr ""
+"List only punctuation that should end a sentence. The parser automatically "
+"removes duplicates and keeps decimals such as 3.3 or 12.5% intact, so dots "
+"inside numbers never split the text."
+
+#: admin/help.php:18
+msgid ""
+"Original: The fox jumps. The dog sleeps.\n"
+"Result: 2 sentences\n"
+"\n"
+"Original: Value is 3.3 meters.\n"
+"Result: stays one sentence"
+msgstr ""
+"Original: The fox jumps. The dog sleeps.\n"
+"Result: 2 sentences\n"
+"\n"
+"Original: Value is 3.3 meters.\n"
+"Result: stays one sentence"
+
+#: admin/help.php:19
+msgid ""
+"Recommended baseline list (copy into the Sentence segmentation field when "
+"unsure):"
+msgstr ""
+"Recommended baseline list (copy into the Sentence segmentation field when "
+"unsure):"
+
+#: admin/help.php:21 admin/help.php:35 admin/help.php:56 admin/help.php:69
+#: admin/help.php:100
+msgid "Back to top ↑"
+msgstr "Back to top ↑"
+
+#: admin/help.php:23 admin/help.php:75 admin/tts.php:260
+msgid "Abbreviation replacements"
+msgstr "Abbreviation replacements"
+
+#: admin/help.php:24
+msgid ""
+"Write one rule per line using the format 'abbr. => replacement'. The engine "
+"normalises whitespace around the arrow, so 'Dr.=>Doctor' and 'Dr. => Doctor' "
+"behave the same."
+msgstr ""
+"Write one rule per line using the format 'abbr. => replacement'. The engine "
+"normalises whitespace around the arrow, so 'Dr.=>Doctor' and 'Dr. => Doctor' "
+"behave the same."
+
+#: admin/help.php:25
+msgid ""
+"Rules run before playback so the voice reads the expanded text instead of "
+"spelling letters. Use full words, keep accents, and add only the "
+"abbreviations you actually publish."
+msgstr ""
+"Rules run before playback so the voice reads the expanded text instead of "
+"spelling letters. Use full words, keep accents, and add only the "
+"abbreviations you actually publish."
+
+#: admin/help.php:27 admin/help.php:77 admin/help.php:123 admin/help.php:173
+msgid "etc. => et cetera"
+msgstr "etc. => et cetera"
+
+#: admin/help.php:28 admin/help.php:78 admin/help.php:124 admin/help.php:174
+msgid "pl. => például"
+msgstr "pl. => például"
+
+#: admin/help.php:29 admin/help.php:79 admin/help.php:125 admin/help.php:175
+msgid "kb. => körülbelül"
+msgstr "kb. => körülbelül"
+
+#: admin/help.php:30 admin/help.php:80 admin/help.php:126 admin/help.php:176
+msgid "stb. => és a többi"
+msgstr "stb. => és a többi"
+
+#: admin/help.php:31 admin/help.php:81 admin/help.php:127 admin/help.php:177
+msgid "Dr. => Doctor"
+msgstr "Dr. => Doctor"
+
+#: admin/help.php:32 admin/help.php:82 admin/help.php:128 admin/help.php:178
+msgid "Mr. => Mister"
+msgstr "Mr. => Mister"
+
+#: admin/help.php:34
+msgid ""
+"Copy the block above into the Abbreviation replacements textarea to restore "
+"the defaults quickly."
+msgstr ""
+"Copy the block above into the Abbreviation replacements textarea to restore "
+"the defaults quickly."
+
+#: admin/help.php:37 admin/help.php:84 admin/tts.php:277
+msgid "Regex filters"
+msgstr "Regex filters"
+
+#: admin/help.php:38
+msgid ""
+"Advanced cleanup uses the format \"/pattern/ => replacement\". Escape "
+"literal dots with \\., double backslashes inside replacements, and keep "
+"patterns as small as possible to avoid deleting whole paragraphs."
+msgstr ""
+"Advanced cleanup uses the format \"/pattern/ => replacement\". Escape "
+"literal dots with \\., double backslashes inside replacements, and keep "
+"patterns as small as possible to avoid deleting whole paragraphs."
+
+#: admin/help.php:39
+msgid ""
+"Test new expressions in an online regex tester first. A typo can stop "
+"playback until you press Reset to defaults."
+msgstr ""
+"Test new expressions in an online regex tester first. A typo can stop "
+"playback until you press Reset to defaults."
+
+#: admin/help.php:51
+#, php-format
+msgid ""
+"Example: %1$s uses %2$s so the dot in %3$s is treated literally. Without the "
+"backslash the dot would match any trailing character."
+msgstr ""
+"Example: %1$s uses %2$s so the dot in %3$s is treated literally. Without the "
+"backslash the dot would match any trailing character."
+
+#: admin/help.php:58 admin/help.php:91 admin/tts.php:270
+#: assets/js/frontend.js:773
+msgid "Exclude selectors"
+msgstr "Exclude selectors"
+
+#: admin/help.php:59
+msgid ""
+"The plugin clones the article content and removes any nodes matching the "
+"selectors before speech begins. Separate selectors with commas or new lines."
+msgstr ""
+"The plugin clones the article content and removes any nodes matching the "
+"selectors before speech begins. Separate selectors with commas or new lines."
+
+#: admin/help.php:60
+msgid ""
+"Start with navigation, sidebars, or call-to-action blocks. Removing a "
+"wrapper element trims everything inside it, so verify the article body still "
+"plays from start to finish."
+msgstr ""
+"Start with navigation, sidebars, or call-to-action blocks. Removing a "
+"wrapper element trims everything inside it, so verify the article body still "
+"plays from start to finish."
+
+#: admin/help.php:68
+msgid ""
+"Before pruning:\n"
+"article\n"
+" ├─ header.site-header\n"
+" ├─ nav.breadcrumbs\n"
+" ├─ div.article-body\n"
+" │   ├─ p.intro\n"
+" │   └─ div.summary\n"
+" └─ footer.site-footer\n"
+"\n"
+"After excluding .site-header, nav, and footer only div.article-body remains "
+"for playback."
+msgstr ""
+"Before pruning:\n"
+"article\n"
+" ├─ header.site-header\n"
+" ├─ nav.breadcrumbs\n"
+" ├─ div.article-body\n"
+" │   ├─ p.intro\n"
+" │   └─ div.summary\n"
+" └─ footer.site-footer\n"
+"\n"
+"After excluding .site-header, nav, and footer only div.article-body remains "
+"for playback."
+
+#: admin/help.php:71
+msgid "Copy-ready defaults"
+msgstr "Copy-ready defaults"
+
+#: admin/help.php:72
+msgid ""
+"Use these starter blocks when you need to restore the safe configuration or "
+"build your own preset bundle."
+msgstr ""
+"Use these starter blocks when you need to restore the safe configuration or "
+"build your own preset bundle."
+
+#: admin/help.php:73
+msgid "Sentence endings"
+msgstr "Sentence endings"
+
+#: admin/help.php:99
+msgid ""
+"Leave any textarea empty and press Reset to defaults on the TTS Settings "
+"page if playback breaks while experimenting."
+msgstr ""
+"Leave any textarea empty and press Reset to defaults on the TTS Settings "
+"page if playback breaks while experimenting."
+
+#: admin/help.php:108
+msgid "Magyar"
+msgstr "Magyar"
+
+#: admin/help.php:109
+msgid ""
+"A TTS szabályok az Audio Reader → TTS Settings menüpont alatt állíthatók. "
+"Minden szövegmező soronként várja a bejegyzéseket, az üres sorokat kihagyja, "
+"a Reset to defaults gomb pedig bármikor visszaállítja a biztonságos "
+"alapbeállításokat."
+msgstr ""
+"A TTS szabályok az Audio Reader → TTS Settings menüpont alatt állíthatók. "
+"Minden szövegmező soronként várja a bejegyzéseket, az üres sorokat kihagyja, "
+"a Reset to defaults gomb pedig bármikor visszaállítja a biztonságos "
+"alapbeállításokat."
+
+#: admin/help.php:110
+msgid ""
+"Érdemes gyakran menteni a kisebb módosításokat, és egy másolatot megtartani "
+"a saját kedvenc szabályaidból, hogy gyorsan vissza tudj térni."
+msgstr ""
+"Érdemes gyakran menteni a kisebb módosításokat, és egy másolatot megtartani "
+"a saját kedvenc szabályaidból, hogy gyorsan vissza tudj térni."
+
+#: admin/help.php:112
+msgid "Mondatszétválasztás"
+msgstr "Mondatszétválasztás"
+
+#: admin/help.php:113
+msgid ""
+"Csak azokat az írásjeleket sorold fel, amelyek valóban mondatzárók. A "
+"feldolgozás automatikusan eltávolítja a duplikált karaktereket, és a "
+"tizedeseket (például 3.3 vagy 12,5%) egyben tartja, így a számok pontjai nem "
+"vágják ketté a szöveget."
+msgstr ""
+"Csak azokat az írásjeleket sorold fel, amelyek valóban mondatzárók. A "
+"feldolgozás automatikusan eltávolítja a duplikált karaktereket, és a "
+"tizedeseket (például 3.3 vagy 12,5%) egyben tartja, így a számok pontjai nem "
+"vágják ketté a szöveget."
+
+#: admin/help.php:114
+msgid ""
+"Eredeti: A róka ugrik. A kutya alszik.\n"
+"Eredmény: 2 mondat\n"
+"\n"
+"Eredeti: Az érték 3.3 méter.\n"
+"Eredmény: egy mondat marad"
+msgstr ""
+"Eredeti: A róka ugrik. A kutya alszik.\n"
+"Eredmény: 2 mondat\n"
+"\n"
+"Eredeti: Az érték 3.3 méter.\n"
+"Eredmény: egy mondat marad"
+
+#: admin/help.php:115
+msgid ""
+"Ajánlott alaplista (ha bizonytalan vagy, ezt illeszd be a Sentence "
+"segmentation mezőbe):"
+msgstr ""
+"Ajánlott alaplista (ha bizonytalan vagy, ezt illeszd be a Sentence "
+"segmentation mezőbe):"
+
+#: admin/help.php:117 admin/help.php:131 admin/help.php:152 admin/help.php:165
+#: admin/help.php:196
+msgid "Vissza a tetejére ↑"
+msgstr "Vissza a tetejére ↑"
+
+#: admin/help.php:119
+msgid "Rövidítések bővítése"
+msgstr "Rövidítések bővítése"
+
+#: admin/help.php:120
+msgid ""
+"Minden sorban 'rövidítés => teljes alak' formátumban add meg a szabályt. A "
+"rendszer automatikusan kezeli a szóközöket a nyíl körül, így a 'Dr.=>Doctor' "
+"és a 'Dr. => Doctor' ugyanazt jelenti."
+msgstr ""
+"Minden sorban 'rövidítés => teljes alak' formátumban add meg a szabályt. A "
+"rendszer automatikusan kezeli a szóközöket a nyíl körül, így a 'Dr.=>Doctor' "
+"és a 'Dr. => Doctor' ugyanazt jelenti."
+
+#: admin/help.php:121
+msgid ""
+"A szabályok a felolvasás előtt futnak le, ezért a hang a teljes szavakat "
+"mondja ki a betűzés helyett. Használj teljes, ékezetes szavakat, és csak "
+"olyan rövidítéseket adj hozzá, amelyek valóban szerepelnek a cikkeidben."
+msgstr ""
+"A szabályok a felolvasás előtt futnak le, ezért a hang a teljes szavakat "
+"mondja ki a betűzés helyett. Használj teljes, ékezetes szavakat, és csak "
+"olyan rövidítéseket adj hozzá, amelyek valóban szerepelnek a cikkeidben."
+
+#: admin/help.php:130
+msgid ""
+"A fenti blokkot másold a Rövidítések mezőbe, ha gyorsan szeretnéd "
+"visszaállítani az alapértékeket."
+msgstr ""
+"A fenti blokkot másold a Rövidítések mezőbe, ha gyorsan szeretnéd "
+"visszaállítani az alapértékeket."
+
+#: admin/help.php:133 admin/help.php:180
+msgid "Regex szűrők"
+msgstr "Regex szűrők"
+
+#: admin/help.php:134
+msgid ""
+"A haladó tisztítás a \"/minta/ => csere\" formátumot használja. A pontot \\. "
+"formában írd, a csere értékében pedig dupla visszaperjelet használj, ha "
+"szükséges. Törekedj minél rövidebb mintákra, hogy ne töröld véletlenül egész "
+"bekezdéseket."
+msgstr ""
+"A haladó tisztítás a \"/minta/ => csere\" formátumot használja. A pontot \\. "
+"formában írd, a csere értékében pedig dupla visszaperjelet használj, ha "
+"szükséges. Törekedj minél rövidebb mintákra, hogy ne töröld véletlenül egész "
+"bekezdéseket."
+
+#: admin/help.php:135
+msgid ""
+"Minden új mintát tesztelj online regex eszközben. Egy elgépelés teljesen "
+"megakaszthatja a felolvasást, amíg meg nem nyomod a Reset to defaults gombot."
+msgstr ""
+"Minden új mintát tesztelj online regex eszközben. Egy elgépelés teljesen "
+"megakaszthatja a felolvasást, amíg meg nem nyomod a Reset to defaults gombot."
+
+#: admin/help.php:147
+#, php-format
+msgid ""
+"Példa: a %1$s minta a %2$s miatt kezeli pontosan a %3$s rövidítést. A "
+"visszaperjel nélkül a pont bármilyen karakterre illeszkedne."
+msgstr ""
+"Példa: a %1$s minta a %2$s miatt kezeli pontosan a %3$s rövidítést. A "
+"visszaperjel nélkül a pont bármilyen karakterre illeszkedne."
+
+#: admin/help.php:154 admin/help.php:187
+msgid "Kizárandó szelektorok"
+msgstr "Kizárandó szelektorok"
+
+#: admin/help.php:155
+msgid ""
+"A plugin a cikk HTML másolatát készíti el, majd eltávolítja az összes olyan "
+"elemet, amely illeszkedik a felsorolt szelektorokra. A szelektorokat "
+"vesszővel vagy új sorral válaszd el."
+msgstr ""
+"A plugin a cikk HTML másolatát készíti el, majd eltávolítja az összes olyan "
+"elemet, amely illeszkedik a felsorolt szelektorokra. A szelektorokat "
+"vesszővel vagy új sorral válaszd el."
+
+#: admin/help.php:156
+msgid ""
+"Először a navigációt, az oldalsávot és az akciógombokat érdemes kizárni. Ha "
+"egy környező konténert törölsz, a teljes tartalma is eltűnik, ezért "
+"ellenőrizd, hogy a cikk szövege elejétől a végéig megmarad."
+msgstr ""
+"Először a navigációt, az oldalsávot és az akciógombokat érdemes kizárni. Ha "
+"egy környező konténert törölsz, a teljes tartalma is eltűnik, ezért "
+"ellenőrizd, hogy a cikk szövege elejétől a végéig megmarad."
+
+#: admin/help.php:164
+msgid ""
+"Tisztítás előtt:\n"
+"article\n"
+" ├─ header.site-header\n"
+" ├─ nav.breadcrumbs\n"
+" ├─ div.article-body\n"
+" │   ├─ p.intro\n"
+" │   └─ div.summary\n"
+" └─ footer.site-footer\n"
+"\n"
+"A .site-header, nav és footer kizárása után csak a div.article-body marad a "
+"felolvasáshoz."
+msgstr ""
+"Tisztítás előtt:\n"
+"article\n"
+" ├─ header.site-header\n"
+" ├─ nav.breadcrumbs\n"
+" ├─ div.article-body\n"
+" │   ├─ p.intro\n"
+" │   └─ div.summary\n"
+" └─ footer.site-footer\n"
+"\n"
+"A .site-header, nav és footer kizárása után csak a div.article-body marad a "
+"felolvasáshoz."
+
+#: admin/help.php:167
+msgid "Másolható alapértékek"
+msgstr "Másolható alapértékek"
+
+#: admin/help.php:168
+msgid ""
+"Az alábbi blokkokkal pillanatok alatt visszaállíthatod a biztonságos "
+"beállításokat, vagy saját sablont készíthetsz belőlük."
+msgstr ""
+"Az alábbi blokkokkal pillanatok alatt visszaállíthatod a biztonságos "
+"beállításokat, vagy saját sablont készíthetsz belőlük."
+
+#: admin/help.php:169
+msgid "Mondatzáró írásjelek"
+msgstr "Mondatzáró írásjelek"
+
+#: admin/help.php:171
+msgid "Rövidítés bővítések"
+msgstr "Rövidítés bővítések"
+
+#: admin/help.php:195
+msgid ""
+"Ha a kísérletezés során gond adódik, hagyd üresen a problémás mezőt, majd "
+"kattints a Reset to defaults gombra a TTS Settings oldalon."
+msgstr ""
+"Ha a kísérletezés során gond adódik, hagyd üresen a problémás mezőt, majd "
+"kattints a Reset to defaults gombra a TTS Settings oldalon."
+
+#: admin/help.php:204
+msgid "Audio Reader – Help"
+msgstr "Audio Reader – Help"
+
+#: admin/help.php:207
+msgid "Help language shortcuts"
+msgstr "Help language shortcuts"
+
+#: admin/help.php:209
+msgid "Hungarian"
+msgstr "Hungarian"
+
+#: admin/general.php:174
+msgid "General Options"
+msgstr "General Options"
+
+#: admin/general.php:176
+msgid "Audio Path Mode"
+msgstr "Audio Path Mode"
+
+#: admin/general.php:178
+msgid "Directly in /uploads/"
+msgstr "Directly in /uploads/"
+
+#: admin/general.php:179
+msgid "In /uploads/audio/ subfolder"
+msgstr "In /uploads/audio/ subfolder"
+
+#: admin/general.php:180
+msgid "Custom path (set below)"
+msgstr "Custom path (set below)"
+
+#: admin/general.php:181
+msgid ""
+"Choose where the plugin looks for MP3 files (uploads, uploads/audio, or a "
+"custom path)."
+msgstr ""
+"Choose where the plugin looks for MP3 files (uploads, uploads/audio, or a "
+"custom path)."
+
+#: admin/general.php:185
+msgid "Custom Base Path"
+msgstr "Custom Base Path"
+
+#: admin/general.php:187
+msgid "e.g. https://example.com/uploads/"
+msgstr "e.g. https://example.com/uploads/"
+
+#: admin/general.php:188
+msgid "If \"Custom\" is selected above, enter the base URL here."
+msgstr "If \"Custom\" is selected above, enter the base URL here."
+
+#: admin/general.php:192
+msgid "Media Library / File Manager URL"
+msgstr "Media Library / File Manager URL"
+
+#: admin/general.php:195
+msgid "Open"
+msgstr "Open"
+
+#: admin/general.php:196
+msgid "Reset to default"
+msgstr "Reset to default"
+
+#: admin/general.php:197
+msgid "URL of the admin media library (opens the library in a new tab)."
+msgstr "URL of the admin media library (opens the library in a new tab)."
+
+#: admin/general.php:202
+msgid "MP3 / TTS logic"
+msgstr "MP3 / TTS logic"
+
+#: admin/general.php:204
+msgid "TTS Enabled"
+msgstr "TTS Enabled"
+
+#: admin/general.php:206
+msgid "Enable TTS when there is no MP3."
+msgstr "Enable TTS when there is no MP3."
+
+#: admin/general.php:207
+msgid ""
+"When enabled, the system attempts text-to-speech if no MP3 is available."
+msgstr ""
+"When enabled, the system attempts text-to-speech if no MP3 is available."
+
+#: admin/general.php:211
+msgid "Missing MP3 Policy"
+msgstr "Missing MP3 Policy"
+
+#: admin/general.php:213
+msgid "MP3 only (hide the player if missing)"
+msgstr "MP3 only (hide the player if missing)"
+
+#: admin/general.php:214
+msgid "Try TTS, play the error sound if it fails"
+msgstr "Try TTS, play the error sound if it fails"
+
+#: admin/general.php:215
+msgid "Try TTS, hide the player if it fails"
+msgstr "Try TTS, hide the player if it fails"
+
+#: admin/general.php:216
+msgid "Skip TTS and immediately play the error sound"
+msgstr "Skip TTS and immediately play the error sound"
+
+#: admin/general.php:217
+msgid "Choose what should happen when an MP3 file is missing."
+msgstr "Choose what should happen when an MP3 file is missing."
+
+#: admin/general.php:221
+msgid "Fallback Audio Order"
+msgstr "Fallback Audio Order"
+
+#: admin/general.php:224
+msgid "Disabled"
+msgstr "Disabled"
+
+#: admin/general.php:225
+msgid "Fallback before TTS"
+msgstr "Fallback before TTS"
+
+#: admin/general.php:226
+msgid "Fallback after TTS"
+msgstr "Fallback after TTS"
+
+#: admin/general.php:228
+msgid "Use the fallback audio before or after TTS if one is provided."
+msgstr "Use the fallback audio before or after TTS if one is provided."
+
+#: admin/general.php:233
+msgid "Player defaults"
+msgstr "Player defaults"
+
+#: admin/general.php:235
+msgid "Default Volume"
+msgstr "Default Volume"
+
+#: admin/general.php:238
+msgid "Initial player volume (0–100%)."
+msgstr "Initial player volume (0–100%)."
+
+#: admin/general.php:242
+msgid "Autoplay"
+msgstr "Autoplay"
+
+#: admin/general.php:244
+msgid "Start playing automatically"
+msgstr "Start playing automatically"
+
+#: admin/general.php:245
+msgid "When enabled, playback starts as soon as the page loads."
+msgstr "When enabled, playback starts as soon as the page loads."
+
+#: admin/general.php:250
+msgid "Floating player title"
+msgstr "Floating player title"
+
+#: admin/general.php:252
+msgid "Floating player title display mode"
+msgstr "Floating player title display mode"
+
+#: admin/general.php:255 admin/general.php:288
+msgid "None"
+msgstr "None"
+
+#: admin/general.php:256
+msgid "Plugin name only"
+msgstr "Plugin name only"
+
+#: admin/general.php:257
+msgid "Page title"
+msgstr "Page title"
+
+#: admin/general.php:258
+msgid "Author + date"
+msgstr "Author + date"
+
+#: admin/general.php:259
+msgid "Custom text"
+msgstr "Custom text"
+
+#: admin/general.php:261
+msgid "Choose what should appear in the floating player title bar."
+msgstr "Choose what should appear in the floating player title bar."
+
+#: admin/general.php:262
+msgid "Válaszd ki, mi jelenjen meg a lebegő lejátszó címsorában."
+msgstr "Válaszd ki, mi jelenjen meg a lebegő lejátszó címsorában."
+
+#: admin/general.php:266
+msgid "Custom title text"
+msgstr "Custom title text"
+
+#: admin/general.php:269
+msgid ""
+"Used when “Custom text” is selected. Placeholders: {title}, {author}, "
+"{date}, {plugin}, {custom}."
+msgstr ""
+"Used when “Custom text” is selected. Placeholders: {title}, {author}, "
+"{date}, {plugin}, {custom}."
+
+#: admin/general.php:270
+msgid ""
+"“Custom text” módnál használható. A fenti változók érhetők el: {title}, "
+"{author}, {date}, {plugin}, {custom}."
+msgstr ""
+"“Custom text” módnál használható. A fenti változók érhetők el: {title}, "
+"{author}, {date}, {plugin}, {custom}."
+
+#: admin/general.php:274
+msgid "Floating player title length"
+msgstr "Floating player title length"
+
+#: admin/general.php:277
+msgid ""
+"Maximum number of characters to display before truncation or scrolling "
+"applies (20–120)."
+msgstr ""
+"Maximum number of characters to display before truncation or scrolling "
+"applies (20–120)."
+
+#: admin/general.php:278
+msgid ""
+"Ennyi karakter jelenjen meg a címben, mielőtt a levágás vagy a görgetés "
+"életbe lép (20–120)."
+msgstr ""
+"Ennyi karakter jelenjen meg a címben, mielőtt a levágás vagy a görgetés "
+"életbe lép (20–120)."
+
+#: admin/general.php:282
+msgid "Title behavior"
+msgstr "Title behavior"
+
+#: admin/general.php:285
+msgid "Truncate"
+msgstr "Truncate"
+
+#: admin/general.php:286
+msgid "Scroll Left"
+msgstr "Scroll Left"
+
+#: admin/general.php:287
+msgid "Scroll Right"
+msgstr "Scroll Right"
+
+#: admin/general.php:290
+msgid ""
+"Choose how long titles behave: truncate to the limit, scroll left or right, "
+"or disable special effects."
+msgstr ""
+"Choose how long titles behave: truncate to the limit, scroll left or right, "
+"or disable special effects."
+
+#: admin/general.php:291
+msgid ""
+"Válaszd ki, hogyan viselkedjenek a hosszú címek: levágás, balra/jobbra "
+"futtatás vagy hatás kikapcsolása."
+msgstr ""
+"Válaszd ki, hogyan viselkedjenek a hosszú címek: levágás, balra/jobbra "
+"futtatás vagy hatás kikapcsolása."
+
+#: admin/general.php:296
+msgid "MP3-specific settings"
+msgstr "MP3-specific settings"
+
+#: admin/general.php:298
+msgid "Skip Time (seconds)"
+msgstr "Skip Time (seconds)"
+
+#: admin/general.php:301
+msgid "Skip interval in seconds for forward/back jumps (e.g. 10s)."
+msgstr "Skip interval in seconds for forward/back jumps (e.g. 10s)."
+
+#: admin/general.php:306
+msgid "Fallback and debug"
+msgstr "Fallback and debug"
+
+#: admin/general.php:308
+msgid "Global Fallback URL"
+msgstr "Global Fallback URL"
+
+#: admin/general.php:311 admin/tts.php:193 admin/general.js:67
+#: admin/general.js:75 admin/general.js:81
+msgid "Play"
+msgstr "Play"
+
+#: admin/general.php:313
+msgid "Global fallback audio URL if nothing else is available."
+msgstr "Global fallback audio URL if nothing else is available."
+
+#: admin/general.php:324
+msgid "Debug Mode"
+msgstr "Debug Mode"
+
+#: admin/general.php:326
+msgid "Display errors and the decision tree on the frontend"
+msgstr "Display errors and the decision tree on the frontend"
+
+#: admin/general.php:327
+msgid ""
+"Recommended for development. Reveals why the player selects a given audio "
+"source."
+msgstr ""
+"Recommended for development. Reveals why the player selects a given audio "
+"source."
+
+#: admin/details.php:14
+msgid ""
+"WP Audio Reader enhances accessibility by adding floating and embedded audio "
+"players with MP3 and TTS support."
+msgstr ""
+"WP Audio Reader enhances accessibility by adding floating and embedded audio "
+"players with MP3 and TTS support."
+
+#: admin/details.php:15
+msgid ""
+"A WP Audio Reader lebegő és beágyazott lejátszókat biztosít MP3 és TTS "
+"támogatással, javítva a hozzáférhetőséget."
+msgstr ""
+"A WP Audio Reader lebegő és beágyazott lejátszókat biztosít MP3 és TTS "
+"támogatással, javítva a hozzáférhetőséget."
+
+#: admin/details.php:22 admin/details.php:37
+msgid ""
+"2.39: Unified admin header with shared navigation and automatic locale "
+"detection."
+msgstr ""
+"2.39: Unified admin header with shared navigation and automatic locale "
+"detection."
+
+#: admin/details.php:22 admin/details.php:37
+msgid ""
+"2.39: Egységes admin fejlécek megosztott navigációval és automatikus "
+"nyelvfelismeréssel."
+msgstr ""
+"2.39: Egységes admin fejlécek megosztott navigációval és automatikus "
+"nyelvfelismeréssel."
+
+#: admin/details.php:23 admin/details.php:38
+msgid ""
+"2.39: Enhanced Admin Log with filters, retention, size limits, and alerts."
+msgstr ""
+"2.39: Enhanced Admin Log with filters, retention, size limits, and alerts."
+
+#: admin/details.php:23 admin/details.php:38
+msgid ""
+"2.39: Bővített admin napló szűrőkkel, megőrzéssel, méretkorláttal és "
+"riasztásokkal."
+msgstr ""
+"2.39: Bővített admin napló szűrőkkel, megőrzéssel, méretkorláttal és "
+"riasztásokkal."
+
+#: admin/details.php:24
+msgid ""
+"Floating player with configurable title, animations, and compact “supermini” "
+"mode."
+msgstr ""
+"Floating player with configurable title, animations, and compact “supermini” "
+"mode."
+
+#: admin/details.php:24
+msgid ""
+"Lebegő lejátszó konfigurálható címmel, animációval és szupermini nézettel."
+msgstr ""
+"Lebegő lejátszó konfigurálható címmel, animációval és szupermini nézettel."
+
+#: admin/details.php:25
+msgid "MP3 playback with global skip controls and volume defaults."
+msgstr "MP3 playback with global skip controls and volume defaults."
+
+#: admin/details.php:25
+msgid "MP3 lejátszás globális ugrásvezérléssel és alapértelmezett hangerővel."
+msgstr "MP3 lejátszás globális ugrásvezérléssel és alapértelmezett hangerővel."
+
+#: admin/details.php:26
+msgid ""
+"SpeechSynthesis based TTS fallback with sentence level navigation and setup "
+"panel."
+msgstr ""
+"SpeechSynthesis based TTS fallback with sentence level navigation and setup "
+"panel."
+
+#: admin/details.php:26
+msgid ""
+"SpeechSynthesis alapú TTS tartalék mondatszintű navigációval és "
+"beállítópanellel."
+msgstr ""
+"SpeechSynthesis alapú TTS tartalék mondatszintű navigációval és "
+"beállítópanellel."
+
+#: admin/details.php:27
+msgid ""
+"Admin settings for language rules, skip counts, playback speeds, and global "
+"defaults."
+msgstr ""
+"Admin settings for language rules, skip counts, playback speeds, and global "
+"defaults."
+
+#: admin/details.php:27
+msgid ""
+"Admin felület nyelvi szabályokkal, léptetési értékekkel, lejátszási "
+"sebességekkel és globális alapbeállításokkal."
+msgstr ""
+"Admin felület nyelvi szabályokkal, léptetési értékekkel, lejátszási "
+"sebességekkel és globális alapbeállításokkal."
+
+#: admin/details.php:28
+msgid ""
+"Translatable interface with English and Hungarian strings and help hints."
+msgstr ""
+"Translatable interface with English and Hungarian strings and help hints."
+
+#: admin/details.php:28
+msgid "Angol és magyar fordítások, súgószövegek a felületen."
+msgstr "Angol és magyar fordítások, súgószövegek a felületen."
+
+#: admin/details.php:35
+msgid "Version"
+msgstr "Version"
+
+#: admin/details.php:39
+msgid ""
+"2.36: Independent TTS sentence skip configuration and unified button styling."
+msgstr ""
+"2.36: Independent TTS sentence skip configuration and unified button styling."
+
+#: admin/details.php:39
+msgid "2.36: Önálló TTS mondatléptetés és egységesített gombstílus."
+msgstr "2.36: Önálló TTS mondatléptetés és egységesített gombstílus."
+
+#: admin/details.php:40
+msgid "2.36: Global playback speed presets configurable for MP3 and TTS."
+msgstr "2.36: Global playback speed presets configurable for MP3 and TTS."
+
+#: admin/details.php:40
+msgid "2.36: Globálisan állítható lejátszási sebességek MP3-hoz és TTS-hez."
+msgstr "2.36: Globálisan állítható lejátszási sebességek MP3-hoz és TTS-hez."
+
+#: admin/details.php:41
+msgid ""
+"2.36: Floating player title customization with scroll and marquee modes."
+msgstr ""
+"2.36: Floating player title customization with scroll and marquee modes."
+
+#: admin/details.php:41
+msgid ""
+"2.36: Lebegő lejátszó címsor testreszabása gördüléssel és futószöveggel."
+msgstr ""
+"2.36: Lebegő lejátszó címsor testreszabása gördüléssel és futószöveggel."
+
+#: admin/logs.php:13 includes/admin-log.php:779 includes/admin-log.php:806
+#: includes/admin-log.php:835 includes/admin-log.php:871
+msgid "You do not have permission to access this page."
+msgstr "You do not have permission to access this page."
+
+#: admin/logs.php:91
+msgid "Admin logging is disabled. Enable it in General Settings."
+msgstr "Admin logging is disabled. Enable it in General Settings."
+
+#: admin/logs.php:98
+msgid "Enable logging"
+msgstr "Enable logging"
+
+#: admin/logs.php:102
+msgid "Record administrative actions to the secure log file."
+msgstr "Record administrative actions to the secure log file."
+
+#: admin/logs.php:107
+msgid "Log storage path"
+msgstr "Log storage path"
+
+#: admin/logs.php:110
+msgid ""
+"Absolute directory inside wp-content/uploads or the plugin folder. Protected "
+"automatically with .htaccess."
+msgstr ""
+"Absolute directory inside wp-content/uploads or the plugin folder. Protected "
+"automatically with .htaccess."
+
+#: admin/logs.php:114
+msgid "Max log file size (MB)"
+msgstr "Max log file size (MB)"
+
+#: admin/logs.php:117
+msgid ""
+"When the file reaches this size the plugin stops writing and emails a "
+"warning."
+msgstr ""
+"When the file reaches this size the plugin stops writing and emails a "
+"warning."
+
+#: admin/logs.php:121
+msgid "Retention (months)"
+msgstr "Retention (months)"
+
+#: admin/logs.php:124
+msgid ""
+"Logs older than the selected number of months are deleted automatically."
+msgstr ""
+"Logs older than the selected number of months are deleted automatically."
+
+#: admin/logs.php:128
+msgid "Anonymize IPs"
+msgstr "Anonymize IPs"
+
+#: admin/logs.php:132
+msgid "Mask the last segment of IPv4/IPv6 addresses in the log."
+msgstr "Mask the last segment of IPv4/IPv6 addresses in the log."
+
+#: admin/logs.php:137
+msgid "Email alert on error/limit"
+msgstr "Email alert on error/limit"
+
+#: admin/logs.php:141
+msgid ""
+"Send an email to the site administrator when the log cannot be written or "
+"reaches the size limit."
+msgstr ""
+"Send an email to the site administrator when the log cannot be written or "
+"reaches the size limit."
+
+#: admin/logs.php:146
+msgid "Save Log Settings"
+msgstr "Save Log Settings"
+
+#: admin/logs.php:150
+msgid "⚠ Log file exceeds maximum size. Please download or clear."
+msgstr "⚠ Log file exceeds maximum size. Please download or clear."
+
+#: admin/logs.php:153
+msgid "Log status"
+msgstr "Log status"
+
+#: admin/logs.php:157
+msgid "Current file"
+msgstr "Current file"
+
+#: admin/logs.php:158
+msgid "Not created yet"
+msgstr "Not created yet"
+
+#: admin/logs.php:161
+msgid "File size"
+msgstr "File size"
+
+#: admin/logs.php:165
+msgid "Log directory"
+msgstr "Log directory"
+
+#: admin/logs.php:169
+msgid "Next rotation"
+msgstr "Next rotation"
+
+#: admin/logs.php:176
+msgid "Download selected log"
+msgstr "Download selected log"
+
+#: admin/logs.php:177
+msgid "Delete the selected log file?"
+msgstr "Delete the selected log file?"
+
+#: admin/logs.php:177
+msgid "Reset selected log"
+msgstr "Reset selected log"
+
+#: admin/logs.php:178
+msgid "Delete all log files older than the retention period?"
+msgstr "Delete all log files older than the retention period?"
+
+#: admin/logs.php:178
+msgid "Delete old logs"
+msgstr "Delete old logs"
+
+#: admin/logs.php:183
+msgid "Filter log entries"
+msgstr "Filter log entries"
+
+#: admin/logs.php:186
+msgid "Log file"
+msgstr "Log file"
+
+#: admin/logs.php:190
+msgid "Current month (auto-generated)"
+msgstr "Current month (auto-generated)"
+
+#: admin/logs.php:199 admin/logs.php:243
+msgid "User"
+msgstr "User"
+
+#: admin/logs.php:210
+msgid "Keyword"
+msgstr "Keyword"
+
+#: admin/logs.php:216
+msgid "Date range"
+msgstr "Date range"
+
+#: admin/logs.php:219
+msgid "Start date"
+msgstr "Start date"
+
+#: admin/logs.php:224
+msgid "End date"
+msgstr "End date"
+
+#: admin/logs.php:227
+msgid "Use YYYY-MM-DD format to limit the results to a specific window."
+msgstr "Use YYYY-MM-DD format to limit the results to a specific window."
+
+#: admin/logs.php:231
+msgid "Apply filters"
+msgstr "Apply filters"
+
+#: admin/logs.php:232
+msgid "Reset filters"
+msgstr "Reset filters"
+
+#: admin/logs.php:235
+msgid "Log entries"
+msgstr "Log entries"
+
+#: admin/logs.php:237
+msgid "No log entries match the current filters."
+msgstr "No log entries match the current filters."
+
+#: admin/logs.php:242
+msgid "Timestamp"
+msgstr "Timestamp"
+
+#: admin/logs.php:244
+msgid "Action"
+msgstr "Action"
+
+#: admin/logs.php:245
+msgid "Context"
+msgstr "Context"
+
+#: admin/logs.php:246
+msgid "Field"
+msgstr "Field"
+
+#: admin/logs.php:247
+msgid "Change"
+msgstr "Change"
+
+#: admin/logs.php:248
+msgid "Status"
+msgstr "Status"
+
+#: admin/logs.php:249
+msgid "IP"
+msgstr "IP"
+
+#: admin/logs.php:271
+#, php-format
+msgid ""
+"Showing the latest %1$d of %2$d matching entries. Narrow the filters to "
+"refine the results."
+msgstr ""
+"Showing the latest %1$d of %2$d matching entries. Narrow the filters to "
+"refine the results."
+
+#: admin/logs.php:277
+#, php-format
+msgid "Displaying %1$d matching entries."
+msgstr "Displaying %1$d matching entries."
+
+#: admin/logs.php:285
+msgid "Available log files"
+msgstr "Available log files"
+
+#: admin/logs.php:287
+msgid "No archived log files yet – a new one is created every month."
+msgstr "No archived log files yet – a new one is created every month."
+
+#: admin/logs.php:292
+msgid "File"
+msgstr "File"
+
+#: admin/logs.php:293
+msgid "Size"
+msgstr "Size"
+
+#: admin/logs.php:294
+msgid "Last modified"
+msgstr "Last modified"
+
+#: admin/logs.php:295
+msgid "Actions"
+msgstr "Actions"
+
+#: admin/logs.php:326
+msgid "Download"
+msgstr "Download"
+
+#: admin/logs.php:327
+msgid "Delete this log file?"
+msgstr "Delete this log file?"
+
+#: admin/logs.php:327
+msgid "Delete"
+msgstr "Delete"
+
+#: admin/tts.php:144
+msgid "Árvíztűrő tükörfúrógép."
+msgstr "Árvíztűrő tükörfúrógép."
+
+#: admin/tts.php:151
+msgid ""
+"⚠ Incorrect regex or selector may break playback. Use Reset to defaults if "
+"broken."
+msgstr ""
+"⚠ Incorrect regex or selector may break playback. Use Reset to defaults if "
+"broken."
+
+#: admin/tts.php:152
+msgid ""
+"⚠ Hibás regex vagy szelektor tönkreteheti a lejátszást. Ha gond van, "
+"kattints a Reset to defaults gombra."
+msgstr ""
+"⚠ Hibás regex vagy szelektor tönkreteheti a lejátszást. Ha gond van, "
+"kattints a Reset to defaults gombra."
+
+#: admin/tts.php:153 admin/tts.php:154
+msgid "Dismiss this notice."
+msgstr "Dismiss this notice."
+
+#: admin/tts.php:162
+msgid "TTS Language"
+msgstr "TTS Language"
+
+#: admin/tts.php:164
+msgid "Primary Language"
+msgstr "Primary Language"
+
+#: admin/tts.php:167
+msgid "English – US (en-US)"
+msgstr "English – US (en-US)"
+
+#: admin/tts.php:168
+msgid "English – UK (en-GB)"
+msgstr "English – UK (en-GB)"
+
+#: admin/tts.php:169
+msgid "Hungarian (hu-HU)"
+msgstr "Hungarian (hu-HU)"
+
+#: admin/tts.php:174
+msgid "e.g. de-DE"
+msgstr "e.g. de-DE"
+
+#: admin/tts.php:175
+msgid "Primary TTS language (choose from dropdown or custom code)."
+msgstr "Primary TTS language (choose from dropdown or custom code)."
+
+#: admin/tts.php:180
+msgid "Voice & Playback Test"
+msgstr "Voice & Playback Test"
+
+#: admin/tts.php:182
+msgid "TTS Test Sentence"
+msgstr "TTS Test Sentence"
+
+#: admin/tts.php:190 admin/tts.js:47
+msgid "(Default browser voice)"
+msgstr "(Default browser voice)"
+
+#: admin/tts.php:196
+msgid "Enter a sentence, pick a voice and play."
+msgstr "Enter a sentence, pick a voice and play."
+
+#: admin/tts.php:197
+msgid "English example:"
+msgstr "English example:"
+
+#: admin/tts.php:198
+msgid "Hungarian example:"
+msgstr "Hungarian example:"
+
+#: admin/tts.php:205
+msgid "Rate / Pitch"
+msgstr "Rate / Pitch"
+
+#: admin/tts.php:207
+msgid "Rate"
+msgstr "Rate"
+
+#: admin/tts.php:212 admin/tts.php:220
+msgid "Reset"
+msgstr "Reset"
+
+#: admin/tts.php:223
+msgid "Rate = speed, Pitch = tone. Volume follows the General settings page."
+msgstr "Rate = speed, Pitch = tone. Volume follows the General settings page."
+
+#: admin/tts.php:229
+msgid "Skip sentences"
+msgstr "Skip sentences"
+
+#: admin/tts.php:231
+msgid "Skip Forward (sentences)"
+msgstr "Skip Forward (sentences)"
+
+#: admin/tts.php:234
+msgid "Skip Backward (sentences)"
+msgstr "Skip Backward (sentences)"
+
+#: admin/tts.php:236
+msgid ""
+"Controls how many sentences are skipped when pressing forward or backward in "
+"the TTS player (minimum 1)."
+msgstr ""
+"Controls how many sentences are skipped when pressing forward or backward in "
+"the TTS player (minimum 1)."
+
+#: admin/tts.php:237
+msgid ""
+"A TTS lejátszó előre- és visszaugró gombjai ennyi mondatot léptetnek "
+"(minimum 1)."
+msgstr ""
+"A TTS lejátszó előre- és visszaugró gombjai ennyi mondatot léptetnek "
+"(minimum 1)."
+
+#: admin/tts.php:242
+msgid "Available playback speeds"
+msgstr "Available playback speeds"
+
+#: admin/tts.php:245
+msgid ""
+"Comma separated playback speed presets (0.5 – 3.0, one decimal). Applies to "
+"both MP3 and TTS players."
+msgstr ""
+"Comma separated playback speed presets (0.5 – 3.0, one decimal). Applies to "
+"both MP3 and TTS players."
+
+#: admin/tts.php:246
+msgid ""
+"Vesszővel elválasztott lejátszási sebességek (0,5 – 3,0; egy tizedesjegy). "
+"MP3 és TTS lejátszóra is érvényes."
+msgstr ""
+"Vesszővel elválasztott lejátszási sebességek (0,5 – 3,0; egy tizedesjegy). "
+"MP3 és TTS lejátszóra is érvényes."
+
+#: admin/tts.php:251
+msgid "TTS Rules"
+msgstr "TTS Rules"
+
+#: admin/tts.php:253
+msgid "Sentence segmentation rules"
+msgstr "Sentence segmentation rules"
+
+#: admin/tts.php:256
+msgid ""
+"List the punctuation marks that end a sentence (separate by spaces or "
+"commas). Leave empty to fall back to the default set (. ! ? … : ;). Numbers "
+"like 3.3 are treated as decimals, not sentence endings."
+msgstr ""
+"List the punctuation marks that end a sentence (separate by spaces or "
+"commas). Leave empty to fall back to the default set (. ! ? … : ;). Numbers "
+"like 3.3 are treated as decimals, not sentence endings."
+
+#: admin/tts.php:263
+msgid ""
+"Expand abbreviations before playback. One rule per line, for example: \"pl. "
+"=> például\". Leave empty to keep the built-in defaults."
+msgstr ""
+"Expand abbreviations before playback. One rule per line, for example: \"pl. "
+"=> például\". Leave empty to keep the built-in defaults."
+
+#: admin/tts.php:273
+msgid ""
+"Comma or newline separated CSS selectors removed from the article clone "
+"before speech (e.g. table of contents, sidebars). Leave empty to use the "
+"safe defaults."
+msgstr ""
+"Comma or newline separated CSS selectors removed from the article clone "
+"before speech (e.g. table of contents, sidebars). Leave empty to use the "
+"safe defaults."
+
+#: admin/tts.php:280
+msgid ""
+"Advanced replacements using regular expressions. Use the format \"/pattern/ "
+"=> replacement\" (flags allowed). Leave empty if unsure."
+msgstr ""
+"Advanced replacements using regular expressions. Use the format \"/pattern/ "
+"=> replacement\" (flags allowed). Leave empty if unsure."
+
+#: admin/tts.php:285
+msgid "Reset to defaults"
+msgstr "Reset to defaults"
+
+#: admin/tts.php:286
+msgid "Restores the standard sentence, abbreviation, selector and regex rules."
+msgstr ""
+"Restores the standard sentence, abbreviation, selector and regex rules."
+
+#: includes/admin-common.php:28
+msgid "Logs"
+msgstr "Logs"
+
+#: includes/admin-common.php:38
+#, php-format
+msgid "WP Audio Reader — Version %s"
+msgstr "WP Audio Reader — Version %s"
+
+#: includes/admin-common.php:42
+msgid "Author: Cseh Róbert / TavIR"
+msgstr "Author: Cseh Róbert / TavIR"
+
+#: includes/admin-common.php:43
+msgid "Website: https://www.tavir.hu"
+msgstr "Website: https://www.tavir.hu"
+
+#: includes/admin-common.php:51
+msgid "WP Audio Reader navigation"
+msgstr "WP Audio Reader navigation"
+
+#: includes/admin-log.php:272
+#, php-format
+msgid "Suspicious input detected for %1$s → %2$s (pattern: %3$s)."
+msgstr "Suspicious input detected for %1$s → %2$s (pattern: %3$s)."
+
+#: includes/admin-log.php:279
+msgid "WP Audio Reader security alert"
+msgstr "WP Audio Reader security alert"
+
+#: includes/admin-log.php:372
+msgid "WP Audio Reader could not create the admin log directory."
+msgstr "WP Audio Reader could not create the admin log directory."
+
+#: includes/admin-log.php:374 includes/admin-log.php:393
+#: includes/admin-log.php:515
+msgid "WP Audio Reader admin log error"
+msgstr "WP Audio Reader admin log error"
+
+#: includes/admin-log.php:384
+msgid "Admin log protection file was modified and has been restored."
+msgstr "Admin log protection file was modified and has been restored."
+
+#: includes/admin-log.php:386
+msgid "WP Audio Reader admin log warning"
+msgstr "WP Audio Reader admin log warning"
+
+#: includes/admin-log.php:391
+msgid ""
+"WP Audio Reader could not write the .htaccess protection for admin logs."
+msgstr ""
+"WP Audio Reader could not write the .htaccess protection for admin logs."
+
+#: includes/admin-log.php:403
+#, php-format
+msgid "%s byte"
+msgid_plural "%s bytes"
+msgstr[0] "%s byte"
+msgstr[1] "%s bytes"
+
+#: includes/admin-log.php:454
+#, php-format
+msgid "Failed to delete admin log file: %s"
+msgstr "Failed to delete admin log file: %s"
+
+#: includes/admin-log.php:460
+#, php-format
+msgid "Deleted %d old admin log file(s)."
+msgstr "Deleted %d old admin log file(s)."
+
+#: includes/admin-log.php:480
+#, php-format
+msgid "Admin log file reached the configured size limit (%s)."
+msgstr "Admin log file reached the configured size limit (%s)."
+
+#: includes/admin-log.php:482
+msgid "WP Audio Reader admin log limit reached"
+msgstr "WP Audio Reader admin log limit reached"
+
+#: includes/admin-log.php:513
+msgid "Failed to write to the WP Audio Reader admin log file."
+msgstr "Failed to write to the WP Audio Reader admin log file."
+
+#: includes/admin-log.php:788 includes/admin-log.php:815
+#: includes/admin-log.php:862
+msgid "Admin log file does not exist yet."
+msgstr "Admin log file does not exist yet."
+
+#: includes/admin-log.php:822 includes/admin-log.php:856
+msgid "Current admin log file deleted."
+msgstr "Current admin log file deleted."
+
+#: includes/admin-log.php:825 includes/admin-log.php:859
+msgid "Failed to delete the current admin log file."
+msgstr "Failed to delete the current admin log file."
+
+#: includes/admin-log.php:849
+msgid "No log files met the deletion criteria."
+msgstr "No log files met the deletion criteria."
+
+#: includes/admin-log.php:878
+msgid "Retention cleanup"
+msgstr "Retention cleanup"
+
+#: assets/js/frontend.js:130
+msgid "Invalid selector skipped"
+msgstr "Invalid selector skipped"
+
+#: assets/js/frontend.js:745
+msgid "TTS Debug"
+msgstr "TTS Debug"
+
+#: assets/js/frontend.js:746
+#, javascript-format
+msgid "Sentence: %1$d/%2$d"
+msgstr "Sentence: %1$d/%2$d"
+
+#: assets/js/frontend.js:747
+#, javascript-format
+msgid "Lang: %s"
+msgstr "Lang: %s"
+
+#: assets/js/frontend.js:747
+msgid "(auto)"
+msgstr "(auto)"
+
+#: assets/js/frontend.js:748
+#, javascript-format
+msgid "Voice: %s"
+msgstr "Voice: %s"
+
+#: assets/js/frontend.js:748 admin/tts.js:117
+msgid "(default)"
+msgstr "(default)"
+
+#: assets/js/frontend.js:749
+#, javascript-format
+msgid "Pitch: %s"
+msgstr "Pitch: %s"
+
+#: assets/js/frontend.js:750
+#, javascript-format
+msgid "Volume: %s"
+msgstr "Volume: %s"
+
+#: assets/js/frontend.js:751
+#, javascript-format
+msgid "Speed: %s"
+msgstr "Speed: %s"
+
+#: assets/js/frontend.js:755
+#, javascript-format
+msgid "Default pitch (admin): %s"
+msgstr "Default pitch (admin): %s"
+
+#: assets/js/frontend.js:756
+#, javascript-format
+msgid "Default volume (admin): %s"
+msgstr "Default volume (admin): %s"
+
+#: assets/js/frontend.js:757
+#, javascript-format
+msgid "Default speed (admin): %s"
+msgstr "Default speed (admin): %s"
+
+#: assets/js/frontend.js:758
+#, javascript-format
+msgid "Default MP3 volume (admin): %s"
+msgstr "Default MP3 volume (admin): %s"
+
+#: assets/js/frontend.js:760
+msgid "Admin defaults"
+msgstr "Admin defaults"
+
+#: assets/js/frontend.js:763
+msgid "Sentence rules"
+msgstr "Sentence rules"
+
+#: assets/js/frontend.js:768
+msgid "Abbreviation rules"
+msgstr "Abbreviation rules"
+
+#: assets/js/frontend.js:778
+msgid "Regex rules"
+msgstr "Regex rules"
+
+#: assets/js/frontend.js:792
+msgid "Extracted Text:"
+msgstr "Extracted Text:"
+
+#: assets/js/frontend.js:793
+msgid "Sentence count:"
+msgstr "Sentence count:"
+
+#: assets/js/frontend.js:814
+msgid "Speech synthesis is not supported."
+msgstr "Speech synthesis is not supported."
+
+#: assets/js/frontend.js:1005
+msgid "No TTS voices available."
+msgstr "No TTS voices available."
+
+#: assets/js/frontend.js:1006
+msgid "No voices available for the selected language."
+msgstr "No voices available for the selected language."
+
+#: assets/js/frontend.js:1021 admin/tts.js:50
+msgid "default"
+msgstr "default"
+
+#: assets/js/frontend.js:1060
+msgid "Your browser does not support TTS playback."
+msgstr "Your browser does not support TTS playback."
+
+#: admin/tts.js:86
+msgid "Your browser does not support TTS."
+msgstr "Your browser does not support TTS."
+
+#: admin/tts.js:114
+#, javascript-format
+msgid ""
+"TTS test started!\n"
+"Text: %1$s\n"
+"Lang: %2$s\n"
+"Voice: %3$s\n"
+"Rate: %4$s\n"
+"Pitch: %5$s"
+msgstr ""
+"TTS test started!\n"
+"Text: %1$s\n"
+"Lang: %2$s\n"
+"Voice: %3$s\n"
+"Rate: %4$s\n"
+"Pitch: %5$s"
+
+#: admin/tts.js:133
+#, javascript-format
+msgid "Abbreviation rule at line %d must contain '=>'."
+msgstr "Abbreviation rule at line %d must contain '=>'."
+
+#: admin/tts.js:143
+#, javascript-format
+msgid "Regex rule at line %d must contain '=>'."
+msgstr "Regex rule at line %d must contain '=>'."
+
+#: admin/tts.js:149
+#, javascript-format
+msgid "Regex rule at line %d should close the pattern with '/'."
+msgstr "Regex rule at line %d should close the pattern with '/'."
+
+#: admin/tts.js:158
+msgid "TTS Rate must be between 0.5 and 2.0"
+msgstr "TTS Rate must be between 0.5 and 2.0"
+
+#: admin/tts.js:162
+msgid "TTS Pitch must be between 0.5 and 2.0"
+msgstr "TTS Pitch must be between 0.5 and 2.0"
+
+#: admin/general.js:56
+msgid "No URL provided."
+msgstr "No URL provided."
+
+#: admin/general.js:60
+msgid "Only audio files are allowed!"
+msgstr "Only audio files are allowed!"
+
+#: admin/general.js:73
+msgid "Stop"
+msgstr "Stop"
+
+#: admin/general.js:79
+#, javascript-format
+msgid "Playback failed: %s"
+msgstr "Playback failed: %s"
+
+#: admin/general.js:92
+msgid "Invalid file type. Only audio files are allowed."
+msgstr "Invalid file type. Only audio files are allowed."
+
+#: admin/general.js:99
+msgid "Default volume must be between 0 and 100."
+msgstr "Default volume must be between 0 and 100."

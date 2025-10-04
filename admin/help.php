@@ -1,7 +1,7 @@
 <?php
 /*
  * Admin – Help
- * Version: 2.38
+ * Version: 2.39
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -200,6 +200,7 @@ function wp_audio_reader_render_help_page() {
 
     ?>
     <div class="wrap">
+        <?php wp_audio_reader_admin_header( 'help' ); ?>
         <h1><?php echo esc_html__( 'Audio Reader – Help', 'wp-audio-reader' ); ?></h1>
 
         <div id="wp-audio-reader-help-top" class="wp-audio-reader-help-top">

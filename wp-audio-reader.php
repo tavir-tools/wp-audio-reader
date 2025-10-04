@@ -3,7 +3,7 @@
 Plugin Name: WP Audio Reader by TavIR
 Plugin URI: https://www.tavir.hu/wp-audio-reader
 Description: Adds MP3 audio playback to posts and pages with floating player and multilingual support.
-Version: 2.38
+Version: 2.39
 Author: TavIR (Robert Cseh)
 Author URI: https://www.tavir.hu/
 Text Domain: wp-audio-reader
@@ -12,12 +12,22 @@ Domain Path: /languages
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.38' );
+define( 'WP_AUDIO_READER_VERSION', '2.39' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
-// Nyelvi fájlok betöltése
+// Nyelvi fájlok betöltése automatikus felderítéssel
 function wp_audio_reader_load_textdomain() {
+    $locale = determine_locale();
+    $locale = apply_filters( 'plugin_locale', $locale, 'wp-audio-reader' );
+
+    unload_textdomain( 'wp-audio-reader' );
+
+    $mofile = WP_AUDIO_READER_PATH . 'languages/wp-audio-reader-' . $locale . '.mo';
+    if ( file_exists( $mofile ) ) {
+        load_textdomain( 'wp-audio-reader', $mofile );
+    }
+
     load_plugin_textdomain( 'wp-audio-reader', false, dirname( plugin_basename(__FILE__) ) . '/languages' );
 }
 add_action( 'plugins_loaded', 'wp_audio_reader_load_textdomain' );
@@ -286,6 +296,19 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
     $options  = get_option( 'wp_audio_reader_tts', array() );
     $general  = get_option( 'wp_audio_reader_general', array() );
 
+    $title_length = isset( $general['floating_title_length'] ) ? intval( $general['floating_title_length'] ) : 40;
+    if ( $title_length < 20 ) {
+        $title_length = 20;
+    } elseif ( $title_length > 120 ) {
+        $title_length = 120;
+    }
+
+    $floating_behavior = $general['floating_title_behavior'] ?? 'truncate';
+    $allowed_behaviors = array( 'truncate', 'scroll_left', 'scroll_right', 'none' );
+    if ( ! in_array( $floating_behavior, $allowed_behaviors, true ) ) {
+        $floating_behavior = 'truncate';
+    }
+
     $sentence_endings = wp_audio_reader_normalize_sentence_endings(
         $options['sentence_endings'] ?? '',
         $defaults['sentence_endings']
@@ -365,10 +388,13 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
             'tts_skip_backward'  => $tts_backward,
             'speed_steps'        => $speed_steps,
         ),
+        'title_length'            => $title_length,
+        'floating_title_behavior' => $floating_behavior,
     );
 }
 
 // Fájlok
+require_once WP_AUDIO_READER_PATH . 'includes/admin-common.php';
 require_once WP_AUDIO_READER_PATH . 'includes/admin-log.php';
 require_once WP_AUDIO_READER_PATH . 'admin/general.php';
 require_once WP_AUDIO_READER_PATH . 'admin/help.php';

@@ -1,6 +1,6 @@
 /*  
  * WP Audio Reader – CSS
- * Version: 2.38
+ * Version: 2.39
  *
  * Changelog:
  * - v2.11: TTS tesztgomb és figyelmeztetés stílusai (Firefox / nem támogatott).
@@ -118,22 +118,39 @@
 }
 
 .wp-audio-reader .war-float .war-title-behavior-scroll_left,
-.wp-audio-reader .war-float .war-title-behavior-scroll_right,
-.wp-audio-reader .war-float .war-title-behavior-marquee {
+.wp-audio-reader .war-float .war-title-behavior-scroll_right {
   text-overflow: clip;
 }
 
+.wp-audio-reader .war-float .war-title-behavior-scroll_left .war-float-title-text,
+.wp-audio-reader .war-float .war-title-behavior-scroll_right .war-float-title-text {
+  animation-duration: 12s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-play-state: paused;
+}
+
 .wp-audio-reader .war-float .war-title-behavior-scroll_left .war-float-title-text {
-  animation: war-title-scroll-left 12s linear infinite alternate;
+  animation-name: war-title-scroll-left;
 }
 
 .wp-audio-reader .war-float .war-title-behavior-scroll_right .war-float-title-text {
-  animation: war-title-scroll-right 12s linear infinite alternate;
+  animation-name: war-title-scroll-right;
 }
 
-.wp-audio-reader .war-float .war-title-behavior-marquee .war-float-title-text {
-  animation: war-title-marquee 15s linear infinite;
-  padding-right: 2rem;
+.wp-audio-reader .war-float .war-title-scroll-enabled.war-title-behavior-scroll_left .war-float-title-text,
+.wp-audio-reader .war-float .war-title-scroll-enabled.war-title-behavior-scroll_right .war-float-title-text {
+  animation-play-state: running;
+}
+
+.wp-audio-reader .war-float .war-title-behavior-none {
+  text-overflow: initial;
+  max-width: none;
+}
+
+.wp-audio-reader .war-float .war-title-behavior-none .war-float-title-text {
+  white-space: normal;
 }
 
 @keyframes war-title-scroll-left {
@@ -146,10 +163,6 @@
   100% { transform: translateX(40%); }
 }
 
-@keyframes war-title-marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-100%); }
-}
 .wp-audio-reader .war-float .war-float-close {
   background: #222;
   border: 1px solid #333;

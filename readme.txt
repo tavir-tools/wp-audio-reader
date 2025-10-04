@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 2.38
+Stable tag: 2.39
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,11 +23,20 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Debug overlay for missing audio diagnosis.
 * Custom TTS skip behaviour with admin-defined forward/backward sentence counts.
 * Configurable playback speed presets shared by MP3 and TTS playback.
-* Floating player title options (plugin name, page metadata, custom text, scroll/marquee behaviours).
+* Floating player title options (plugin name, page metadata, custom text, truncation or scroll behaviours with configurable length).
 * Configurable TTS rules: sentence splitting, abbreviation expansion, exclusion selectors, and regex-based clean-up directly from the admin (regex textarea keeps one rule per line for easier editing).
 * Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, styled code blocks, and quick reset guidance.
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
-* Full multilingual (i18n) support across PHP and JavaScript with translation-ready strings, a bundled POT template, a hu_HU translation, and guidance to generate `.mo` files locally when needed.
+* Automatic English/Hungarian detection based on the current WordPress locale with translation-ready strings and bundled templates.
+
+== Highlights in 2.39 ==
+
+* Unified admin header and navigation across all Audio Reader settings pages.
+* Admin log upgrades with detailed option change tracking, IP masking, retention cleanup, and enforced path validation.
+* Interactive log viewer with date/user/keyword filters, download/reset actions, and warnings when size limits are exceeded.
+* Floating player title controls with configurable length limits and scroll/none options for long headlines.
+* Automatic English/Hungarian detection using `determine_locale()` so translations match the current dashboard language.
+* Email alerts and admin notices when log writes fail or files exceed the configured maximum, alongside .htaccess hardening.
 
 == Highlights in 2.38 ==
 
@@ -46,8 +55,8 @@ A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátsz�
 * Részletes debug felület a hiányzó audiók nyomon követéséhez.
 * Testreszabható TTS léptetés adminban megadható előre/hátra mondatszámmal.
 * Állítható lejátszási sebesség presetek, amelyek MP3 és TTS lejátszóra is érvényesek.
-* Lebegő címsor opciók (plugin név, oldal metaadatok, egyedi szöveg, görgetés/marquee animációk).
-* Többnyelvű (i18n) támogatás teljes PHP/JavaScript lefedettséggel: POT sablon, `wp-audio-reader` szövegdomainek, valamint helyben generálható `.mo` fájlok.
+* Lebegő címsor opciók (plugin név, oldal metaadatok, egyedi szöveg, levágás vagy balra/jobbra görgetés beállítható hosszkorláttal).
+* Automatikus angol/magyar nyelvfelismerés a WordPress lokalizáció alapján, fordításra kész sztringekkel és mellékelt sablonokkal.
 * Kétnyelvű súgóoldal részletes TTS szabálygyűjteménnyel, regex és szelektor példákkal, valamint gyors visszaállítási útmutatóval.
 
 == Installation ==
@@ -71,6 +80,14 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.39 =
+* Unified header/navigation across all admin pages.
+* Complete Admin Log system – automatic tracking of all setting changes.
+* Added filtering, file size limit, and log rotation.
+* Floating player title length configurable via General Settings.
+* Automatic language detection (EN/HU) implemented.
+* Security improvements and admin email alerts for log write errors.
 
 = 2.38 =
 * Added Admin Log subsystem (enable/disable, monthly rotation, retention, alerts).
