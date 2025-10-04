@@ -1,13 +1,14 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.36 (post-release planning)
+Last updated for v2.38 (pre-release polish)
 
 [Near-term ideas]
 --------------------------------
 - Player appearance customization (themes and floating vs inline layout presets).
 - Chapter markers generated from post headings to enable quick jumps inside the player.
 - Optional external TTS provider integrations (OpenAI, Google, etc.) as fallback voices.
-- Admin/User activity logging (target v2.40).
+- Admin log visualization dashboard (charts for actions/errors, export filters).
+- Integrate i18n audit into automated CI checks with summary email output.
 - Widget and shortcode param inheritance (target v2.41).
 - TTS/MP3 analytics base (target v2.45).
 
@@ -27,6 +28,8 @@ Last updated for v2.36 (post-release planning)
 - Appearance customization (player skin opciók, lebegő vs. beágyazott elrendezés finomhangolása).
 - Fejezetjelölők H2/H3 címsorok alapján, hogy a lejátszó tartalomjegyzékként működhessen.
 - Külső TTS szolgáltató integráció (OpenAI/Google stb.) opcionális fallbackként.
+- Admin napló vizualizáció és szűrhető export (diagramok, hibastatisztika).
+- i18n audit automatizált futtatása CI-ben és összefoglaló e-mail értesítővel.
 - MP3 generáló API integráció és tárhelykezelés a legenerált fájlokhoz.
 - Audio blog könyvtár / archívum a legenerált MP3 epizódok listázásához.
 - Bejegyzésenként állítható MP3 ↔︎ TTS alapértelmezett váltó az adminban.
@@ -38,6 +41,7 @@ Last updated for v2.36 (post-release planning)
 
 [Elvégzett főbb fejlesztések – referenciaként]
 --------------------------------
+- v2.38: Admin napló alrendszer (forgás, megőrzés, letöltés/megtekintés) + i18n audit és kétnyelvű frissítések.
 - v2.36: TTS skip controls / color unification / title customization (független mondatléptetés, sebesség presetek, lebegő címsor animációk).
 - v2.35: Quick TTS teszt áthelyezve a TTS Settings fülre, regex mező formázás (soronkénti megjelenítés), figyelmeztető doboz, kibővített súgó és stílusos példablokkok.
 - Help: detailed TTS rules with examples – v2.32 (kétnyelvű, egymás alatt megjelenő súgóoldal, horgonylinkek, részletes mondat-, rövidítés-, regex- és szelektor-útmutató).

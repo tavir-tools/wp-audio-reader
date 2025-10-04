@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 2.36
+Stable tag: 2.38
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,12 +29,12 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Full multilingual (i18n) support across PHP and JavaScript with translation-ready strings, a bundled POT template, a hu_HU translation, and guidance to generate `.mo` files locally when needed.
 
-== Highlights in 2.36 ==
+== Highlights in 2.38 ==
 
-* Independent forward/backward sentence skips keep TTS navigation predictable and clamp indexes on every jump.
-* Playback speed presets are editable from the admin and apply uniformly to MP3 and TTS with consistent button styling.
-* Floating player titles support plugin name, page metadata, or custom text with truncate, scroll, and marquee behaviours.
-* The plugin list entry now surfaces an internal “View details” modal describing features, version history, and highlights.
+* Secure admin log centre with enable/disable toggle, monthly rotation, retention cleanup, and one-click viewer/export tools.
+* Built-in EN/HU i18n audit warns about missing translations and keeps the bilingual Help page in sync.
+* Help navigation refreshed with 🇬🇧/🇭🇺 toggles, preformatted examples, and stricter formatting for regex and selector blocks.
+* Additional hardening for log paths, nonces, .htaccess protection, and email notifications when limits are reached.
 
 ### Magyar
 A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátszót kapcsol. Kezeli az előre legenerált MP3 fájlokat, illetve szövegfelolvasásra (TTS) vált, ha nincs elérhető MP3. A lebegő vezérlő teljeskörű (play/pause, előre-hátra ugrás, sebesség, némítás), a hibakezeléshez beépített hibahangok állnak rendelkezésre, a rendszergazdák számára pedig részletes debug információk jelennek meg. A 2.21-es verziótól kezdődően a teljes felület fordítható (PHP és JavaScript rétegben egyaránt), mellékeljük a POT sablont és az első, hu_HU fordítást, miközben a lefordított `.mo` fájlok nem kerülnek verziókövetés alá, mert a WordPress telepítéskor előállítja őket.
@@ -71,6 +71,12 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.38 =
+* Added Admin Log subsystem (enable/disable, monthly rotation, retention, alerts).
+* Added multilingual i18n audit with missing translation detection.
+* Full EN/HU bilingual update for all admin pages with refreshed help toggles and formatting.
+* Security hardening for log paths, nonces, sanitization, and .htaccess protection.
 
 = 2.36 =
 * Improved TTS playback controls and admin configurability.
