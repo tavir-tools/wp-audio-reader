@@ -3,7 +3,7 @@
 Plugin Name: WP Audio Reader by TavIR
 Plugin URI: https://www.tavir.hu/wp-audio-reader
 Description: Adds MP3 audio playback to posts and pages with floating player and multilingual support.
-Version: 2.36
+Version: 2.38
 Author: TavIR (Robert Cseh)
 Author URI: https://www.tavir.hu/
 Text Domain: wp-audio-reader
@@ -12,7 +12,7 @@ Domain Path: /languages
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.36' );
+define( 'WP_AUDIO_READER_VERSION', '2.38' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
@@ -369,12 +369,14 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
 }
 
 // Fájlok
+require_once WP_AUDIO_READER_PATH . 'includes/admin-log.php';
 require_once WP_AUDIO_READER_PATH . 'admin/general.php';
 require_once WP_AUDIO_READER_PATH . 'admin/help.php';
 require_once WP_AUDIO_READER_PATH . 'frontend/player.php';
 // 1.35: Új TTS admin oldal
 require_once WP_AUDIO_READER_PATH . 'admin/tts.php';
 require_once WP_AUDIO_READER_PATH . 'admin/details.php';
+require_once WP_AUDIO_READER_PATH . 'admin/logs.php';
 
 // Admin menü (központilag)
 function wp_audio_reader_add_admin_menu() {
@@ -408,6 +410,16 @@ function wp_audio_reader_add_admin_menu() {
         'wp_audio_reader_render_tts_page'
     );
 
+
+    // Admin Logs
+    add_submenu_page(
+        'wp_audio_reader_settings',
+        esc_html__( 'Admin Logs', 'wp-audio-reader' ),
+        esc_html__( 'Admin Logs', 'wp-audio-reader' ),
+        'manage_options',
+        'wp_audio_reader_logs',
+        'wp_audio_reader_render_logs_page'
+    );
 
     // Help
     add_submenu_page(

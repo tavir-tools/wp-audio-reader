@@ -1,7 +1,7 @@
 <?php
 /*
  * Admin – Help
- * Version: 2.35
+ * Version: 2.38
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -202,10 +202,15 @@ function wp_audio_reader_render_help_page() {
     <div class="wrap">
         <h1><?php echo esc_html__( 'Audio Reader – Help', 'wp-audio-reader' ); ?></h1>
 
-        <div id="wp-audio-reader-help-top" class="wp-audio-reader-help-top"></div>
+        <div id="wp-audio-reader-help-top" class="wp-audio-reader-help-top">
+            <nav class="wp-audio-reader-help-nav" aria-label="<?php echo esc_attr__( 'Help language shortcuts', 'wp-audio-reader' ); ?>">
+                <a class="button button-secondary" href="#help-en">🇬🇧 <?php echo esc_html__( 'English', 'wp-audio-reader' ); ?></a>
+                <a class="button button-secondary" href="#help-hu">🇭🇺 <?php echo esc_html__( 'Hungarian', 'wp-audio-reader' ); ?></a>
+            </nav>
+        </div>
         <style>
-            .wp-audio-reader-help-nav { margin-bottom: 1em; }
-            .wp-audio-reader-help-nav a { text-decoration: none; }
+            .wp-audio-reader-help-nav { margin-bottom: 1em; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+            .wp-audio-reader-help-nav .button { text-decoration: none; }
             .wp-audio-reader-back-top { margin: 1em 0; text-align: right; }
             .wp-audio-reader-back-top a { text-decoration: none; }
             pre.wp-audio-reader-help-sample {
@@ -220,10 +225,6 @@ function wp_audio_reader_render_help_page() {
                 white-space: pre;
             }
         </style>
-        <nav class="wp-audio-reader-help-nav" aria-label="<?php echo esc_attr__( 'Help section shortcuts', 'wp-audio-reader' ); ?>">
-            <a href="#help-en"><?php echo esc_html__( '[English]', 'wp-audio-reader' ); ?></a> |
-            <a href="#help-hu"><?php echo esc_html__( '[Magyar]', 'wp-audio-reader' ); ?></a>
-        </nav>
 
         <div class="wp-audio-reader-help-sections">
             <?php echo wp_kses_post( $help_en ); ?>

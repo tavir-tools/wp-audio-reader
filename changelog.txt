@@ -5,6 +5,12 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-04
 Language: hu-HU
 
+= 2.38 =
+* Added Admin Log subsystem (enable/disable, monthly rotation, retention, alerts).
+* Added multilingual i18n audit with missing translation detection.
+* Full EN/HU bilingual update for all admin pages with refreshed help toggles and formatting.
+* Security hardening for log paths, nonces, sanitization, and .htaccess protection.
+
 = 2.36 =
 * Improved TTS playback controls and admin configurability.
 * Added independent skip sentence configuration for TTS playback.
