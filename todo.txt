@@ -1,12 +1,15 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.35 (post-release planning)
+Last updated for v2.36 (post-release planning)
 
 [Near-term ideas]
 --------------------------------
 - Player appearance customization (themes and floating vs inline layout presets).
 - Chapter markers generated from post headings to enable quick jumps inside the player.
 - Optional external TTS provider integrations (OpenAI, Google, etc.) as fallback voices.
+- Admin/User activity logging (target v2.40).
+- Widget and shortcode param inheritance (target v2.41).
+- TTS/MP3 analytics base (target v2.45).
 
 [Backlog]
 --------------------------------
@@ -35,6 +38,7 @@ Last updated for v2.35 (post-release planning)
 
 [Elvégzett főbb fejlesztések – referenciaként]
 --------------------------------
+- v2.36: TTS skip controls / color unification / title customization (független mondatléptetés, sebesség presetek, lebegő címsor animációk).
 - v2.35: Quick TTS teszt áthelyezve a TTS Settings fülre, regex mező formázás (soronkénti megjelenítés), figyelmeztető doboz, kibővített súgó és stílusos példablokkok.
 - Help: detailed TTS rules with examples – v2.32 (kétnyelvű, egymás alatt megjelenő súgóoldal, horgonylinkek, részletes mondat-, rövidítés-, regex- és szelektor-útmutató).
 - i18n audit of buttons – v2.32 (PHP és JS gombfeliratok, tooltippek, hibajelzések egységesen a `wp-audio-reader` szövegdomaindal, frissített POT sablon).
