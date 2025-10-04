@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /*
  * Admin – Logs
- * Version: 2.39
+ * Version: 2.39.1
  */
 
 function wp_audio_reader_render_logs_page() {

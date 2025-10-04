@@ -1,7 +1,7 @@
 <?php
 /*
  * Admin – Help
- * Version: 2.39
+ * Version: 2.39.1
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
