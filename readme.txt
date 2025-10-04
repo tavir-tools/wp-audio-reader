@@ -3,9 +3,9 @@ Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
-Tested up to: 6.7
+Tested up to: 6.8.2
 Requires PHP: 7.4
-Stable tag: 2.39
+Stable tag: 2.39.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,10 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.39.1 =
+* Fixed unmatched curly brace causing fatal parse error on plugin load.
+* PHP syntax validated across all plugin files.
 
 = 2.39 =
 * Unified header/navigation across all admin pages.

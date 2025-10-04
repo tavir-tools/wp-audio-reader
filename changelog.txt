@@ -5,6 +5,10 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-04
 Language: hu-HU
 
+= 2.39.1 =
+* Fixed unmatched curly brace causing fatal parse error on plugin load.
+* PHP syntax validated across all plugin files.
+
 = 2.39 =
 * Unified header/navigation across all admin pages.
 * Complete Admin Log system – automatic tracking of all setting changes.

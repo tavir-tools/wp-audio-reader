@@ -853,35 +853,6 @@ function wp_audio_reader_handle_delete_old_logs() {
     exit;
 }
 
-            wp_audio_reader_add_log_notice( __( 'Current admin log file deleted.', 'wp-audio-reader' ), 'success' );
-            wp_audio_reader_write_admin_log( 'DELETE_LOG', __( 'Admin Logs', 'wp-audio-reader' ), basename( $file ), 'present', 'deleted', 'success', $settings );
-        } else {
-            wp_audio_reader_add_log_notice( __( 'Failed to delete the current admin log file.', 'wp-audio-reader' ) );
-        }
-    } else {
-        wp_audio_reader_add_log_notice( __( 'Admin log file does not exist yet.', 'wp-audio-reader' ), 'warning' );
-    }
-
-    wp_safe_redirect( wp_audio_reader_logs_redirect_url() );
-    exit;
-}
-
-function wp_audio_reader_handle_delete_old_logs() {
-    if ( ! current_user_can( 'manage_options' ) ) {
-        wp_die( esc_html__( 'You do not have permission to access this page.', 'wp-audio-reader' ) );
-    }
-
-    check_admin_referer( 'wp_audio_reader_delete_old_logs' );
-    $settings = wp_audio_reader_get_log_settings();
-    $deleted = wp_audio_reader_cleanup_old_logs( $settings, true );
-    if ( ! empty( $deleted ) ) {
-        wp_audio_reader_write_admin_log( 'DELETE_LOG', __( 'Admin Logs', 'wp-audio-reader' ), __( 'Retention cleanup', 'wp-audio-reader' ), count( $deleted ), 0, 'success', $settings );
-    }
-
-    wp_safe_redirect( wp_audio_reader_logs_redirect_url() );
-    exit;
-}
-
 function wp_audio_reader_run_scheduled_log_tasks() {
     if ( ! is_admin() ) {
         return;
