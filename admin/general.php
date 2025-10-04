@@ -85,6 +85,24 @@ function wp_audio_reader_sanitize_general_options( $input ) {
     $output['fallback_global'] = isset( $input['fallback_global'] ) ? esc_url_raw( $input['fallback_global'] ) : '';
     $output['debug'] = ! empty( $input['debug'] ) ? 1 : 0;
 
+    $allowed_title_modes = array( 'none', 'plugin', 'title', 'author_date', 'custom' );
+    $title_mode = isset( $input['floating_title_mode'] ) ? sanitize_text_field( $input['floating_title_mode'] ) : 'title';
+    if ( ! in_array( $title_mode, $allowed_title_modes, true ) ) {
+        $title_mode = 'title';
+    }
+    $output['floating_title_mode'] = $title_mode;
+
+    $allowed_behaviors = array( 'truncate', 'scroll_left', 'scroll_right', 'marquee' );
+    $behavior = isset( $input['floating_title_behavior'] ) ? sanitize_text_field( $input['floating_title_behavior'] ) : 'truncate';
+    if ( ! in_array( $behavior, $allowed_behaviors, true ) ) {
+        $behavior = 'truncate';
+    }
+    $output['floating_title_behavior'] = $behavior;
+
+    $output['floating_title_custom_text'] = isset( $input['floating_title_custom_text'] )
+        ? sanitize_text_field( $input['floating_title_custom_text'] )
+        : '';
+
     return $output;
 }
 
@@ -104,6 +122,17 @@ function wp_audio_reader_render_general_page() {
     if ( empty($opts['tts_lang']) ) $opts['tts_lang'] = 'en-US';
     if ( !isset($opts['tts_rate']) ) $opts['tts_rate'] = 1.0;
     if ( !isset($opts['tts_pitch']) ) $opts['tts_pitch'] = 1.0;
+    $allowed_title_modes = array( 'none', 'plugin', 'title', 'author_date', 'custom' );
+    if ( empty( $opts['floating_title_mode'] ) || ! in_array( $opts['floating_title_mode'], $allowed_title_modes, true ) ) {
+        $opts['floating_title_mode'] = 'title';
+    }
+    $allowed_behaviors = array( 'truncate', 'scroll_left', 'scroll_right', 'marquee' );
+    if ( empty( $opts['floating_title_behavior'] ) || ! in_array( $opts['floating_title_behavior'], $allowed_behaviors, true ) ) {
+        $opts['floating_title_behavior'] = 'truncate';
+    }
+    if ( ! isset( $opts['floating_title_custom_text'] ) ) {
+        $opts['floating_title_custom_text'] = '';
+    }
     // --- error hangok listázása ---
     $error_dir = WP_AUDIO_READER_PATH . 'assets/sound/error/';
     $error_url = WP_AUDIO_READER_URL  . 'assets/sound/error/';
@@ -200,6 +229,44 @@ function wp_audio_reader_render_general_page() {
                     <td>
                         <label><input type="checkbox" name="wp_audio_reader_general[autoplay]" value="1" <?php checked(!empty($opts['autoplay'])); ?>> <?php echo esc_html__( 'Start playing automatically', 'wp-audio-reader' ); ?></label>
                         <p class="description"><?php echo esc_html__( 'When enabled, playback starts as soon as the page loads.', 'wp-audio-reader' ); ?></p>
+                    </td>
+                </tr>
+
+                <!-- === Floating player === -->
+                <tr><th colspan="2"><h2><?php echo esc_html__( 'Floating player title', 'wp-audio-reader' ); ?></h2></th></tr>
+                <tr>
+                    <th><?php echo esc_html__( 'Floating player title display mode', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <select name="wp_audio_reader_general[floating_title_mode]">
+                            <option value="none" <?php selected( $opts['floating_title_mode'], 'none' ); ?>><?php echo esc_html__( 'None', 'wp-audio-reader' ); ?></option>
+                            <option value="plugin" <?php selected( $opts['floating_title_mode'], 'plugin' ); ?>><?php echo esc_html__( 'Plugin name only', 'wp-audio-reader' ); ?></option>
+                            <option value="title" <?php selected( $opts['floating_title_mode'], 'title' ); ?>><?php echo esc_html__( 'Page title', 'wp-audio-reader' ); ?></option>
+                            <option value="author_date" <?php selected( $opts['floating_title_mode'], 'author_date' ); ?>><?php echo esc_html__( 'Author + date', 'wp-audio-reader' ); ?></option>
+                            <option value="custom" <?php selected( $opts['floating_title_mode'], 'custom' ); ?>><?php echo esc_html__( 'Custom text', 'wp-audio-reader' ); ?></option>
+                        </select>
+                        <p class="description"><?php echo esc_html__( 'Choose what should appear in the floating player title bar.', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Válaszd ki, mi jelenjen meg a lebegő lejátszó címsorában.', 'wp-audio-reader' ); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th><?php echo esc_html__( 'Custom title text', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <input type="text" name="wp_audio_reader_general[floating_title_custom_text]" value="<?php echo esc_attr( $opts['floating_title_custom_text'] ); ?>" class="regular-text" placeholder="Audio Reader – {title}">
+                        <p class="description"><?php echo esc_html__( 'Used when “Custom text” is selected. Placeholders: {title}, {author}, {date}, {plugin}, {custom}.', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( '“Custom text” módnál használható. A fenti változók érhetők el: {title}, {author}, {date}, {plugin}, {custom}.', 'wp-audio-reader' ); ?></p>
+                    </td>
+                </tr>
+                <tr>
+                    <th><?php echo esc_html__( 'Title behavior', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <select name="wp_audio_reader_general[floating_title_behavior]">
+                            <option value="truncate" <?php selected( $opts['floating_title_behavior'], 'truncate' ); ?>><?php echo esc_html__( 'Truncate', 'wp-audio-reader' ); ?></option>
+                            <option value="scroll_left" <?php selected( $opts['floating_title_behavior'], 'scroll_left' ); ?>><?php echo esc_html__( 'Scroll left', 'wp-audio-reader' ); ?></option>
+                            <option value="scroll_right" <?php selected( $opts['floating_title_behavior'], 'scroll_right' ); ?>><?php echo esc_html__( 'Scroll right', 'wp-audio-reader' ); ?></option>
+                            <option value="marquee" <?php selected( $opts['floating_title_behavior'], 'marquee' ); ?>><?php echo esc_html__( 'Marquee (continuous scroll)', 'wp-audio-reader' ); ?></option>
+                        </select>
+                        <p class="description"><?php echo esc_html__( 'Controls how longer titles behave (truncate, scroll once, or continuous marquee).', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Beállítja, hogyan viselkedjenek a hosszabb címek (levágás, egyszeri görgetés, folyamatos futószöveg).', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
 

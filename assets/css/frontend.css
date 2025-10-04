@@ -101,6 +101,54 @@
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 40ch;       /* v1.24 módosítás: címsor max 40 karakter */
+  display: block;
+}
+
+.wp-audio-reader .war-float .war-float-title {
+  position: relative;
+}
+
+.wp-audio-reader .war-float .war-float-title-text {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.wp-audio-reader .war-float .war-title-hidden {
+  display: none !important;
+}
+
+.wp-audio-reader .war-float .war-title-behavior-scroll_left,
+.wp-audio-reader .war-float .war-title-behavior-scroll_right,
+.wp-audio-reader .war-float .war-title-behavior-marquee {
+  text-overflow: clip;
+}
+
+.wp-audio-reader .war-float .war-title-behavior-scroll_left .war-float-title-text {
+  animation: war-title-scroll-left 12s linear infinite alternate;
+}
+
+.wp-audio-reader .war-float .war-title-behavior-scroll_right .war-float-title-text {
+  animation: war-title-scroll-right 12s linear infinite alternate;
+}
+
+.wp-audio-reader .war-float .war-title-behavior-marquee .war-float-title-text {
+  animation: war-title-marquee 15s linear infinite;
+  padding-right: 2rem;
+}
+
+@keyframes war-title-scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-40%); }
+}
+
+@keyframes war-title-scroll-right {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(40%); }
+}
+
+@keyframes war-title-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
 }
 .wp-audio-reader .war-float .war-float-close {
   background: #222;

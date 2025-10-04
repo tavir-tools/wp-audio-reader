@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.35\n"
+"Project-Id-Version: WP Audio Reader 2.36\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-audio-reader/\n"
-"POT-Creation-Date: 2025-10-07 12:00+0000\n"
-"PO-Revision-Date: 2025-10-07 12:05+0000\n"
+"POT-Creation-Date: 2025-10-07 00:00+0000\n"
+"PO-Revision-Date: 2025-10-07 00:05+0000\n"
 "Last-Translator: WP Audio Reader Contributors <info@example.com>\n"
 "Language-Team: Hungarian\n"
 "Language: hu\n"
@@ -848,14 +848,6 @@ msgstr "Ugrás vissza %s mp-et"
 msgid "Skip forward %ss"
 msgstr "Ugrás előre %s mp-et"
 
-#: frontend/player.php:259 frontend/player.php:260 frontend/player.php:271 frontend/player.php:272
-msgid "Skip backward %1$ss (TTS)"
-msgstr "Ugrás vissza %1$s mp-et (TTS)"
-
-#: frontend/player.php:259 frontend/player.php:260 frontend/player.php:271 frontend/player.php:272
-msgid "Skip forward %1$ss (TTS)"
-msgstr "Ugrás előre %1$s mp-et (TTS)"
-
 #: frontend/player.php:199 frontend/player.php:238
 msgid "Change playback speed"
 msgstr "Lejátszási sebesség módosítása"
@@ -1217,3 +1209,209 @@ msgstr "Alapértelmezett MP3 hangerő (admin): %s"
 #: admin/tts.php:171
 msgid "Reset to defaults"
 msgstr "Visszaállítás alapértékekre"
+
+#: frontend/player.php:219
+#, php-format
+msgid "Skip backward %s sentence"
+msgid_plural "Skip backward %s sentences"
+msgstr[0] "Ugrás vissza %s mondatot"
+msgstr[1] "Ugrás vissza %s mondatot"
+
+#: frontend/player.php:228
+#, php-format
+msgid "Skip forward %s sentence"
+msgid_plural "Skip forward %s sentences"
+msgstr[0] "Ugrás előre %s mondatot"
+msgstr[1] "Ugrás előre %s mondatot"
+
+#: admin/tts.php:228
+msgid "Skip sentences"
+msgstr "Mondatléptetés"
+
+#: admin/tts.php:230
+msgid "Skip Forward (sentences)"
+msgstr "Előre ugrás (mondatok)"
+
+#: admin/tts.php:233
+msgid "Skip Backward (sentences)"
+msgstr "Visszaugrás (mondatok)"
+
+#: admin/tts.php:235
+msgid "Controls how many sentences are skipped when pressing forward or backward in the TTS player (minimum 1)."
+msgstr "Meghatározza, hogy a TTS lejátszó előre/vissza gombja hány mondatot léptessen (minimum 1)."
+
+#: admin/tts.php:236
+msgid "A TTS lejátszó előre- és visszaugró gombjai ennyi mondatot léptetnek (minimum 1)."
+msgstr "A TTS lejátszó előre- és visszaugró gombjai ennyi mondatot léptetnek (minimum 1)."
+
+#: admin/tts.php:242
+msgid "Available playback speeds"
+msgstr "Elérhető lejátszási sebességek"
+
+#: admin/tts.php:244
+msgid "Comma separated playback speed presets (0.5 – 3.0, one decimal). Applies to both MP3 and TTS players."
+msgstr "Vesszővel elválasztott lejátszási sebesség értékek (0,5 – 3,0; egy tizedesjegy). MP3 és TTS lejátszóra is érvényes."
+
+#: admin/tts.php:245
+msgid "Vesszővel elválasztott lejátszási sebességek (0,5 – 3,0; egy tizedesjegy). MP3 és TTS lejátszóra is érvényes."
+msgstr "Vesszővel elválasztott lejátszási sebességek (0,5 – 3,0; egy tizedesjegy). MP3 és TTS lejátszóra is érvényes."
+
+#: admin/general.php:237
+msgid "Floating player title"
+msgstr "Lebegő lejátszó címsor"
+
+#: admin/general.php:240
+msgid "Floating player title display mode"
+msgstr "Lebegő címsor megjelenítési módja"
+
+#: admin/general.php:247
+msgid "Choose what should appear in the floating player title bar."
+msgstr "Válaszd ki, mi jelenjen meg a lebegő lejátszó címsorában."
+
+#: admin/general.php:248
+msgid "Válaszd ki, mi jelenjen meg a lebegő lejátszó címsorában."
+msgstr "Válaszd ki, mi jelenjen meg a lebegő lejátszó címsorában."
+
+#: admin/general.php:253
+msgid "Custom title text"
+msgstr "Egyedi címszöveg"
+
+#: admin/general.php:255
+msgid "Used when “Custom text” is selected. Placeholders: {title}, {author}, {date}, {plugin}, {custom}."
+msgstr "A „Custom text” mód kiválasztásakor használható. A következő helyettesítők érhetők el: {title}, {author}, {date}, {plugin}, {custom}."
+
+#: admin/general.php:256
+msgid "“Custom text” módnál használható. A fenti változók érhetők el: {title}, {author}, {date}, {plugin}, {custom}."
+msgstr "“Custom text” módnál használható. A fenti változók érhetők el: {title}, {author}, {date}, {plugin}, {custom}."
+
+#: admin/general.php:261
+msgid "Title behavior"
+msgstr "Címsor viselkedése"
+
+#: admin/general.php:266
+msgid "Controls how longer titles behave (truncate, scroll once, or continuous marquee)."
+msgstr "Szabályozza, hogyan viselkedjenek a hosszabb címek (levágás, egyszeri görgetés, folyamatos futószöveg)."
+
+#: admin/general.php:267
+msgid "Beállítja, hogyan viselkedjenek a hosszabb címek (levágás, egyszeri görgetés, folyamatos futószöveg)."
+msgstr "Beállítja, hogyan viselkedjenek a hosszabb címek (levágás, egyszeri görgetés, folyamatos futószöveg)."
+
+#: admin/general.php:243 admin/general.php:264
+msgid "None"
+msgstr "Nincs"
+
+#: admin/general.php:244
+msgid "Plugin name only"
+msgstr "Csak a bővítmény neve"
+
+#: admin/general.php:245
+msgid "Page title"
+msgstr "Oldalcím"
+
+#: admin/general.php:246
+msgid "Author + date"
+msgstr "Szerző + dátum"
+
+#: admin/general.php:247 admin/general.php:262
+msgid "Custom text"
+msgstr "Egyedi szöveg"
+
+#: admin/general.php:262
+msgid "Truncate"
+msgstr "Levágás"
+
+#: admin/general.php:263
+msgid "Scroll left"
+msgstr "Görgetés balra"
+
+#: admin/general.php:264
+msgid "Scroll right"
+msgstr "Görgetés jobbra"
+
+#: admin/general.php:265
+msgid "Marquee (continuous scroll)"
+msgstr "Futószöveg (folyamatos görgetés)"
+
+#: wp-audio-reader.php:318
+msgid "View details"
+msgstr "Részletek megtekintése"
+
+#: wp-audio-reader.php:326
+msgid "WP Audio Reader by TavIR"
+msgstr "WP Audio Reader by TavIR"
+
+#: admin/details.php:11
+msgid "WP Audio Reader enhances accessibility by adding floating and embedded audio players with MP3 and TTS support."
+msgstr "A WP Audio Reader lebegő és beágyazott lejátszókat biztosít MP3 és TTS támogatással, javítva a hozzáférhetőséget."
+
+#: admin/details.php:12
+msgid "A WP Audio Reader lebegő és beágyazott lejátszókat biztosít MP3 és TTS támogatással, javítva a hozzáférhetőséget."
+msgstr "A WP Audio Reader lebegő és beágyazott lejátszókat biztosít MP3 és TTS támogatással, javítva a hozzáférhetőséget."
+
+#: admin/details.php:16
+msgid "Floating player with configurable title, animations, and compact “supermini” mode."
+msgstr "Lebegő lejátszó konfigurálható címmel, animációval és szupermini nézettel."
+
+#: admin/details.php:17
+msgid "Lebegő lejátszó konfigurálható címmel, animációval és szupermini nézettel."
+msgstr "Lebegő lejátszó konfigurálható címmel, animációval és szupermini nézettel."
+
+#: admin/details.php:18
+msgid "MP3 playback with global skip controls and volume defaults."
+msgstr "MP3 lejátszás globális ugrásvezérléssel és alapértelmezett hangerővel."
+
+#: admin/details.php:19
+msgid "MP3 lejátszás globális ugrásvezérléssel és alapértelmezett hangerővel."
+msgstr "MP3 lejátszás globális ugrásvezérléssel és alapértelmezett hangerővel."
+
+#: admin/details.php:20
+msgid "SpeechSynthesis based TTS fallback with sentence level navigation and setup panel."
+msgstr "SpeechSynthesis alapú TTS tartalék mondatszintű navigációval és beállítópanellel."
+
+#: admin/details.php:21
+msgid "SpeechSynthesis alapú TTS tartalék mondatszintű navigációval és beállítópanellel."
+msgstr "SpeechSynthesis alapú TTS tartalék mondatszintű navigációval és beállítópanellel."
+
+#: admin/details.php:22
+msgid "Admin settings for language rules, skip counts, playback speeds, and global defaults."
+msgstr "Admin felület nyelvi szabályokkal, léptetési értékekkel, lejátszási sebességekkel és globális alapbeállításokkal."
+
+#: admin/details.php:23
+msgid "Admin felület nyelvi szabályokkal, léptetési értékekkel, lejátszási sebességekkel és globális alapbeállításokkal."
+msgstr "Admin felület nyelvi szabályokkal, léptetési értékekkel, lejátszási sebességekkel és globális alapbeállításokkal."
+
+#: admin/details.php:24
+msgid "Translatable interface with English and Hungarian strings and help hints."
+msgstr "Angol és magyar fordítások, súgószövegek a felületen."
+
+#: admin/details.php:25
+msgid "Angol és magyar fordítások, súgószövegek a felületen."
+msgstr "Angol és magyar fordítások, súgószövegek a felületen."
+
+#: admin/details.php:29
+msgid "Version"
+msgstr "Verzió"
+
+#: admin/details.php:31
+msgid "2.36: Independent TTS sentence skip configuration and unified button styling."
+msgstr "2.36: Önálló TTS mondatléptetés és egységesített gombstílus."
+
+#: admin/details.php:32
+msgid "2.36: Önálló TTS mondatléptetés és egységesített gombstílus."
+msgstr "2.36: Önálló TTS mondatléptetés és egységesített gombstílus."
+
+#: admin/details.php:33
+msgid "2.36: Global playback speed presets configurable for MP3 and TTS."
+msgstr "2.36: Globálisan állítható lejátszási sebességek MP3-hoz és TTS-hez."
+
+#: admin/details.php:34
+msgid "2.36: Globálisan állítható lejátszási sebességek MP3-hoz és TTS-hez."
+msgstr "2.36: Globálisan állítható lejátszási sebességek MP3-hoz és TTS-hez."
+
+#: admin/details.php:35
+msgid "2.36: Floating player title customization with scroll and marquee modes."
+msgstr "2.36: Lebegő lejátszó címsor testreszabása gördüléssel és futószöveggel."
+
+#: admin/details.php:36
+msgid "2.36: Lebegő lejátszó címsor testreszabása gördüléssel és futószöveggel."
+msgstr "2.36: Lebegő lejátszó címsor testreszabása gördüléssel és futószöveggel."

@@ -130,6 +130,7 @@
   const invalidSelectorLabel = __( 'Invalid selector skipped', 'wp-audio-reader' );
 
   const ruleMessages = Object.assign({}, fallbackMessages, rawRuleData.messages || {});
+  const DEFAULT_SPEED_STEPS = [0.75, 1.0, 1.25, 1.5, 2.0];
 
   function escapeRegExp(str){
     return String(str || '').replace(/([.*+?^${}()|[\]\\])/g, '\\$1');
@@ -168,6 +169,85 @@
   function clampOneDecimal(value, min, max){
     const clamped = clamp(value, min, max);
     return parseFloat(formatOneDecimal(clamped));
+  }
+
+  function clampInt(value, min, max){
+    const num = parseInt(value, 10);
+    if (!Number.isFinite(num)) return min;
+    if (num < min) return min;
+    if (num > max) return max;
+    return num;
+  }
+
+  function parseSpeedSteps(raw, fallback = DEFAULT_SPEED_STEPS){
+    let source = [];
+    if (Array.isArray(raw)) {
+      source = raw.slice();
+    } else if (typeof raw === 'string') {
+      source = raw.split(/[\s,]+/);
+    } else if (raw && typeof raw === 'object' && Array.isArray(raw.speed_steps)) {
+      source = raw.speed_steps.slice();
+    }
+
+    const values = [];
+    source.forEach(entry => {
+      if (entry === null || entry === undefined) return;
+      const str = String(entry).trim();
+      if (!str) return;
+      const num = parseFloat(str.replace(',', '.'));
+      if (!Number.isFinite(num)) return;
+      const normalized = Math.max(0.5, Math.min(3.0, Math.round(num * 10) / 10));
+      values.push(normalized);
+    });
+
+    const unique = Array.from(new Set(values));
+    unique.sort((a, b) => a - b);
+
+    if (unique.length) {
+      return unique;
+    }
+
+    if (fallback) {
+      if (Array.isArray(fallback) || typeof fallback === 'string') {
+        if (fallback === raw) {
+          return DEFAULT_SPEED_STEPS.slice();
+        }
+        return parseSpeedSteps(fallback, DEFAULT_SPEED_STEPS);
+      }
+    }
+
+    return DEFAULT_SPEED_STEPS.slice();
+  }
+
+  function normalizeSpeedValue(value){
+    const num = parseFloat(value);
+    if (!Number.isFinite(num)) return 1.0;
+    return clampOneDecimal(num, 0.5, 3.0);
+  }
+
+  function getNextSpeedStep(current, steps){
+    const usable = Array.isArray(steps) && steps.length ? steps.slice() : DEFAULT_SPEED_STEPS.slice();
+    const normalized = normalizeSpeedValue(current);
+    let index = usable.findIndex(step => Math.abs(step - normalized) < 0.051);
+    if (index === -1) {
+      let minDiff = Infinity;
+      usable.forEach((step, idx) => {
+        const diff = Math.abs(step - normalized);
+        if (diff < minDiff) {
+          minDiff = diff;
+          index = idx;
+        }
+      });
+      if (index === -1) {
+        index = 0;
+      }
+    }
+    const nextIndex = (index + 1) % usable.length;
+    return clampOneDecimal(usable[nextIndex], 0.5, 3.0);
+  }
+
+  function formatSpeedButtonLabel(value){
+    return `${String(formatOneDecimal(value)).replace(/\.0$/, '')}×`;
   }
 
   function renderListSection(title, items, options = {}){
@@ -348,10 +428,12 @@
     const dataset = root.dataset || {};
     const defaultMp3Volume = clamp(dataset.mp3DefaultVolume ?? dataset.volume ?? (defaultsData.mp3_volume ?? 0.9), 0, 1);
     const defaultTtsPitch  = clampOneDecimal(dataset.ttsDefaultPitch ?? (defaultsData.tts_pitch ?? 1.0), 0.5, 2.0);
-    const defaultTtsRate   = clampOneDecimal(dataset.ttsDefaultRate ?? (defaultsData.tts_rate ?? 1.0), 0.5, 2.0);
+    const defaultTtsRate   = clampOneDecimal(dataset.ttsDefaultRate ?? (defaultsData.tts_rate ?? 1.0), 0.5, 3.0);
     const defaultTtsVolume = clampOneDecimal(dataset.ttsDefaultVolume ?? (defaultsData.tts_volume ?? 1.0), 0, 1);
     const defaultMp3Skip   = clamp(dataset.mp3Skip ?? (defaultsData.mp3_skip ?? 10), 1, 600);
-    const defaultTtsSkip   = clampOneDecimal(dataset.ttsSkip ?? (defaultsData.tts_skip ?? (defaultMp3Skip / 2)), 0.5, 600);
+    const defaultTtsSkipForward  = clampInt(dataset.ttsSkipForward ?? (defaultsData.tts_skip_forward ?? 1), 1, 999);
+    const defaultTtsSkipBackward = clampInt(dataset.ttsSkipBackward ?? (defaultsData.tts_skip_backward ?? 1), 1, 999);
+    const speedSteps = parseSpeedSteps(dataset.speedSteps ?? defaultsData.speed_steps, DEFAULT_SPEED_STEPS);
 
     const storedMp3Volume = readStoredNumber(MP3_VOLUME_KEY);
     const storedTtsPitch  = readStoredNumber(TTS_PITCH_KEY);
@@ -368,7 +450,7 @@
       writeStored(TTS_PITCH_KEY, formatOneDecimal(ttsPitch));
     }
 
-    let ttsRate = clamp(storedTtsRate ?? defaultTtsRate, 0.5, 2.0);
+    let ttsRate = clamp(storedTtsRate ?? defaultTtsRate, 0.5, 3.0);
     if (storedTtsRate === null) {
       writeStored(TTS_RATE_KEY, formatOneDecimal(ttsRate));
     }
@@ -379,7 +461,8 @@
     }
 
     const mp3SkipSeconds = defaultMp3Skip;
-    const ttsSkipSeconds = defaultTtsSkip;
+    const ttsSkipForwardCount = defaultTtsSkipForward;
+    const ttsSkipBackwardCount = defaultTtsSkipBackward;
 
     let storedLang = readStored(TTS_LANG_KEY, "all");
     let storedVoiceName = readStored(TTS_VOICE_KEY, "");
@@ -535,38 +618,28 @@
       });
     }
 
-    function estimateSentenceSeconds(index){
-      const sentence = ttsSentences[index] || '';
-      if (!sentence) return 0.5;
-      const words = sentence.trim().split(/\s+/).filter(Boolean).length;
-      const approxWords = words || Math.max(1, Math.ceil(sentence.length / 5));
-      const baseSeconds = approxWords / 2.5;
-      const rateFactor = ttsRate > 0 ? ttsRate : 1;
-      const estimated = baseSeconds / rateFactor;
-      return Math.max(0.5, estimated);
-    }
-
-    function adjustTtsIndexBySeconds(deltaSeconds){
-      if (!ttsSentences.length) return;
-      const direction = deltaSeconds >= 0 ? 1 : -1;
-      let remaining = Math.abs(deltaSeconds);
-      let targetIndex = ttsIndex;
-
-      if (direction > 0) {
-        while (remaining > 0 && targetIndex < ttsSentences.length - 1) {
-          const nextIndex = targetIndex + 1;
-          remaining -= estimateSentenceSeconds(nextIndex);
-          targetIndex = nextIndex;
-        }
-      } else {
-        while (remaining > 0 && targetIndex > 0) {
-          const prevIndex = targetIndex - 1;
-          remaining -= estimateSentenceSeconds(prevIndex);
-          targetIndex = prevIndex;
-        }
+    function adjustTtsIndexByCount(step){
+      if (!ttsSentences.length) {
+        updateTimeUI();
+        return;
       }
 
-      targetIndex = Math.max(0, Math.min(targetIndex, ttsSentences.length - 1));
+      const rawStep = Number(step);
+      if (!Number.isFinite(rawStep) || rawStep === 0) {
+        if (!isPlaying) {
+          updateTimeUI();
+        }
+        return;
+      }
+
+      let normalized = rawStep > 0 ? Math.floor(rawStep) : Math.ceil(rawStep);
+      if (normalized === 0) {
+        normalized = rawStep > 0 ? 1 : -1;
+      }
+
+      const maxIndex = Math.max(0, ttsSentences.length - 1);
+      const targetIndex = clamp(ttsIndex + normalized, 0, maxIndex);
+
       if (targetIndex === ttsIndex) {
         if (!isPlaying) {
           updateTimeUI();
@@ -761,16 +834,16 @@
       if (miniProg) miniProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(miniProg.value||"0")); });
       if (fProg)    fProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(fProg.value||"0")); });
       if (fRew) fRew.addEventListener("click", ()=>{
-        adjustTtsIndexBySeconds(-ttsSkipSeconds);
+        adjustTtsIndexByCount(-ttsSkipBackwardCount);
       });
       if (fFwd) fFwd.addEventListener("click", ()=>{
-        adjustTtsIndexBySeconds(ttsSkipSeconds);
+        adjustTtsIndexByCount(ttsSkipForwardCount);
       });
       if (smRew) smRew.addEventListener("click", ()=>{
-        adjustTtsIndexBySeconds(-ttsSkipSeconds);
+        adjustTtsIndexByCount(-ttsSkipBackwardCount);
       });
       if (smFwd) smFwd.addEventListener("click", ()=>{
-        adjustTtsIndexBySeconds(ttsSkipSeconds);
+        adjustTtsIndexByCount(ttsSkipForwardCount);
       });
       if (fVol) fVol.addEventListener("input", ()=>{
         const val = clampOneDecimal(fVol.value ?? ttsVolume, 0, 1);
@@ -780,16 +853,16 @@
         if (isPlaying) ttsRestart();
       });
       if (fSpeed){
-        const steps = [0.8,1.0,1.2,1.5,1.75,2.0];
+        const usableSteps = speedSteps.length ? speedSteps : DEFAULT_SPEED_STEPS;
+        ttsRate = normalizeSpeedValue(ttsRate);
+        fSpeed.textContent = formatSpeedButtonLabel(ttsRate);
         fSpeed.addEventListener("click", ()=>{
-          const cur = steps.indexOf(ttsRate)>=0 ? steps.indexOf(ttsRate) : 1;
-          const next = steps[(cur+1)%steps.length];
+          const next = getNextSpeedStep(ttsRate, usableSteps);
           ttsRate = next;
-          fSpeed.textContent = (String(next).replace('.0','')) + "×";
-          writeStored(TTS_RATE_KEY, next);
+          fSpeed.textContent = formatSpeedButtonLabel(next);
+          writeStored(TTS_RATE_KEY, formatOneDecimal(next));
           if (isPlaying) ttsRestart();
         });
-        fSpeed.textContent = (String(ttsRate).replace('.0','')) + "×";
       }
     }
 
@@ -849,15 +922,16 @@
       });
 
       if (fSpeed){
-        const steps = [0.8,1.0,1.2,1.5,1.75,2.0];
+        const usableSteps = speedSteps.length ? speedSteps : DEFAULT_SPEED_STEPS;
+        const initialRate = normalizeSpeedValue(audio.playbackRate || 1);
+        audio.playbackRate = initialRate;
+        fSpeed.textContent = formatSpeedButtonLabel(initialRate);
         fSpeed.addEventListener("click", ()=>{
-          const cur = parseFloat(audio.playbackRate||1);
-          const i = steps.indexOf(cur)>=0 ? steps.indexOf(cur) : 1;
-          const next = steps[(i+1)%steps.length];
+          const currentRate = normalizeSpeedValue(audio.playbackRate || initialRate);
+          const next = getNextSpeedStep(currentRate, usableSteps);
           audio.playbackRate = next;
-          fSpeed.textContent = (String(next).replace('.0','')) + "×";
+          fSpeed.textContent = formatSpeedButtonLabel(next);
         });
-        fSpeed.textContent = (String(audio.playbackRate||1).replace('.0','')) + "×";
       }
     }
 

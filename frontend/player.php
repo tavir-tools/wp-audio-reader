@@ -171,10 +171,20 @@ add_shortcode( 'audio_reader', function($atts){
     $tts_rate   = isset($tts_opts['tts_rate']) ? max(0.5, min(2.0, (float) $tts_opts['tts_rate'])) : 1.0;
     $tts_pitch  = isset($tts_opts['tts_pitch']) ? max(0.5, min(2.0, (float) $tts_opts['tts_pitch'])) : 1.0;
     $mp3_skip   = isset($general['mp3_skip']) ? max(1, min(120, (int) $general['mp3_skip'])) : 10;
-    $tts_skip   = max(0.5, round($mp3_skip / 2, 1));
+    $tts_skip_forward  = wp_audio_reader_normalize_skip_count( $tts_opts['tts_skip_forward_sentences'] ?? null, 1 );
+    $tts_skip_backward = wp_audio_reader_normalize_skip_count( $tts_opts['tts_skip_backward_sentences'] ?? null, 1 );
+    $speed_steps       = wp_audio_reader_parse_speed_steps( $tts_opts['speed_steps'] ?? '' );
+    if ( empty( $speed_steps ) ) {
+        $speed_steps = wp_audio_reader_get_default_speed_steps();
+    }
 
     $mp3_skip_label = wp_audio_reader_format_decimal( $mp3_skip, 1 );
-    $tts_skip_label = wp_audio_reader_format_decimal( $tts_skip, 1 );
+    $speed_steps_attr = array_map(
+        function ( $speed ) {
+            return wp_audio_reader_format_decimal( $speed, 1 );
+        },
+        $speed_steps
+    );
 
     if ( isset( $general['tts_volume'] ) ) {
         $tts_volume = max( 0.0, min( 1.0, (float) $general['tts_volume'] ) );
@@ -189,6 +199,7 @@ add_shortcode( 'audio_reader', function($atts){
         'data-volume="' . esc_attr( $volume_value ) . '"',
         'data-mp3-default-volume="' . esc_attr( $mp3_volume ) . '"',
         'data-mp3-skip="' . esc_attr( $mp3_skip ) . '"',
+        'data-speed-steps="' . esc_attr( implode( ',', $speed_steps_attr ) ) . '"',
     );
 
     if ( $is_tts ) {
@@ -196,15 +207,32 @@ add_shortcode( 'audio_reader', function($atts){
         $root_attrs[] = 'data-tts-default-rate="' . esc_attr( $tts_rate ) . '"';
         $root_attrs[] = 'data-tts-default-pitch="' . esc_attr( $tts_pitch ) . '"';
         $root_attrs[] = 'data-tts-default-volume="' . esc_attr( $tts_volume ) . '"';
-        $root_attrs[] = 'data-tts-skip="' . esc_attr( $tts_skip ) . '"';
+        $root_attrs[] = 'data-tts-skip-forward="' . esc_attr( $tts_skip_forward ) . '"';
+        $root_attrs[] = 'data-tts-skip-backward="' . esc_attr( $tts_skip_backward ) . '"';
     }
 
     $rewind_label = sprintf( esc_html__( 'Skip backward %ss', 'wp-audio-reader' ), $mp3_skip_label );
     $forward_label = sprintf( esc_html__( 'Skip forward %ss', 'wp-audio-reader' ), $mp3_skip_label );
 
     if ( $is_tts ) {
-        $rewind_label = sprintf( esc_html__( 'Skip backward %1$ss (TTS)', 'wp-audio-reader' ), $tts_skip_label );
-        $forward_label = sprintf( esc_html__( 'Skip forward %1$ss (TTS)', 'wp-audio-reader' ), $tts_skip_label );
+        $rewind_label = sprintf(
+            _n(
+                'Skip backward %s sentence',
+                'Skip backward %s sentences',
+                $tts_skip_backward,
+                'wp-audio-reader'
+            ),
+            number_format_i18n( $tts_skip_backward )
+        );
+        $forward_label = sprintf(
+            _n(
+                'Skip forward %s sentence',
+                'Skip forward %s sentences',
+                $tts_skip_forward,
+                'wp-audio-reader'
+            ),
+            number_format_i18n( $tts_skip_forward )
+        );
     }
 
     $button_labels = array(
@@ -223,6 +251,64 @@ add_shortcode( 'audio_reader', function($atts){
 
     $rew_text = $is_tts ? '⏪' : '«' . $mp3_skip_label;
     $fwd_text = $is_tts ? '⏩' : $mp3_skip_label . '»';
+
+    $plugin_label = __( 'Audio Reader', 'wp-audio-reader' );
+    $floating_mode = $general['floating_title_mode'] ?? 'title';
+    $floating_behavior = $general['floating_title_behavior'] ?? 'truncate';
+    $floating_custom_template = $general['floating_title_custom_text'] ?? '';
+
+    $allowed_title_modes = array( 'none', 'plugin', 'title', 'author_date', 'custom' );
+    if ( ! in_array( $floating_mode, $allowed_title_modes, true ) ) {
+        $floating_mode = 'title';
+    }
+
+    $allowed_behaviors = array( 'truncate', 'scroll_left', 'scroll_right', 'marquee' );
+    if ( ! in_array( $floating_behavior, $allowed_behaviors, true ) ) {
+        $floating_behavior = 'truncate';
+    }
+
+    $page_title_text = $post ? wp_strip_all_tags( get_the_title( $post ) ) : '';
+    $author_name = $post ? wp_strip_all_tags( get_the_author_meta( 'display_name', $post->post_author ) ) : '';
+    $date_label = $post ? wp_strip_all_tags( get_the_date( get_option( 'date_format' ), $post ) ) : '';
+
+    $base_tokens = array(
+        '{plugin}' => $plugin_label,
+        '{title}'  => $page_title_text,
+        '{author}' => $author_name,
+        '{date}'   => $date_label,
+    );
+
+    $custom_template = is_string( $floating_custom_template ) ? $floating_custom_template : '';
+    $custom_processed = trim( strtr( $custom_template, array_merge( $base_tokens, array( '{custom}' => '' ) ) ) );
+    $replacement_tokens = array_merge( $base_tokens, array( '{custom}' => $custom_processed ) );
+
+    switch ( $floating_mode ) {
+        case 'none':
+            $floating_title_text = '';
+            break;
+        case 'plugin':
+            $floating_title_text = trim( $base_tokens['{plugin}'] );
+            break;
+        case 'author_date':
+            $parts = array_filter( array( $base_tokens['{author}'], $base_tokens['{date}'] ) );
+            $floating_title_text = trim( implode( ' – ', $parts ) );
+            break;
+        case 'custom':
+            $template = '' !== trim( $custom_template ) ? $custom_template : '{plugin}';
+            $floating_title_text = trim( strtr( $template, $replacement_tokens ) );
+            break;
+        case 'title':
+        default:
+            $parts = array_filter( array( $base_tokens['{plugin}'], $base_tokens['{title}'] ) );
+            $floating_title_text = trim( implode( ' – ', $parts ) );
+            break;
+    }
+
+    $title_classes = array( 'war-float-title', 'war-title-behavior-' . sanitize_html_class( $floating_behavior ) );
+    if ( '' === $floating_title_text ) {
+        $title_classes[] = 'war-title-hidden';
+    }
+    $floating_title_class = implode( ' ', array_filter( $title_classes ) );
 
     ob_start(); ?>
     <div <?php echo implode( ' ', $root_attrs ); ?>>
@@ -250,7 +336,7 @@ add_shortcode( 'audio_reader', function($atts){
         <!-- LEBEGŐ PANEL -->
         <div class="war-float" aria-hidden="true">
             <header>
-                <strong class="war-float-title"><?php printf( esc_html__( 'Audio Reader – %s', 'wp-audio-reader' ), esc_html( get_the_title( $post ) ) ); ?></strong>
+                <strong class="<?php echo esc_attr( $floating_title_class ); ?>"><span class="war-float-title-text"><?php echo esc_html( $floating_title_text ); ?></span></strong>
                 <button type="button" class="war-float-toggle" title="<?php echo esc_attr( $button_labels['toggle'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['toggle'] ); ?>">⇆</button>
                 <button type="button" class="war-float-close" title="<?php echo esc_attr( $button_labels['close'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['close'] ); ?>">✕</button>
             </header>

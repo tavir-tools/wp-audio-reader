@@ -112,6 +112,19 @@ function wp_audio_reader_render_tts_page() {
     if (empty($opts['tts_lang'])) $opts['tts_lang'] = 'en-US';
     if (!isset($opts['tts_rate'])) $opts['tts_rate'] = 1.0;
     if (!isset($opts['tts_pitch'])) $opts['tts_pitch'] = 1.0;
+    if ( ! isset( $opts['tts_skip_forward_sentences'] ) ) {
+        $opts['tts_skip_forward_sentences'] = 1;
+    }
+    if ( ! isset( $opts['tts_skip_backward_sentences'] ) ) {
+        $opts['tts_skip_backward_sentences'] = 1;
+    }
+    $default_speed_steps = wp_audio_reader_get_default_speed_steps();
+    if ( empty( $opts['speed_steps'] ) ) {
+        $opts['speed_steps'] = wp_audio_reader_format_speed_steps_text( $default_speed_steps );
+    } else {
+        $parsed_steps      = wp_audio_reader_parse_speed_steps( $opts['speed_steps'], $default_speed_steps );
+        $opts['speed_steps'] = wp_audio_reader_format_speed_steps_text( $parsed_steps );
+    }
 
     $opts['tts_rate']  = round( max( 0.5, min( 2.0, (float) $opts['tts_rate'] ) ), 1 );
     $opts['tts_pitch'] = round( max( 0.5, min( 2.0, (float) $opts['tts_pitch'] ) ), 1 );
@@ -211,6 +224,28 @@ function wp_audio_reader_render_tts_page() {
                     </td>
                 </tr>
 
+                <tr>
+                    <th><?php echo esc_html__( 'Skip sentences', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <label for="wp-audio-reader-tts-skip-forward"><?php echo esc_html__( 'Skip Forward (sentences)', 'wp-audio-reader' ); ?></label>
+                        <input type="number" id="wp-audio-reader-tts-skip-forward" name="wp_audio_reader_tts[tts_skip_forward_sentences]" min="1" max="999" value="<?php echo esc_attr( (int) $opts['tts_skip_forward_sentences'] ); ?>">
+                        <br><br>
+                        <label for="wp-audio-reader-tts-skip-backward"><?php echo esc_html__( 'Skip Backward (sentences)', 'wp-audio-reader' ); ?></label>
+                        <input type="number" id="wp-audio-reader-tts-skip-backward" name="wp_audio_reader_tts[tts_skip_backward_sentences]" min="1" max="999" value="<?php echo esc_attr( (int) $opts['tts_skip_backward_sentences'] ); ?>">
+                        <p class="description"><?php echo esc_html__( 'Controls how many sentences are skipped when pressing forward or backward in the TTS player (minimum 1).', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'A TTS lejátszó előre- és visszaugró gombjai ennyi mondatot léptetnek (minimum 1).', 'wp-audio-reader' ); ?></p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th><?php echo esc_html__( 'Available playback speeds', 'wp-audio-reader' ); ?></th>
+                    <td>
+                        <input type="text" id="wp-audio-reader-tts-speed-steps" name="wp_audio_reader_tts[speed_steps]" value="<?php echo esc_attr( $opts['speed_steps'] ); ?>" class="regular-text" placeholder="0.75, 1.0, 1.25, 1.5, 2.0">
+                        <p class="description"><?php echo esc_html__( 'Comma separated playback speed presets (0.5 – 3.0, one decimal). Applies to both MP3 and TTS players.', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Vesszővel elválasztott lejátszási sebességek (0,5 – 3,0; egy tizedesjegy). MP3 és TTS lejátszóra is érvényes.', 'wp-audio-reader' ); ?></p>
+                    </td>
+                </tr>
+
                 <!-- === TTS Rules === -->
                 <tr><th colspan="2"><h2><?php echo esc_html__( 'TTS Rules', 'wp-audio-reader' ); ?></h2></th></tr>
                 <tr>
@@ -281,6 +316,16 @@ function wp_audio_reader_sanitize_tts_options( $input ) {
     if ( $output['tts_pitch'] < 0.5 ) $output['tts_pitch'] = 0.5;
     if ( $output['tts_pitch'] > 2.0 ) $output['tts_pitch'] = 2.0;
     $output['tts_pitch'] = round( $output['tts_pitch'], 1 );
+
+    $skip_forward_raw  = isset( $input['tts_skip_forward_sentences'] ) ? sanitize_text_field( $input['tts_skip_forward_sentences'] ) : '';
+    $skip_backward_raw = isset( $input['tts_skip_backward_sentences'] ) ? sanitize_text_field( $input['tts_skip_backward_sentences'] ) : '';
+
+    $output['tts_skip_forward_sentences']  = wp_audio_reader_normalize_skip_count( $skip_forward_raw, 1 );
+    $output['tts_skip_backward_sentences'] = wp_audio_reader_normalize_skip_count( $skip_backward_raw, 1 );
+
+    $speed_steps_raw = isset( $input['speed_steps'] ) ? sanitize_text_field( $input['speed_steps'] ) : '';
+    $speed_steps     = wp_audio_reader_parse_speed_steps( $speed_steps_raw );
+    $output['speed_steps'] = wp_audio_reader_format_speed_steps_text( $speed_steps );
 
     $output['sentence_endings'] = isset( $input['sentence_endings'] ) ? sanitize_textarea_field( $input['sentence_endings'] ) : '';
     $output['abbreviation_replacements'] = isset( $input['abbreviation_replacements'] ) ? sanitize_textarea_field( $input['abbreviation_replacements'] ) : '';
