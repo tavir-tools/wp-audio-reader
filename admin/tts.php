@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – TTS Settings
- * Version: 2.34
+ * Version: 2.35
  *
  * Provides detailed configuration for TTS:
  * - Language selection
@@ -16,6 +16,79 @@
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
+
+function wp_audio_reader_format_regex_rules_text( $value ) {
+    if ( is_array( $value ) ) {
+        $lines = array();
+
+        foreach ( $value as $rule ) {
+            if ( ! is_array( $rule ) ) {
+                $line = trim( (string) $rule );
+                if ( '' !== $line ) {
+                    $lines[] = $line;
+                }
+                continue;
+            }
+
+            $raw = isset( $rule['raw'] ) ? trim( (string) $rule['raw'] ) : '';
+            if ( '' === $raw && isset( $rule['pattern'] ) ) {
+                $raw = '/' . (string) $rule['pattern'] . '/';
+                if ( ! empty( $rule['flags'] ) && 'g' !== $rule['flags'] ) {
+                    $raw .= (string) $rule['flags'];
+                }
+            }
+
+            if ( '' === $raw ) {
+                continue;
+            }
+
+            $replacement = isset( $rule['replacement'] ) ? (string) $rule['replacement'] : '';
+            $lines[] = $raw . ' => ' . $replacement;
+        }
+
+        return implode( "\n", $lines );
+    }
+
+    $string = is_string( $value ) ? trim( $value ) : '';
+    if ( '' === $string ) {
+        return '';
+    }
+
+    $parsed = wp_audio_reader_parse_regex_rules( $string, array() );
+    if ( empty( $parsed ) ) {
+        $segments = preg_split( '/\r?\n/', $string );
+        $lines = array();
+        foreach ( $segments as $segment ) {
+            $line = trim( $segment );
+            if ( '' !== $line ) {
+                $lines[] = $line;
+            }
+        }
+        return implode( "\n", $lines );
+    }
+
+    $lines = array();
+    foreach ( $parsed as $rule ) {
+        $raw = isset( $rule['raw'] ) ? trim( (string) $rule['raw'] ) : '';
+        if ( '' === $raw ) {
+            $pattern = isset( $rule['pattern'] ) ? (string) $rule['pattern'] : '';
+            $flags   = isset( $rule['flags'] ) ? trim( (string) $rule['flags'] ) : '';
+            $raw     = '/' . $pattern . '/';
+            if ( '' !== $flags && 'g' !== $flags ) {
+                $raw .= $flags;
+            }
+        }
+
+        if ( '' === $raw ) {
+            continue;
+        }
+
+        $replacement = isset( $rule['replacement'] ) ? (string) $rule['replacement'] : '';
+        $lines[] = $raw . ' => ' . $replacement;
+    }
+
+    return implode( "\n", $lines );
+}
 
 function wp_audio_reader_render_tts_page() {
     $opts = get_option( 'wp_audio_reader_tts', array() );
@@ -51,6 +124,8 @@ function wp_audio_reader_render_tts_page() {
         $opts['regex_filters'] = $opts['filters'];
     }
     $regex_value    = array_key_exists( 'regex_filters', $opts ) ? $opts['regex_filters'] : $regex_default;
+    $regex_value    = wp_audio_reader_format_regex_rules_text( $regex_value );
+    $regex_default  = wp_audio_reader_format_regex_rules_text( $regex_default );
 
     $quick_example_en = __( 'The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' );
     $quick_example_hu = __( 'Árvíztűrő tükörfúrógép.', 'wp-audio-reader' );
@@ -58,6 +133,13 @@ function wp_audio_reader_render_tts_page() {
     ?>
     <div class="wrap" id="top">
         <h1><?php echo esc_html__( 'TTS Settings', 'wp-audio-reader' ); ?></h1>
+        <div class="notice notice-warning is-dismissible wp-audio-reader-tts-warning" role="alert">
+            <p><?php echo esc_html__( '⚠ Incorrect regex or selector may break playback. Use Reset to defaults if broken.', 'wp-audio-reader' ); ?></p>
+            <p><?php echo esc_html__( '⚠ Hibás regex vagy szelektor tönkreteheti a lejátszást. Ha gond van, kattints a Reset to defaults gombra.', 'wp-audio-reader' ); ?></p>
+            <button type="button" class="notice-dismiss" aria-label="<?php echo esc_attr__( 'Dismiss this notice.', 'wp-audio-reader' ); ?>">
+                <span class="screen-reader-text"><?php echo esc_html__( 'Dismiss this notice.', 'wp-audio-reader' ); ?></span>
+            </button>
+        </div>
         <form method="post" action="options.php" id="wp-audio-reader-tts-form">
             <?php settings_fields( 'wp_audio_reader_tts_group' ); ?>
             <table class="form-table">
@@ -203,7 +285,8 @@ function wp_audio_reader_sanitize_tts_options( $input ) {
     $output['sentence_endings'] = isset( $input['sentence_endings'] ) ? sanitize_textarea_field( $input['sentence_endings'] ) : '';
     $output['abbreviation_replacements'] = isset( $input['abbreviation_replacements'] ) ? sanitize_textarea_field( $input['abbreviation_replacements'] ) : '';
     $output['exclude_selectors'] = isset( $input['exclude_selectors'] ) ? sanitize_textarea_field( $input['exclude_selectors'] ) : '';
-    $output['regex_filters'] = isset( $input['regex_filters'] ) ? sanitize_textarea_field( $input['regex_filters'] ) : '';
+    $raw_regex = isset( $input['regex_filters'] ) ? sanitize_textarea_field( $input['regex_filters'] ) : '';
+    $output['regex_filters'] = wp_audio_reader_format_regex_rules_text( $raw_regex );
 
     return $output;
 }

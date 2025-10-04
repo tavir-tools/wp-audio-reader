@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 2.34
+Stable tag: 2.35
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,17 +21,17 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Automatic MP3 lookup based on the post slug with configurable storage paths.
 * Fallback URL handling and built-in error tones.
 * Debug overlay for missing audio diagnosis.
-* Configurable TTS rules: sentence splitting, abbreviation expansion, exclusion selectors, and regex-based clean-up directly from the admin.
-* Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, and quick reset guidance.
+* Configurable TTS rules: sentence splitting, abbreviation expansion, exclusion selectors, and regex-based clean-up directly from the admin (regex textarea keeps one rule per line for easier editing).
+* Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, styled code blocks, and quick reset guidance.
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Full multilingual (i18n) support across PHP and JavaScript with translation-ready strings, a bundled POT template, a hu_HU translation, and guidance to generate `.mo` files locally when needed.
 
-== Highlights in 2.34 ==
+== Highlights in 2.35 ==
 
-* Admin volume, pitch, and rate inputs now display and validate with a single decimal place for consistent precision.
-* Frontend playback initializes with the admin defaults whenever listeners have not stored personal overrides.
-* Floating player skip buttons follow the configured MP3 skip interval, halve it for TTS playback, and surface the exact seconds in tooltips.
-* The WordPress plugins list entry now includes a direct **General Settings** link for quicker navigation.
+* Quick TTS testing now lives exclusively on the TTS Settings screen so every playback control sits in one place.
+* Regex filters automatically render one rule per line and surface a dismissible warning about risky patterns.
+* The Help page explains regex escaping, selector pruning, and sentence splitting in greater detail with styled example blocks.
+* Visual tweaks make copy-paste snippets easier to read across both English and Hungarian documentation sections.
 
 ### Magyar
 A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátszót kapcsol. Kezeli az előre legenerált MP3 fájlokat, illetve szövegfelolvasásra (TTS) vált, ha nincs elérhető MP3. A lebegő vezérlő teljeskörű (play/pause, előre-hátra ugrás, sebesség, némítás), a hibakezeléshez beépített hibahangok állnak rendelkezésre, a rendszergazdák számára pedig részletes debug információk jelennek meg. A 2.21-es verziótól kezdődően a teljes felület fordítható (PHP és JavaScript rétegben egyaránt), mellékeljük a POT sablont és az első, hu_HU fordítást, miközben a lefordított `.mo` fájlok nem kerülnek verziókövetés alá, mert a WordPress telepítéskor előállítja őket.
@@ -64,6 +64,13 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.35 =
+* Removed duplicate Quick TTS Test from General page (now only on TTS Settings).
+* Improved Regex Filters textarea formatting (one rule per line).
+* Added dismissible warning box to TTS Settings page.
+* Extended Help page with detailed regex, selector, and sentence splitting explanations.
+* Improved visual clarity of examples with styled blocks.
 
 = 2.34 =
 * Admin rate, pitch, and volume inputs now normalize to a single decimal place for clarity and validation.

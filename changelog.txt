@@ -5,9 +5,12 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-04
 Language: hu-HU
 
-= 2.35 (unreleased) =
-* Documentation cleanup: merged Markdown changelog, readme, and roadmap entries into the canonical text files.
-* Documentation cleanup (HU): A Markdown fájlok tartalma a szöveges changelog/readme/todo fájlokba költözött, duplikáció nélkül.
+= 2.35 =
+* Removed duplicate Quick TTS Test from General page (now only on TTS Settings).
+* Improved Regex Filters textarea formatting (one rule per line).
+* Added dismissible warning box to TTS Settings page.
+* Extended Help page with detailed regex, selector, and sentence splitting explanations.
+* Improved visual clarity of examples with styled blocks.
 
 = 2.34 =
 * Admin hangerő, hangmagasság és sebesség mezők egységesen 1 tizedesre kerekítve jelennek meg és mentődnek.

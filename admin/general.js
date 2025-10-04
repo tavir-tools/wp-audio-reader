@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – General Settings JS
- * Version: 2.34
+ * Version: 2.35
  *
  * Changelog:
  * - v1.36m: (JAVÍTÁS)
@@ -30,26 +30,6 @@
   $(document).ready(function(){   // 1.34d: DOM ready wrapper
 
     let audioTester = null;
-
-    function enforceOneDecimal($input, min, max, fallback){
-      if (!$input || !$input.length) return;
-      const clampValue = (value) => {
-        const num = parseFloat(value);
-        if (!Number.isFinite(num)) return fallback;
-        const limited = Math.min(Math.max(num, min), max);
-        return Math.round(limited * 10) / 10;
-      };
-      const apply = () => {
-        const value = clampValue($input.val());
-        $input.val(value.toFixed(1));
-      };
-      apply();
-      $input.on('change blur', apply);
-    }
-
-    enforceOneDecimal($('#wp-audio-reader-tts-rate'), 0.5, 2.0, 1.0);
-    enforceOneDecimal($('#wp-audio-reader-tts-pitch'), 0.5, 2.0, 1.0);
-    enforceOneDecimal($('#wp-audio-reader-tts-volume'), 0.0, 1.0, 1.0);
 
     // reset media url
     $('#wp-audio-reader-reset-media-url').on('click', function(e){
@@ -100,100 +80,6 @@
         audioTester = null;
         btn.text( __( 'Play', 'wp-audio-reader' ) );
       });
-    });
-
-    // 1.34b: TTS voices betöltése a teszt selecthez (#wp-audio-reader-tts-test-voice)
-    function loadVoices(){
-      if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      const select = $('#wp-audio-reader-tts-test-voice');
-      if (!select.length) return;
-
-      select.empty();
-      select.append($('<option>', { value: '', text: __( '(Default browser voice)', 'wp-audio-reader' ) }));
-
-      voices.forEach(v=>{
-        const label = v.name + ' (' + v.lang + (v.default ? ', ' + __( 'default', 'wp-audio-reader' ) : '') + ')';
-        select.append($('<option>', { value: v.name, text: label }));
-      });
-    }
-    loadVoices();
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-
-    // reset gombok TTS numeric inputokhoz (General alatt csak fallback maradt, de megtartjuk kompatibilitásként)
-    $('.wp-audio-reader-reset-tts').on('click', function(e){
-      e.preventDefault();
-      const target = $(this).data('target');
-      if (!target) return;
-      if (target === 'rate') $('#wp-audio-reader-tts-rate').val('1.0');
-      if (target === 'pitch') $('#wp-audio-reader-tts-pitch').val('1.0');
-      if (target === 'volume') $('#wp-audio-reader-tts-volume').val('1.0');
-    });
-
-    // 1.36: TTS test mondat lejátszása kibővített hibakezeléssel
-    $('#wp-audio-reader-tts-test-play').on('click', function(e){
-      e.preventDefault();
-
-      if (!('speechSynthesis' in window)) {
-        alert( __( 'ERROR: This browser does not support TTS.', 'wp-audio-reader' ) );
-        return;
-      }
-
-      const defaultSample = 'The quick brown fox jumps over the lazy dog.';
-      const text = $('input[name="wp_audio_reader_general[tts_test]"]').val().trim() || defaultSample;
-      const lang = $('select[name="wp_audio_reader_general[tts_lang]"]').val() ||
-                   $('input[name="wp_audio_reader_general[tts_lang_custom]"]').val() || 'en-US';
-      const voiceName = $('#wp-audio-reader-tts-test-voice').val();
-
-      const rateInput = parseFloat($('#wp-audio-reader-tts-rate').val());
-      const pitchInput = parseFloat($('#wp-audio-reader-tts-pitch').val());
-      const volumeInput = parseFloat($('#wp-audio-reader-tts-volume').val());
-      const safeRate = isNaN(rateInput) ? 1.0 : Math.min(Math.max(rateInput, 0.5), 2.0);
-      const safePitch = isNaN(pitchInput) ? 1.0 : Math.min(Math.max(pitchInput, 0.5), 2.0);
-      const safeVolume = isNaN(volumeInput) ? 1.0 : Math.min(Math.max(volumeInput, 0.0), 1.0);
-
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices.length) {
-        alert( __( 'ERROR: The browser did not return any available TTS voices.', 'wp-audio-reader' ) );
-        return;
-      }
-
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = lang;
-      utter.rate = safeRate;
-      utter.pitch = safePitch;
-      utter.volume = safeVolume;
-
-      if (voiceName) {
-        const match = voices.find(v => v.name === voiceName);
-        if (!match) {
-          alert( sprintf( __( 'ERROR: The selected voice (%s) is not available in this browser.', 'wp-audio-reader' ), voiceName ) );
-          return;
-        }
-        utter.voice = match;
-      }
-
-      // INFO ablak: minden paraméter kiírása
-      alert(
-        sprintf(
-          __( "Starting TTS playback\nText: %1$s\nLang: %2$s\nVoice: %3$s\nRate: %4$s\nPitch: %5$s\nVolume: %6$s", 'wp-audio-reader' ),
-          text,
-          lang,
-          voiceName || __( '(default)', 'wp-audio-reader' ),
-          safeRate,
-          safePitch,
-          safeVolume
-        )
-      );
-
-      try {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(utter);
-      } catch (err) {
-        alert( sprintf( __( 'ERROR: Failed to start TTS.\n%s', 'wp-audio-reader' ), err.message ) );
-      }
     });
 
     // validate before save
