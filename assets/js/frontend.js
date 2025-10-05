@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.39.1
+ * Version: 2.40
  *
  * Changelog:
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
@@ -40,6 +40,163 @@
 
 (function(){
   const { __, sprintf } = wp.i18n;
+
+  const loggingConfig = window.wp_audio_reader_logging || {};
+  const LOG_LEVELS = { ERROR: 0, INFO: 1, DEBUG: 2 };
+  const loggingEnabled = !!loggingConfig.enabled;
+  const currentLogLevel = LOG_LEVELS[String(loggingConfig.level || 'INFO').toUpperCase()] ?? LOG_LEVELS.INFO;
+  const sessionStart = Date.now();
+  const sessionId = (() => {
+    const storageKey = 'wp_audio_reader_session_id';
+    try {
+      if (window.sessionStorage) {
+        const existing = window.sessionStorage.getItem(storageKey);
+        if (existing) {
+          return existing;
+        }
+        const generated = (window.crypto && window.crypto.randomUUID)
+          ? window.crypto.randomUUID()
+          : 'sess-' + Math.random().toString(36).slice(2);
+        window.sessionStorage.setItem(storageKey, generated);
+        return generated;
+      }
+    } catch (err) {
+      /* ignore */
+    }
+    return 'sess-' + Math.random().toString(36).slice(2);
+  })();
+
+  function shouldLog(level){
+    const normalized = String(level || 'INFO').toUpperCase();
+    const rank = LOG_LEVELS[normalized];
+    if (rank === undefined) return false;
+    return rank <= currentLogLevel;
+  }
+
+  function normalizeNumber(value){
+    if (value === undefined || value === null) return undefined;
+    const num = Number(value);
+    if (!Number.isFinite(num)) return undefined;
+    return Math.round(num * 1000) / 1000;
+  }
+
+  function logEvent(level, event, data = {}, options = {}){
+    if (!loggingEnabled) return;
+    if (!event) return;
+
+    const normalizedLevel = String(level || 'INFO').toUpperCase();
+    if (!shouldLog(normalizedLevel)) return;
+
+    const payload = {
+      level: normalizedLevel,
+      event: String(event),
+      session: sessionId,
+      user_id: loggingConfig.user && loggingConfig.user.id ? loggingConfig.user.id : 0,
+      user_label: loggingConfig.user && loggingConfig.user.label ? loggingConfig.user.label : ''
+    };
+
+    const scalarKeys = ['playback_type', 'message', 'stack', 'source', 'notes'];
+    scalarKeys.forEach(key => {
+      if (data[key] !== undefined && data[key] !== null) {
+        payload[key] = data[key];
+      }
+    });
+
+    const numericKeys = ['position', 'duration', 'speed', 'volume', 'delta'];
+    numericKeys.forEach(key => {
+      const normalized = normalizeNumber(data[key]);
+      if (normalized !== undefined) {
+        payload[key] = normalized;
+      }
+    });
+
+    const objectKeys = ['context', 'debug', 'errors'];
+    objectKeys.forEach(key => {
+      if (data[key] !== undefined && data[key] !== null) {
+        payload[key] = data[key];
+      }
+    });
+
+    const body = new URLSearchParams({
+      action: loggingConfig.action || 'wp_audio_reader_user_event',
+      nonce: loggingConfig.nonce || '',
+      payload: JSON.stringify(payload)
+    });
+
+    if (options.useBeacon && navigator.sendBeacon) {
+      navigator.sendBeacon(loggingConfig.ajaxUrl, body.toString());
+      return;
+    }
+
+    fetch(loggingConfig.ajaxUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+      body
+    }).catch(() => {});
+  }
+
+  if (loggingEnabled) {
+    window.addEventListener('error', (evt) => {
+      if (!evt) return;
+      logEvent('ERROR', 'JS_ERROR', {
+        message: evt.message || 'Unknown error',
+        source: evt.filename || (evt.target && evt.target.src) || '',
+        stack: evt.error && evt.error.stack ? evt.error.stack : ''
+      });
+    });
+
+    window.addEventListener('unhandledrejection', (evt) => {
+      if (!evt) return;
+      const reason = evt.reason;
+      const message = reason && reason.message ? reason.message : (reason ? String(reason) : 'Unhandled promise rejection');
+      logEvent('ERROR', 'PROMISE_REJECTION', {
+        message,
+        stack: reason && reason.stack ? reason.stack : ''
+      });
+    });
+
+    if (window.console && typeof window.console.error === 'function') {
+      const originalError = window.console.error.bind(window.console);
+      window.console.error = function(...args){
+        originalError(...args);
+        try {
+          const message = args.map(arg => {
+            if (arg instanceof Error) {
+              return arg.message || arg.toString();
+            }
+            if (typeof arg === 'object') {
+              return JSON.stringify(arg);
+            }
+            return String(arg);
+          }).join(' ');
+          logEvent('ERROR', 'CONSOLE_ERROR', { message, debug: args.slice(1) });
+        } catch (err) {
+          /* ignore */
+        }
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const perfNow = (typeof performance !== 'undefined' && performance.now) ? performance.now() : 0;
+      logEvent('INFO', 'PAGE_LOAD', {
+        playback_type: 'page',
+        duration: normalizeNumber(perfNow / 1000),
+        context: {
+          url: window.location.href,
+          title: document.title,
+          userAgent: navigator.userAgent
+        }
+      });
+    });
+
+    window.addEventListener('beforeunload', () => {
+      const duration = normalizeNumber((Date.now() - sessionStart) / 1000);
+      logEvent('INFO', 'PAGE_EXIT', {
+        playback_type: 'page',
+        duration
+      }, { useBeacon: true });
+    });
+  }
 
   const rawRuleData = window.wp_audio_reader_tts_rules || {};
   const defaultsData = rawRuleData.defaults || {};
@@ -455,6 +612,24 @@
     const TTS_VOLUME_KEY = "wp-audio-reader-tts-volume";
     const TTS_RATE_KEY   = "wp-audio-reader-tts-rate";
 
+    function logPlaybackEvent(level, event, extra = {}){
+      if (!loggingEnabled) return;
+      const payload = Object.assign({}, extra);
+      payload.playback_type = isTTS ? 'tts' : 'mp3';
+      if (isTTS) {
+        payload.position = ttsIndex;
+        payload.duration = ttsSentences.length;
+        payload.speed = ttsRate;
+        payload.volume = isMuted ? 0 : ttsVolume;
+      } else if (audio) {
+        payload.position = audio.currentTime || 0;
+        payload.duration = Number.isFinite(audio.duration) ? audio.duration : undefined;
+        payload.speed = audio.playbackRate || 1;
+        payload.volume = audio.muted ? 0 : audio.volume;
+      }
+      logEvent(level, event, payload);
+    }
+
     function readStored(key, fallback = null){
       try {
         const value = window.localStorage.getItem(key);
@@ -690,9 +865,10 @@
       }
 
       const maxIndex = Math.max(0, ttsSentences.length - 1);
+      const previous = ttsIndex;
       const targetIndex = clamp(ttsIndex + normalized, 0, maxIndex);
 
-      if (targetIndex === ttsIndex) {
+      if (targetIndex === previous) {
         if (!isPlaying) {
           updateTimeUI();
         }
@@ -705,6 +881,7 @@
       } else {
         updateTimeUI();
       }
+      logPlaybackEvent('INFO', 'TTS_SKIP', { delta: targetIndex - previous });
     }
 
     function ttsRestart(){
@@ -718,6 +895,7 @@
       if (ttsIndex >= ttsSentences.length){
         isPlaying = false;
         setPlayUI(false);
+        logPlaybackEvent('INFO', 'TTS_COMPLETE');
         return;
       }
       userStopped = false;
@@ -734,11 +912,17 @@
         ttsIndex++;
         updateTimeUI();
         ttsSpeakNext();
+        logPlaybackEvent('DEBUG', 'TTS_SENTENCE_COMPLETE', { notes: sentence.slice(0, 160) });
+      };
+      utter.onerror = (event)=>{
+        const message = event && event.error ? event.error : __( 'TTS playback error', 'wp-audio-reader' );
+        logPlaybackEvent('ERROR', 'TTS_ERROR', { message });
       };
       speechSynthesis.speak(utter);
       isPlaying = true;
       setPlayUI(true);
       updateTimeUI();
+      logPlaybackEvent('DEBUG', 'TTS_SENTENCE', { notes: sentence.slice(0, 160) });
 
       if (ttsDebugBox){
         const debugLines = [
@@ -840,6 +1024,7 @@
       }
       window.speechSynthesis.cancel();
       ttsSpeakNext();
+      logPlaybackEvent('INFO', 'TTS_PLAY');
     }
     function ttsPause(){
       if (speechSynthesis.speaking) {
@@ -848,13 +1033,22 @@
       }
       isPlaying = false;
       setPlayUI(false);
+      logPlaybackEvent('INFO', 'TTS_PAUSE');
     }
 
     function togglePlay(){
       if (isTTS) {
         if (isPlaying) { ttsPause(); } else { ttsPlay(); }
       } else {
-        audio.paused ? audio.play().catch(console.error) : audio.pause();
+        if (audio.paused) {
+          audio.play().catch(err => {
+            console.error(err);
+            const message = err && err.message ? err.message : (err ? String(err) : __( 'Playback start blocked', 'wp-audio-reader' ));
+            logPlaybackEvent('ERROR', 'MP3_PLAY_ERROR', { message });
+          });
+        } else {
+          audio.pause();
+        }
       }
     }
     if (miniPlay) miniPlay.addEventListener("click", togglePlay);
@@ -866,9 +1060,11 @@
         isMuted = !isMuted;
         updateMuteUI();
         if (isPlaying) ttsRestart();
+        logPlaybackEvent('INFO', 'TTS_MUTE', { notes: isMuted ? 'muted' : 'unmuted' });
       } else {
         audio.muted=!audio.muted;
         updateMuteUI();
+        logPlaybackEvent('INFO', 'MP3_MUTE', { notes: audio.muted ? 'muted' : 'unmuted' });
       }
     }
     if (miniMute) miniMute.addEventListener("click", toggleMute);
@@ -878,9 +1074,13 @@
     function handleTTSProgress(targetIndex){
       if (targetIndex < 0) targetIndex = 0;
       if (targetIndex >= ttsSentences.length) targetIndex = ttsSentences.length-1;
+      const previous = ttsIndex;
       ttsIndex = targetIndex;
-      if (isPlaying) ttsRestart();
+      if (isPlaying) {
+        ttsRestart();
+      }
       updateTimeUI();
+      logPlaybackEvent('INFO', 'TTS_SKIP', { delta: targetIndex - previous });
     }
     if (isTTS){
       if (miniProg) miniProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(miniProg.value||"0")); });
@@ -903,6 +1103,7 @@
         fVol.value = formatOneDecimal(val);
         writeStored(TTS_VOLUME_KEY, formatOneDecimal(val));
         if (isPlaying) ttsRestart();
+        logPlaybackEvent('INFO', 'TTS_VOLUME');
       });
       if (fSpeed){
         const usableSteps = speedSteps.length ? speedSteps : DEFAULT_SPEED_STEPS;
@@ -914,6 +1115,7 @@
           fSpeed.textContent = formatSpeedButtonLabel(next);
           writeStored(TTS_RATE_KEY, formatOneDecimal(next));
           if (isPlaying) ttsRestart();
+          logPlaybackEvent('INFO', 'TTS_SPEED', { speed: next });
         });
       }
     }
@@ -922,9 +1124,23 @@
       audio.addEventListener("loadedmetadata", updateTimeUI);
       audio.addEventListener("timeupdate",     updateTimeUI);
       audio.addEventListener("durationchange", updateTimeUI);
-      audio.addEventListener("play",  ()=> setPlayUI(true));
-      audio.addEventListener("pause", ()=> setPlayUI(false));
-      audio.addEventListener("ended", ()=> setPlayUI(false));
+      audio.addEventListener("play",  ()=>{
+        setPlayUI(true);
+        logPlaybackEvent('INFO', 'MP3_PLAY');
+      });
+      audio.addEventListener("pause", ()=>{
+        setPlayUI(false);
+        logPlaybackEvent('INFO', 'MP3_PAUSE');
+      });
+      audio.addEventListener("ended", ()=>{
+        setPlayUI(false);
+        logPlaybackEvent('INFO', 'MP3_ENDED');
+      });
+      audio.addEventListener("error", ()=>{
+        const err = audio.error;
+        const message = err && err.message ? err.message : (err && err.code ? 'Media error ' + err.code : __( 'Audio playback error', 'wp-audio-reader' ));
+        logPlaybackEvent('ERROR', 'MP3_ERROR', { message });
+      });
       audio.addEventListener("volumechange", ()=>{
         isMuted = audio.muted;
         if (!audio.muted) {
@@ -933,44 +1149,52 @@
           writeStored(MP3_VOLUME_KEY, mp3Volume);
         }
         updateMuteUI();
+        logPlaybackEvent('INFO', 'VOLUME_CHANGE');
       });
 
       if (miniProg) miniProg.addEventListener("input", ()=>{
         audio.currentTime = parseFloat(miniProg.value||"0");
         updateTimeUI();
+        logPlaybackEvent('DEBUG', 'MP3_SEEK');
       });
       if (fProg)    fProg.addEventListener("input",    ()=>{
         audio.currentTime = parseFloat(fProg.value||"0");
         updateTimeUI();
+        logPlaybackEvent('DEBUG', 'MP3_SEEK');
       });
       if (fVol)     fVol.addEventListener("input", ()=>{
         const val = clamp(fVol.value ?? mp3Volume, 0, 1);
         mp3Volume = val;
         audio.volume = mp3Volume;
         writeStored(MP3_VOLUME_KEY, mp3Volume);
+        logPlaybackEvent('INFO', 'MP3_VOLUME');
       });
 
       if (fRew) fRew.addEventListener("click", ()=>{
         const current = audio.currentTime || 0;
         audio.currentTime = Math.max(0, current - mp3SkipSeconds);
         updateTimeUI();
+        logPlaybackEvent('INFO', 'MP3_SKIP', { delta: -mp3SkipSeconds });
       });
       if (fFwd) fFwd.addEventListener("click", ()=>{
         const current = audio.currentTime || 0;
         const duration = Number.isFinite(audio.duration) ? audio.duration : current + mp3SkipSeconds;
         audio.currentTime = Math.min(duration, current + mp3SkipSeconds);
         updateTimeUI();
+        logPlaybackEvent('INFO', 'MP3_SKIP', { delta: mp3SkipSeconds });
       });
       if (smRew) smRew.addEventListener("click", ()=>{
         const current = audio.currentTime || 0;
         audio.currentTime = Math.max(0, current - mp3SkipSeconds);
         updateTimeUI();
+        logPlaybackEvent('INFO', 'MP3_SKIP', { delta: -mp3SkipSeconds });
       });
       if (smFwd) smFwd.addEventListener("click", ()=>{
         const current = audio.currentTime || 0;
         const duration = Number.isFinite(audio.duration) ? audio.duration : current + mp3SkipSeconds;
         audio.currentTime = Math.min(duration, current + mp3SkipSeconds);
         updateTimeUI();
+        logPlaybackEvent('INFO', 'MP3_SKIP', { delta: mp3SkipSeconds });
       });
 
       if (fSpeed){
@@ -983,6 +1207,7 @@
           const next = getNextSpeedStep(currentRate, usableSteps);
           audio.playbackRate = next;
           fSpeed.textContent = formatSpeedButtonLabel(next);
+          logPlaybackEvent('INFO', 'MP3_SPEED', { speed: next });
         });
       }
     }

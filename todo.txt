@@ -1,14 +1,21 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.39 (release)
+Last updated for v2.41 baseline (post-2.40 verification)
 
-[Status for v2.39]
+[Status for v2.40]
 --------------------------------
 ✔ Unified admin header + navigation
-✔ Full Admin Log tracking for all admin saves
-✔ Log filtering and rotation with size limit
-✔ Floating player title length configuration
-✔ Automatic bilingual detection
+✔ Dual-layer logging (admin + user activity) with rotation and retention
+✔ i18n audit automation with TODO markers for untranslated strings
+✔ Floating player title length customization across locales
+✔ Security alerts, nonce protection, and .htaccess safeguards
+✔ Stability verification (log rotation, localization, admin notices) completed
+
+[Baseline for v2.41]
+--------------------------------
+⏳ Analytics dashboard leveraging the new log pipeline (visualizations, exports)
+⏳ Extended appearance customization (player skin presets, inline/floating toggles)
+⏳ Evaluate external TTS provider integrations for optional voices
 
 [Next steps]
 --------------------------------
@@ -20,7 +27,7 @@ Last updated for v2.39 (release)
 - MP3 generation API integration with storage management for generated audio assets.
 - Audio archive view that lists generated MP3 episodes for long-form content.
 - Per-post toggle to choose MP3 or TTS as the default playback source.
-- Playback analytics and error logging dashboard (targeting v2.40).
+- Playback analytics and visualization dashboard (post-2.40).
 - Hardened path validation and additional security checks around audio lookups.
 - Role-based playback permissions (guest vs. registered listeners).
 - Shortcode parameters to override defaults per `[audio_reader]` embed.
@@ -35,7 +42,7 @@ Last updated for v2.39 (release)
 - MP3 generáló API integráció és tárhelykezelés a legenerált fájlokhoz.
 - Audio blog könyvtár / archívum a legenerált MP3 epizódok listázásához.
 - Bejegyzésenként állítható MP3 ↔︎ TTS alapértelmezett váltó az adminban.
-- Lejátszási naplózás és hibastatisztika (2.40-es cél).
+- Lejátszási naplózás és hibastatisztika (2.40-es cél teljesítve – következő lépés a vizualizáció).
 - Biztonsági ellenőrzések fájlelérésekre és injekciók elleni védelemre.
 - Felhasználói jogosultságok kezelése (vendég vs regisztrált hallgatók).
 - Shortcode paraméter felülírások az [audio_reader] shortcode-ban (beágyazásonként választható alapbeállítások).

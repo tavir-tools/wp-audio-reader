@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.39\n"
+"Project-Id-Version: WP Audio Reader 2.40\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-04 09:44+0000\n"
 "PO-Revision-Date: 2025-10-04 09:45+0000\n"
@@ -12,6 +12,257 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+# TODO: missing Hungarian translation
+msgid "Logs"
+msgstr "Logs"
+
+# TODO: missing Hungarian translation
+msgid "Admin logs"
+msgstr "Admin logs"
+
+# TODO: missing Hungarian translation
+msgid "User activity logs"
+msgstr "User activity logs"
+
+# TODO: missing Hungarian translation
+msgid "Admin log file %1$s moved to quarantine (%2$s)."
+msgstr "Admin log file %1$s moved to quarantine (%2$s)."
+
+# TODO: missing Hungarian translation
+msgid "WP Audio Reader admin log quarantined"
+msgstr "WP Audio Reader admin log quarantined"
+
+# TODO: missing Hungarian translation
+msgid "corrupted entry detected"
+msgstr "corrupted entry detected"
+
+# TODO: missing Hungarian translation
+msgid "Plugin Version"
+msgstr "Plugin Version"
+
+# TODO: missing Hungarian translation
+msgid "User activity logging is disabled. Enable it below to start collecting events."
+msgstr "User activity logging is disabled. Enable it below to start collecting events."
+
+# TODO: missing Hungarian translation
+msgid "Enable user logging"
+msgstr "Enable user logging"
+
+# TODO: missing Hungarian translation
+msgid "Capture playback actions, page timings, and JavaScript errors."
+msgstr "Capture playback actions, page timings, and JavaScript errors."
+
+# TODO: missing Hungarian translation
+msgid "User log storage path"
+msgstr "User log storage path"
+
+# TODO: missing Hungarian translation
+msgid "Must reside within wp-content/uploads or the plugin directory. Protected automatically."
+msgstr "Must reside within wp-content/uploads or the plugin directory. Protected automatically."
+
+# TODO: missing Hungarian translation
+msgid "Max user log size (MB)"
+msgstr "Max user log size (MB)"
+
+# TODO: missing Hungarian translation
+msgid "Logging stops and an alert is sent when the file exceeds this value."
+msgstr "Logging stops and an alert is sent when the file exceeds this value."
+
+# TODO: missing Hungarian translation
+msgid "Older user log archives are deleted automatically after this many months."
+msgstr "Older user log archives are deleted automatically after this many months."
+
+# TODO: missing Hungarian translation
+msgid "GDPR anonymization"
+msgstr "GDPR anonymization"
+
+# TODO: missing Hungarian translation
+msgid "Mask IP addresses before storing them."
+msgstr "Mask IP addresses before storing them."
+
+# TODO: missing Hungarian translation
+msgid "Errors only"
+msgstr "Errors only"
+
+# TODO: missing Hungarian translation
+msgid "Errors and usage"
+msgstr "Errors and usage"
+
+# TODO: missing Hungarian translation
+msgid "Debug (verbose)"
+msgstr "Debug (verbose)"
+
+# TODO: missing Hungarian translation
+msgid "Send an email when log errors or corruption are detected."
+msgstr "Send an email when log errors or corruption are detected."
+
+# TODO: missing Hungarian translation
+msgid "JS error alert threshold"
+msgstr "JS error alert threshold"
+
+# TODO: missing Hungarian translation
+msgid "Number of errors per hour that triggers an email notification."
+msgstr "Number of errors per hour that triggers an email notification."
+
+# TODO: missing Hungarian translation
+msgid "Save user log settings"
+msgstr "Save user log settings"
+
+# TODO: missing Hungarian translation
+msgid "⚠ User log file exceeds the configured size. Please download or clear it."
+msgstr "⚠ User log file exceeds the configured size. Please download or clear it."
+
+# TODO: missing Hungarian translation
+msgid "User log status"
+msgstr "User log status"
+
+# TODO: missing Hungarian translation
+msgid "Download selected user log"
+msgstr "Download selected user log"
+
+# TODO: missing Hungarian translation
+msgid "Clear selected user log"
+msgstr "Clear selected user log"
+
+# TODO: missing Hungarian translation
+msgid "Delete the selected user log file?"
+msgstr "Delete the selected user log file?"
+
+# TODO: missing Hungarian translation
+msgid "Delete user log archives older than the retention period?"
+msgstr "Delete user log archives older than the retention period?"
+
+# TODO: missing Hungarian translation
+msgid "Delete old user logs"
+msgstr "Delete old user logs"
+
+# TODO: missing Hungarian translation
+msgid "Filter user log entries"
+msgstr "Filter user log entries"
+
+# TODO: missing Hungarian translation
+msgid "User / session"
+msgstr "User / session"
+
+# TODO: missing Hungarian translation
+msgid "Event type"
+msgstr "Event type"
+
+# TODO: missing Hungarian translation
+msgid "All levels"
+msgstr "All levels"
+
+# TODO: missing Hungarian translation
+msgid "User log entries"
+msgstr "User log entries"
+
+# TODO: missing Hungarian translation
+msgid "No user log entries match the current filters."
+msgstr "No user log entries match the current filters."
+
+# TODO: missing Hungarian translation
+msgid "Playback details"
+msgstr "Playback details"
+
+# TODO: missing Hungarian translation
+msgid "Notes"
+msgstr "Notes"
+
+# TODO: missing Hungarian translation
+msgid "Showing the latest %1$d of %2$d matching user events."
+msgstr "Showing the latest %1$d of %2$d matching user events."
+
+# TODO: missing Hungarian translation
+msgid "Displaying %1$d matching user events."
+msgstr "Displaying %1$d matching user events."
+
+# TODO: missing Hungarian translation
+msgid "Available user log files"
+msgstr "Available user log files"
+
+# TODO: missing Hungarian translation
+msgid "No archived user logs yet – a new file is created every month."
+msgstr "No archived user logs yet – a new file is created every month."
+
+# TODO: missing Hungarian translation
+msgid "User activity log file does not exist yet."
+msgstr "User activity log file does not exist yet."
+
+# TODO: missing Hungarian translation
+msgid "Selected user log file deleted."
+msgstr "Selected user log file deleted."
+
+# TODO: missing Hungarian translation
+msgid "Failed to delete the selected user log file."
+msgstr "Failed to delete the selected user log file."
+
+# TODO: missing Hungarian translation
+msgid "No user log files met the deletion criteria."
+msgstr "No user log files met the deletion criteria."
+
+# TODO: missing Hungarian translation
+msgid "Deleted %d old user log file(s)."
+msgstr "Deleted %d old user log file(s)."
+
+# TODO: missing Hungarian translation
+msgid "User activity log detected %1$d JavaScript/API errors within the last hour."
+msgstr "User activity log detected %1$d JavaScript/API errors within the last hour."
+
+# TODO: missing Hungarian translation
+msgid "WP Audio Reader user log alert"
+msgstr "WP Audio Reader user log alert"
+
+# TODO: missing Hungarian translation
+msgid "Failed to write to the WP Audio Reader user log file."
+msgstr "Failed to write to the WP Audio Reader user log file."
+
+# TODO: missing Hungarian translation
+msgid "WP Audio Reader user log error"
+msgstr "WP Audio Reader user log error"
+
+# TODO: missing Hungarian translation
+msgid "User activity log file reached the configured size limit (%s)."
+msgstr "User activity log file reached the configured size limit (%s)."
+
+# TODO: missing Hungarian translation
+msgid "WP Audio Reader user log limit reached"
+msgstr "WP Audio Reader user log limit reached"
+
+# TODO: missing Hungarian translation
+msgid "User log file %1$s moved to quarantine (%2$s)."
+msgstr "User log file %1$s moved to quarantine (%2$s)."
+
+# TODO: missing Hungarian translation
+msgid "WP Audio Reader user log quarantined"
+msgstr "WP Audio Reader user log quarantined"
+
+# TODO: missing Hungarian translation
+msgid "invalid JSON entry detected"
+msgstr "invalid JSON entry detected"
+
+# TODO: missing Hungarian translation
+msgid "Missing payload."
+msgstr "Missing payload."
+
+# TODO: missing Hungarian translation
+msgid "Invalid payload."
+msgstr "Invalid payload."
+
+# TODO: missing Hungarian translation
+msgid "User event logging failed."
+msgstr "User event logging failed."
+
+# TODO: missing Hungarian translation
+msgid "Audio playback error"
+msgstr "Audio playback error"
+
+# TODO: missing Hungarian translation
+msgid "Playback start blocked"
+msgstr "Playback start blocked"
+
+# TODO: missing Hungarian translation
+msgid "TTS playback error"
+msgstr "TTS playback error"
 #: frontend/player.php:152
 msgid "Error:"
 msgstr "Hiba:"
@@ -1024,24 +1275,24 @@ msgstr ""
 
 #: admin/details.php:22 admin/details.php:37
 msgid ""
-"2.39: Unified admin header with shared navigation and automatic locale "
-"detection."
+"2.40: Dual logging with admin upgrade history and anonymizable user "
+"activity."
 msgstr ""
 
 #: admin/details.php:22 admin/details.php:37
 msgid ""
-"2.39: Egységes admin fejlécek megosztott navigációval és automatikus "
-"nyelvfelismeréssel."
+"2.40: Kétszintű naplózás admin frissítési előzményekkel és anonimizálható "
+"felhasználói aktivitással."
 msgstr ""
 
 #: admin/details.php:23 admin/details.php:38
 msgid ""
-"2.39: Enhanced Admin Log with filters, retention, size limits, and alerts."
+"2.40: I18n audit automation with TODO markers plus hardened security alerts."
 msgstr ""
 
 #: admin/details.php:23 admin/details.php:38
 msgid ""
-"2.39: Bővített admin napló szűrőkkel, megőrzéssel, méretkorláttal és "
+"2.40: Automatizált i18n audit TODO jelölésekkel és megerősített biztonsági "
 "riasztásokkal."
 msgstr ""
 
@@ -1217,6 +1468,20 @@ msgstr "Naplóbeállítások mentése"
 #: admin/logs.php:150
 msgid "⚠ Log file exceeds maximum size. Please download or clear."
 msgstr "⚠ A naplófájl túllépte a megengedett méretet. Töltsd le vagy töröld."
+
+# TODO: missing Hungarian translation
+msgid "Audio Reader logs require attention"
+msgstr "Audio Reader logs require attention"
+
+# TODO: missing Hungarian translation
+#, php-format
+msgid "Admin log %1$s is above the configured limit (%2$s)."
+msgstr "Admin log %1$s is above the configured limit (%2$s)."
+
+# TODO: missing Hungarian translation
+#, php-format
+msgid "User log %1$s is above the configured limit (%2$s)."
+msgstr "User log %1$s is above the configured limit (%2$s)."
 
 #: admin/logs.php:153
 msgid "Log status"

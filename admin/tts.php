@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – TTS Settings
- * Version: 2.39.1
+ * Version: 2.40
  *
  * Provides detailed configuration for TTS:
  * - Language selection
