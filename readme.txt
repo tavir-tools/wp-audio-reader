@@ -1,12 +1,12 @@
-=== WP Audio Reader 2.44 ===
+=== WP Audio Reader 2.45 ===
 Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 6.0
 Tested up to: 6.8.2
 Requires PHP: 8.1
-Stable tag: 2.44
-Last updated: 2025-10-10
+Stable tag: 2.45
+Last updated: 2025-10-12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,14 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, styled code blocks, and quick reset guidance.
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Automatic English/Hungarian detection based on the current WordPress locale with translation-ready strings and bundled templates.
+
+== Highlights in 2.45 ==
+
+* Relaxed admin log validation to prevent false quarantines from UTF-8 BOMs, blank lines, or harmless spacing while still detecting genuinely malformed entries that warrant quarantine.
+* Restored admin/user log entry rendering with refreshed pagination that defaults to 10 items per page and expands filtering with selectable event types for both viewers.
+* Added a read-only download workflow that records "Download log" events in the admin audit trail without modifying archived files.
+* Unified every admin screen under the native WordPress heading `<h1>WP Audio Reader by TavIR — v2.45</h1>` with shared navigation and no redundant inline styling.
+* Regenerated translation templates and Hungarian strings so new filter/download labels remain fully localized alongside the 2.45 documentation and metadata bump.
 
 == Highlights in 2.44 ==
 

@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.44\n"
+"Project-Id-Version: WP Audio Reader 2.45\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-07 00:00+0000\n"
-"PO-Revision-Date: 2025-10-10 00:00+0000\n"
+"POT-Creation-Date: 2025-10-12 00:00+0000\n"
+"PO-Revision-Date: 2025-10-12 00:00+0000\n"
 "Last-Translator: WP Audio Reader Contributors <info@tavir.hu>\n"
 "Language-Team: Hungarian\n"
 "Language: hu_HU\n"
@@ -14,6 +14,9 @@ msgstr ""
 
 msgid "Logs"
 msgstr "Naplók"
+
+msgid "WP Audio Reader by TavIR — v%1$s"
+msgstr "WP Audio Reader by TavIR — v%1$s"
 
 msgid "Admin logs"
 msgstr "Admin naplók"
@@ -444,6 +447,14 @@ msgstr "TTS beállítások"
 #: includes/admin-log.php:902 includes/admin-log.php:936
 msgid "Admin Logs"
 msgstr "Admin naplók"
+
+#: includes/admin-log.php:993
+msgid "Admin log downloaded (%s)"
+msgstr "Admin napló letöltve (%s)"
+
+#: includes/admin-log.php:994
+msgid "Download log"
+msgstr "Napló letöltése"
 
 #: wp-audio-reader.php:453 wp-audio-reader.php:454 includes/admin-common.php:32
 msgid "Help"
@@ -1482,6 +1493,14 @@ msgstr "Aktuális hónap (automatikusan létrehozva)"
 #: admin/logs.php:199 admin/logs.php:243
 msgid "User"
 msgstr "Felhasználó"
+
+#: admin/logs.php:210 admin/logs.php:353
+msgid "Event type"
+msgstr "Eseménytípus"
+
+#: admin/logs.php:214 admin/logs.php:358
+msgid "All event types"
+msgstr "Összes eseménytípus"
 
 #: admin/logs.php:210
 msgid "Keyword"
