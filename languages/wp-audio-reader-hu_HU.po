@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.41\n"
+"Project-Id-Version: WP Audio Reader 2.42\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-05 07:30+0000\n"
-"PO-Revision-Date: 2025-10-05 07:30+0000\n"
+"POT-Creation-Date: 2025-10-07 00:00+0000\n"
+"PO-Revision-Date: 2025-10-07 00:00+0000\n"
 "Last-Translator: WP Audio Reader Contributors <info@tavir.hu>\n"
 "Language-Team: Hungarian\n"
 "Language: hu_HU\n"
@@ -2211,17 +2211,64 @@ msgid "Visit"
 msgstr "Megnyitás"
 
 #: admin/details.php:23
-msgid "2.41: Comprehensive admin and user logging with filters, pagination, and retention safeguards."
-msgstr "2.41: Átfogó admin és felhasználói naplózás szűrőkkel, lapozással és megőrzési védelemmel."
+msgid "2.42: Admin log viewer gains reliable filtering, 10–1000 entry pagination, and cache flush audit entries."
+msgstr "2.42: Az admin naplónéző megbízható szűrést, 10–1000 soros lapozást és cache ürítés naplózást kapott."
 
 #: admin/details.php:24
-msgid "2.41: Átfogó admin és felhasználói naplózás szűrőkkel, lapozással és megőrzési védelemmel."
-msgstr "2.41: Átfogó admin és felhasználói naplózás szűrőkkel, lapozással és megőrzési védelemmel."
+msgid "2.42: Az admin naplónéző megbízható szűrést, 10–1000 soros lapozást és cache ürítés naplózást kapott."
+msgstr "2.42: Az admin naplónéző megbízható szűrést, 10–1000 soros lapozást és cache ürítés naplózást kapott."
 
 #: admin/details.php:25
-msgid "2.41: Live TTS language switching with shared speed presets and a dedicated rate slider."
-msgstr "2.41: Valós idejű TTS nyelvváltás közös sebesség presetekkel és dedikált sebesség csúszkával."
+msgid "2.42: Frontend TTS sliders display numeric tooltips, and documentation links sit below the bilingual selectors."
+msgstr "2.42: A frontend TTS csúszkák számszerű tooltipet mutatnak, a GitHub dokumentációs hivatkozás a kétnyelvű választó alatt jelenik meg."
 
 #: admin/details.php:26
-msgid "2.41: Valós idejű TTS nyelvváltás közös sebesség presetekkel és külön sebesség csúszkával."
-msgstr "2.41: Valós idejű TTS nyelvváltás közös sebesség presetekkel és külön sebesség csúszkával."
+msgid "2.42: A frontend TTS csúszkák számszerű tooltipet mutatnak, a GitHub dokumentációs hivatkozás a kétnyelvű választó alatt jelenik meg."
+msgstr "2.42: A frontend TTS csúszkák számszerű tooltipet mutatnak, a GitHub dokumentációs hivatkozás a kétnyelvű választó alatt jelenik meg."
+
+msgid "Cache Maintenance"
+msgstr "Gyorsítótár karbantartás"
+
+msgid "Detected caches"
+msgstr "Észlelt gyorsítótárak"
+
+msgid "No cache integrations detected"
+msgstr "Nem található kompatibilis gyorsítótár integráció."
+
+msgid "WordPress Object Cache"
+msgstr "WordPress objektum gyorsítótár"
+
+msgid "WP Super Cache"
+msgstr "WP Super Cache"
+
+msgid "WP Rocket"
+msgstr "WP Rocket"
+
+msgid "W3 Total Cache"
+msgstr "W3 Total Cache"
+
+msgid "LiteSpeed Cache"
+msgstr "LiteSpeed Cache"
+
+msgid "SiteGround Optimizer"
+msgstr "SiteGround Optimizer"
+
+# translators: 1: opening anchor tag, 2: documentation URL, 3: closing anchor tag.
+msgid "For detailed documentation, visit the GitHub project page: %1$s%2$s%3$s"
+msgstr "Részletes dokumentációért látogasd meg a GitHub projektoldalt: %1$s%2$s%3$s"
+
+#: includes/user-log.php:703
+msgid "User Log Settings"
+msgstr "Felhasználói napló beállítások"
+
+msgid "2.42: Admin log pagination defaults to 10 entries, filtering reads archived files, and cache flushes are recorded."
+msgstr "2.42: Az admin napló alapértelmezett lapmérete 10 bejegyzés, a szűrők az archív fájlokat is feldolgozzák, és a cache ürítések naplózódnak."
+
+msgid "2.42: Az admin napló alapértelmezett lapmérete 10 bejegyzés, a szűrők az archív fájlokat is feldolgozzák, és a cache ürítések naplózódnak."
+msgstr "2.42: Az admin napló alapértelmezett lapmérete 10 bejegyzés, a szűrők az archív fájlokat is feldolgozzák, és a cache ürítések naplózódnak."
+
+msgid "2.42: User log telemetry captures play/pause/stop/close events with total playback time per session."
+msgstr "2.42: A felhasználói napló rögzíti a lejátszás/szünet/stop/bezárás eseményeket és az összesített hallgatási időt."
+
+msgid "2.42: A felhasználói napló rögzíti a lejátszás/szünet/stop/bezárás eseményeket és az összesített hallgatási időt."
+msgstr "2.42: A felhasználói napló rögzíti a lejátszás/szünet/stop/bezárás eseményeket és az összesített hallgatási időt."

@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.41
+ * Version: 2.42
  *
  * Changelog:
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
@@ -358,6 +358,13 @@
   function clampOneDecimal(value, min, max){
     const clamped = clamp(value, min, max);
     return parseFloat(formatOneDecimal(clamped));
+  }
+
+  function updateSliderTooltip(element, value){
+    if (!element) return;
+    const formatted = formatOneDecimal(value);
+    element.setAttribute('title', formatted);
+    element.setAttribute('aria-valuetext', formatted);
   }
 
   function clampInt(value, min, max){
@@ -764,9 +771,11 @@
     }
     if (ttsPitchInp) {
       ttsPitchInp.value = formatOneDecimal(ttsPitch);
+      updateSliderTooltip(ttsPitchInp, ttsPitch);
     }
     if (ttsRateInp) {
       ttsRateInp.value = formatOneDecimal(ttsRate);
+      updateSliderTooltip(ttsRateInp, ttsRate);
     }
 
     function setPlayUI(playing){
@@ -895,6 +904,7 @@
         const val = clampOneDecimal(ttsPitchInp.value ?? ttsPitch, 0.5, 2.0);
         ttsPitch = val;
         ttsPitchInp.value = formatOneDecimal(val);
+        updateSliderTooltip(ttsPitchInp, val);
         writeStored(TTS_PITCH_KEY, formatOneDecimal(val));
       };
       ["input", "change", "blur"].forEach(evt => {
@@ -987,6 +997,7 @@
         const normalized = clampOneDecimal(Number.isFinite(raw) ? raw : ttsRate, 0.5, 3.0);
         ttsRate = normalized;
         ttsRateInp.value = formatOneDecimal(normalized);
+        updateSliderTooltip(ttsRateInp, normalized);
         writeStored(TTS_RATE_KEY, formatOneDecimal(normalized));
         if (fSpeed) {
           fSpeed.textContent = formatSpeedButtonLabel(normalized);
@@ -1174,6 +1185,7 @@
         ttsPitch = normalizedPitch;
         if (ttsPitchInp) {
           ttsPitchInp.value = formatOneDecimal(normalizedPitch);
+          updateSliderTooltip(ttsPitchInp, normalizedPitch);
         }
         writeStored(TTS_PITCH_KEY, formatOneDecimal(normalizedPitch));
       }
@@ -1192,6 +1204,7 @@
         ttsRate = normalizedRate;
         if (ttsRateInp) {
           ttsRateInp.value = formatOneDecimal(normalizedRate);
+          updateSliderTooltip(ttsRateInp, normalizedRate);
         }
         if (fSpeed) {
           fSpeed.textContent = formatSpeedButtonLabel(normalizedRate);
@@ -1303,6 +1316,10 @@
           const next = getNextSpeedStep(ttsRate, usableSteps);
           ttsRate = next;
           fSpeed.textContent = formatSpeedButtonLabel(next);
+          if (ttsRateInp) {
+            ttsRateInp.value = formatOneDecimal(next);
+            updateSliderTooltip(ttsRateInp, next);
+          }
           writeStored(TTS_RATE_KEY, formatOneDecimal(next));
           if (isPlaying) ttsRestart();
           logPlaybackEvent('INFO', 'TTS_SPEED', { speed: next });

@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /*
  * Admin – Logs
- * Version: 2.41
+ * Version: 2.42
  */
 
 function wp_audio_reader_render_logs_page() {
@@ -68,10 +68,10 @@ function wp_audio_reader_render_logs_page() {
                 $user_filter_end = '';
             }
 
-            $user_per_page_options = array( 25, 50, 100, 500, 1000 );
-            $requested_user_per_page = isset( $_GET['user_per_page'] ) ? intval( $_GET['user_per_page'] ) : 25;
+            $user_per_page_options = array( 10, 25, 50, 100, 500, 1000 );
+            $requested_user_per_page = isset( $_GET['user_per_page'] ) ? intval( $_GET['user_per_page'] ) : 10;
             if ( ! in_array( $requested_user_per_page, $user_per_page_options, true ) ) {
-                $requested_user_per_page = 25;
+                $requested_user_per_page = 10;
             }
 
             $requested_user_page = isset( $_GET['user_paged'] ) ? max( 1, intval( $_GET['user_paged'] ) ) : 1;
@@ -554,10 +554,10 @@ function wp_audio_reader_render_logs_page() {
                 $filter_end = '';
             }
 
-            $admin_per_page_options = array( 25, 50, 100, 500, 1000 );
-            $requested_admin_per_page = isset( $_GET['admin_per_page'] ) ? intval( $_GET['admin_per_page'] ) : 25;
+            $admin_per_page_options = array( 10, 25, 50, 100, 500, 1000 );
+            $requested_admin_per_page = isset( $_GET['admin_per_page'] ) ? intval( $_GET['admin_per_page'] ) : 10;
             if ( ! in_array( $requested_admin_per_page, $admin_per_page_options, true ) ) {
-                $requested_admin_per_page = 25;
+                $requested_admin_per_page = 10;
             }
 
             $requested_admin_page = isset( $_GET['paged'] ) ? max( 1, intval( $_GET['paged'] ) ) : 1;

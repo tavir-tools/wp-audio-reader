@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared admin helpers.
- * Version: 2.41
+ * Version: 2.42
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -42,22 +42,26 @@ if ( ! function_exists( 'wp_audio_reader_admin_header' ) ) {
         );
 
         echo '<div class="wp-audio-reader-admin-header">';
-        echo '<h1 class="wp-audio-reader-admin-heading">' . wp_kses_post( $heading ) . '</h1>';
-        echo '<nav class="wp-audio-reader-admin-nav" aria-label="' . esc_attr__( 'WP Audio Reader navigation', 'wp-audio-reader' ) . '">';
+        echo '<p class="wp-audio-reader-admin-title">' . wp_kses_post( $heading ) . '</p>';
+        echo '<h2 class="nav-tab-wrapper wp-clearfix" aria-label="' . esc_attr__( 'WP Audio Reader navigation', 'wp-audio-reader' ) . '">';
 
-        $links = array();
         foreach ( $pages as $slug => $page ) {
-            $label = esc_html( $page['label'] );
-            $url   = esc_url( $page['url'] );
+            $label   = esc_html( $page['label'] );
+            $url     = esc_url( $page['url'] );
+            $classes = array( 'nav-tab' );
             if ( $slug === $active ) {
-                $links[] = '<strong class="current">' . $label . '</strong>';
-            } else {
-                $links[] = '<a href="' . $url . '">' . $label . '</a>';
+                $classes[] = 'nav-tab-active';
             }
+
+            printf(
+                '<a href="%1$s" class="%2$s">%3$s</a>',
+                $url,
+                esc_attr( implode( ' ', $classes ) ),
+                $label
+            );
         }
 
-        echo implode( ' <span class="separator">|</span> ', $links );
-        echo '</nav>';
+        echo '</h2>';
         echo '</div>';
     }
 }
@@ -66,48 +70,62 @@ if ( ! function_exists( 'wp_audio_reader_flush_detected_caches' ) ) {
     /**
      * Flushes known WordPress caching plugins after settings change.
      *
-     * @return bool Whether at least one cache flush routine ran.
+     * @return array{
+     *     flushed: bool,
+     *     actions: string[],
+     * } Summary of attempted cache routines.
      */
     function wp_audio_reader_flush_detected_caches() {
         $flushed = false;
+        $actions = array();
 
         if ( function_exists( 'wp_cache_flush' ) ) {
             wp_cache_flush();
-            $flushed = true;
+            $flushed   = true;
+            $actions[] = 'wp_cache_flush';
         }
 
         if ( function_exists( 'wp_cache_clear_cache' ) ) { // WP Super Cache.
             wp_cache_clear_cache();
-            $flushed = true;
+            $flushed   = true;
+            $actions[] = 'wp_cache_clear_cache';
         }
 
         if ( function_exists( 'rocket_clean_domain' ) ) { // WP Rocket.
             rocket_clean_domain();
-            $flushed = true;
+            $flushed   = true;
+            $actions[] = 'rocket_clean_domain';
         }
 
         if ( function_exists( 'w3tc_flush_all' ) ) { // W3 Total Cache.
             w3tc_flush_all();
-            $flushed = true;
+            $flushed   = true;
+            $actions[] = 'w3tc_flush_all';
         }
 
         if ( class_exists( '\\LiteSpeed_Cache_API' ) && method_exists( '\\LiteSpeed_Cache_API', 'purge_all' ) ) {
             \LiteSpeed_Cache_API::purge_all();
-            $flushed = true;
+            $flushed   = true;
+            $actions[] = 'litespeed_cache_purge_all';
         }
 
         if ( class_exists( '\\SiteGround_Optimizer\\Supercacher\\Supercacher' ) && method_exists( '\\SiteGround_Optimizer\\Supercacher\\Supercacher', 'purge_cache' ) ) {
             \SiteGround_Optimizer\Supercacher\Supercacher::purge_cache();
-            $flushed = true;
+            $flushed   = true;
+            $actions[] = 'siteground_optimizer_purge_cache';
         }
 
         /**
          * Fires after WP Audio Reader triggers cache flush routines.
          *
-         * @param bool $flushed Whether a cache flush was attempted.
+         * @param bool  $flushed Whether a cache flush was attempted.
+         * @param array $actions List of cache integration identifiers that were called.
          */
-        do_action( 'wp_audio_reader_cache_flushed', $flushed );
+        do_action( 'wp_audio_reader_cache_flushed', $flushed, $actions );
 
-        return $flushed;
+        return array(
+            'flushed' => $flushed,
+            'actions' => $actions,
+        );
     }
 }

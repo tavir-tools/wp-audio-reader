@@ -1,11 +1,12 @@
-=== WP Audio Reader ===
+=== WP Audio Reader 2.42 ===
 Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.8.2
 Requires PHP: 7.4
-Stable tag: 2.41
+Stable tag: 2.42
+Last updated: 2025-10-05
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +29,13 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, styled code blocks, and quick reset guidance.
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Automatic English/Hungarian detection based on the current WordPress locale with translation-ready strings and bundled templates.
+
+== Highlights in 2.42 ==
+
+* Admin and user log viewers now default to 10 results per page with 10/25/50/100/500/1000 options, ensuring archived files load correctly while cache flush actions are recorded alongside option changes.
+* User telemetry captures play, pause, stop, and close events with cumulative playback time and detailed page metadata for every session.
+* Pitch and speed sliders in the floating TTS panel show numeric tooltips seeded from the admin defaults so listeners always see the exact values being applied.
+* The bilingual Help screen surfaces the GitHub documentation link directly beneath the language selector and relies on native WordPress admin styling after removing redundant custom CSS.
 
 == Highlights in 2.41 ==
 
@@ -97,6 +105,12 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.42 =
+* Fixed admin log filtering so archived files display immediately with new 10/25/50/100/500/1000 pagination controls and cache flush audit entries.
+* Extended user logging to capture play, pause, stop, and close actions with cumulative playback duration, page URL, and media type.
+* Added numeric tooltips to the frontend TTS pitch and speed sliders that respect the configured admin defaults.
+* Moved the GitHub documentation link directly below the bilingual Help language selector and trimmed custom admin CSS in favour of WordPress core styles.
 
 = 2.41 =
 * Added comprehensive admin and user logging with pagination and filters.
@@ -218,15 +232,22 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 
 == Roadmap / TODO ==
 
-Version 2.40 is now considered stable and fully verified. The following backlog items seed the v2.41 baseline:
+Version 2.42 finalizes the unified logging, tooltip, and documentation refresh. Planning for version 2.43 focuses on:
 
-* Appearance customization for the player skin plus floating vs inline placement controls.
+* Performance optimization for log parsing, pagination, and archive rollover workloads.
+* Optional database-backed storage for admin and user logs to complement the protected file archives.
+* Richer analytics dashboard surfacing trends, filters, and export tooling based on the expanded telemetry.
+* Configurable retention automation with visual health indicators and scheduled pruning routines.
+* Enhanced appearance customization presets covering floating vs inline players and accessible colour themes.
+
+Longer-term backlog items remain under review:
+
 * Chapter markers generated from H2/H3 headings so listeners can jump between sections.
 * Optional external TTS provider integrations (OpenAI/Google, etc.) as fallback voices.
 * MP3 generation API integration with storage management for generated audio.
 * Audio blog library/archive to surface generated MP3 episodes.
 * Per-article admin toggle to choose MP3 or TTS defaults.
-* Administrator analytics dashboard building on the new logging pipeline (targeting ≥ v2.41).
+* Administrator analytics dashboard extensions building on the new logging pipeline.
 * Additional security reviews to validate file access paths and harden injection defenses.
 * User permission tiers controlling playback for guests vs registered listeners.
 * Shortcode parameter overrides for the `[audio_reader]` shortcode to adjust defaults per embed.

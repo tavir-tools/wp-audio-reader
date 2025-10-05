@@ -1,7 +1,7 @@
 <?php
 /**
  * User activity logging subsystem.
- * Version: 2.41
+ * Version: 2.42
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -299,7 +299,7 @@ function wp_audio_reader_write_user_log( $level, $event, $data = array(), $setti
     }
 
     $details = array();
-    $extra_keys = array( 'message', 'stack', 'source', 'context', 'debug', 'notes', 'errors' );
+    $extra_keys = array( 'message', 'stack', 'source', 'context', 'debug', 'notes', 'errors', 'client_timestamp' );
     foreach ( $extra_keys as $key ) {
         if ( isset( $data[ $key ] ) ) {
             $details[ $key ] = wp_audio_reader_sanitize_user_log_string( $data[ $key ] );
@@ -458,7 +458,7 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
         'start_date' => '',
         'end_date'   => '',
         'page'       => 1,
-        'per_page'   => 25,
+        'per_page'   => 10,
     );
 
     $args = wp_parse_args( $args, $defaults );
@@ -491,9 +491,9 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
     $page   = max( 1, intval( $args['page'] ) );
     $offset = ( $page - 1 ) * $per_page;
 
-    $user_filter  = strtolower( trim( $args['user'] ) );
-    $level_filter = strtoupper( trim( $args['level'] ) );
-    $event_filter = strtolower( trim( $args['event'] ) );
+    $user_filter  = trim( (string) $args['user'] );
+    $level_filter = strtoupper( trim( (string) $args['level'] ) );
+    $event_filter = trim( (string) $args['event'] );
     $start_filter = $args['start_date'] ? strtotime( $args['start_date'] . ' 00:00:00' ) : null;
     $end_filter   = $args['end_date'] ? strtotime( $args['end_date'] . ' 23:59:59' ) : null;
 
@@ -521,9 +521,13 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
             continue;
         }
 
-        $user_name = strtolower( (string) ( $decoded['user_label'] ?? '' ) );
-        if ( $user_filter && false === strpos( $user_name, $user_filter ) && (string) ( $decoded['user_id'] ?? '' ) !== $args['user'] ) {
-            continue;
+        $user_label = (string) ( $decoded['user_label'] ?? '' );
+        if ( $user_filter ) {
+            $matches_label = false !== stripos( $user_label, $user_filter );
+            $matches_id    = (string) ( $decoded['user_id'] ?? '' ) === $args['user'];
+            if ( ! $matches_label && ! $matches_id ) {
+                continue;
+            }
         }
 
         $entry_level = strtoupper( (string) ( $decoded['level'] ?? '' ) );
@@ -531,8 +535,8 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
             continue;
         }
 
-        $entry_event = strtolower( (string) ( $decoded['event'] ?? '' ) );
-        if ( $event_filter && false === strpos( $entry_event, $event_filter ) ) {
+        $entry_event = (string) ( $decoded['event'] ?? '' );
+        if ( $event_filter && false === stripos( $entry_event, $event_filter ) ) {
             continue;
         }
 
@@ -685,6 +689,30 @@ function wp_audio_reader_handle_delete_old_user_logs() {
     exit;
 }
 
+function wp_audio_reader_log_user_log_settings_update( $old_value, $value, $option ) {
+    if ( ! function_exists( 'wp_audio_reader_log_option_changes' ) ) {
+        return;
+    }
+
+    $log_settings  = wp_audio_reader_get_log_settings();
+    $force_logging = empty( $log_settings['enabled'] );
+
+    wp_audio_reader_log_option_changes(
+        $old_value,
+        $value,
+        __( 'User Log Settings', 'wp-audio-reader' ),
+        $log_settings,
+        $force_logging
+    );
+
+    if ( function_exists( 'wp_audio_reader_flush_detected_caches' ) && function_exists( 'wp_audio_reader_log_cache_flush_result' ) ) {
+        $flush = wp_audio_reader_flush_detected_caches();
+        if ( ! empty( $log_settings['enabled'] ) || $force_logging ) {
+            wp_audio_reader_log_cache_flush_result( $flush, $log_settings, $force_logging );
+        }
+    }
+}
+
 function wp_audio_reader_register_user_log_settings() {
     register_setting(
         'wp_audio_reader_user_logs_group',
@@ -701,6 +729,7 @@ function wp_audio_reader_register_user_log_actions() {
 
 add_action( 'admin_init', 'wp_audio_reader_register_user_log_settings' );
 add_action( 'admin_init', 'wp_audio_reader_register_user_log_actions' );
+add_action( 'update_option_' . WP_AUDIO_READER_USER_LOG_SETTINGS_OPTION, 'wp_audio_reader_log_user_log_settings_update', 10, 3 );
 
 function wp_audio_reader_handle_user_log_ajax() {
     $settings = wp_audio_reader_get_user_log_settings();
