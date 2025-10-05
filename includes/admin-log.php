@@ -155,38 +155,29 @@ function wp_audio_reader_escape_log_segment( $value ) {
 }
 
 function wp_audio_reader_is_valid_admin_log_line( $raw ) {
-    $raw = trim( (string) $raw );
-    if ( '' === $raw ) {
+    $raw = (string) $raw;
+
+    if ( '' === trim( $raw ) ) {
         return true;
     }
 
-    if ( preg_match( '/<script|<\/script|\bjavascript:/i', $raw ) ) {
+    $raw = preg_replace( '/^\xEF\xBB\xBF/u', '', $raw );
+    $normalized = str_replace( array( "\r\n", "\r" ), "\n", $raw );
+    $normalized = trim( $normalized, "\n" );
+
+    if ( preg_match( '/<script|<\/script|\bjavascript:/i', $normalized ) ) {
         return false;
     }
 
-    $parts = explode( '|', $raw );
-    if ( count( $parts ) < 3 ) {
+    $parts = explode( '|', $normalized );
+    if ( count( $parts ) < 7 ) {
         return false;
     }
 
-    foreach ( $parts as $segment ) {
-        $segment = trim( (string) $segment );
-        if ( '' === $segment ) {
-            continue;
-        }
-
-        $starts_with_brace   = ( '{' === substr( $segment, 0, 1 ) && '}' === substr( $segment, -1 ) );
-        $starts_with_bracket = ( '[' === substr( $segment, 0, 1 ) && ']' === substr( $segment, -1 ) );
-        if ( $starts_with_brace || $starts_with_bracket ) {
-            $decoded = json_decode( $segment, true );
-            if ( null === $decoded && JSON_ERROR_NONE !== json_last_error() ) {
-                return false;
-            }
-        }
-
-        if ( preg_match( '/<script|<\/script|\bjavascript:/i', $segment ) ) {
-            return false;
-        }
+    $timestamp_segment = trim( $parts[0] );
+    $timestamp_segment = trim( $timestamp_segment, " \t\n\r\0\x0B[]" );
+    if ( '' === $timestamp_segment || false === strtotime( $timestamp_segment ) ) {
+        return false;
     }
 
     return true;
@@ -601,7 +592,9 @@ function wp_audio_reader_write_admin_log( $action, $context, $field, $old, $new,
 }
 
 function wp_audio_reader_parse_log_line( $raw ) {
-    $raw = trim( (string) $raw );
+    $raw = (string) $raw;
+    $raw = preg_replace( '/^\xEF\xBB\xBF/u', '', $raw );
+    $raw = trim( $raw );
     if ( '' === $raw ) {
         return null;
     }
@@ -734,6 +727,7 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
         'limit'      => 200,
         'order'      => 'desc',
         'user'       => '',
+        'event'      => '',
         'keyword'    => '',
         'start_date' => '',
         'end_date'   => '',
@@ -773,13 +767,15 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
     $page     = max( 1, intval( $args['page'] ) );
     $offset   = ( $page - 1 ) * $per_page;
 
-    $user_filter  = trim( (string) $args['user'] );
-    $keyword      = trim( (string) $args['keyword'] );
-    $start_filter = $args['start_date'] ? strtotime( $args['start_date'] . ' 00:00:00' ) : null;
-    $end_filter   = $args['end_date'] ? strtotime( $args['end_date'] . ' 23:59:59' ) : null;
+    $user_filter   = trim( (string) $args['user'] );
+    $event_filter  = strtoupper( trim( (string) $args['event'] ) );
+    $keyword       = trim( (string) $args['keyword'] );
+    $start_filter  = $args['start_date'] ? strtotime( $args['start_date'] . ' 00:00:00' ) : null;
+    $end_filter    = $args['end_date'] ? strtotime( $args['end_date'] . ' 23:59:59' ) : null;
 
     $entries      = array();
     $users        = array();
+    $events       = array();
     $matched      = 0;
     $collected    = 0;
 
@@ -801,7 +797,15 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
             $users[ $entry['user_name'] ] = $entry['user_name'];
         }
 
+        if ( '' !== $entry['action'] ) {
+            $events[ strtoupper( $entry['action'] ) ] = $entry['action'];
+        }
+
         if ( $user_filter && false === stripos( $entry['user'], $user_filter ) ) {
+            continue;
+        }
+
+        if ( $event_filter && strtoupper( $entry['action'] ) !== $event_filter ) {
             continue;
         }
 
@@ -837,6 +841,7 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
     return array(
         'entries' => $entries,
         'users'   => array_values( $users ),
+        'events'  => array_values( $events ),
         'file'    => $file,
         'matched' => $matched,
         'total'   => $matched,
@@ -984,13 +989,16 @@ function wp_audio_reader_handle_download_log() {
         exit;
     }
 
-    $basename = basename( $file );
-    wp_audio_reader_write_admin_log( 'DOWNLOAD', __( 'Admin Logs', 'wp-audio-reader' ), $basename, '', $basename, 'success', $settings, true );
+    $basename     = basename( $file );
+    $log_message  = sprintf( __( 'Admin log downloaded (%s)', 'wp-audio-reader' ), $basename );
+    wp_audio_reader_write_admin_log( 'DOWNLOAD', __( 'Admin Logs', 'wp-audio-reader' ), __( 'Download log', 'wp-audio-reader' ), '-', $log_message, 'success', $settings, true );
 
     nocache_headers();
     header( 'Content-Type: text/plain; charset=utf-8' );
     header( 'Content-Disposition: attachment; filename=' . $basename );
-    header( 'Content-Length: ' . filesize( $file ) );
+    if ( false !== ( $size = @filesize( $file ) ) ) {
+        header( 'Content-Length: ' . $size );
+    }
     readfile( $file );
     exit;
 }

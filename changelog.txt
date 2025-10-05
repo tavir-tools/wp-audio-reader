@@ -5,6 +5,15 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-10
 Language: hu-HU
 
+## Version 2.45 (2025-10-12)
+
+### Highlights
+- Fixed admin log validation and quarantine handling.
+- Added event-type filter and pagination to log viewers.
+- Unified headers and style compliance with WordPress admin UI.
+- Safe, read-only download stream and self-logged access events.
+- Version and translation synchronization across all assets.
+
 ## Version 2.44 (2025-10-10)
 
 ### Highlights
@@ -42,6 +51,13 @@ Language: hu-HU
 ### Detailed release notes (migrated from CHANGELOG.md)
 # WP Audio Reader – Changelog
 
+## 2.45 · 2025-10-12
+- Fixed admin log validation and quarantine handling
+- Added event-type filter and pagination to log viewers
+- Unified headers and style compliance with WordPress admin UI
+- Safe, read-only download stream and self-logged access events
+- Version and translation synchronization across all assets
+
 ## 2.44 · 2025-10-10
 - Removed .htaccess protection from logs (direct access allowed)
 - Admin log now records all settings changes automatically
@@ -49,6 +65,13 @@ Language: hu-HU
 - User logs only generated when a player is present
 - Added Playback Duration tracking
 - Versioning, changelog, and documentation synced
+
+= 2.45 =
+* Fixed admin log validation and quarantine handling.
+* Added event-type filter and pagination to log viewers.
+* Unified headers and style compliance with WordPress admin UI.
+* Safe, read-only download stream and self-logged access events.
+* Version and translation synchronization across all assets.
 
 = 2.44 =
 - Removed .htaccess protection from logs (direct access allowed)

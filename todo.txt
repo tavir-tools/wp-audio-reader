@@ -1,6 +1,13 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.44 release (post-2.44 roadmap)
+Last updated for v2.45 release (post-2.45 roadmap)
+
+[Status for v2.45]
+--------------------------------
+✔ Fix admin log quarantine / filtering — DONE (2.45): validation now ignores harmless whitespace/BOMs and downloads stay read-only while logging access events.
+✔ Restored admin/user log viewer output with event-type filters plus 10–1000 pagination defaults.
+✔ Unified admin headers under the native WordPress `<h1>` with consistent navigation across all settings pages.
+✔ Version 2.45 metadata, documentation, and translations regenerated for English and Hungarian locales.
 
 [Status for v2.44]
 --------------------------------
@@ -43,6 +50,9 @@ Last updated for v2.44 release (post-2.44 roadmap)
 
 [Next steps]
 --------------------------------
+⏳ CSV/JSON log export option.
+⏳ Admin visual alerts (warning/error color coding).
+⏳ Enhanced accessibility (keyboard navigation in logs).
 ⏳ Future: External TTS provider API integration
 ⏳ Future: Advanced theme customization
 

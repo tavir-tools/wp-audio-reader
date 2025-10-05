@@ -1,7 +1,7 @@
 <?php
 /**
  * User activity logging subsystem.
- * Version: 2.44
+ * Version: 2.45
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -464,7 +464,7 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
         'start_date' => '',
         'end_date'   => '',
         'page'       => 1,
-        'per_page'   => 25,
+        'per_page'   => 10,
     );
 
     $args = wp_parse_args( $args, $defaults );
@@ -494,7 +494,7 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
     if ( $per_page <= 0 ) {
         $per_page = intval( $args['limit'] );
     }
-    $per_page = max( 25, min( 1000, $per_page ) );
+    $per_page = max( 10, min( 1000, $per_page ) );
     $page   = max( 1, intval( $args['page'] ) );
     $offset = ( $page - 1 ) * $per_page;
 

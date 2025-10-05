@@ -1,19 +1,10 @@
 /*
  * WP Audio Reader – Admin styles
- * Version: 2.44
+ * Version: 2.45
  */
 
 .wp-audio-reader-admin-header {
   margin-bottom: 1.5rem;
-}
-
-.wp-audio-reader-admin-title {
-  margin: 0 0 .5rem;
-  font-weight: 600;
-}
-
-.wp-audio-reader-admin-title a {
-  text-decoration: none;
 }
 
 .wp-audio-reader-admin-header .nav-tab-wrapper {

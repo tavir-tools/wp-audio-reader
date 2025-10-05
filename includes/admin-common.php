@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared admin helpers.
- * Version: 2.44
+ * Version: 2.45
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -35,14 +35,13 @@ if ( ! function_exists( 'wp_audio_reader_admin_header' ) ) {
         );
 
         $heading = sprintf(
-            /* translators: %1$s: linked author name, %2$s: plugin version number. */
-            __( 'WP Audio Reader by %1$s — v%2$s', 'wp-audio-reader' ),
-            '<a href="https://www.tavir.hu" target="_blank" rel="noopener noreferrer">TavIR</a>',
+            /* translators: %s: plugin version number. */
+            __( 'WP Audio Reader by TavIR — v%1$s', 'wp-audio-reader' ),
             esc_html( WP_AUDIO_READER_VERSION )
         );
 
         echo '<div class="wp-audio-reader-admin-header">';
-        echo '<p class="wp-audio-reader-admin-title">' . wp_kses_post( $heading ) . '</p>';
+        printf( '<h1 class="wp-heading-inline">%s</h1>', esc_html( $heading ) );
         echo '<h2 class="nav-tab-wrapper wp-clearfix" aria-label="' . esc_attr__( 'WP Audio Reader navigation', 'wp-audio-reader' ) . '">';
 
         foreach ( $pages as $slug => $page ) {
@@ -62,6 +61,7 @@ if ( ! function_exists( 'wp_audio_reader_admin_header' ) ) {
         }
 
         echo '</h2>';
+        echo '<hr class="wp-header-end">';
         echo '</div>';
     }
 }
