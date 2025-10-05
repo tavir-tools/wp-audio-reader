@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – TTS Settings
- * Version: 2.42
+ * Version: 2.43
  *
  * Provides detailed configuration for TTS:
  * - Language selection
@@ -107,6 +107,8 @@ function wp_audio_reader_render_tts_page() {
         $regex_default_lines[] = $pattern . ' => ' . ( $rule['replacement'] ?? '' );
     }
     $regex_default = implode( "\n", $regex_default_lines );
+    $regex_example_lines = wp_audio_reader_get_default_regex_example_lines();
+    $regex_examples_text = implode( "\n", $regex_example_lines );
 
     // defaults
     if (empty($opts['tts_lang'])) $opts['tts_lang'] = 'en-US';
@@ -278,10 +280,7 @@ stb. => és a többi</code></pre>
                     <td>
                         <textarea id="wp-audio-reader-regex-rules" name="wp_audio_reader_tts[regex_filters]" rows="6" style="width:100%;font-family:monospace;" data-default="<?php echo esc_attr( $regex_default ); ?>"><?php echo esc_textarea( $regex_value ); ?></textarea>
                         <p class="description"><?php echo esc_html__( 'Advanced replacements using regular expressions. Use the format "/pattern/ => replacement" (flags allowed). Leave empty if unsure.', 'wp-audio-reader' ); ?></p>
-                        <pre><code>/\d+V/ => <?php echo esc_html__( 'volt', 'wp-audio-reader' ); ?>
-/\d+mg/ => <?php echo esc_html__( 'milligram', 'wp-audio-reader' ); ?>
-/km\/h/ => <?php echo esc_html__( 'kilometers per hour', 'wp-audio-reader' ); ?>
-/Dr\./ => <?php echo esc_html__( 'Doctor', 'wp-audio-reader' ); ?></code></pre>
+                        <pre><code><?php echo esc_html( $regex_examples_text ); ?></code></pre>
                         <button type="button" class="button button-secondary wp-audio-reader-reset-rules"><?php echo esc_html__( 'Reset to defaults', 'wp-audio-reader' ); ?></button>
                         <p class="description"><?php echo esc_html__( 'Restores the standard sentence, abbreviation, selector and regex rules.', 'wp-audio-reader' ); ?></p>
                     </td>

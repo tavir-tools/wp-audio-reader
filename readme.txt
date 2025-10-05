@@ -1,12 +1,12 @@
-=== WP Audio Reader 2.42 ===
+=== WP Audio Reader 2.43 ===
 Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
-Requires at least: 5.8
-Tested up to: 6.8.2
+Requires at least: 6.0
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.42
-Last updated: 2025-10-05
+Stable tag: 2.43
+Last updated: 2025-10-08
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,18 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, styled code blocks, and quick reset guidance.
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Automatic English/Hungarian detection based on the current WordPress locale with translation-ready strings and bundled templates.
+
+== Highlights in 2.43 ==
+
+* Added WordPress 6.0 and PHP 7.4 compatibility requirements across the plugin metadata.
+* Fixed admin log filtering so archived files load reliably and quarantined entries surface clear notices.
+* Improved the TTS regex examples by rendering each rule on its own line for easier reading in both languages.
+* Added automatic logging for all admin settings changes across General, TTS, Admin Log, and User Log tabs.
+* Added a frontend debug overlay banner that displays the plugin name and current version automatically.
+* Verified and regenerated language files so every new 2.43 string ships with English and Hungarian translations.
+* Ensured the floating TTS pitch and speed sliders expose their numeric values via accessible tooltips.
+* Added admin log pagination options covering 10 to 1000 entries with accurate total counts.
+* Confirmed each admin save triggers a cache flush to prevent stale playback data.
 
 == Highlights in 2.42 ==
 
@@ -105,6 +117,16 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.43 =
+* Added WP and PHP version requirements.
+* Fixed admin log filtering and quarantine issues.
+* Improved TTS regex formatting for clarity.
+* Added automatic logging for all admin setting changes.
+* Debug overlay now displays plugin name and version.
+* Full language file verification and updates.
+* Tooltip now displays exact pitch/speed value.
+* Admin log pagination now includes 10–1000 entry options.
 
 = 2.42 =
 * Fixed admin log filtering so archived files display immediately with new 10/25/50/100/500/1000 pagination controls and cache flush audit entries.

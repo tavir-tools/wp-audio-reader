@@ -1,7 +1,7 @@
 <?php
 /**
  * User activity logging subsystem.
- * Version: 2.42
+ * Version: 2.43
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -470,6 +470,7 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
             'events'  => array(),
             'file'    => '',
             'matched' => 0,
+            'total'   => 0,
             'has_more'=> false,
         );
     }
@@ -487,7 +488,7 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
     if ( $per_page <= 0 ) {
         $per_page = intval( $args['limit'] );
     }
-    $per_page = max( 1, min( 1000, $per_page ) );
+    $per_page = max( 10, min( 1000, $per_page ) );
     $page   = max( 1, intval( $args['page'] ) );
     $offset = ( $page - 1 ) * $per_page;
 
@@ -566,6 +567,7 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
         'events'  => array_values( $events ),
         'file'    => $file,
         'matched' => $matched,
+        'total'   => $matched,
         'has_more'=> ( $matched > ( $offset + $collected ) ),
     );
 }
@@ -788,6 +790,7 @@ function wp_audio_reader_get_user_log_frontend_config() {
         'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
         'nonce'        => wp_create_nonce( 'wp_audio_reader_user_log' ),
         'action'       => WP_AUDIO_READER_USER_LOG_EVENT_ACTION,
+        'version'      => WP_AUDIO_READER_VERSION,
         'user'         => array(
             'id'    => $user_id,
             'label' => $user_label,
