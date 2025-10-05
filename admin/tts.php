@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – TTS Settings
- * Version: 2.45
+ * Version: 2.47
  *
  * Provides detailed configuration for TTS:
  * - Language selection
@@ -339,11 +339,16 @@ function wp_audio_reader_sanitize_tts_options( $input ) {
 // enqueue script
 add_action('admin_enqueue_scripts', function($hook){
     if (isset($_GET['page']) && $_GET['page']==='wp_audio_reader_tts') {
+        $tts_script = wp_audio_reader_get_asset_metadata( 'admin/tts.js' );
+        if ( ! $tts_script['exists'] ) {
+            return;
+        }
+
         wp_enqueue_script(
             'wp-audio-reader-tts',
-            WP_AUDIO_READER_URL.'admin/tts.js',
+            $tts_script['url'],
             array('jquery', 'wp-i18n'),
-            WP_AUDIO_READER_VERSION,
+            $tts_script['version'],
             true
         );
         wp_set_script_translations( 'wp-audio-reader-tts', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );

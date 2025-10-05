@@ -1,12 +1,12 @@
-=== WP Audio Reader 2.45 ===
+=== WP Audio Reader 2.47 ===
 Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 6.0
 Tested up to: 6.8.2
 Requires PHP: 8.1
-Stable tag: 2.45
-Last updated: 2025-10-12
+Stable tag: 2.47
+Last updated: 2025-11-22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,20 +15,27 @@ Adds an accessible floating audio player to WordPress posts and pages with MP3/T
 == Description ==
 
 ### English
-WP Audio Reader automatically attaches an audio player to every post and page. It can stream pre-rendered MP3 files or fall back to text-to-speech playback with a floating controller, built-in error sounds, and debug utilities for administrators. As of 2.21 the plugin ships with complete multilingual (i18n) coverage across PHP and JavaScript interfaces, bundles the translation template, includes an initial Hungarian translation, and documents that compiled `.mo` binaries stay out of version control because WordPress generates them on demand.
+WP Audio Reader delivers a floating audio experience for every post and page. It prefers MP3 sources, falls back to high quality text-to-speech, adapts to the viewer’s language automatically, and records detailed admin/user activity for auditing. Version 2.47 removes compiled translation binaries from the repository so WordPress regenerates them automatically, while 2.46 completes a fresh translation review, unifies the “Action” terminology, and extends log filtering with a status selector.
 
-* Floating player with play/pause, seeking, rewind/forward, speed control, and mute.
-* Embedded mini player shortcode for manual placement.
-* Automatic MP3 lookup based on the post slug with configurable storage paths.
-* Fallback URL handling and built-in error tones.
-* Debug overlay for missing audio diagnosis.
-* Custom TTS skip behaviour with admin-defined forward/backward sentence counts.
-* Configurable playback speed presets shared by MP3 and TTS playback.
-* Floating player title options (plugin name, page metadata, custom text, truncation or scroll behaviours with configurable length).
-* Configurable TTS rules: sentence splitting, abbreviation expansion, exclusion selectors, and regex-based clean-up directly from the admin (regex textarea keeps one rule per line for easier editing).
-* Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, styled code blocks, and quick reset guidance.
-* Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
-* Automatic English/Hungarian detection based on the current WordPress locale with translation-ready strings and bundled templates.
+Key capabilities:
+* Floating controller with play/pause, seek, skip, mute, and shared speed presets.
+* Automatic MP3 discovery with configurable storage modes and graceful TTS fallback (including error tones).
+* Customisable TTS rules (sentence boundaries, abbreviation replacements, selector/regex filters, multilingual defaults).
+* Detailed admin & user logging with pagination, status filtering, retention controls, cache-flush tracking, and read-only downloads.
+* Multilingual UI with automatic English/Hungarian detection, regenerated POT/PO files, and bundled help content (WordPress now builds `.mo` files per-site).
+* Shortcode, debug overlay, and floating title options for embedding the player exactly where you need it.
+
+== Highlights in 2.47 ==
+
+* Removed compiled `.mo` translation binaries from version control so WordPress generates them automatically during install or updates.
+* Documented the dynamic translation workflow that keeps `.po/.pot` catalogs authoritative in `/languages/`.
+
+== Highlights in 2.46 ==
+
+* Full translation verification and completion for English & Hungarian.
+* Admin log filtering extended to include the status field.
+* Unified “Action” terminology across admin and user log viewers.
+* Documentation refreshed with an expanded bilingual description.
 
 == Highlights in 2.45 ==
 
@@ -99,18 +106,15 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Additional hardening for log paths, nonces, direct-access validation, and email notifications when limits are reached.
 
 ### Magyar
-A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátszót kapcsol. Kezeli az előre legenerált MP3 fájlokat, illetve szövegfelolvasásra (TTS) vált, ha nincs elérhető MP3. A lebegő vezérlő teljeskörű (play/pause, előre-hátra ugrás, sebesség, némítás), a hibakezeléshez beépített hibahangok állnak rendelkezésre, a rendszergazdák számára pedig részletes debug információk jelennek meg. A 2.21-es verziótól kezdődően a teljes felület fordítható (PHP és JavaScript rétegben egyaránt), mellékeljük a POT sablont és az első, hu_HU fordítást, miközben a lefordított `.mo` fájlok nem kerülnek verziókövetés alá, mert a WordPress telepítéskor előállítja őket.
+A WP Audio Reader lebegő hangélményt ad minden oldalhoz és bejegyzéshez. Előnyben részesíti a saját MP3 fájlokat, szükség esetén nagy pontosságú szövegfelolvasásra vált, automatikusan igazodik a WordPress nyelvéhez, és részletes admin/felhasználói naplókat vezet ellenőrzéshez. A 2.47-es verzió eltávolítja a lefordított `.mo` binárisokat a tárhelyről, így a WordPress telepítéskor újragenerálja őket, míg a 2.46-os verzió teljes fordítás-ellenőrzést végez, egységesíti az „Akció” megnevezést, és státusz szerinti szűrőt ad a naplókhoz.
 
-* Lebegő lejátszó play/pause, csúszka, vissza/előre ugrás, sebesség állítás és némítás funkcióval.
-* Beágyazható mini lejátszó shortcode.
-* Automatikus MP3 keresés a bejegyzés slug alapján konfigurálható elérési utakkal.
-* Fallback URL kezelés és beépített hibahangok.
-* Részletes debug felület a hiányzó audiók nyomon követéséhez.
-* Testreszabható TTS léptetés adminban megadható előre/hátra mondatszámmal.
-* Állítható lejátszási sebesség presetek, amelyek MP3 és TTS lejátszóra is érvényesek.
-* Lebegő címsor opciók (plugin név, oldal metaadatok, egyedi szöveg, levágás vagy balra/jobbra görgetés beállítható hosszkorláttal).
-* Automatikus angol/magyar nyelvfelismerés a WordPress lokalizáció alapján, fordításra kész sztringekkel és mellékelt sablonokkal.
-* Kétnyelvű súgóoldal részletes TTS szabálygyűjteménnyel, regex és szelektor példákkal, valamint gyors visszaállítási útmutatóval.
+Fő funkciók:
+* Lebegő vezérlő lejátszás/szünet, csúszka, előre/hátra ugrás, némítás és közös sebesség-presettek támogatásával.
+* Automatikus MP3 keresés konfigurálható tárolási módokkal és rugalmas TTS fallbackkel (hibahangokkal együtt).
+* Testreszabható TTS szabályok (mondathatárok, rövidítéscserék, CSS/regex szűrők, többnyelvű alapbeállítások).
+* Részletes admin és felhasználói naplók lapozással, státusz szűréssel, megőrzési limitekkel, cache-flush naplózással és csak olvasható letöltésekkel.
+* Többnyelvű felület automatikus angol/magyar felismeréssel, frissített POT/PO fájlokkal és beépített súgóval (a WordPress telepítéskor készíti el a `.mo` fájlokat).
+* Shortcode, debug overlay és lebegő címsor beállítások a lejátszó rugalmas elhelyezéséhez.
 
 == Installation ==
 
@@ -126,13 +130,17 @@ A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátsz�
 A bilingual (English/Hungarian) help page is bundled within the WordPress admin area under **Audio Reader → Help**. The latest version is also published on GitHub: https://github.com/tavir/wp-audio-reader
 
 = Does the plugin support translations? =
-Yes. Place `.po` files inside the `languages` directory (WordPress will generate the matching `.mo` binaries on install, so they are intentionally not stored in version control). A starter POT file ships with the plugin, the text domain is `wp-audio-reader`, and version 2.21 bundles a ready-to-use Hungarian (hu_HU) translation.
+Yes. Place `.po` files inside the `languages` directory (WordPress will generate the matching `.mo` binaries on install, so they are intentionally not stored in version control). As of version 2.47 the repository excludes compiled `.mo` assets entirely, keeping the build lightweight while WordPress regenerates them automatically. A starter POT file ships with the plugin, the text domain is `wp-audio-reader`, and version 2.21 bundles a ready-to-use Hungarian (hu_HU) translation.
 
 == Screenshots ==
 1. Floating audio player with MP3 controls.
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.47 =
+* Removed compiled `.mo` translation binaries from version control so WordPress regenerates them automatically during installs and updates.
+* Documented the dynamic translation workflow that keeps `.po/.pot` catalogs authoritative in `/languages/`.
 
 = 2.43 =
 * Added WP and PHP version requirements.

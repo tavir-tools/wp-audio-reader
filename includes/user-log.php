@@ -1,7 +1,7 @@
 <?php
 /**
  * User activity logging subsystem.
- * Version: 2.45
+ * Version: 2.47
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -510,6 +510,7 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
     $users     = array();
     $events    = array();
     $types     = array();
+    $levels    = array();
     $matched   = 0;
     $collected = 0;
     $total     = 0;
@@ -545,6 +546,10 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
         $entry_level = strtoupper( (string) ( $decoded['level'] ?? '' ) );
         if ( $level_filter && $level_filter !== $entry_level ) {
             continue;
+        }
+
+        if ( $entry_level ) {
+            $levels[ $entry_level ] = $entry_level;
         }
 
         $entry_event = (string) ( $decoded['event'] ?? '' );
@@ -594,6 +599,7 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
         'users'   => array_values( $users ),
         'events'  => array_values( $events ),
         'types'   => array_values( array_unique( $types ) ),
+        'levels'  => array_values( $levels ),
         'file'    => $file,
         'matched' => $matched,
         'total'   => $total,

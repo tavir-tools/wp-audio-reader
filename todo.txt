@@ -1,6 +1,20 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.45 release (post-2.45 roadmap)
+Last updated for v2.47 release (post-2.47 roadmap)
+
+[Status for v2.47]
+--------------------------------
+✔ Removed compiled `.mo` translation binaries from version control and added a scoped ignore rule.
+✔ Documented the runtime translation workflow in the changelog/readme and confirmed WordPress loads `.po` catalogs.
+✔ Verified metadata, headers, and constants reflect version 2.47 across the plugin.
+✔ Preserved the regenerated English and Hungarian `.po/.pot` catalogs as the authoritative sources.
+
+[Status for v2.46]
+--------------------------------
+✔ Completed full translation verification for en_US and hu_HU (.pot regenerated, .po synchronized).
+✔ Extended admin log filters with a dedicated status selector and consistent pagination behaviour.
+✔ Unified “Action” terminology across admin and user log tables, filters, and summaries.
+✔ Refreshed readme, changelog, and roadmap entries with bilingual descriptions for the 2.46 release.
 
 [Status for v2.45]
 --------------------------------
@@ -40,12 +54,12 @@ Last updated for v2.45 release (post-2.45 roadmap)
 ✔ Help centre expanded with regex examples, bilingual anchors, and GitHub reference material.
 ✔ Full i18n synchronization, refreshed POT/PO bundles, and locale detection improvements.
 
-[Planning for v2.45]
+[Planning for v2.48]
 --------------------------------
-⏳ Performance optimization for log parsing, pagination, and archive rollover.
+⏳ CSV/JSON export workflow for admin and user logs (column picker, filter presets, scheduled delivery).
+⏳ Analytics dashboard view with playback/error charts, top content tables, and locale breakdowns.
 ⏳ Evaluate optional database-backed log storage alongside the flat-file archives (with migration tooling).
-⏳ Prototype analytics dashboard panels (charts, filters, CSV/JSON export) fuelled by the richer telemetry.
-⏳ Configurable retention and warning indicators surfaced in the admin with proactive cleanup suggestions.
+⏳ Performance optimization for log parsing, pagination, and archive rollover.
 ⏳ Enhanced appearance presets for floating vs inline players, including high-contrast and low-vision themes.
 
 [Next steps]

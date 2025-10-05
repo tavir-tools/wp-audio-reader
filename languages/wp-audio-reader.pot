@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.45\n"
+"Project-Id-Version: WP Audio Reader 2.47\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-12 00:00+0000\n"
+"POT-Creation-Date: 2025-11-22 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
+#: wp-audio-reader.php:59
+msgid "The following WP Audio Reader assets are missing: %s"
+msgstr ""
+
+#: admin/logs.php:24 admin/logs.php:230 includes/admin-common.php:28
 msgid "Logs"
 msgstr ""
 
@@ -143,7 +148,7 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
-msgid "Entries %1$d–%2$d of %3$d matching events (log contains %4$d records)."
+msgid "Entries %1$d–%2$d of %3$d matching actions (log contains %4$d records)."
 msgstr ""
 
 msgid "Available user log files"
@@ -1362,11 +1367,11 @@ msgid "User"
 msgstr ""
 
 #: admin/logs.php:210 admin/logs.php:353
-msgid "Event type"
+msgid "All actions"
 msgstr ""
 
-#: admin/logs.php:214 admin/logs.php:358
-msgid "All event types"
+#: admin/logs.php:214 admin/logs.php:359
+msgid "All statuses"
 msgstr ""
 
 #: admin/logs.php:210
@@ -1409,7 +1414,7 @@ msgstr ""
 msgid "Timestamp"
 msgstr ""
 
-#: admin/logs.php:244
+#: admin/logs.php:244 admin/logs.php:346 admin/logs.php:840
 msgid "Action"
 msgstr ""
 
@@ -1649,10 +1654,6 @@ msgstr ""
 
 #: admin/tts.php:286
 msgid "Restores the standard sentence, abbreviation, selector and regex rules."
-msgstr ""
-
-#: includes/admin-common.php:28
-msgid "Logs"
 msgstr ""
 
 #: includes/admin-common.php:20

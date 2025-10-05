@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /*
  * Admin – Logs
- * Version: 2.45
+ * Version: 2.47
  */
 
 function wp_audio_reader_render_logs_page() {
@@ -54,9 +54,10 @@ function wp_audio_reader_render_logs_page() {
                 $user_selected_file = '';
             }
 
-            $user_filter_name  = isset( $_GET['user_filter_name'] ) ? sanitize_text_field( wp_unslash( $_GET['user_filter_name'] ) ) : '';
-            $user_filter_event = isset( $_GET['user_filter_event'] ) ? sanitize_text_field( wp_unslash( $_GET['user_filter_event'] ) ) : '';
-            $user_filter_type = isset( $_GET['user_filter_type'] ) ? sanitize_key( wp_unslash( $_GET['user_filter_type'] ) ) : '';
+            $user_filter_name   = isset( $_GET['user_filter_name'] ) ? sanitize_text_field( wp_unslash( $_GET['user_filter_name'] ) ) : '';
+            $user_filter_event  = isset( $_GET['user_filter_event'] ) ? sanitize_text_field( wp_unslash( $_GET['user_filter_event'] ) ) : '';
+            $user_filter_status = isset( $_GET['user_filter_status'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_GET['user_filter_status'] ) ) ) : '';
+            $user_filter_type   = isset( $_GET['user_filter_type'] ) ? sanitize_key( wp_unslash( $_GET['user_filter_type'] ) ) : '';
             $user_filter_url  = isset( $_GET['user_filter_url'] ) ? sanitize_text_field( wp_unslash( $_GET['user_filter_url'] ) ) : '';
 
             $user_filter_start = isset( $_GET['user_filter_start'] ) ? preg_replace( '/[^0-9\-]/', '', wp_unslash( $_GET['user_filter_start'] ) ) : '';
@@ -84,6 +85,7 @@ function wp_audio_reader_render_logs_page() {
                     'page'       => $requested_user_page,
                     'user'       => $user_filter_name,
                     'event'      => $user_filter_event,
+                    'level'      => $user_filter_status,
                     'type'       => $user_filter_type,
                     'page_url'   => $user_filter_url,
                     'start_date' => $user_filter_start,
@@ -95,9 +97,11 @@ function wp_audio_reader_render_logs_page() {
             $user_entries = $user_entries_result['entries'];
             $user_users   = $user_entries_result['users'];
             $user_events  = $user_entries_result['events'];
+            $user_levels  = isset( $user_entries_result['levels'] ) ? (array) $user_entries_result['levels'] : array();
             $user_types   = isset( $user_entries_result['types'] ) ? (array) $user_entries_result['types'] : array();
             sort( $user_users, SORT_NATURAL | SORT_FLAG_CASE );
             sort( $user_events, SORT_NATURAL | SORT_FLAG_CASE );
+            sort( $user_levels, SORT_NATURAL | SORT_FLAG_CASE );
             sort( $user_types, SORT_NATURAL | SORT_FLAG_CASE );
             $user_matched  = intval( $user_entries_result['matched'] );
             $user_total_records = intval( $user_entries_result['total'] );
@@ -116,6 +120,7 @@ function wp_audio_reader_render_logs_page() {
                         'page'       => $requested_user_page,
                         'user'       => $user_filter_name,
                         'event'      => $user_filter_event,
+                        'level'      => $user_filter_status,
                         'type'       => $user_filter_type,
                         'page_url'   => $user_filter_url,
                         'start_date' => $user_filter_start,
@@ -128,6 +133,8 @@ function wp_audio_reader_render_logs_page() {
                 sort( $user_users, SORT_NATURAL | SORT_FLAG_CASE );
                 $user_events  = $user_entries_result['events'];
                 sort( $user_events, SORT_NATURAL | SORT_FLAG_CASE );
+                $user_levels  = isset( $user_entries_result['levels'] ) ? (array) $user_entries_result['levels'] : array();
+                sort( $user_levels, SORT_NATURAL | SORT_FLAG_CASE );
                 $user_matched  = intval( $user_entries_result['matched'] );
                 $user_total_records = intval( $user_entries_result['total'] );
                 $user_types         = isset( $user_entries_result['types'] ) ? (array) $user_entries_result['types'] : array();
@@ -157,6 +164,7 @@ function wp_audio_reader_render_logs_page() {
                 'user_log_file'    => $user_selected_file,
                 'user_filter_name' => $user_filter_name,
                 'user_filter_event'=> $user_filter_event,
+                'user_filter_status' => $user_filter_status,
                 'user_filter_type' => $user_filter_type,
                 'user_filter_url'  => $user_filter_url,
                 'user_filter_start'=> $user_filter_start,
@@ -201,6 +209,19 @@ function wp_audio_reader_render_logs_page() {
                                 <input type="checkbox" name="<?php echo esc_attr( WP_AUDIO_READER_USER_LOG_SETTINGS_OPTION ); ?>[enabled]" value="1" <?php checked( ! empty( $user_settings['enabled'] ) ); ?>>
                                 <?php echo esc_html__( 'Capture playback actions, page timings, and JavaScript errors.', 'wp-audio-reader' ); ?>
                             </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="wp-audio-reader-user-filter-status"><?php echo esc_html__( 'Status', 'wp-audio-reader' ); ?></label></th>
+                        <td>
+                            <select id="wp-audio-reader-user-filter-status" name="user_filter_status">
+                                <option value="" <?php selected( $user_filter_status, '' ); ?>><?php echo esc_html__( 'All statuses', 'wp-audio-reader' ); ?></option>
+                                <?php foreach ( $user_levels as $level_label ) :
+                                    $level_value = strtoupper( $level_label );
+                                    ?>
+                                    <option value="<?php echo esc_attr( $level_value ); ?>" <?php selected( $user_filter_status, $level_value ); ?>><?php echo esc_html( $level_value ); ?></option>
+                                <?php endforeach; ?>
+                            </select>
                         </td>
                     </tr>
                     <tr>
@@ -341,10 +362,10 @@ function wp_audio_reader_render_logs_page() {
                         </td>
                     </tr>
                     <tr>
-                        <th scope="row"><label for="wp-audio-reader-user-filter-event"><?php echo esc_html__( 'Event type', 'wp-audio-reader' ); ?></label></th>
+                        <th scope="row"><label for="wp-audio-reader-user-filter-event"><?php echo esc_html__( 'Action', 'wp-audio-reader' ); ?></label></th>
                         <td>
                             <select id="wp-audio-reader-user-filter-event" name="user_filter_event">
-                                <option value="" <?php selected( $user_filter_event, '' ); ?>><?php echo esc_html__( 'All event types', 'wp-audio-reader' ); ?></option>
+                                <option value="" <?php selected( $user_filter_event, '' ); ?>><?php echo esc_html__( 'All actions', 'wp-audio-reader' ); ?></option>
                                 <?php foreach ( $user_events as $event_label ) : ?>
                                     <option value="<?php echo esc_attr( $event_label ); ?>" <?php selected( $user_filter_event, $event_label ); ?>><?php echo esc_html( $event_label ); ?></option>
                                 <?php endforeach; ?>
@@ -407,8 +428,8 @@ function wp_audio_reader_render_logs_page() {
                     <thead>
                         <tr>
                             <th><?php echo esc_html__( 'Timestamp', 'wp-audio-reader' ); ?></th>
-                            <th><?php echo esc_html__( 'Level', 'wp-audio-reader' ); ?></th>
-                            <th><?php echo esc_html__( 'Event', 'wp-audio-reader' ); ?></th>
+                            <th><?php echo esc_html__( 'Status', 'wp-audio-reader' ); ?></th>
+                            <th><?php echo esc_html__( 'Action', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'User / session', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'Page', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'Playback details', 'wp-audio-reader' ); ?></th>
@@ -483,7 +504,7 @@ function wp_audio_reader_render_logs_page() {
                     <p class="description">
                         <?php
                         printf(
-                            esc_html__( 'Entries %1$d–%2$d of %3$d matching events (log contains %4$d records).', 'wp-audio-reader' ),
+                            esc_html__( 'Entries %1$d–%2$d of %3$d matching actions (log contains %4$d records).', 'wp-audio-reader' ),
                             number_format_i18n( $range_start ),
                             number_format_i18n( $range_end ),
                             number_format_i18n( $user_matched ),
@@ -575,6 +596,7 @@ function wp_audio_reader_render_logs_page() {
 
             $filter_user    = isset( $_GET['filter_user'] ) ? sanitize_text_field( wp_unslash( $_GET['filter_user'] ) ) : '';
             $filter_event   = isset( $_GET['filter_event'] ) ? sanitize_text_field( wp_unslash( $_GET['filter_event'] ) ) : '';
+            $filter_status  = isset( $_GET['filter_status'] ) ? sanitize_key( wp_unslash( $_GET['filter_status'] ) ) : '';
             $filter_keyword = isset( $_GET['filter_keyword'] ) ? sanitize_text_field( wp_unslash( $_GET['filter_keyword'] ) ) : '';
 
             $filter_start = isset( $_GET['filter_start'] ) ? preg_replace( '/[^0-9\-]/', '', wp_unslash( $_GET['filter_start'] ) ) : '';
@@ -602,6 +624,7 @@ function wp_audio_reader_render_logs_page() {
                     'page'       => $requested_admin_page,
                     'user'       => $filter_user,
                     'event'      => $filter_event,
+                    'status'     => $filter_status,
                     'keyword'    => $filter_keyword,
                     'start_date' => $filter_start,
                     'end_date'   => $filter_end,
@@ -614,6 +637,8 @@ function wp_audio_reader_render_logs_page() {
             sort( $available_users, SORT_NATURAL | SORT_FLAG_CASE );
             $available_events = isset( $entries_result['events'] ) ? (array) $entries_result['events'] : array();
             sort( $available_events, SORT_NATURAL | SORT_FLAG_CASE );
+            $available_statuses = isset( $entries_result['statuses'] ) ? (array) $entries_result['statuses'] : array();
+            sort( $available_statuses, SORT_NATURAL | SORT_FLAG_CASE );
             $matched        = intval( $entries_result['matched'] );
             $total_entries  = intval( $entries_result['total'] ?? $matched );
             if ( $total_entries > 0 && $matched <= 0 ) {
@@ -634,6 +659,7 @@ function wp_audio_reader_render_logs_page() {
                         'page'       => $requested_admin_page,
                         'user'       => $filter_user,
                         'event'      => $filter_event,
+                        'status'     => $filter_status,
                         'keyword'    => $filter_keyword,
                         'start_date' => $filter_start,
                         'end_date'   => $filter_end,
@@ -645,6 +671,8 @@ function wp_audio_reader_render_logs_page() {
                 sort( $available_users, SORT_NATURAL | SORT_FLAG_CASE );
                 $available_events = isset( $entries_result['events'] ) ? (array) $entries_result['events'] : array();
                 sort( $available_events, SORT_NATURAL | SORT_FLAG_CASE );
+                $available_statuses = isset( $entries_result['statuses'] ) ? (array) $entries_result['statuses'] : array();
+                sort( $available_statuses, SORT_NATURAL | SORT_FLAG_CASE );
                 $matched        = intval( $entries_result['matched'] );
                 $total_entries  = intval( $entries_result['total'] ?? $matched );
                 if ( $total_entries > 0 && $matched <= 0 ) {
@@ -675,6 +703,7 @@ function wp_audio_reader_render_logs_page() {
                 'log_file'        => $selected_file,
                 'filter_user'     => $filter_user,
                 'filter_event'    => $filter_event,
+                'filter_status'   => $filter_status,
                 'filter_keyword'  => $filter_keyword,
                 'filter_start'    => $filter_start,
                 'filter_end'      => $filter_end,
@@ -835,12 +864,26 @@ function wp_audio_reader_render_logs_page() {
                         </td>
                     </tr>
                     <tr>
-                        <th scope="row"><label for="wp-audio-reader-filter-event"><?php echo esc_html__( 'Event type', 'wp-audio-reader' ); ?></label></th>
+                        <th scope="row"><label for="wp-audio-reader-filter-event"><?php echo esc_html__( 'Action', 'wp-audio-reader' ); ?></label></th>
                         <td>
                             <select id="wp-audio-reader-filter-event" name="filter_event">
-                                <option value="" <?php selected( $filter_event, '' ); ?>><?php echo esc_html__( 'All event types', 'wp-audio-reader' ); ?></option>
+                                <option value="" <?php selected( $filter_event, '' ); ?>><?php echo esc_html__( 'All actions', 'wp-audio-reader' ); ?></option>
                                 <?php foreach ( $available_events as $event_name ) : ?>
                                     <option value="<?php echo esc_attr( $event_name ); ?>" <?php selected( $filter_event, $event_name ); ?>><?php echo esc_html( $event_name ); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="wp-audio-reader-filter-status"><?php echo esc_html__( 'Status', 'wp-audio-reader' ); ?></label></th>
+                        <td>
+                            <select id="wp-audio-reader-filter-status" name="filter_status">
+                                <option value="" <?php selected( $filter_status, '' ); ?>><?php echo esc_html__( 'All statuses', 'wp-audio-reader' ); ?></option>
+                                <?php foreach ( $available_statuses as $status_name ) :
+                                    $status_value = sanitize_key( $status_name );
+                                    $status_label = ucfirst( $status_value );
+                                    ?>
+                                    <option value="<?php echo esc_attr( $status_value ); ?>" <?php selected( $filter_status, $status_value ); ?>><?php echo esc_html( $status_label ); ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </td>
