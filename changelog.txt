@@ -5,6 +5,14 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-04
 Language: hu-HU
 
+= 2.41 =
+* Added comprehensive admin and user logging with pagination and filters.
+* Enhanced TTS language switching and real-time playback handling.
+* Added per-type skip time and speed controls.
+* Expanded Help section with regex examples and GitHub reference.
+* Unified admin headers show plugin version with quick navigation and trigger cache flushes after saves.
+* Completed full i18n audit and translation sync.
+
 = 2.40 =
 * Added dual logging (admin + user activity)
 * Version upgrade tracking added

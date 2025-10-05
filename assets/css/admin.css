@@ -1,14 +1,20 @@
 /*
  * WP Audio Reader – Admin styles
- * Version: 2.40
+ * Version: 2.41
  */
 
 .wp-audio-reader-admin-header {
   margin-bottom: 1.5rem;
 }
 
-.wp-audio-reader-admin-header h1 {
+.wp-audio-reader-admin-header h1,
+.wp-audio-reader-admin-heading {
   margin: 0 0 .25rem;
+}
+
+.wp-audio-reader-admin-heading {
+  font-size: 26px;
+  font-weight: 700;
 }
 
 .wp-audio-reader-admin-meta {
@@ -39,6 +45,28 @@
 .wp-audio-reader-admin-nav .separator {
   margin: 0 .65rem;
   color: #888;
+}
+
+.wp-audio-reader-admin-overview {
+  margin: 1.25rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: #f8faff;
+  border-left: 4px solid #2271b1;
+  border-radius: 4px;
+}
+
+.wp-audio-reader-admin-overview ul {
+  margin: .75rem 0 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.wp-audio-reader-admin-overview li {
+  margin-bottom: .35rem;
+}
+
+.wp-audio-reader-admin-overview a {
+  font-weight: 600;
 }
 
 .wp-audio-reader-log-actions {
@@ -83,8 +111,18 @@
 .wp-audio-reader-log-table td {
   word-break: break-word;
 }
+.wp-audio-reader-log-table .role {
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+}
+.wp-audio-reader-log-table .referrer {
+  display: block;
+  font-size: 11px;
+  color: #555;
+}
 
-.wp-audio-reader-log-table td:nth-child(6) {
+.wp-audio-reader-log-table td:nth-child(7) {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 

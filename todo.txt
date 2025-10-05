@@ -1,21 +1,20 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.41 baseline (post-2.40 verification)
+Last updated for v2.42 planning (post-2.41 release)
 
-[Status for v2.40]
+[Status for v2.41]
 --------------------------------
-✔ Unified admin header + navigation
-✔ Dual-layer logging (admin + user activity) with rotation and retention
-✔ i18n audit automation with TODO markers for untranslated strings
-✔ Floating player title length customization across locales
-✔ Security alerts, nonce protection, and .htaccess safeguards
-✔ Stability verification (log rotation, localization, admin notices) completed
+✔ Comprehensive admin & user logging with pagination, filters, retention cleanup, and cache flushing hooks.
+✔ Live TTS language switching with resume-in-place playback, shared speed presets, and dedicated rate slider UI.
+✔ Frontend telemetry captures play/pause/stop/close events with cumulative playtime, IP/role context, and page metadata.
+✔ Help centre expanded with regex/selector cookbooks, bilingual structure, and GitHub documentation links.
+✔ Full i18n sync (POT/PO regeneration) plus automatic locale detection favouring hu_HU on Hungarian sites.
 
-[Baseline for v2.41]
+[Baseline for v2.42]
 --------------------------------
-⏳ Analytics dashboard leveraging the new log pipeline (visualizations, exports)
-⏳ Extended appearance customization (player skin presets, inline/floating toggles)
-⏳ Evaluate external TTS provider integrations for optional voices
+⏳ Analytics dashboard leveraging the enriched user/admin logs (charts, exports, anomaly detection).
+⏳ Extended appearance customization (player skin presets, inline/floating toggles).
+⏳ Evaluate external TTS provider integrations for optional voices.
 
 [Next steps]
 --------------------------------
@@ -27,7 +26,7 @@ Last updated for v2.41 baseline (post-2.40 verification)
 - MP3 generation API integration with storage management for generated audio assets.
 - Audio archive view that lists generated MP3 episodes for long-form content.
 - Per-post toggle to choose MP3 or TTS as the default playback source.
-- Playback analytics and visualization dashboard (post-2.40).
+- Playback analytics and visualization dashboard (post-2.41).
 - Hardened path validation and additional security checks around audio lookups.
 - Role-based playback permissions (guest vs. registered listeners).
 - Shortcode parameters to override defaults per `[audio_reader]` embed.
@@ -42,7 +41,7 @@ Last updated for v2.41 baseline (post-2.40 verification)
 - MP3 generáló API integráció és tárhelykezelés a legenerált fájlokhoz.
 - Audio blog könyvtár / archívum a legenerált MP3 epizódok listázásához.
 - Bejegyzésenként állítható MP3 ↔︎ TTS alapértelmezett váltó az adminban.
-- Lejátszási naplózás és hibastatisztika (2.40-es cél teljesítve – következő lépés a vizualizáció).
+- Lejátszási naplózás és hibastatisztika (2.41-es cél teljesítve – következő lépés a vizualizáció).
 - Biztonsági ellenőrzések fájlelérésekre és injekciók elleni védelemre.
 - Felhasználói jogosultságok kezelése (vendég vs regisztrált hallgatók).
 - Shortcode paraméter felülírások az [audio_reader] shortcode-ban (beágyazásonként választható alapbeállítások).

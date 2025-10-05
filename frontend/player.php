@@ -1,7 +1,7 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.40
+ * Version: 2.41
  *
  * Changelog:
  * - v2.11: TTS setup panel: tesztmondat gomb + Firefox figyelmeztetés.
@@ -383,6 +383,12 @@ add_shortcode( 'audio_reader', function($atts){
                     <span class="min">0.5</span>
                     <input type="range" id="war-tts-pitch" min="0.5" max="2.0" step="0.1" value="<?php echo esc_attr( $tts_pitch ); ?>">
                     <span class="max">2.0</span>
+                </label>
+                <label class="war-tts-rate">
+                    <?php echo esc_html__( 'Speed', 'wp-audio-reader' ); ?>:
+                    <span class="min">0.5</span>
+                    <input type="range" id="war-tts-rate" min="0.5" max="3.0" step="0.1" value="<?php echo esc_attr( $tts_rate ); ?>">
+                    <span class="max">3.0</span>
                 </label>
             </div>
             <div class="war-tts-test">

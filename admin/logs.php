@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /*
  * Admin – Logs
- * Version: 2.40
+ * Version: 2.41
  */
 
 function wp_audio_reader_render_logs_page() {
@@ -68,10 +68,19 @@ function wp_audio_reader_render_logs_page() {
                 $user_filter_end = '';
             }
 
+            $user_per_page_options = array( 25, 50, 100, 500, 1000 );
+            $requested_user_per_page = isset( $_GET['user_per_page'] ) ? intval( $_GET['user_per_page'] ) : 25;
+            if ( ! in_array( $requested_user_per_page, $user_per_page_options, true ) ) {
+                $requested_user_per_page = 25;
+            }
+
+            $requested_user_page = isset( $_GET['user_paged'] ) ? max( 1, intval( $_GET['user_paged'] ) ) : 1;
+
             $user_entries_result = wp_audio_reader_query_user_log_entries(
                 array(
                     'file'       => $user_selected_file,
-                    'limit'      => 200,
+                    'per_page'   => $requested_user_per_page,
+                    'page'       => $requested_user_page,
                     'user'       => $user_filter_name,
                     'event'      => $user_filter_event,
                     'level'      => $user_filter_level,
@@ -87,6 +96,35 @@ function wp_audio_reader_render_logs_page() {
             sort( $user_users, SORT_NATURAL | SORT_FLAG_CASE );
             sort( $user_events, SORT_NATURAL | SORT_FLAG_CASE );
             $user_matched  = intval( $user_entries_result['matched'] );
+
+            $user_total_pages = $requested_user_per_page > 0 ? (int) ceil( max( 0, $user_matched ) / $requested_user_per_page ) : 1;
+            if ( $user_total_pages < 1 ) {
+                $user_total_pages = 1;
+            }
+
+            if ( $requested_user_page > $user_total_pages ) {
+                $requested_user_page = $user_total_pages;
+                $user_entries_result = wp_audio_reader_query_user_log_entries(
+                    array(
+                        'file'       => $user_selected_file,
+                        'per_page'   => $requested_user_per_page,
+                        'page'       => $requested_user_page,
+                        'user'       => $user_filter_name,
+                        'event'      => $user_filter_event,
+                        'level'      => $user_filter_level,
+                        'start_date' => $user_filter_start,
+                        'end_date'   => $user_filter_end,
+                    ),
+                    $user_settings
+                );
+                $user_entries = $user_entries_result['entries'];
+                $user_users   = $user_entries_result['users'];
+                sort( $user_users, SORT_NATURAL | SORT_FLAG_CASE );
+                $user_events  = $user_entries_result['events'];
+                sort( $user_events, SORT_NATURAL | SORT_FLAG_CASE );
+                $user_matched  = intval( $user_entries_result['matched'] );
+            }
+
             $user_has_more = ! empty( $user_entries_result['has_more'] );
 
             $user_download_base = admin_url( 'admin-post.php?action=wp_audio_reader_download_user_log' );
@@ -104,6 +142,40 @@ function wp_audio_reader_render_logs_page() {
             $user_delete_old_url = wp_nonce_url( admin_url( 'admin-post.php?action=wp_audio_reader_delete_old_user_logs' ), 'wp_audio_reader_delete_old_user_logs' );
 
             $user_filter_action = add_query_arg( 'tab', 'user', $base_url );
+
+            $user_pagination_args = array(
+                'page'             => 'wp_audio_reader_logs',
+                'tab'              => 'user',
+                'user_log_file'    => $user_selected_file,
+                'user_filter_name' => $user_filter_name,
+                'user_filter_event'=> $user_filter_event,
+                'user_filter_level'=> $user_filter_level,
+                'user_filter_start'=> $user_filter_start,
+                'user_filter_end'  => $user_filter_end,
+                'user_per_page'    => $requested_user_per_page,
+            );
+
+            $user_pagination_args = array_filter(
+                $user_pagination_args,
+                function ( $value ) {
+                    return ! ( null === $value || '' === $value );
+                }
+            );
+
+            $user_pagination_links = '';
+            if ( $user_total_pages > 1 ) {
+                $user_pagination_links = paginate_links(
+                    array(
+                        'base'      => add_query_arg( array_merge( $user_pagination_args, array( 'user_paged' => '%#%' ) ), admin_url( 'admin.php' ) ),
+                        'format'    => '',
+                        'current'   => $requested_user_page,
+                        'total'     => $user_total_pages,
+                        'add_args'  => false,
+                        'prev_text' => '&laquo;',
+                        'next_text' => '&raquo;',
+                    )
+                );
+            }
             ?>
 
             <?php if ( empty( $user_settings['enabled'] ) ) : ?>
@@ -191,6 +263,8 @@ function wp_audio_reader_render_logs_page() {
 
             <?php if ( ! empty( $user_status['over_limit'] ) ) : ?>
                 <div class="notice notice-error"><p><?php echo esc_html__( '⚠ User log file exceeds the configured size. Please download or clear it.', 'wp-audio-reader' ); ?></p></div>
+            <?php elseif ( ! empty( $user_status['near_limit'] ) && $user_status['max_size'] > 0 ) : ?>
+                <div class="notice notice-warning"><p><?php printf( esc_html__( 'User activity log is %1$s%% of the configured limit (%2$s). Consider rotating or downloading it.', 'wp-audio-reader' ), esc_html( number_format_i18n( $user_status['percent'], 1 ) ), esc_html( $user_status['max_size_hr'] ) ); ?></p></div>
             <?php endif; ?>
 
             <h2><?php echo esc_html__( 'User log status', 'wp-audio-reader' ); ?></h2>
@@ -220,6 +294,7 @@ function wp_audio_reader_render_logs_page() {
             <form method="get" action="<?php echo esc_url( $user_filter_action ); ?>" class="wp-audio-reader-log-filters">
                 <input type="hidden" name="page" value="wp_audio_reader_logs" />
                 <input type="hidden" name="tab" value="user" />
+                <input type="hidden" name="user_paged" value="1" />
                 <h2><?php echo esc_html__( 'Filter user log entries', 'wp-audio-reader' ); ?></h2>
                 <table class="form-table">
                     <tr>
@@ -231,6 +306,16 @@ function wp_audio_reader_render_logs_page() {
                                 <?php endif; ?>
                                 <?php foreach ( $user_files as $file ) : ?>
                                     <option value="<?php echo esc_attr( $file['name'] ); ?>" <?php selected( $user_selected_file, $file['name'] ); ?>><?php echo esc_html( sprintf( '%1$s (%2$s)', $file['name'], $file['size_hr'] ) ); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="wp-audio-reader-user-per-page"><?php echo esc_html__( 'Entries per page', 'wp-audio-reader' ); ?></label></th>
+                        <td>
+                            <select id="wp-audio-reader-user-per-page" name="user_per_page">
+                                <?php foreach ( $user_per_page_options as $option ) : ?>
+                                    <option value="<?php echo esc_attr( $option ); ?>" <?php selected( $requested_user_per_page, $option ); ?>><?php echo esc_html( number_format_i18n( $option ) ); ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </td>
@@ -284,10 +369,13 @@ function wp_audio_reader_render_logs_page() {
                     </tr>
                 </table>
                 <?php submit_button( esc_html__( 'Apply filters', 'wp-audio-reader' ), 'primary', '', false ); ?>
-                <a href="<?php echo esc_url( add_query_arg( array( 'page' => 'wp_audio_reader_logs', 'tab' => 'user' ), admin_url( 'admin.php' ) ) ); ?>" class="button"><?php echo esc_html__( 'Reset filters', 'wp-audio-reader' ); ?></a>
+                <a href="<?php echo esc_url( add_query_arg( array( 'page' => 'wp_audio_reader_logs', 'tab' => 'user', 'user_per_page' => $requested_user_per_page ), admin_url( 'admin.php' ) ) ); ?>" class="button"><?php echo esc_html__( 'Reset filters', 'wp-audio-reader' ); ?></a>
             </form>
 
             <h2><?php echo esc_html__( 'User log entries', 'wp-audio-reader' ); ?></h2>
+            <?php if ( $user_pagination_links ) : ?>
+                <div class="tablenav"><div class="tablenav-pages"><?php echo wp_kses_post( $user_pagination_links ); ?></div></div>
+            <?php endif; ?>
             <?php if ( empty( $user_entries ) ) : ?>
                 <p><?php echo esc_html__( 'No user log entries match the current filters.', 'wp-audio-reader' ); ?></p>
             <?php else : ?>
@@ -298,6 +386,7 @@ function wp_audio_reader_render_logs_page() {
                             <th><?php echo esc_html__( 'Level', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'Event', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'User / session', 'wp-audio-reader' ); ?></th>
+                            <th><?php echo esc_html__( 'Page', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'Playback details', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'Notes', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'IP', 'wp-audio-reader' ); ?></th>
@@ -315,6 +404,20 @@ function wp_audio_reader_render_logs_page() {
                             foreach ( $details as $key => $value ) {
                                 $detail_parts[] = sprintf( '%1$s: %2$s', ucfirst( str_replace( '_', ' ', $key ) ), is_scalar( $value ) ? $value : wp_json_encode( $value ) );
                             }
+                            $page_info = array();
+                            if ( ! empty( $entry['page']['title'] ) ) {
+                                $page_info[] = esc_html( $entry['page']['title'] );
+                            }
+                            if ( ! empty( $entry['page']['url'] ) ) {
+                                $page_info[] = sprintf(
+                                    '<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+                                    esc_url( $entry['page']['url'] ),
+                                    esc_html__( 'Visit', 'wp-audio-reader' )
+                                );
+                            }
+                            if ( ! empty( $entry['page']['referrer'] ) ) {
+                                $page_info[] = sprintf( '<span class="referrer">%s</span>', esc_html( $entry['page']['referrer'] ) );
+                            }
                             ?>
                             <tr class="wp-audio-reader-log-row">
                                 <td><?php echo esc_html( $entry['timestamp'] ?? '' ); ?></td>
@@ -327,11 +430,15 @@ function wp_audio_reader_render_logs_page() {
                                     if ( $label ) {
                                         echo esc_html( $label );
                                     }
+                                    if ( ! empty( $entry['user_role'] ) ) {
+                                        printf( '<br><span class="role">%s</span>', esc_html( $entry['user_role'] ) );
+                                    }
                                     if ( $session ) {
                                         printf( '<br><code>%s</code>', esc_html( $session ) );
                                     }
                                     ?>
                                 </td>
+                                <td><?php echo wp_kses_post( implode( '<br>', $page_info ) ); ?></td>
                                 <td><?php echo esc_html( implode( '; ', $playback_parts ) ); ?></td>
                                 <td><?php echo esc_html( implode( '; ', $detail_parts ) ); ?></td>
                                 <td><?php echo esc_html( $entry['ip'] ?? '' ); ?></td>
@@ -355,6 +462,9 @@ function wp_audio_reader_render_logs_page() {
                     }
                     ?>
                 </p>
+            <?php endif; ?>
+            <?php if ( $user_pagination_links ) : ?>
+                <div class="tablenav"><div class="tablenav-pages"><?php echo wp_kses_post( $user_pagination_links ); ?></div></div>
             <?php endif; ?>
 
             <h2><?php echo esc_html__( 'Available user log files', 'wp-audio-reader' ); ?></h2>
@@ -444,10 +554,19 @@ function wp_audio_reader_render_logs_page() {
                 $filter_end = '';
             }
 
+            $admin_per_page_options = array( 25, 50, 100, 500, 1000 );
+            $requested_admin_per_page = isset( $_GET['admin_per_page'] ) ? intval( $_GET['admin_per_page'] ) : 25;
+            if ( ! in_array( $requested_admin_per_page, $admin_per_page_options, true ) ) {
+                $requested_admin_per_page = 25;
+            }
+
+            $requested_admin_page = isset( $_GET['paged'] ) ? max( 1, intval( $_GET['paged'] ) ) : 1;
+
             $entries_result = wp_audio_reader_query_log_entries(
                 array(
                     'file'       => $selected_file,
-                    'limit'      => 200,
+                    'per_page'   => $requested_admin_per_page,
+                    'page'       => $requested_admin_page,
                     'user'       => $filter_user,
                     'keyword'    => $filter_keyword,
                     'start_date' => $filter_start,
@@ -460,6 +579,32 @@ function wp_audio_reader_render_logs_page() {
             $available_users = $entries_result['users'];
             sort( $available_users, SORT_NATURAL | SORT_FLAG_CASE );
             $matched = intval( $entries_result['matched'] );
+
+            $total_admin_pages = $requested_admin_per_page > 0 ? (int) ceil( max( 0, $matched ) / $requested_admin_per_page ) : 1;
+            if ( $total_admin_pages < 1 ) {
+                $total_admin_pages = 1;
+            }
+
+            if ( $requested_admin_page > $total_admin_pages ) {
+                $requested_admin_page = $total_admin_pages;
+                $entries_result = wp_audio_reader_query_log_entries(
+                    array(
+                        'file'       => $selected_file,
+                        'per_page'   => $requested_admin_per_page,
+                        'page'       => $requested_admin_page,
+                        'user'       => $filter_user,
+                        'keyword'    => $filter_keyword,
+                        'start_date' => $filter_start,
+                        'end_date'   => $filter_end,
+                    ),
+                    $settings
+                );
+                $entries         = $entries_result['entries'];
+                $available_users = $entries_result['users'];
+                sort( $available_users, SORT_NATURAL | SORT_FLAG_CASE );
+                $matched = intval( $entries_result['matched'] );
+            }
+
             $has_more = ! empty( $entries_result['has_more'] );
 
             $download_base = admin_url( 'admin-post.php?action=wp_audio_reader_download_log' );
@@ -477,6 +622,38 @@ function wp_audio_reader_render_logs_page() {
             $delete_old_url = wp_nonce_url( admin_url( 'admin-post.php?action=wp_audio_reader_delete_old_logs' ), 'wp_audio_reader_delete_old_logs' );
 
             $filter_action = $base_url;
+
+            $admin_pagination_args = array(
+                'page'            => 'wp_audio_reader_logs',
+                'log_file'        => $selected_file,
+                'filter_user'     => $filter_user,
+                'filter_keyword'  => $filter_keyword,
+                'filter_start'    => $filter_start,
+                'filter_end'      => $filter_end,
+                'admin_per_page'  => $requested_admin_per_page,
+            );
+
+            $admin_pagination_args = array_filter(
+                $admin_pagination_args,
+                function ( $value ) {
+                    return ! ( null === $value || '' === $value );
+                }
+            );
+
+            $admin_pagination_links = '';
+            if ( $total_admin_pages > 1 ) {
+                $admin_pagination_links = paginate_links(
+                    array(
+                        'base'      => add_query_arg( array_merge( $admin_pagination_args, array( 'paged' => '%#%' ) ), admin_url( 'admin.php' ) ),
+                        'format'    => '',
+                        'current'   => $requested_admin_page,
+                        'total'     => $total_admin_pages,
+                        'add_args'  => false,
+                        'prev_text' => '&laquo;',
+                        'next_text' => '&raquo;',
+                    )
+                );
+            }
             ?>
 
             <?php if ( empty( $settings['enabled'] ) ) : ?>
@@ -572,6 +749,7 @@ function wp_audio_reader_render_logs_page() {
 
             <form method="get" action="<?php echo esc_url( $filter_action ); ?>" class="wp-audio-reader-log-filters">
                 <input type="hidden" name="page" value="wp_audio_reader_logs" />
+                <input type="hidden" name="paged" value="1" />
                 <h2><?php echo esc_html__( 'Filter log entries', 'wp-audio-reader' ); ?></h2>
                 <table class="form-table">
                     <tr>
@@ -583,6 +761,16 @@ function wp_audio_reader_render_logs_page() {
                                 <?php endif; ?>
                                 <?php foreach ( $log_files as $file ) : ?>
                                     <option value="<?php echo esc_attr( $file['name'] ); ?>" <?php selected( $selected_file, $file['name'] ); ?>><?php echo esc_html( sprintf( '%1$s (%2$s)', $file['name'], $file['size_hr'] ) ); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="wp-audio-reader-admin-per-page"><?php echo esc_html__( 'Entries per page', 'wp-audio-reader' ); ?></label></th>
+                        <td>
+                            <select id="wp-audio-reader-admin-per-page" name="admin_per_page">
+                                <?php foreach ( $admin_per_page_options as $option ) : ?>
+                                    <option value="<?php echo esc_attr( $option ); ?>" <?php selected( $requested_admin_per_page, $option ); ?>><?php echo esc_html( number_format_i18n( $option ) ); ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </td>
@@ -621,10 +809,13 @@ function wp_audio_reader_render_logs_page() {
                     </tr>
                 </table>
                 <?php submit_button( esc_html__( 'Apply filters', 'wp-audio-reader' ), 'primary', '', false ); ?>
-                <a href="<?php echo esc_url( $base_url ); ?>" class="button"><?php echo esc_html__( 'Reset filters', 'wp-audio-reader' ); ?></a>
+                <a href="<?php echo esc_url( add_query_arg( array( 'page' => 'wp_audio_reader_logs', 'admin_per_page' => $requested_admin_per_page ), admin_url( 'admin.php' ) ) ); ?>" class="button"><?php echo esc_html__( 'Reset filters', 'wp-audio-reader' ); ?></a>
             </form>
 
             <h2><?php echo esc_html__( 'Log entries', 'wp-audio-reader' ); ?></h2>
+            <?php if ( $admin_pagination_links ) : ?>
+                <div class="tablenav"><div class="tablenav-pages"><?php echo wp_kses_post( $admin_pagination_links ); ?></div></div>
+            <?php endif; ?>
             <?php if ( empty( $entries ) ) : ?>
                 <p><?php echo esc_html__( 'No log entries match the current filters.', 'wp-audio-reader' ); ?></p>
             <?php else : ?>
@@ -637,6 +828,7 @@ function wp_audio_reader_render_logs_page() {
                             <th><?php echo esc_html__( 'Context', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'Field', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'Change', 'wp-audio-reader' ); ?></th>
+                            <th><?php echo esc_html__( 'Role', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'Status', 'wp-audio-reader' ); ?></th>
                             <th><?php echo esc_html__( 'IP', 'wp-audio-reader' ); ?></th>
                         </tr>
@@ -650,6 +842,7 @@ function wp_audio_reader_render_logs_page() {
                                 <td><?php echo esc_html( $entry['context'] ); ?></td>
                                 <td><?php echo esc_html( $entry['field'] ); ?></td>
                                 <td><?php echo esc_html( $entry['change'] ); ?></td>
+                                <td><?php echo esc_html( $entry['role'] ?? '' ); ?></td>
                                 <td><?php echo esc_html( ucfirst( $entry['status'] ) ); ?></td>
                                 <td><?php echo esc_html( $entry['ip'] ); ?></td>
                             </tr>
@@ -672,6 +865,9 @@ function wp_audio_reader_render_logs_page() {
                     }
                     ?>
                 </p>
+            <?php endif; ?>
+            <?php if ( $admin_pagination_links ) : ?>
+                <div class="tablenav"><div class="tablenav-pages"><?php echo wp_kses_post( $admin_pagination_links ); ?></div></div>
             <?php endif; ?>
 
             <h2><?php echo esc_html__( 'Available log files', 'wp-audio-reader' ); ?></h2>

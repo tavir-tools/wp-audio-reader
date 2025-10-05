@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.40\n"
+"Project-Id-Version: WP Audio Reader 2.41\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-04 09:44+0000\n"
-"PO-Revision-Date: 2025-10-04 09:45+0000\n"
+"POT-Creation-Date: 2025-10-05 07:30+0000\n"
+"PO-Revision-Date: 2025-10-05 07:30+0000\n"
 "Last-Translator: WP Audio Reader Contributors <info@tavir.hu>\n"
 "Language-Team: Hungarian\n"
 "Language: hu_HU\n"
@@ -2201,3 +2201,27 @@ msgstr "Az alapértelmezett hangerőnek 0 és 100 között kell lennie."
 #~ "⚠ WP Audio Reader: Missing %1$d translation(s) for %2$s. Example: %3$s"
 #~ msgstr ""
 #~ "⚠ WP Audio Reader: Missing %1$d translation(s) for %2$s. Example: %3$s"
+
+#: admin/logs.php:401
+msgid "Page"
+msgstr "Oldal"
+
+#: admin/logs.php:415
+msgid "Visit"
+msgstr "Megnyitás"
+
+#: admin/details.php:23
+msgid "2.41: Comprehensive admin and user logging with filters, pagination, and retention safeguards."
+msgstr "2.41: Átfogó admin és felhasználói naplózás szűrőkkel, lapozással és megőrzési védelemmel."
+
+#: admin/details.php:24
+msgid "2.41: Átfogó admin és felhasználói naplózás szűrőkkel, lapozással és megőrzési védelemmel."
+msgstr "2.41: Átfogó admin és felhasználói naplózás szűrőkkel, lapozással és megőrzési védelemmel."
+
+#: admin/details.php:25
+msgid "2.41: Live TTS language switching with shared speed presets and a dedicated rate slider."
+msgstr "2.41: Valós idejű TTS nyelvváltás közös sebesség presetekkel és dedikált sebesség csúszkával."
+
+#: admin/details.php:26
+msgid "2.41: Valós idejű TTS nyelvváltás közös sebesség presetekkel és külön sebesség csúszkával."
+msgstr "2.41: Valós idejű TTS nyelvváltás közös sebesség presetekkel és külön sebesség csúszkával."
