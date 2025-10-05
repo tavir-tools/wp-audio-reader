@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared admin helpers.
- * Version: 2.40
+ * Version: 2.41
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -34,20 +34,15 @@ if ( ! function_exists( 'wp_audio_reader_admin_header' ) ) {
             ),
         );
 
-        $version_label = sprintf(
-            __( 'WP Audio Reader — Version %s', 'wp-audio-reader' ),
-            WP_AUDIO_READER_VERSION
+        $heading = sprintf(
+            /* translators: %1$s: linked author name, %2$s: plugin version number. */
+            __( 'WP Audio Reader by %1$s — v%2$s', 'wp-audio-reader' ),
+            '<a href="https://www.tavir.hu" target="_blank" rel="noopener noreferrer">TavIR</a>',
+            esc_html( WP_AUDIO_READER_VERSION )
         );
 
-        $author_label = __( 'Author: Cseh Róbert / TavIR', 'wp-audio-reader' );
-        $website_label = __( 'Website: https://www.tavir.hu', 'wp-audio-reader' );
-
         echo '<div class="wp-audio-reader-admin-header">';
-        echo '<h1>' . esc_html( $version_label ) . '</h1>';
-        echo '<p class="wp-audio-reader-admin-meta">';
-        echo '<span class="wp-audio-reader-admin-author">' . esc_html( $author_label ) . '</span> ';
-        echo '<span class="wp-audio-reader-admin-website"><a href="https://www.tavir.hu" target="_blank" rel="noopener noreferrer">' . esc_html( $website_label ) . '</a></span>';
-        echo '</p>';
+        echo '<h1 class="wp-audio-reader-admin-heading">' . wp_kses_post( $heading ) . '</h1>';
         echo '<nav class="wp-audio-reader-admin-nav" aria-label="' . esc_attr__( 'WP Audio Reader navigation', 'wp-audio-reader' ) . '">';
 
         $links = array();
@@ -64,5 +59,55 @@ if ( ! function_exists( 'wp_audio_reader_admin_header' ) ) {
         echo implode( ' <span class="separator">|</span> ', $links );
         echo '</nav>';
         echo '</div>';
+    }
+}
+
+if ( ! function_exists( 'wp_audio_reader_flush_detected_caches' ) ) {
+    /**
+     * Flushes known WordPress caching plugins after settings change.
+     *
+     * @return bool Whether at least one cache flush routine ran.
+     */
+    function wp_audio_reader_flush_detected_caches() {
+        $flushed = false;
+
+        if ( function_exists( 'wp_cache_flush' ) ) {
+            wp_cache_flush();
+            $flushed = true;
+        }
+
+        if ( function_exists( 'wp_cache_clear_cache' ) ) { // WP Super Cache.
+            wp_cache_clear_cache();
+            $flushed = true;
+        }
+
+        if ( function_exists( 'rocket_clean_domain' ) ) { // WP Rocket.
+            rocket_clean_domain();
+            $flushed = true;
+        }
+
+        if ( function_exists( 'w3tc_flush_all' ) ) { // W3 Total Cache.
+            w3tc_flush_all();
+            $flushed = true;
+        }
+
+        if ( class_exists( '\\LiteSpeed_Cache_API' ) && method_exists( '\\LiteSpeed_Cache_API', 'purge_all' ) ) {
+            \LiteSpeed_Cache_API::purge_all();
+            $flushed = true;
+        }
+
+        if ( class_exists( '\\SiteGround_Optimizer\\Supercacher\\Supercacher' ) && method_exists( '\\SiteGround_Optimizer\\Supercacher\\Supercacher', 'purge_cache' ) ) {
+            \SiteGround_Optimizer\Supercacher\Supercacher::purge_cache();
+            $flushed = true;
+        }
+
+        /**
+         * Fires after WP Audio Reader triggers cache flush routines.
+         *
+         * @param bool $flushed Whether a cache flush was attempted.
+         */
+        do_action( 'wp_audio_reader_cache_flushed', $flushed );
+
+        return $flushed;
     }
 }

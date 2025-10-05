@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.8.2
 Requires PHP: 7.4
-Stable tag: 2.40
+Stable tag: 2.41
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,14 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, styled code blocks, and quick reset guidance.
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Automatic English/Hungarian detection based on the current WordPress locale with translation-ready strings and bundled templates.
+
+== Highlights in 2.41 ==
+
+* Comprehensive admin and user logging with per-page filters, pagination ranges, download/clear tracking, and retention safeguards.
+* Live TTS language switching keeps playback in sync, adds a dedicated speed slider, and honors shared MP3/TTS speed presets.
+* Frontend telemetry now captures play/pause/stop/close events with cumulative playtime, user role context, and page metadata.
+* Help centre expanded with regex/selector cookbooks, `<pre>` examples, and a GitHub documentation link for advanced guides.
+* Automatic localization detection applies Hungarian strings on hu_HU sites while keeping POT/PO translations fully synchronized.
 
 == Highlights in 2.40 ==
 
@@ -89,6 +97,14 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.41 =
+* Added comprehensive admin and user logging with pagination and filters.
+* Enhanced TTS language switching and real-time playback handling.
+* Added per-type skip time and speed controls.
+* Expanded Help section with regex examples and GitHub reference.
+* Unified admin headers show plugin version with quick navigation and trigger cache flushes after saves.
+* Completed full i18n audit and translation sync.
 
 = 2.40 =
 * Added dual logging (admin + user activity) with configurable retention and security controls.

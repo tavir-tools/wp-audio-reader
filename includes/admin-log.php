@@ -557,6 +557,18 @@ function wp_audio_reader_write_admin_log( $action, $context, $field, $old, $new,
         $user_name = $user && ! empty( $user->user_login ) ? $user->user_login : 'system';
     }
 
+    $role_list = array();
+    if ( $user && $user->exists() && ! empty( $user->roles ) && is_array( $user->roles ) ) {
+        foreach ( $user->roles as $role ) {
+            $sanitized_role = sanitize_key( $role );
+            if ( '' !== $sanitized_role ) {
+                $role_list[] = $sanitized_role;
+            }
+        }
+    }
+
+    $user_roles = $role_list ? implode( ',', $role_list ) : ( $user_id ? 'logged-in' : 'system' );
+
     $ip = wp_audio_reader_maybe_anonymize_ip( wp_audio_reader_get_ip_address(), $settings );
     $timestamp = wp_date( 'Y-m-d H:i:s', current_time( 'timestamp' ) );
     $change = wp_audio_reader_format_log_value( $old ) . '→' . wp_audio_reader_format_log_value( $new );
@@ -568,6 +580,7 @@ function wp_audio_reader_write_admin_log( $action, $context, $field, $old, $new,
         $field,
         $change,
         strtolower( $result ),
+        'ROLE:' . $user_roles,
         'IP:' . $ip,
     );
 
@@ -601,9 +614,36 @@ function wp_audio_reader_parse_log_line( $raw ) {
         'field'     => $parts[4] ?? '',
         'change'    => $parts[5] ?? '',
         'result'    => strtolower( trim( $parts[6] ?? '' ) ),
-        'ip'        => $parts[7] ?? '',
+        'role'      => '',
+        'ip'        => '',
         'raw'       => $raw,
     );
+
+    $extra_segments = array_slice( $parts, 7 );
+    foreach ( $extra_segments as $segment ) {
+        $segment = trim( (string) $segment );
+        if ( '' === $segment ) {
+            continue;
+        }
+
+        if ( stripos( $segment, 'ROLE:' ) === 0 ) {
+            $entry['role'] = trim( substr( $segment, 5 ) );
+            continue;
+        }
+
+        if ( stripos( $segment, 'IP:' ) === 0 ) {
+            $entry['ip'] = trim( substr( $segment, 3 ) );
+            continue;
+        }
+    }
+
+    if ( '' === $entry['ip'] && isset( $parts[7] ) && stripos( $parts[7], 'IP:' ) !== 0 && stripos( $parts[7], 'ROLE:' ) !== 0 ) {
+        $entry['ip'] = trim( $parts[7] );
+    }
+
+    if ( '' === $entry['role'] ) {
+        $entry['role'] = __( 'system', 'wp-audio-reader' );
+    }
 
     if ( preg_match( '/^(.*)\(ID:(\d+)\)$/', $entry['user'], $matches ) ) {
         $entry['user_name'] = trim( $matches[1] );
@@ -637,6 +677,8 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
         'keyword'    => '',
         'start_date' => '',
         'end_date'   => '',
+        'page'       => 1,
+        'per_page'   => 25,
     );
     $args = wp_parse_args( $args, $defaults );
 
@@ -662,7 +704,14 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
         $lines = array_reverse( $lines );
     }
 
-    $limit        = max( 1, intval( $args['limit'] ) );
+    $per_page     = isset( $args['per_page'] ) ? intval( $args['per_page'] ) : 0;
+    if ( $per_page <= 0 ) {
+        $per_page = intval( $args['limit'] );
+    }
+    $per_page = max( 1, min( 1000, $per_page ) );
+    $page     = max( 1, intval( $args['page'] ) );
+    $offset   = ( $page - 1 ) * $per_page;
+
     $user_filter  = strtolower( trim( $args['user'] ) );
     $keyword      = strtolower( trim( $args['keyword'] ) );
     $start_filter = $args['start_date'] ? strtotime( $args['start_date'] . ' 00:00:00' ) : null;
@@ -671,6 +720,7 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
     $entries      = array();
     $users        = array();
     $matched      = 0;
+    $collected    = 0;
 
     foreach ( $lines as $raw ) {
         if ( ! wp_audio_reader_is_valid_admin_log_line( $raw ) ) {
@@ -712,8 +762,14 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
         }
 
         $matched++;
-        if ( count( $entries ) < $limit ) {
+
+        if ( $matched <= $offset ) {
+            continue;
+        }
+
+        if ( $collected < $per_page ) {
             $entries[] = $entry;
+            $collected++;
         }
     }
 
@@ -722,7 +778,7 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
         'users'   => array_values( $users ),
         'file'    => $file,
         'matched' => $matched,
-        'has_more'=> ( $matched > count( $entries ) ),
+        'has_more'=> ( $matched > ( $offset + $collected ) ),
     );
 }
 
@@ -746,6 +802,7 @@ function wp_audio_reader_prepare_log_status( $settings = null ) {
     $max_bytes = (float) $settings['max_size_mb'] * MB_IN_BYTES;
     $percent = ( $max_bytes > 0 ) ? min( 100, ( $size / $max_bytes ) * 100 ) : 0;
     $rotation = wp_date( 'Y-m-01', strtotime( '+1 month', current_time( 'timestamp' ) ) );
+    $warning_threshold = (float) apply_filters( 'wp_audio_reader_log_warning_threshold', 80 );
 
     $status = array(
         'file_path'     => $file,
@@ -759,6 +816,8 @@ function wp_audio_reader_prepare_log_status( $settings = null ) {
         'directory'     => wp_audio_reader_resolve_log_directory( $settings ),
         'over_limit'    => ( $max_bytes > 0 && $size > $max_bytes ),
         'current_file'  => basename( $file ),
+        'warning_threshold' => $warning_threshold,
+        'near_limit'    => ( $max_bytes > 0 && $percent >= $warning_threshold ),
     );
 
     return $status;
@@ -978,14 +1037,23 @@ function wp_audio_reader_log_option_changes( $old_value, $new_value, $context, $
 
 function wp_audio_reader_log_general_update( $old_value, $value, $option ) {
     wp_audio_reader_log_option_changes( $old_value, $value, __( 'General Settings', 'wp-audio-reader' ) );
+    if ( function_exists( 'wp_audio_reader_flush_detected_caches' ) ) {
+        wp_audio_reader_flush_detected_caches();
+    }
 }
 
 function wp_audio_reader_log_tts_update( $old_value, $value, $option ) {
     wp_audio_reader_log_option_changes( $old_value, $value, __( 'TTS Settings', 'wp-audio-reader' ) );
+    if ( function_exists( 'wp_audio_reader_flush_detected_caches' ) ) {
+        wp_audio_reader_flush_detected_caches();
+    }
 }
 
 function wp_audio_reader_log_logs_update( $old_value, $value, $option ) {
     wp_audio_reader_log_option_changes( $old_value, $value, __( 'Admin Logs', 'wp-audio-reader' ) );
+    if ( function_exists( 'wp_audio_reader_flush_detected_caches' ) ) {
+        wp_audio_reader_flush_detected_caches();
+    }
 }
 
 add_action( 'admin_init', 'wp_audio_reader_register_log_settings' );

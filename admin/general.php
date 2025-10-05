@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – General settings
- * Version: 2.40
+ * Version: 2.41
  *
  * Changelog:
  * - v1.36:
@@ -166,6 +166,15 @@ function wp_audio_reader_render_general_page() {
     <div class="wrap" id="top">
         <?php wp_audio_reader_admin_header( 'general' ); ?>
         <h1><?php echo esc_html__( 'General Settings', 'wp-audio-reader' ); ?></h1>
+        <div class="wp-audio-reader-admin-overview">
+            <p class="description"><?php echo esc_html__( 'Control the global defaults for MP3 sources, fallbacks, autoplay, and floating player behaviour before fine-tuning TTS voices or log retention on the dedicated subpages.', 'wp-audio-reader' ); ?></p>
+            <ul>
+                <li><a href="<?php echo esc_url( admin_url( 'admin.php?page=wp_audio_reader_settings' ) ); ?>"><?php echo esc_html__( 'General Settings', 'wp-audio-reader' ); ?></a> — <?php echo esc_html__( 'Paths, defaults, floating player presentation, and playback policies.', 'wp-audio-reader' ); ?></li>
+                <li><a href="<?php echo esc_url( admin_url( 'admin.php?page=wp_audio_reader_tts' ) ); ?>"><?php echo esc_html__( 'TTS Settings', 'wp-audio-reader' ); ?></a> — <?php echo esc_html__( 'Configure voices, language rules, skip counts, and shared speed presets.', 'wp-audio-reader' ); ?></li>
+                <li><a href="<?php echo esc_url( admin_url( 'admin.php?page=wp_audio_reader_logs' ) ); ?>"><?php echo esc_html__( 'Logs', 'wp-audio-reader' ); ?></a> — <?php echo esc_html__( 'Review admin activity, user playback events, downloads, and retention policies.', 'wp-audio-reader' ); ?></li>
+                <li><a href="<?php echo esc_url( admin_url( 'admin.php?page=wp_audio_reader_help' ) ); ?>"><?php echo esc_html__( 'Help', 'wp-audio-reader' ); ?></a> — <?php echo esc_html__( 'Reference regex, selectors, trimming rules, and multilingual quick tips.', 'wp-audio-reader' ); ?></li>
+            </ul>
+        </div>
         <form method="post" action="options.php" id="wp-audio-reader-general-form">
             <?php settings_fields( 'wp_audio_reader_general_group' ); ?>
             <table class="form-table">
