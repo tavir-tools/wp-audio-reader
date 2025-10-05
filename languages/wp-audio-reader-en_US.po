@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.42\n"
+"Project-Id-Version: WP Audio Reader 2.44\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-07 00:00+0000\n"
-"PO-Revision-Date: 2025-10-07 00:00+0000\n"
+"PO-Revision-Date: 2025-10-10 00:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_US\n"
@@ -50,8 +50,8 @@ msgstr "Capture playback actions, page timings, and JavaScript errors."
 msgid "User log storage path"
 msgstr "User log storage path"
 
-msgid "Must reside within wp-content/uploads or the plugin directory. Protected automatically."
-msgstr "Must reside within wp-content/uploads or the plugin directory. Protected automatically."
+msgid "Must reside within wp-content/uploads or the plugin directory. Direct access is allowed for auditing."
+msgstr "Must reside within wp-content/uploads or the plugin directory. Direct access is allowed for auditing."
 
 msgid "Max user log size (MB)"
 msgstr "Max user log size (MB)"
@@ -116,14 +116,23 @@ msgstr "Filter user log entries"
 msgid "User / session"
 msgstr "User / session"
 
-msgid "Event type"
-msgstr "Event type"
+msgid "Playback type"
+msgstr "Playback type"
 
-msgid "All levels"
-msgstr "All levels"
+msgid "All playback sources"
+msgstr "All playback sources"
 
 msgid "User log entries"
 msgstr "User log entries"
+
+msgid "MP3"
+msgstr "MP3"
+
+msgid "TTS"
+msgstr "TTS"
+
+msgid "Page URL contains"
+msgstr "Page URL contains"
 
 msgid "No user log entries match the current filters."
 msgstr "No user log entries match the current filters."
@@ -134,11 +143,8 @@ msgstr "Playback details"
 msgid "Notes"
 msgstr "Notes"
 
-msgid "Showing the latest %1$d of %2$d matching user events."
-msgstr "Showing the latest %1$d of %2$d matching user events."
-
-msgid "Displaying %1$d matching user events."
-msgstr "Displaying %1$d matching user events."
+msgid "Entries %1$d–%2$d of %3$d matching events (log contains %4$d records)."
+msgstr "Entries %1$d–%2$d of %3$d matching events (log contains %4$d records)."
 
 msgid "Available user log files"
 msgstr "Available user log files"
@@ -2101,6 +2107,12 @@ msgid "Visit"
 msgstr "Visit"
 
 #: admin/details.php:23
+msgid "2.44: Log folders now allow direct access (no .htaccess), admin saves record field-level before → after values, and user telemetry logs playback durations with hourly alert throttling."
+msgstr "2.44: Log folders now allow direct access (no .htaccess), admin saves record field-level before → after values, and user telemetry logs playback durations with hourly alert throttling."
+
+msgid "2.44: A naplókönyvtárak immár közvetlenül elérhetők (.htaccess nélkül), az admin mentések mezőszintű előtte/utána értékeket rögzítenek, a felhasználói napló pedig hallgatási időket mér óránként egyszeri riasztással."
+msgstr "2.44: A naplókönyvtárak immár közvetlenül elérhetők (.htaccess nélkül), az admin mentések mezőszintű előtte/utána értékeket rögzítenek, a felhasználói napló pedig hallgatási időket mér óránként egyszeri riasztással."
+
 msgid "2.42: Admin log viewer gains reliable filtering, 10–1000 entry pagination, and cache flush audit entries."
 msgstr "2.42: Admin log viewer gains reliable filtering, 10–1000 entry pagination, and cache flush audit entries."
 
@@ -2150,6 +2162,12 @@ msgstr "For detailed documentation, visit the GitHub project page: %1$s%2$s%3$s"
 #: includes/user-log.php:703
 msgid "User Log Settings"
 msgstr "User Log Settings"
+
+msgid "2.44: Removed .htaccess shielding from logs, enforced admin change logging per field, hourly alert cooldowns, and playback duration summaries for MP3/TTS pages."
+msgstr "2.44: Removed .htaccess shielding from logs, enforced admin change logging per field, hourly alert cooldowns, and playback duration summaries for MP3/TTS pages."
+
+msgid "2.44: Kikerült a naplókból a .htaccess védelem, minden mező mentése naplózásra kerül, az értesítések óránként egyszer küldhetők, a felhasználói napló pedig MP3/TTS oldalakon lejátszási időt összesít."
+msgstr "2.44: Kikerült a naplókból a .htaccess védelem, minden mező mentése naplózásra kerül, az értesítések óránként egyszer küldhetők, a felhasználói napló pedig MP3/TTS oldalakon lejátszási időt összesít."
 
 msgid "2.42: Admin log pagination defaults to 10 entries, filtering reads archived files, and cache flushes are recorded."
 msgstr "2.42: Admin log pagination defaults to 10 entries, filtering reads archived files, and cache flushes are recorded."

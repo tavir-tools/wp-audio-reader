@@ -1,16 +1,16 @@
-=== WP Audio Reader 2.43 ===
+=== WP Audio Reader 2.44 ===
 Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 6.0
-Tested up to: 6.9
-Requires PHP: 7.4
-Stable tag: 2.43
-Last updated: 2025-10-08
+Tested up to: 6.8.2
+Requires PHP: 8.1
+Stable tag: 2.44
+Last updated: 2025-10-10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds an accessible floating audio player to WordPress posts and pages with MP3 playback and text-to-speech (TTS) options.
+Adds an accessible floating audio player to WordPress posts and pages with MP3/TTS playback, smart logging, and audit trails.
 
 == Description ==
 
@@ -29,6 +29,14 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, styled code blocks, and quick reset guidance.
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Automatic English/Hungarian detection based on the current WordPress locale with translation-ready strings and bundled templates.
+
+== Highlights in 2.44 ==
+
+* Removed the `.htaccess` blockade from log folders so monthly admin/user log files can be fetched directly when auditing.
+* Every settings save across General, TTS, MP3, and Log tabs now records field-by-field before → after deltas in the admin log and immediately flushes caches.
+* Email notifications for oversized or quarantined logs respect a one-per-hour cooldown with stored next-send timestamps per topic.
+* User telemetry only runs on pages that actually render a player and adds a new **Playback Duration** event that summarizes play, pause, stop, and close sessions.
+* The user log viewer gains MP3/TTS/page type filtering, page URL search, 25/50/100/500/1000 pagination, and entry range totals so administrators see the full context.
 
 == Highlights in 2.43 ==
 
@@ -73,14 +81,14 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Interactive log viewer with date/user/keyword filters, download/reset actions, and warnings when size limits are exceeded.
 * Floating player title controls with configurable length limits and scroll/none options for long headlines.
 * Automatic English/Hungarian detection using `determine_locale()` so translations match the current dashboard language.
-* Email alerts and admin notices when log writes fail or files exceed the configured maximum, alongside .htaccess hardening.
+* Email alerts and admin notices when log writes fail or files exceed the configured maximum, replacing legacy .htaccess barriers with monitored direct access.
 
 == Highlights in 2.38 ==
 
 * Secure admin log centre with enable/disable toggle, monthly rotation, retention cleanup, and one-click viewer/export tools.
 * Built-in EN/HU i18n audit warns about missing translations and keeps the bilingual Help page in sync.
 * Help navigation refreshed with 🇬🇧/🇭🇺 toggles, preformatted examples, and stricter formatting for regex and selector blocks.
-* Additional hardening for log paths, nonces, .htaccess protection, and email notifications when limits are reached.
+* Additional hardening for log paths, nonces, direct-access validation, and email notifications when limits are reached.
 
 ### Magyar
 A WP Audio Reader minden bejegyzéshez és oldalhoz automatikusan audiolejátszót kapcsol. Kezeli az előre legenerált MP3 fájlokat, illetve szövegfelolvasásra (TTS) vált, ha nincs elérhető MP3. A lebegő vezérlő teljeskörű (play/pause, előre-hátra ugrás, sebesség, némítás), a hibakezeléshez beépített hibahangok állnak rendelkezésre, a rendszergazdák számára pedig részletes debug információk jelennek meg. A 2.21-es verziótól kezdődően a teljes felület fordítható (PHP és JavaScript rétegben egyaránt), mellékeljük a POT sablont és az első, hu_HU fordítást, miközben a lefordított `.mo` fájlok nem kerülnek verziókövetés alá, mert a WordPress telepítéskor előállítja őket.
@@ -148,7 +156,7 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 * Completed i18n audit with automatic English fallbacks tagged for Hungarian translation TODO review.
 * GDPR-focused user log options including anonymized IPs and adjustable log levels.
 * Enhanced admin interface: log viewer filters, plugin header block, and locale-aware labels throughout.
-* Hardened logging system with nonce checks, .htaccess protection, and proactive email alerts.
+* Hardened logging system with nonce checks, direct-access validation, and proactive email alerts.
 
 = 2.39.1 =
 * Fixed unmatched curly brace causing fatal parse error on plugin load.
@@ -166,7 +174,7 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 * Added Admin Log subsystem (enable/disable, monthly rotation, retention, alerts).
 * Added multilingual i18n audit with missing translation detection.
 * Full EN/HU bilingual update for all admin pages with refreshed help toggles and formatting.
-* Security hardening for log paths, nonces, sanitization, and .htaccess protection.
+* Security hardening for log paths, nonces, sanitization, and monitored direct access.
 
 = 2.36 =
 * Improved TTS playback controls and admin configurability.

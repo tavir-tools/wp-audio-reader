@@ -2,8 +2,18 @@ WP Audio Reader — CHANGELOG
 =================================
 
 Project: WP Audio Reader (MP3 + TTS player)
-Generated: 2025-10-08
+Generated: 2025-10-10
 Language: hu-HU
+
+## Version 2.44 (2025-10-10)
+
+### Highlights
+- Removed .htaccess protection from logs so monthly files can be accessed directly when troubleshooting.
+- Admin log automatically records every settings change across General, TTS, MP3, and Log tabs with before → after values.
+- Email alerts for log corruption or size limits now respect a 60 minute cooldown per topic and capture the next allowed window.
+- User activity logging only runs when a player is present and records new playback duration summaries for play/pause/stop/close events.
+- User log viewer offers MP3/TTS/page filtering, URL search, 25–1000 pagination, and accurate entry ranges.
+- Version metadata, changelog, readme, and todo updates reflect release 2.44.
 
 ## Version 2.43 (2025-10-08)
 
@@ -31,6 +41,22 @@ Language: hu-HU
 
 ### Detailed release notes (migrated from CHANGELOG.md)
 # WP Audio Reader – Changelog
+
+## 2.44 · 2025-10-10
+- Removed .htaccess protection from logs (direct access allowed)
+- Admin log now records all settings changes automatically
+- Email notifications limited to once per 60 minutes
+- User logs only generated when a player is present
+- Added Playback Duration tracking
+- Versioning, changelog, and documentation synced
+
+= 2.44 =
+- Removed .htaccess protection from logs (direct access allowed)
+- Admin log now records all settings changes automatically
+- Email notifications limited to once per 60 minutes
+- User logs only generated when a player is present
+- Added Playback Duration tracking
+- Versioning, changelog, and documentation synced
 
 ## 2.43 · 2025-10-08
 - Added WP and PHP version requirements.
