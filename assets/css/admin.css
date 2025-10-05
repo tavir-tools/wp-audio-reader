@@ -1,50 +1,23 @@
 /*
  * WP Audio Reader – Admin styles
- * Version: 2.41
+ * Version: 2.42
  */
 
 .wp-audio-reader-admin-header {
   margin-bottom: 1.5rem;
 }
 
-.wp-audio-reader-admin-header h1,
-.wp-audio-reader-admin-heading {
-  margin: 0 0 .25rem;
+.wp-audio-reader-admin-title {
+  margin: 0 0 .5rem;
+  font-weight: 600;
 }
 
-.wp-audio-reader-admin-heading {
-  font-size: 26px;
-  font-weight: 700;
-}
-
-.wp-audio-reader-admin-meta {
-  margin: 0 0 1rem;
-  color: #555;
-  font-size: 14px;
-}
-
-.wp-audio-reader-admin-meta a {
-  color: inherit;
+.wp-audio-reader-admin-title a {
   text-decoration: none;
 }
 
-.wp-audio-reader-admin-nav {
-  margin-bottom: 1.5rem;
-  font-weight: 500;
-  font-size: 14px;
-}
-
-.wp-audio-reader-admin-nav a {
-  text-decoration: none;
-}
-
-.wp-audio-reader-admin-nav .current {
-  font-weight: 700;
-}
-
-.wp-audio-reader-admin-nav .separator {
-  margin: 0 .65rem;
-  color: #888;
+.wp-audio-reader-admin-header .nav-tab-wrapper {
+  margin-bottom: 0;
 }
 
 .wp-audio-reader-admin-overview {

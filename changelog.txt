@@ -2,16 +2,37 @@ WP Audio Reader — CHANGELOG
 =================================
 
 Project: WP Audio Reader (MP3 + TTS player)
-Generated: 2025-10-04
+Generated: 2025-10-07
 Language: hu-HU
 
-= 2.41 =
-* Added comprehensive admin and user logging with pagination and filters.
-* Enhanced TTS language switching and real-time playback handling.
-* Added per-type skip time and speed controls.
-* Expanded Help section with regex examples and GitHub reference.
-* Unified admin headers show plugin version with quick navigation and trigger cache flushes after saves.
-* Completed full i18n audit and translation sync.
+## Version 2.42 (2025-10-07)
+
+### Highlights
+- Fixed admin log display and pagination.
+- Admin/user log enhancements.
+- Tooltip support for sliders.
+- Cache flush on save.
+- GitHub help link repositioned with new-tab behaviour.
+- Removed redundant CSS.
+- Version synchronization and documentation cleanup.
+
+### Detailed release notes (migrated from CHANGELOG.md)
+# WP Audio Reader – Changelog
+
+## 2.42 · 2025-10-07
+- Unified admin and user log viewers default to 10 results per page with 10/25/50/100/500/1000 selectors, working keyword/user/date filters, and archived file support.
+- Settings changes across General, TTS, Admin Log, and User Log tabs capture username, role, IP, field deltas, and cache flush summaries with readable integration names.
+- Cache maintenance log entries confirm which WordPress, LiteSpeed, WP Rocket, W3 Total Cache, or SiteGround Optimizer routines were invoked after each save.
+- Frontend telemetry records play, pause, stop, and close actions with cumulative playback time, page URL, and media type into protected monthly user log files.
+- Floating TTS pitch and speed sliders now surface live numeric tooltips sourced from admin defaults, improving accessibility for fine control.
+- Admin Help page places the GitHub documentation link beneath the bilingual language anchors and relies on core WordPress styling after removing redundant CSS.
+
+## 2.41 · 2025-10-04
+- Comprehensive admin and user logging with pagination, filters, downloads, and retention cleanup.
+- Real-time TTS language switching with shared speed presets and dedicated rate slider UI.
+- Telemetry captured play/pause/stop/close events with cumulative playtime and page metadata.
+- Expanded Help section with regex examples, GitHub references, and bilingual anchors.
+- Full i18n synchronization with regenerated POT/PO files and locale detection.
 
 = 2.40 =
 * Added dual logging (admin + user activity)

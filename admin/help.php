@@ -1,15 +1,15 @@
 <?php
 /*
  * Admin – Help
- * Version: 2.41
+ * Version: 2.42
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function wp_audio_reader_render_help_page() {
     ob_start();
     ?>
-    <section id="help-en" class="wp-audio-reader-help-section" aria-labelledby="help-en-heading">
-        <h2 id="help-en-heading"><?php echo esc_html__( 'English', 'wp-audio-reader' ); ?></h2>
+    <section id="english" class="wp-audio-reader-help-section" aria-labelledby="english-heading">
+        <h2 id="english-heading"><?php echo esc_html__( 'English', 'wp-audio-reader' ); ?></h2>
         <p><?php echo esc_html__( 'Configure every Text-to-Speech (TTS) rule under Audio Reader → TTS Settings. Each textarea accepts one entry per line, trims empty rows, and the Reset to defaults button restores the safe presets whenever experiments misbehave.', 'wp-audio-reader' ); ?></p>
         <p><?php echo esc_html__( 'Save small edits frequently and keep a copy of your favourite rules locally so you can roll back quickly.', 'wp-audio-reader' ); ?></p>
 
@@ -104,8 +104,8 @@ function wp_audio_reader_render_help_page() {
 
     ob_start();
     ?>
-    <section id="help-hu" class="wp-audio-reader-help-section" aria-labelledby="help-hu-heading">
-        <h2 id="help-hu-heading"><?php echo esc_html__( 'Magyar', 'wp-audio-reader' ); ?></h2>
+    <section id="magyar" class="wp-audio-reader-help-section" aria-labelledby="magyar-heading">
+        <h2 id="magyar-heading"><?php echo esc_html__( 'Magyar', 'wp-audio-reader' ); ?></h2>
         <p><?php echo esc_html__( 'A TTS szabályok az Audio Reader → TTS Settings menüpont alatt állíthatók. Minden szövegmező soronként várja a bejegyzéseket, az üres sorokat kihagyja, a Reset to defaults gomb pedig bármikor visszaállítja a biztonságos alapbeállításokat.', 'wp-audio-reader' ); ?></p>
         <p><?php echo esc_html__( 'Érdemes gyakran menteni a kisebb módosításokat, és egy másolatot megtartani a saját kedvenc szabályaidból, hogy gyorsan vissza tudj térni.', 'wp-audio-reader' ); ?></p>
 
@@ -198,6 +198,18 @@ function wp_audio_reader_render_help_page() {
     <?php
     $help_hu = ob_get_clean();
 
+    $doc_url = 'https://github.com/tavir/wp-audio-reader';
+    $doc_link_markup = sprintf(
+        '<p class="wp-audio-reader-help-doc">%s</p>',
+        sprintf(
+            /* translators: 1: opening anchor tag, 2: documentation URL, 3: closing anchor tag. */
+            esc_html__( 'For detailed documentation, visit the GitHub project page: %1$s%2$s%3$s', 'wp-audio-reader' ),
+            '<a href="' . esc_url( $doc_url ) . '" target="_blank" rel="noopener noreferrer">',
+            esc_html( $doc_url ),
+            '</a>'
+        )
+    );
+
     ?>
     <div class="wrap">
         <?php wp_audio_reader_admin_header( 'help' ); ?>
@@ -205,13 +217,15 @@ function wp_audio_reader_render_help_page() {
 
         <div id="wp-audio-reader-help-top" class="wp-audio-reader-help-top">
             <nav class="wp-audio-reader-help-nav" aria-label="<?php echo esc_attr__( 'Help language shortcuts', 'wp-audio-reader' ); ?>">
-                <a class="button button-secondary" href="#help-en">🇬🇧 <?php echo esc_html__( 'English', 'wp-audio-reader' ); ?></a>
-                <a class="button button-secondary" href="#help-hu">🇭🇺 <?php echo esc_html__( 'Hungarian', 'wp-audio-reader' ); ?></a>
+                <a class="button button-secondary" href="#english">🇬🇧 <?php echo esc_html__( 'English', 'wp-audio-reader' ); ?></a>
+                <a class="button button-secondary" href="#magyar">🇭🇺 <?php echo esc_html__( 'Hungarian', 'wp-audio-reader' ); ?></a>
             </nav>
+            <?php echo wp_kses_post( $doc_link_markup ); ?>
         </div>
         <style>
             .wp-audio-reader-help-nav { margin-bottom: 1em; display: flex; flex-wrap: wrap; gap: 0.5rem; }
             .wp-audio-reader-help-nav .button { text-decoration: none; }
+            .wp-audio-reader-help-doc { margin: 0 0 1.5em; }
             .wp-audio-reader-back-top { margin: 1em 0; text-align: right; }
             .wp-audio-reader-back-top a { text-decoration: none; }
             pre.wp-audio-reader-help-sample {
@@ -231,6 +245,8 @@ function wp_audio_reader_render_help_page() {
             <?php echo wp_kses_post( $help_en ); ?>
             <?php echo wp_kses_post( $help_hu ); ?>
         </div>
+
+        <?php echo wp_kses_post( $doc_link_markup ); ?>
     </div>
     <?php
 }

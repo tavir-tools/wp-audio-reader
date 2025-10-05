@@ -1,7 +1,7 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.41
+ * Version: 2.42
  *
  * Changelog:
  * - v2.11: TTS setup panel: tesztmondat gomb + Firefox figyelmeztetés.
@@ -381,13 +381,13 @@ add_shortcode( 'audio_reader', function($atts){
                 <label class="war-tts-pitch">
                     <?php echo esc_html__( 'Pitch', 'wp-audio-reader' ); ?>:
                     <span class="min">0.5</span>
-                    <input type="range" id="war-tts-pitch" min="0.5" max="2.0" step="0.1" value="<?php echo esc_attr( $tts_pitch ); ?>">
+                    <input type="range" id="war-tts-pitch" min="0.5" max="2.0" step="0.1" value="<?php echo esc_attr( $tts_pitch ); ?>" title="<?php echo esc_attr( number_format_i18n( $tts_pitch, 1 ) ); ?>" aria-valuetext="<?php echo esc_attr( number_format_i18n( $tts_pitch, 1 ) ); ?>">
                     <span class="max">2.0</span>
                 </label>
                 <label class="war-tts-rate">
                     <?php echo esc_html__( 'Speed', 'wp-audio-reader' ); ?>:
                     <span class="min">0.5</span>
-                    <input type="range" id="war-tts-rate" min="0.5" max="3.0" step="0.1" value="<?php echo esc_attr( $tts_rate ); ?>">
+                    <input type="range" id="war-tts-rate" min="0.5" max="3.0" step="0.1" value="<?php echo esc_attr( $tts_rate ); ?>" title="<?php echo esc_attr( number_format_i18n( $tts_rate, 1 ) ); ?>" aria-valuetext="<?php echo esc_attr( number_format_i18n( $tts_rate, 1 ) ); ?>">
                     <span class="max">3.0</span>
                 </label>
             </div>

@@ -1,20 +1,30 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.42 planning (post-2.41 release)
+Last updated for v2.42 release (post-2.42 roadmap)
 
-[Status for v2.41]
+[Status for v2.42]
 --------------------------------
-✔ Comprehensive admin & user logging with pagination, filters, retention cleanup, and cache flushing hooks.
-✔ Live TTS language switching with resume-in-place playback, shared speed presets, and dedicated rate slider UI.
-✔ Frontend telemetry captures play/pause/stop/close events with cumulative playtime, IP/role context, and page metadata.
-✔ Help centre expanded with regex/selector cookbooks, bilingual structure, and GitHub documentation links.
-✔ Full i18n sync (POT/PO regeneration) plus automatic locale detection favouring hu_HU on Hungarian sites.
+✔ Admin and user log viewers default to 10 entries per page with selectable ranges and working filters across archived files.
+✔ Settings saves now record username, role, IP, field deltas, and cache flush integrations for General, TTS, Admin Log, and User Log tabs.
+✔ Cache maintenance entries summarise WordPress, WP Rocket, LiteSpeed, W3 Total Cache, and SiteGround Optimizer flush attempts.
+✔ Frontend telemetry logs play, pause, stop, and close events with cumulative playback time and page metadata into monthly files.
+✔ Floating TTS sliders surface numeric tooltips seeded from admin defaults, and the Help page GitHub link sits beneath the bilingual anchors.
 
-[Baseline for v2.42]
+[Completed for v2.41]
 --------------------------------
-⏳ Analytics dashboard leveraging the enriched user/admin logs (charts, exports, anomaly detection).
-⏳ Extended appearance customization (player skin presets, inline/floating toggles).
-⏳ Evaluate external TTS provider integrations for optional voices.
+✔ Admin and user logging suite delivered with pagination, filters, retention cleanup, and download tracking.
+✔ Real-time TTS language switching with synchronized speed presets and expanded slider controls.
+✔ Telemetry captured play, pause, stop, and close events alongside cumulative playback analytics.
+✔ Help centre expanded with regex examples, bilingual anchors, and GitHub reference material.
+✔ Full i18n synchronization, refreshed POT/PO bundles, and locale detection improvements.
+
+[Planning for v2.43]
+--------------------------------
+⏳ Performance optimization for log parsing, pagination, and archive rollover.
+⏳ Optional database-backed log storage to complement the file-based archives.
+⏳ Richer analytics dashboard with charts, filters, and export tooling based on the extended logs.
+⏳ Configurable retention policies with visual status indicators and automated pruning.
+⏳ Enhanced customization presets for floating vs inline players and accessible colour themes.
 
 [Next steps]
 --------------------------------
