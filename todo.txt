@@ -1,6 +1,13 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.42 release (post-2.42 roadmap)
+Last updated for v2.43 release (post-2.43 roadmap)
+
+[Status for v2.43]
+--------------------------------
+✔ Updated plugin metadata with WordPress 6.0 / PHP 7.4 requirements and aligned documentation.
+✔ Hardened admin log filtering, pagination totals, and quarantine notices while logging every settings save.
+✔ Reformatted regex examples and the frontend debug overlay to surface the plugin version with clearer tooltips.
+✔ Regenerated POT/PO bundles to include the new strings and verified slider tooltip translations.
 
 [Status for v2.42]
 --------------------------------
@@ -18,7 +25,7 @@ Last updated for v2.42 release (post-2.42 roadmap)
 ✔ Help centre expanded with regex examples, bilingual anchors, and GitHub reference material.
 ✔ Full i18n synchronization, refreshed POT/PO bundles, and locale detection improvements.
 
-[Planning for v2.43]
+[Planning for v2.44]
 --------------------------------
 ⏳ Performance optimization for log parsing, pagination, and archive rollover.
 ⏳ Optional database-backed log storage to complement the file-based archives.

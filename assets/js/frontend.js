@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.42
+ * Version: 2.43
  *
  * Changelog:
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
@@ -219,6 +219,7 @@
   }
 
   const rawRuleData = window.wp_audio_reader_tts_rules || {};
+  const pluginVersion = String(rawRuleData.version || loggingConfig.version || '').trim();
   const defaultsData = rawRuleData.defaults || {};
   const defaultRuleData = {
     sentence_endings: ['.', '!', '?', '…', ':', ';'],
@@ -634,6 +635,16 @@
     const ttsTestSample = ttsSetup ? (ttsSetup.dataset.testSentence || "") : "";
     let activeTestSample = null;
     let activeTestSampleText = '';
+
+    const debugHeading = pluginVersion
+      ? sprintf( __( 'WP Audio Reader by TavIR — version %s', 'wp-audio-reader' ), pluginVersion )
+      : __( 'WP Audio Reader by TavIR', 'wp-audio-reader' );
+    if (ttsDebugBox) {
+      const trimmed = ttsDebugBox.innerHTML ? ttsDebugBox.innerHTML.trim() : '';
+      if (!trimmed) {
+        ttsDebugBox.innerHTML = `<div class="war-tts-debug-heading">${escapeHtml(debugHeading)}</div>`;
+      }
+    }
 
     const TTS_LANG_KEY   = "wp-audio-reader-tts-lang";
     const TTS_VOICE_KEY  = "wp-audio-reader-tts-voice";
@@ -1064,6 +1075,34 @@
       if (isPlaying) ttsSpeakNext();
     }
 
+    function rebuildTtsContent(preservePosition = false){
+      const previousLength = ttsSentences.length;
+      const previousIndex = ttsIndex;
+
+      ttsWarnings = [];
+      const text = extractArticleText(ttsWarnings);
+      ttsProcessedText = applyReplacements(text, ttsWarnings);
+      ttsSentences = splitIntoSentences(ttsProcessedText);
+
+      if (preservePosition && ttsSentences.length) {
+        let targetIndex = 0;
+        if (previousLength > 1) {
+          const ratio = Math.max(0, Math.min(1, previousIndex / Math.max(previousLength - 1, 1)));
+          targetIndex = Math.round(ratio * Math.max(ttsSentences.length - 1, 0));
+        } else if (previousLength === 1) {
+          targetIndex = Math.min(previousIndex, ttsSentences.length - 1);
+        }
+        if (!Number.isFinite(targetIndex)) {
+          targetIndex = 0;
+        }
+        ttsIndex = Math.max(0, Math.min(targetIndex, Math.max(ttsSentences.length - 1, 0)));
+      } else {
+        ttsIndex = 0;
+      }
+
+      updateTimeUI();
+    }
+
     function ttsSpeakNext(){
       if (ttsIndex >= ttsSentences.length){
         isPlaying = false;
@@ -1153,7 +1192,9 @@
           ? `<div class="war-tts-warnings"><strong>${escapeHtml(warningsTitle)}</strong><ul>${ttsWarnings.map(msg => `<li>${escapeHtml(msg)}</li>`).join('')}</ul></div>`
           : '';
 
+        const headerBlock = `<div class="war-tts-debug-heading">${escapeHtml(debugHeading)}</div>`;
         ttsDebugBox.innerHTML = `
+          ${headerBlock}
           ${debugLines.join('<br>')}<br><hr>
           ${adminDefaultsSection}
           ${rulesBlock}
@@ -1166,7 +1207,7 @@
       }
     }
 
-    function ttsPlay(){
+    function ttsPlay(resumeNote){
       if (!window.speechSynthesis) {
         console.warn( __( 'Speech synthesis is not supported.', 'wp-audio-reader' ) );
         return;
@@ -1213,7 +1254,15 @@
       }
       window.speechSynthesis.cancel();
       ttsSpeakNext();
-      logPlaybackEvent('INFO', 'TTS_PLAY');
+      let payload = {};
+      if (resumeNote) {
+        if (typeof resumeNote === 'object' && resumeNote !== null) {
+          payload = resumeNote;
+        } else if (typeof resumeNote === 'string') {
+          payload = { notes: resumeNote };
+        }
+      }
+      logPlaybackEvent('INFO', 'TTS_PLAY', payload);
     }
     function ttsPause(){
       if (speechSynthesis.speaking) {
@@ -1479,12 +1528,20 @@
           if (activeTestSample) {
             playTtsSample(activeTestSampleText || ttsTestSample, { reason: 'language_change' });
           }
-          if (isPlaying) {
-            logPlaybackEvent('INFO', 'TTS_LANGUAGE_SWITCH', { language: storedLang, voice: storedVoiceName || '' });
-            ttsRestart();
-            logPlaybackEvent('INFO', 'TTS_PLAY', { notes: 'language_switch_resume' });
+          const wasPlaying = isPlaying;
+          if (wasPlaying) {
+            ttsPause();
           } else if (speechSynthesis.speaking) {
             try { speechSynthesis.cancel(); } catch (err) { /* noop */ }
+          }
+          rebuildTtsContent(true);
+          logPlaybackEvent('INFO', 'TTS_LANGUAGE_SWITCH', {
+            language: storedLang,
+            voice: storedVoiceName || '',
+            resumed: wasPlaying ? 1 : 0
+          });
+          if (wasPlaying) {
+            ttsPlay('language_switch_resume');
           }
         });
       }
@@ -1496,10 +1553,19 @@
           if (activeTestSample) {
             playTtsSample(activeTestSampleText || ttsTestSample, { reason: 'voice_change' });
           }
-          if (isPlaying) {
-            logPlaybackEvent('INFO', 'TTS_VOICE_SWITCH', { voice: storedVoiceName, language: getLangFilter() });
-            ttsRestart();
-            logPlaybackEvent('INFO', 'TTS_PLAY', { notes: 'voice_switch_resume' });
+          const wasPlaying = isPlaying;
+          if (wasPlaying) {
+            ttsPause();
+          } else if (speechSynthesis.speaking) {
+            try { speechSynthesis.cancel(); } catch (err) { /* noop */ }
+          }
+          logPlaybackEvent('INFO', 'TTS_VOICE_SWITCH', {
+            voice: storedVoiceName,
+            language: getLangFilter(),
+            resumed: wasPlaying ? 1 : 0
+          });
+          if (wasPlaying) {
+            ttsPlay('voice_switch_resume');
           }
         });
       }

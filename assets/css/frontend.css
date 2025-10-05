@@ -1,6 +1,6 @@
 /*  
  * WP Audio Reader – CSS
- * Version: 2.42
+ * Version: 2.43
  *
  * Changelog:
  * - v2.11: TTS tesztgomb és figyelmeztetés stílusai (Firefox / nem támogatott).
@@ -415,6 +415,10 @@
   border-radius: 6px;
   max-height: 150px;
   overflow-y: auto;
+}
+.wp-audio-reader .war-tts-debug .war-tts-debug-heading {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
 }
 .wp-audio-reader .war-tts-debug .war-tts-warnings {
   margin-top: 0.5rem;

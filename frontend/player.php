@@ -1,7 +1,7 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.42
+ * Version: 2.43
  *
  * Changelog:
  * - v2.11: TTS setup panel: tesztmondat gomb + Firefox figyelmeztetés.

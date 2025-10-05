@@ -161,23 +161,22 @@ function wp_audio_reader_is_valid_admin_log_line( $raw ) {
         return true;
     }
 
-    if ( ! preg_match( '/^\[[^\]]+\]\|.+\|.+\|.+\|.*$/', $raw ) ) {
+    if ( preg_match( '/<script|<\/script|\bjavascript:/i', $raw ) ) {
         return false;
     }
 
     $parts = explode( '|', $raw );
-    if ( count( $parts ) < 6 ) {
+    if ( count( $parts ) < 3 ) {
         return false;
     }
 
     foreach ( $parts as $segment ) {
+        $segment = trim( (string) $segment );
         if ( '' === $segment ) {
             continue;
         }
 
-        $decoded = null;
-        $segment = trim( $segment );
-        $starts_with_brace = ( '{' === substr( $segment, 0, 1 ) && '}' === substr( $segment, -1 ) );
+        $starts_with_brace   = ( '{' === substr( $segment, 0, 1 ) && '}' === substr( $segment, -1 ) );
         $starts_with_bracket = ( '[' === substr( $segment, 0, 1 ) && ']' === substr( $segment, -1 ) );
         if ( $starts_with_brace || $starts_with_bracket ) {
             $decoded = json_decode( $segment, true );
@@ -209,7 +208,7 @@ function wp_audio_reader_quarantine_log_file( $file, $reason, $settings = null )
     }
 
     $message = sprintf(
-        __( 'Admin log file %1$s moved to quarantine (%2$s).', 'wp-audio-reader' ),
+        __( 'Admin log file %1$s moved to quarantine (%2$s). A fresh log file was created and the quarantined copy remains in the same directory for review.', 'wp-audio-reader' ),
         $name,
         $reason
     );
@@ -605,45 +604,108 @@ function wp_audio_reader_parse_log_line( $raw ) {
         return null;
     }
 
-    $parts = explode( '|', $raw );
+    $segments = array_map( 'trim', explode( '|', $raw ) );
+    if ( empty( $segments ) ) {
+        return null;
+    }
+
+    $timestamp_raw = array_shift( $segments );
+    $timestamp     = trim( $timestamp_raw, '[]' );
+    if ( '' === $timestamp ) {
+        $timestamp = $timestamp_raw;
+    }
+
+    $ip_value   = '';
+    $role_value = '';
+
+    while ( ! empty( $segments ) ) {
+        $last = trim( (string) end( $segments ) );
+        if ( '' === $last ) {
+            array_pop( $segments );
+            continue;
+        }
+
+        if ( stripos( $last, 'ROLE:' ) === 0 ) {
+            $role_value = trim( substr( $last, 5 ) );
+            array_pop( $segments );
+            continue;
+        }
+
+        if ( stripos( $last, 'IP:' ) === 0 ) {
+            $ip_value = trim( substr( $last, 3 ) );
+            array_pop( $segments );
+            continue;
+        }
+
+        break;
+    }
+
+    $user    = array_shift( $segments ) ?? '';
+    $action  = array_shift( $segments ) ?? '';
+    $context = array_shift( $segments ) ?? '';
+    $field   = array_shift( $segments ) ?? '';
+    $change  = array_shift( $segments ) ?? '';
+    $result  = array_shift( $segments ) ?? '';
+
+    foreach ( $segments as $segment ) {
+        if ( '' === $role_value && stripos( $segment, 'ROLE:' ) === 0 ) {
+            $role_value = trim( substr( $segment, 5 ) );
+            continue;
+        }
+        if ( '' === $ip_value && stripos( $segment, 'IP:' ) === 0 ) {
+            $ip_value = trim( substr( $segment, 3 ) );
+            continue;
+        }
+        if ( '' === $change && ( false !== strpos( $segment, '→' ) || false !== strpos( $segment, '->' ) ) ) {
+            $change = $segment;
+            continue;
+        }
+        if ( '' === $result && preg_match( '/^(success|warning|error|info)$/i', $segment ) ) {
+            $result = $segment;
+            continue;
+        }
+        if ( '' === $change ) {
+            $change = $segment;
+            continue;
+        }
+    }
+
+    if ( '' === $role_value ) {
+        $role_value = __( 'system', 'wp-audio-reader' );
+    }
+
+    if ( '' === $ip_value && preg_match( '/\b\d{1,3}(?:\.\d{1,3}){3}\b/', end( $segments ) ?: '' ) ) {
+        $candidate = trim( end( $segments ) );
+        if ( stripos( $candidate, 'ROLE:' ) !== 0 && stripos( $candidate, 'IP:' ) !== 0 ) {
+            $ip_value = $candidate;
+        }
+    }
+
+    if ( '' === $result ) {
+        $result = 'success';
+    }
+
+    $result = strtolower( trim( $result ) );
+    if ( '' === $change ) {
+        $change = '';
+    }
+
+    if ( false === strpos( $change, '→' ) && false !== strpos( $change, '->' ) ) {
+        $change = str_replace( '->', '→', $change );
+    }
+
     $entry = array(
-        'timestamp' => isset( $parts[0] ) ? trim( $parts[0], '[]' ) : '',
-        'user'      => $parts[1] ?? '',
-        'action'    => $parts[2] ?? '',
-        'context'   => $parts[3] ?? '',
-        'field'     => $parts[4] ?? '',
-        'change'    => $parts[5] ?? '',
-        'result'    => strtolower( trim( $parts[6] ?? '' ) ),
-        'role'      => '',
-        'ip'        => '',
-        'raw'       => $raw,
+        'timestamp'      => $timestamp,
+        'user'           => $user,
+        'action'         => $action,
+        'context'        => $context,
+        'field'          => $field,
+        'change'         => $change,
+        'result'         => $result,
+        'role'           => $role_value,
+        'ip'             => $ip_value,
+        'raw'            => $raw,
     );
-
-    $extra_segments = array_slice( $parts, 7 );
-    foreach ( $extra_segments as $segment ) {
-        $segment = trim( (string) $segment );
-        if ( '' === $segment ) {
-            continue;
-        }
-
-        if ( stripos( $segment, 'ROLE:' ) === 0 ) {
-            $entry['role'] = trim( substr( $segment, 5 ) );
-            continue;
-        }
-
-        if ( stripos( $segment, 'IP:' ) === 0 ) {
-            $entry['ip'] = trim( substr( $segment, 3 ) );
-            continue;
-        }
-    }
-
-    if ( '' === $entry['ip'] && isset( $parts[7] ) && stripos( $parts[7], 'IP:' ) !== 0 && stripos( $parts[7], 'ROLE:' ) !== 0 ) {
-        $entry['ip'] = trim( $parts[7] );
-    }
-
-    if ( '' === $entry['role'] ) {
-        $entry['role'] = __( 'system', 'wp-audio-reader' );
-    }
 
     if ( preg_match( '/^(.*)\(ID:(\d+)\)$/', $entry['user'], $matches ) ) {
         $entry['user_name'] = trim( $matches[1] );
@@ -651,10 +713,6 @@ function wp_audio_reader_parse_log_line( $raw ) {
     } else {
         $entry['user_name'] = trim( $entry['user'] );
         $entry['user_id']   = 0;
-    }
-
-    if ( '' === $entry['result'] ) {
-        $entry['result'] = 'success';
     }
 
     $entry['status'] = in_array( $entry['result'], array( 'success', 'warning', 'error' ), true )
@@ -689,6 +747,7 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
             'users'   => array(),
             'file'    => '',
             'matched' => 0,
+            'total'   => 0,
             'has_more'=> false,
         );
     }
@@ -708,7 +767,7 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
     if ( $per_page <= 0 ) {
         $per_page = intval( $args['limit'] );
     }
-    $per_page = max( 1, min( 1000, $per_page ) );
+    $per_page = max( 10, min( 1000, $per_page ) );
     $page     = max( 1, intval( $args['page'] ) );
     $offset   = ( $page - 1 ) * $per_page;
 
@@ -778,6 +837,7 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
         'users'   => array_values( $users ),
         'file'    => $file,
         'matched' => $matched,
+        'total'   => $matched,
         'has_more'=> ( $matched > ( $offset + $collected ) ),
     );
 }

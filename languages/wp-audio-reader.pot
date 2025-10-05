@@ -1975,3 +1975,23 @@ msgstr ""
 
 msgid "2.42: A felhasználói napló rögzíti a lejátszás/szünet/stop/bezárás eseményeket és az összesített hallgatási időt."
 msgstr ""
+
+#: assets/js/frontend.js:640
+msgid "WP Audio Reader by TavIR — version %s"
+msgstr ""
+
+
+#: includes/admin-log.php:211
+msgid "Admin log file %1$s moved to quarantine (%2$s). A fresh log file was created and the quarantined copy remains in the same directory for review."
+msgstr ""
+
+
+#: admin/logs.php:839
+msgid "Displaying %1$s–%2$s of %3$s log entries (page %4$s of %5$s)."
+msgstr ""
+
+
+#: admin/logs.php:854
+msgid "No log entries are available on this page. Try a lower page number or adjust the filters."
+msgstr ""
+

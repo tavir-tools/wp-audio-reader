@@ -1,11 +1,13 @@
 <?php
 /*
  * Admin – Help
- * Version: 2.42
+ * Version: 2.43
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function wp_audio_reader_render_help_page() {
+    $regex_example_lines = wp_audio_reader_get_default_regex_example_lines();
+    $regex_examples_text = implode( "\n", $regex_example_lines );
     ob_start();
     ?>
     <section id="english" class="wp-audio-reader-help-section" aria-labelledby="english-heading">
@@ -37,12 +39,7 @@ function wp_audio_reader_render_help_page() {
         <h3 id="help-en-regex"><?php echo esc_html__( 'Regex filters', 'wp-audio-reader' ); ?></h3>
         <p><?php echo esc_html__( 'Advanced cleanup uses the format "/pattern/ => replacement". Escape literal dots with \\., double backslashes inside replacements, and keep patterns as small as possible to avoid deleting whole paragraphs.', 'wp-audio-reader' ); ?></p>
         <p><?php echo esc_html__( 'Test new expressions in an online regex tester first. A typo can stop playback until you press Reset to defaults.', 'wp-audio-reader' ); ?></p>
-        <pre class="wp-audio-reader-help-sample"><code><?php echo esc_html( implode( "\n", array(
-            '/\d+V/ => ' . __( 'volt', 'wp-audio-reader' ),
-            '/\d+mg/ => ' . __( 'milligram', 'wp-audio-reader' ),
-            '/km\/h/ => ' . __( 'kilometers per hour', 'wp-audio-reader' ),
-            '/Dr\./ => ' . __( 'Doctor', 'wp-audio-reader' )
-        ) ) ); ?></code></pre>
+        <pre class="wp-audio-reader-help-sample"><code><?php echo esc_html( $regex_examples_text ); ?></code></pre>
         <pre class="wp-audio-reader-help-sample"><code><?php echo esc_html( implode( "\n", array(
             '/\\.com\\b/ => dot com',
             '/\\bNo\\.?\\s+([0-9]+)/i => Number $1'
@@ -82,12 +79,7 @@ function wp_audio_reader_render_help_page() {
             __( 'Mr. => Mister', 'wp-audio-reader' )
         ) ) ); ?></code></pre>
         <p><strong><?php echo esc_html__( 'Regex filters', 'wp-audio-reader' ); ?>:</strong></p>
-        <pre class="wp-audio-reader-help-sample"><code><?php echo esc_html( implode( "\n", array(
-            '/\d+V/ => ' . __( 'volt', 'wp-audio-reader' ),
-            '/\d+mg/ => ' . __( 'milligram', 'wp-audio-reader' ),
-            '/km\/h/ => ' . __( 'kilometers per hour', 'wp-audio-reader' ),
-            '/Dr\./ => ' . __( 'Doctor', 'wp-audio-reader' )
-        ) ) ); ?></code></pre>
+        <pre class="wp-audio-reader-help-sample"><code><?php echo esc_html( $regex_examples_text ); ?></code></pre>
         <p><strong><?php echo esc_html__( 'Exclude selectors', 'wp-audio-reader' ); ?>:</strong></p>
         <pre class="wp-audio-reader-help-sample"><code><?php echo esc_html( implode( "\n", array(
             '.ez-toc-container',

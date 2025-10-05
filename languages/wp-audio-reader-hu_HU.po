@@ -2272,3 +2272,23 @@ msgstr "2.42: A felhasználói napló rögzíti a lejátszás/szünet/stop/bezá
 
 msgid "2.42: A felhasználói napló rögzíti a lejátszás/szünet/stop/bezárás eseményeket és az összesített hallgatási időt."
 msgstr "2.42: A felhasználói napló rögzíti a lejátszás/szünet/stop/bezárás eseményeket és az összesített hallgatási időt."
+
+#: assets/js/frontend.js:640
+msgid "WP Audio Reader by TavIR — version %s"
+msgstr "WP Audio Reader by TavIR — verzió %s"
+
+
+#: includes/admin-log.php:211
+msgid "Admin log file %1$s moved to quarantine (%2$s). A fresh log file was created and the quarantined copy remains in the same directory for review."
+msgstr "A(z) %1$s admin naplófájl karanténba került (%2$s). Új naplófájl jött létre, a karanténpéldány ugyanabban a könyvtárban marad ellenőrzéshez."
+
+
+#: admin/logs.php:839
+msgid "Displaying %1$s–%2$s of %3$s log entries (page %4$s of %5$s)."
+msgstr "Megjelenítve: %1$s–%2$s / %3$s naplóbejegyzés (%4$s. oldal / %5$s)."
+
+
+#: admin/logs.php:854
+msgid "No log entries are available on this page. Try a lower page number or adjust the filters."
+msgstr "Ezen az oldalon nincs megjeleníthető naplóbejegyzés. Próbálj kisebb oldalszámot vagy módosítsd a szűrőket."
+

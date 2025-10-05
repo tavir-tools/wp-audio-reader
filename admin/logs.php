@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /*
  * Admin – Logs
- * Version: 2.42
+ * Version: 2.43
  */
 
 function wp_audio_reader_render_logs_page() {
@@ -578,7 +578,11 @@ function wp_audio_reader_render_logs_page() {
             $entries         = $entries_result['entries'];
             $available_users = $entries_result['users'];
             sort( $available_users, SORT_NATURAL | SORT_FLAG_CASE );
-            $matched = intval( $entries_result['matched'] );
+            $matched        = intval( $entries_result['matched'] );
+            $total_entries  = intval( $entries_result['total'] ?? $matched );
+            if ( $total_entries > 0 && $matched <= 0 ) {
+                $matched = $total_entries;
+            }
 
             $total_admin_pages = $requested_admin_per_page > 0 ? (int) ceil( max( 0, $matched ) / $requested_admin_per_page ) : 1;
             if ( $total_admin_pages < 1 ) {
@@ -602,7 +606,11 @@ function wp_audio_reader_render_logs_page() {
                 $entries         = $entries_result['entries'];
                 $available_users = $entries_result['users'];
                 sort( $available_users, SORT_NATURAL | SORT_FLAG_CASE );
-                $matched = intval( $entries_result['matched'] );
+                $matched        = intval( $entries_result['matched'] );
+                $total_entries  = intval( $entries_result['total'] ?? $matched );
+                if ( $total_entries > 0 && $matched <= 0 ) {
+                    $matched = $total_entries;
+                }
             }
 
             $has_more = ! empty( $entries_result['has_more'] );
@@ -813,11 +821,40 @@ function wp_audio_reader_render_logs_page() {
             </form>
 
             <h2><?php echo esc_html__( 'Log entries', 'wp-audio-reader' ); ?></h2>
+            <?php
+            $current_start = 0;
+            $current_end   = 0;
+            if ( $matched > 0 && ! empty( $entries ) ) {
+                $current_start = ( ( $requested_admin_page - 1 ) * $requested_admin_per_page ) + 1;
+                $current_end   = $current_start + count( $entries ) - 1;
+                if ( $current_end > $matched ) {
+                    $current_end = $matched;
+                }
+            }
+            ?>
+            <?php if ( $matched > 0 && $current_start > 0 && $current_end >= $current_start ) : ?>
+                <p class="wp-audio-reader-log-summary">
+                    <?php
+                    printf(
+                        esc_html__( 'Displaying %1$s–%2$s of %3$s log entries (page %4$s of %5$s).', 'wp-audio-reader' ),
+                        esc_html( number_format_i18n( $current_start ) ),
+                        esc_html( number_format_i18n( $current_end ) ),
+                        esc_html( number_format_i18n( $matched ) ),
+                        esc_html( number_format_i18n( $requested_admin_page ) ),
+                        esc_html( number_format_i18n( $total_admin_pages ) )
+                    );
+                    ?>
+                </p>
+            <?php endif; ?>
             <?php if ( $admin_pagination_links ) : ?>
                 <div class="tablenav"><div class="tablenav-pages"><?php echo wp_kses_post( $admin_pagination_links ); ?></div></div>
             <?php endif; ?>
             <?php if ( empty( $entries ) ) : ?>
-                <p><?php echo esc_html__( 'No log entries match the current filters.', 'wp-audio-reader' ); ?></p>
+                <?php if ( $matched > 0 ) : ?>
+                    <p><?php echo esc_html__( 'No log entries are available on this page. Try a lower page number or adjust the filters.', 'wp-audio-reader' ); ?></p>
+                <?php else : ?>
+                    <p><?php echo esc_html__( 'No log entries match the current filters.', 'wp-audio-reader' ); ?></p>
+                <?php endif; ?>
             <?php else : ?>
                 <table class="widefat striped wp-audio-reader-log-table">
                     <thead>

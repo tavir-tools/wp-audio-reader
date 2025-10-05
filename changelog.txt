@@ -2,8 +2,21 @@ WP Audio Reader — CHANGELOG
 =================================
 
 Project: WP Audio Reader (MP3 + TTS player)
-Generated: 2025-10-07
+Generated: 2025-10-08
 Language: hu-HU
+
+## Version 2.43 (2025-10-08)
+
+### Highlights
+- Added WordPress 6.0 and PHP 7.4 requirements to the plugin metadata and documentation.
+- Fixed admin log filtering so archived files load reliably and quarantined entries surface clear notices.
+- Improved the TTS regex examples by rendering each rule on its own line for easier reading in both languages.
+- Added automatic logging for all admin settings changes across General, TTS, Admin Log, and User Log tabs.
+- Added a frontend debug overlay banner that displays the plugin name and current version automatically.
+- Verified and regenerated language files so every new 2.43 string ships with English and Hungarian translations.
+- Ensured the floating TTS pitch and speed sliders expose their numeric values via accessible tooltips.
+- Added admin log pagination options covering 10 to 1000 entries with accurate total counts.
+- Confirmed each admin save triggers a cache flush to prevent stale playback data.
 
 ## Version 2.42 (2025-10-07)
 
@@ -18,6 +31,17 @@ Language: hu-HU
 
 ### Detailed release notes (migrated from CHANGELOG.md)
 # WP Audio Reader – Changelog
+
+## 2.43 · 2025-10-08
+- Added WP and PHP version requirements.
+- Fixed admin log filtering and quarantine issues.
+- Improved TTS regex formatting for clarity.
+- Added automatic logging for all admin setting changes.
+- Debug overlay now displays plugin name and version.
+- Full language file verification and updates.
+- Tooltip now displays exact pitch/speed value.
+- Admin log pagination now includes 10–1000 entry options.
+- Confirmed cache flush after each admin save.
 
 ## 2.42 · 2025-10-07
 - Unified admin and user log viewers default to 10 results per page with 10/25/50/100/500/1000 selectors, working keyword/user/date filters, and archived file support.

@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Admin styles
- * Version: 2.42
+ * Version: 2.43
  */
 
 .wp-audio-reader-admin-header {
@@ -48,6 +48,11 @@
   flex-wrap: wrap;
   gap: .5rem;
   align-items: center;
+}
+
+.wp-audio-reader-log-summary {
+  margin: .5rem 0 1rem;
+  font-size: 14px;
 }
 
 .wp-audio-reader-log-filters {
