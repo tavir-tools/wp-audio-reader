@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.45
+ * Version: 2.47
  *
  * Changelog:
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.

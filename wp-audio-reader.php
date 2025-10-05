@@ -3,7 +3,7 @@
 Plugin Name: WP Audio Reader by TavIR
 Plugin URI: https://www.tavir.hu/wp-audio-reader
 Description: Adds MP3 and TTS playback to posts and pages with floating player, multilingual controls, and activity logging.
-Version: 2.45
+Version: 2.47
 Author: TavIR (Robert Cseh)
 Author URI: https://www.tavir.hu/
 Text Domain: wp-audio-reader
@@ -11,26 +11,132 @@ Domain Path: /languages
 Requires at least: 6.0
 Tested up to: 6.8.2
 Requires PHP: 8.1
-Stable tag: 2.45
+Stable tag: 2.47
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.45' );
+define( 'WP_AUDIO_READER_VERSION', '2.47' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
+if ( ! isset( $GLOBALS['wp_audio_reader_asset_manifest'] ) || ! is_array( $GLOBALS['wp_audio_reader_asset_manifest'] ) ) {
+    $GLOBALS['wp_audio_reader_asset_manifest'] = array();
+}
+
+if ( ! isset( $GLOBALS['wp_audio_reader_missing_assets'] ) || ! is_array( $GLOBALS['wp_audio_reader_missing_assets'] ) ) {
+    $GLOBALS['wp_audio_reader_missing_assets'] = array();
+}
+
+function wp_audio_reader_get_registered_asset_manifest() {
+    global $wp_audio_reader_asset_manifest;
+
+    if ( ! is_array( $wp_audio_reader_asset_manifest ) ) {
+        return array();
+    }
+
+    return $wp_audio_reader_asset_manifest;
+}
+
+function wp_audio_reader_render_missing_assets_notice() {
+    global $wp_audio_reader_missing_assets;
+
+    if ( empty( $wp_audio_reader_missing_assets ) ) {
+        return;
+    }
+
+    $paths = array_map( 'sanitize_text_field', (array) $wp_audio_reader_missing_assets );
+    $paths = array_unique( array_filter( $paths ) );
+
+    if ( empty( $paths ) ) {
+        return;
+    }
+
+    sort( $paths, SORT_NATURAL | SORT_FLAG_CASE );
+
+    /* translators: %s: comma separated list of missing asset paths. */
+    $message = sprintf(
+        esc_html__( 'The following WP Audio Reader assets are missing: %s', 'wp-audio-reader' ),
+        esc_html( implode( ', ', $paths ) )
+    );
+
+    printf( '<div class="notice notice-error"><p>%s</p></div>', $message );
+}
+
+function wp_audio_reader_flag_missing_asset( $relative_path ) {
+    $relative_path = is_string( $relative_path ) ? trim( $relative_path ) : '';
+    if ( '' === $relative_path ) {
+        return;
+    }
+
+    $relative_path = ltrim( $relative_path, '/' );
+
+    global $wp_audio_reader_missing_assets;
+    if ( ! is_array( $wp_audio_reader_missing_assets ) ) {
+        $wp_audio_reader_missing_assets = array();
+    }
+
+    if ( ! in_array( $relative_path, $wp_audio_reader_missing_assets, true ) ) {
+        $wp_audio_reader_missing_assets[] = $relative_path;
+    }
+
+    if ( is_admin() && ! has_action( 'admin_notices', 'wp_audio_reader_render_missing_assets_notice' ) ) {
+        add_action( 'admin_notices', 'wp_audio_reader_render_missing_assets_notice' );
+    }
+
+    if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+        error_log( 'WP Audio Reader missing asset: ' . $relative_path );
+    }
+}
+
+function wp_audio_reader_get_asset_metadata( $relative_path ) {
+    $relative_path = is_string( $relative_path ) ? trim( $relative_path ) : '';
+    $relative_path = ltrim( $relative_path, '/' );
+
+    if ( '' === $relative_path ) {
+        return array(
+            'relative' => '',
+            'path'     => '',
+            'url'      => '',
+            'exists'   => false,
+            'version'  => WP_AUDIO_READER_VERSION,
+        );
+    }
+
+    global $wp_audio_reader_asset_manifest;
+
+    if ( isset( $wp_audio_reader_asset_manifest[ $relative_path ] ) ) {
+        return $wp_audio_reader_asset_manifest[ $relative_path ];
+    }
+
+    $absolute_path = WP_AUDIO_READER_PATH . $relative_path;
+    $url           = WP_AUDIO_READER_URL . $relative_path;
+    $exists        = file_exists( $absolute_path );
+    $version       = WP_AUDIO_READER_VERSION;
+
+    if ( $exists ) {
+        $mtime = filemtime( $absolute_path );
+        if ( $mtime ) {
+            $version = $mtime;
+        }
+    } else {
+        wp_audio_reader_flag_missing_asset( $relative_path );
+    }
+
+    $wp_audio_reader_asset_manifest[ $relative_path ] = array(
+        'relative' => $relative_path,
+        'path'     => $absolute_path,
+        'url'      => $url,
+        'exists'   => $exists,
+        'version'  => $version,
+    );
+
+    return $wp_audio_reader_asset_manifest[ $relative_path ];
+}
+
 // Nyelvi fájlok betöltése automatikus felderítéssel
 function wp_audio_reader_load_textdomain() {
-    $locale = determine_locale();
-    $locale = apply_filters( 'plugin_locale', $locale, 'wp-audio-reader' );
-
     unload_textdomain( 'wp-audio-reader' );
-
-    $mofile = WP_AUDIO_READER_PATH . 'languages/wp-audio-reader-' . $locale . '.mo';
-    if ( file_exists( $mofile ) ) {
-        load_textdomain( 'wp-audio-reader', $mofile );
-    }
 
     load_plugin_textdomain( 'wp-audio-reader', false, dirname( plugin_basename(__FILE__) ) . '/languages' );
 }
@@ -534,37 +640,73 @@ add_action( 'admin_init', function() {
 } );
 
 // Admin assetek
-function wp_audio_reader_enqueue_admin_assets($hook) {
-    if ( strpos($hook, 'wp_audio_reader') !== false ) {
-        wp_enqueue_style('wp-audio-reader-admin', WP_AUDIO_READER_URL . 'assets/css/admin.css', array(), WP_AUDIO_READER_VERSION);
-        wp_enqueue_script('wp-audio-reader-admin', WP_AUDIO_READER_URL . 'assets/js/admin.js', array('jquery'), WP_AUDIO_READER_VERSION, true);
+function wp_audio_reader_enqueue_admin_assets( $hook ) {
+    if ( false === strpos( $hook, 'wp_audio_reader' ) ) {
+        return;
+    }
+
+    $admin_css = wp_audio_reader_get_asset_metadata( 'assets/css/admin.css' );
+    if ( $admin_css['exists'] ) {
+        wp_enqueue_style(
+            'wp-audio-reader-admin',
+            $admin_css['url'],
+            array(),
+            $admin_css['version']
+        );
+    }
+
+    $admin_js = wp_audio_reader_get_asset_metadata( 'admin/general.js' );
+
+    if ( ! wp_script_is( 'wp-audio-reader-general', 'enqueued' ) && $admin_js['exists'] ) {
+        wp_enqueue_script(
+            'wp-audio-reader-admin',
+            $admin_js['url'],
+            array( 'jquery', 'wp-i18n' ),
+            $admin_js['version'],
+            true
+        );
+
+        wp_set_script_translations( 'wp-audio-reader-admin', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );
     }
 }
 add_action('admin_enqueue_scripts','wp_audio_reader_enqueue_admin_assets');
 
 // Frontend assetek
 function wp_audio_reader_enqueue_frontend_assets() {
-    wp_enqueue_style('wp-audio-reader-frontend', WP_AUDIO_READER_URL . 'assets/css/frontend.css', array(), WP_AUDIO_READER_VERSION);
-    wp_enqueue_script(
-        'wp-audio-reader-frontend',
-        WP_AUDIO_READER_URL . 'assets/js/frontend.js',
-        array( 'wp-i18n' ),
-        WP_AUDIO_READER_VERSION,
-        true
-    );
-    wp_localize_script(
-        'wp-audio-reader-frontend',
-        'wp_audio_reader_tts_rules',
-        wp_audio_reader_get_tts_rules_for_frontend()
-    );
-    if ( function_exists( 'wp_audio_reader_get_user_log_frontend_config' ) ) {
-        wp_localize_script(
+    $frontend_css = wp_audio_reader_get_asset_metadata( 'assets/css/frontend.css' );
+    if ( $frontend_css['exists'] ) {
+        wp_enqueue_style(
             'wp-audio-reader-frontend',
-            'wp_audio_reader_logging',
-            wp_audio_reader_get_user_log_frontend_config()
+            $frontend_css['url'],
+            array(),
+            $frontend_css['version']
         );
     }
-    wp_set_script_translations( 'wp-audio-reader-frontend', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );
+
+    $frontend_js = wp_audio_reader_get_asset_metadata( 'assets/js/frontend.js' );
+    if ( $frontend_js['exists'] ) {
+        wp_enqueue_script(
+            'wp-audio-reader-frontend',
+            $frontend_js['url'],
+            array( 'wp-i18n' ),
+            $frontend_js['version'],
+            true
+        );
+
+        wp_localize_script(
+            'wp-audio-reader-frontend',
+            'wp_audio_reader_tts_rules',
+            wp_audio_reader_get_tts_rules_for_frontend()
+        );
+        if ( function_exists( 'wp_audio_reader_get_user_log_frontend_config' ) ) {
+            wp_localize_script(
+                'wp-audio-reader-frontend',
+                'wp_audio_reader_logging',
+                wp_audio_reader_get_user_log_frontend_config()
+            );
+        }
+        wp_set_script_translations( 'wp-audio-reader-frontend', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );
+    }
 }
 add_action('wp_enqueue_scripts','wp_audio_reader_enqueue_frontend_assets');
 

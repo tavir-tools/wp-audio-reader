@@ -729,6 +729,7 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
         'user'       => '',
         'event'      => '',
         'keyword'    => '',
+        'status'     => '',
         'start_date' => '',
         'end_date'   => '',
         'page'       => 1,
@@ -770,12 +771,14 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
     $user_filter   = trim( (string) $args['user'] );
     $event_filter  = strtoupper( trim( (string) $args['event'] ) );
     $keyword       = trim( (string) $args['keyword'] );
+    $status_filter = strtolower( trim( (string) $args['status'] ) );
     $start_filter  = $args['start_date'] ? strtotime( $args['start_date'] . ' 00:00:00' ) : null;
     $end_filter    = $args['end_date'] ? strtotime( $args['end_date'] . ' 23:59:59' ) : null;
 
     $entries      = array();
     $users        = array();
     $events       = array();
+    $statuses     = array();
     $matched      = 0;
     $collected    = 0;
 
@@ -801,11 +804,20 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
             $events[ strtoupper( $entry['action'] ) ] = $entry['action'];
         }
 
+        if ( '' !== $entry['status'] ) {
+            $status_key                  = sanitize_key( $entry['status'] );
+            $statuses[ $status_key ]     = $status_key;
+        }
+
         if ( $user_filter && false === stripos( $entry['user'], $user_filter ) ) {
             continue;
         }
 
         if ( $event_filter && strtoupper( $entry['action'] ) !== $event_filter ) {
+            continue;
+        }
+
+        if ( $status_filter && sanitize_key( $entry['status'] ) !== $status_filter ) {
             continue;
         }
 
@@ -842,6 +854,7 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
         'entries' => $entries,
         'users'   => array_values( $users ),
         'events'  => array_values( $events ),
+        'statuses'=> array_values( $statuses ),
         'file'    => $file,
         'matched' => $matched,
         'total'   => $matched,

@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – General settings
- * Version: 2.45
+ * Version: 2.47
  *
  * Changelog:
  * - v1.36:
@@ -347,11 +347,16 @@ function wp_audio_reader_render_general_page() {
 add_action('admin_enqueue_scripts', function($hook){
     $page = isset($_GET['page']) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
     if (in_array($page, array('wp_audio_reader', 'wp_audio_reader_settings'), true)) {
+        $general_script = wp_audio_reader_get_asset_metadata( 'admin/general.js' );
+        if ( ! $general_script['exists'] ) {
+            return;
+        }
+
         wp_enqueue_script(
             'wp-audio-reader-general',
-            WP_AUDIO_READER_URL.'admin/general.js',
+            $general_script['url'],
             array('jquery', 'wp-i18n'),
-            filemtime(WP_AUDIO_READER_PATH.'admin/general.js'),
+            $general_script['version'],
             true
         );
         wp_set_script_translations( 'wp-audio-reader-general', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );

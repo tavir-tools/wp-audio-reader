@@ -5,6 +5,20 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-10
 Language: hu-HU
 
+## Version 2.47 (2025-11-22)
+
+### Highlights
+- Removed compiled `.mo` translation binaries from version control so releases rely on runtime generation during install.
+- Documented the dynamic translation workflow to keep source `.po/.pot` catalogs authoritative in `/languages/`.
+
+## Version 2.46 (2025-11-20)
+
+### Highlights
+- Full translation verification and completion for English & Hungarian locales.
+- Admin log filtering extended with a dedicated status field selector.
+- Unified log terminology so every viewer labels entries as “Action”.
+- Documentation refreshed with expanded English and Hungarian descriptions.
+
 ## Version 2.45 (2025-10-12)
 
 ### Highlights
@@ -51,6 +65,16 @@ Language: hu-HU
 ### Detailed release notes (migrated from CHANGELOG.md)
 # WP Audio Reader – Changelog
 
+## 2.47 · 2025-11-22
+- Removed compiled `.mo` binaries from version control so WordPress rebuilds them automatically per installation.
+- Documented the dynamic translation workflow that keeps `.po/.pot` catalogs authoritative in `/languages/`.
+
+## 2.46 · 2025-11-20
+- Full translation verification and completion for English & Hungarian locales
+- Admin log filtering extended with a dedicated status field selector
+- Unified log terminology so every viewer labels entries as “Action”
+- Documentation refreshed with expanded English and Hungarian descriptions
+
 ## 2.45 · 2025-10-12
 - Fixed admin log validation and quarantine handling
 - Added event-type filter and pagination to log viewers
@@ -65,6 +89,16 @@ Language: hu-HU
 - User logs only generated when a player is present
 - Added Playback Duration tracking
 - Versioning, changelog, and documentation synced
+
+= 2.47 =
+- Removed compiled `.mo` binaries from version control so WordPress rebuilds them during installation.
+- Documented the dynamic translation workflow that keeps `.po/.pot` catalogs authoritative in `/languages/`.
+
+= 2.46 =
+* Full translation verification and completion for English & Hungarian locales.
+* Admin log filtering extended with a dedicated status field selector.
+* Unified log terminology so every viewer labels entries as “Action”.
+* Documentation refreshed with expanded English and Hungarian descriptions.
 
 = 2.45 =
 * Fixed admin log validation and quarantine handling.
