@@ -3,7 +3,7 @@
 Plugin Name: WP Audio Reader by TavIR
 Plugin URI: https://www.tavir.hu/wp-audio-reader
 Description: Adds MP3 audio playback to posts and pages with floating player and multilingual support.
-Version: 2.39.1
+Version: 2.40
 Author: TavIR (Robert Cseh)
 Author URI: https://www.tavir.hu/
 Text Domain: wp-audio-reader
@@ -12,7 +12,7 @@ Domain Path: /languages
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.39.1' );
+define( 'WP_AUDIO_READER_VERSION', '2.40' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
@@ -396,6 +396,7 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
 // Fájlok
 require_once WP_AUDIO_READER_PATH . 'includes/admin-common.php';
 require_once WP_AUDIO_READER_PATH . 'includes/admin-log.php';
+require_once WP_AUDIO_READER_PATH . 'includes/user-log.php';
 require_once WP_AUDIO_READER_PATH . 'admin/general.php';
 require_once WP_AUDIO_READER_PATH . 'admin/help.php';
 require_once WP_AUDIO_READER_PATH . 'frontend/player.php';
@@ -515,6 +516,13 @@ function wp_audio_reader_enqueue_frontend_assets() {
         'wp_audio_reader_tts_rules',
         wp_audio_reader_get_tts_rules_for_frontend()
     );
+    if ( function_exists( 'wp_audio_reader_get_user_log_frontend_config' ) ) {
+        wp_localize_script(
+            'wp-audio-reader-frontend',
+            'wp_audio_reader_logging',
+            wp_audio_reader_get_user_log_frontend_config()
+        );
+    }
     wp_set_script_translations( 'wp-audio-reader-frontend', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );
 }
 add_action('wp_enqueue_scripts','wp_audio_reader_enqueue_frontend_assets');
@@ -545,3 +553,27 @@ function wp_audio_reader_plugin_row_meta( $links, $file ) {
     return $links;
 }
 add_filter( 'plugin_row_meta', 'wp_audio_reader_plugin_row_meta', 10, 2 );
+
+function wp_audio_reader_track_plugin_upgrade() {
+    $stored = get_option( 'wp_audio_reader_version' );
+    if ( WP_AUDIO_READER_VERSION === $stored ) {
+        return;
+    }
+
+    $old_version = $stored ? $stored : '0';
+    update_option( 'wp_audio_reader_version', WP_AUDIO_READER_VERSION );
+
+    if ( function_exists( 'wp_audio_reader_write_admin_log' ) ) {
+        wp_audio_reader_write_admin_log(
+            'UPGRADE',
+            __( 'Plugin Version', 'wp-audio-reader' ),
+            'version',
+            $old_version,
+            WP_AUDIO_READER_VERSION,
+            'success',
+            null,
+            true
+        );
+    }
+}
+add_action( 'admin_init', 'wp_audio_reader_track_plugin_upgrade' );

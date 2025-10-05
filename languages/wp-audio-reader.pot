@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.39\n"
+"Project-Id-Version: WP Audio Reader 2.40\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-04 09:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -17,6 +17,194 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
+msgid "Logs"
+msgstr ""
+
+msgid "Admin logs"
+msgstr ""
+
+msgid "User activity logs"
+msgstr ""
+
+msgid "Admin log file %1$s moved to quarantine (%2$s)."
+msgstr ""
+
+msgid "WP Audio Reader admin log quarantined"
+msgstr ""
+
+msgid "corrupted entry detected"
+msgstr ""
+
+msgid "Plugin Version"
+msgstr ""
+
+msgid "User activity logging is disabled. Enable it below to start collecting events."
+msgstr ""
+
+msgid "Enable user logging"
+msgstr ""
+
+msgid "Capture playback actions, page timings, and JavaScript errors."
+msgstr ""
+
+msgid "User log storage path"
+msgstr ""
+
+msgid "Must reside within wp-content/uploads or the plugin directory. Protected automatically."
+msgstr ""
+
+msgid "Max user log size (MB)"
+msgstr ""
+
+msgid "Logging stops and an alert is sent when the file exceeds this value."
+msgstr ""
+
+msgid "Older user log archives are deleted automatically after this many months."
+msgstr ""
+
+msgid "GDPR anonymization"
+msgstr ""
+
+msgid "Mask IP addresses before storing them."
+msgstr ""
+
+msgid "Errors only"
+msgstr ""
+
+msgid "Errors and usage"
+msgstr ""
+
+msgid "Debug (verbose)"
+msgstr ""
+
+msgid "Send an email when log errors or corruption are detected."
+msgstr ""
+
+msgid "JS error alert threshold"
+msgstr ""
+
+msgid "Number of errors per hour that triggers an email notification."
+msgstr ""
+
+msgid "Save user log settings"
+msgstr ""
+
+msgid "⚠ User log file exceeds the configured size. Please download or clear it."
+msgstr ""
+
+msgid "User log status"
+msgstr ""
+
+msgid "Download selected user log"
+msgstr ""
+
+msgid "Clear selected user log"
+msgstr ""
+
+msgid "Delete the selected user log file?"
+msgstr ""
+
+msgid "Delete user log archives older than the retention period?"
+msgstr ""
+
+msgid "Delete old user logs"
+msgstr ""
+
+msgid "Filter user log entries"
+msgstr ""
+
+msgid "User / session"
+msgstr ""
+
+msgid "Event type"
+msgstr ""
+
+msgid "All levels"
+msgstr ""
+
+msgid "User log entries"
+msgstr ""
+
+msgid "No user log entries match the current filters."
+msgstr ""
+
+msgid "Playback details"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Showing the latest %1$d of %2$d matching user events."
+msgstr ""
+
+msgid "Displaying %1$d matching user events."
+msgstr ""
+
+msgid "Available user log files"
+msgstr ""
+
+msgid "No archived user logs yet – a new file is created every month."
+msgstr ""
+
+msgid "User activity log file does not exist yet."
+msgstr ""
+
+msgid "Selected user log file deleted."
+msgstr ""
+
+msgid "Failed to delete the selected user log file."
+msgstr ""
+
+msgid "No user log files met the deletion criteria."
+msgstr ""
+
+msgid "Deleted %d old user log file(s)."
+msgstr ""
+
+msgid "User activity log detected %1$d JavaScript/API errors within the last hour."
+msgstr ""
+
+msgid "WP Audio Reader user log alert"
+msgstr ""
+
+msgid "Failed to write to the WP Audio Reader user log file."
+msgstr ""
+
+msgid "WP Audio Reader user log error"
+msgstr ""
+
+msgid "User activity log file reached the configured size limit (%s)."
+msgstr ""
+
+msgid "WP Audio Reader user log limit reached"
+msgstr ""
+
+msgid "User log file %1$s moved to quarantine (%2$s)."
+msgstr ""
+
+msgid "WP Audio Reader user log quarantined"
+msgstr ""
+
+msgid "invalid JSON entry detected"
+msgstr ""
+
+msgid "Missing payload."
+msgstr ""
+
+msgid "Invalid payload."
+msgstr ""
+
+msgid "User event logging failed."
+msgstr ""
+
+msgid "Audio playback error"
+msgstr ""
+
+msgid "Playback start blocked"
+msgstr ""
+
+msgid "TTS playback error"
+msgstr ""
 #: frontend/player.php:152
 msgid "Error:"
 msgstr ""
@@ -909,24 +1097,24 @@ msgstr ""
 
 #: admin/details.php:22 admin/details.php:37
 msgid ""
-"2.39: Unified admin header with shared navigation and automatic locale "
-"detection."
+"2.40: Dual logging with admin upgrade history and anonymizable user "
+"activity."
 msgstr ""
 
 #: admin/details.php:22 admin/details.php:37
 msgid ""
-"2.39: Egységes admin fejlécek megosztott navigációval és automatikus "
-"nyelvfelismeréssel."
+"2.40: Kétszintű naplózás admin frissítési előzményekkel és anonimizálható "
+"felhasználói aktivitással."
 msgstr ""
 
 #: admin/details.php:23 admin/details.php:38
 msgid ""
-"2.39: Enhanced Admin Log with filters, retention, size limits, and alerts."
+"2.40: I18n audit automation with TODO markers plus hardened security alerts."
 msgstr ""
 
 #: admin/details.php:23 admin/details.php:38
 msgid ""
-"2.39: Bővített admin napló szűrőkkel, megőrzéssel, méretkorláttal és "
+"2.40: Automatizált i18n audit TODO jelölésekkel és megerősített biztonsági "
 "riasztásokkal."
 msgstr ""
 
@@ -1083,6 +1271,20 @@ msgstr ""
 
 #: admin/logs.php:150
 msgid "⚠ Log file exceeds maximum size. Please download or clear."
+msgstr ""
+
+#: includes/admin-log.php:1018
+msgid "Audio Reader logs require attention"
+msgstr ""
+
+#: includes/admin-log.php:1007
+#, php-format
+msgid "Admin log %1$s is above the configured limit (%2$s)."
+msgstr ""
+
+#: includes/admin-log.php:1014
+#, php-format
+msgid "User log %1$s is above the configured limit (%2$s)."
 msgstr ""
 
 #: admin/logs.php:153

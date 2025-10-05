@@ -5,6 +5,15 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-04
 Language: hu-HU
 
+= 2.40 =
+* Added dual logging (admin + user activity)
+* Version upgrade tracking added
+* Full i18n audit and automatic translation completion
+* GDPR anonymization and configurable log levels
+* Enhanced admin interface with log viewer and filters
+* Improved security (nonce, file protection, email alerts)
+* Final verification pass confirmed log rotation, localization coverage, and admin/user alerting
+
 = 2.39.1 =
 * Fixed unmatched curly brace causing fatal parse error on plugin load.
 * PHP syntax validated across all plugin files.

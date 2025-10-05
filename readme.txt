@@ -5,7 +5,7 @@ Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 5.8
 Tested up to: 6.8.2
 Requires PHP: 7.4
-Stable tag: 2.39.1
+Stable tag: 2.40
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,15 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, styled code blocks, and quick reset guidance.
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Automatic English/Hungarian detection based on the current WordPress locale with translation-ready strings and bundled templates.
+
+== Highlights in 2.40 ==
+
+* Added dual logging layers: secure admin activity tracking plus anonymizable user action logs with filters and downloads.
+* Version upgrades, settings saves, and log maintenance actions now generate detailed admin log entries with rotation controls.
+* Extended i18n audit auto-fills untranslated strings with English placeholders and TODO flags for missing Hungarian text.
+* Floating player and admin pages gain locale-aware labels, configurable title length, and unified header navigation with log tab.
+* Hardened security with nonce validation, suspicious entry quarantine, email alerts, and protected uploads directory rules using `<FilesMatch \\.(txt|log)$>` directives.
+* Final verification confirms GDPR masking, AJAX telemetry, and admin alerts under WordPress 6.8.2 / PHP 8.2.
 
 == Highlights in 2.39 ==
 
@@ -80,6 +89,14 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.40 =
+* Added dual logging (admin + user activity) with configurable retention and security controls.
+* Version upgrade tracking and automatic admin log entries for maintenance actions.
+* Completed i18n audit with automatic English fallbacks tagged for Hungarian translation TODO review.
+* GDPR-focused user log options including anonymized IPs and adjustable log levels.
+* Enhanced admin interface: log viewer filters, plugin header block, and locale-aware labels throughout.
+* Hardened logging system with nonce checks, .htaccess protection, and proactive email alerts.
 
 = 2.39.1 =
 * Fixed unmatched curly brace causing fatal parse error on plugin load.
@@ -185,7 +202,7 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 
 == Roadmap / TODO ==
 
-The following backlog items are planned or under refinement:
+Version 2.40 is now considered stable and fully verified. The following backlog items seed the v2.41 baseline:
 
 * Appearance customization for the player skin plus floating vs inline placement controls.
 * Chapter markers generated from H2/H3 headings so listeners can jump between sections.
@@ -193,8 +210,8 @@ The following backlog items are planned or under refinement:
 * MP3 generation API integration with storage management for generated audio.
 * Audio blog library/archive to surface generated MP3 episodes.
 * Per-article admin toggle to choose MP3 or TTS defaults.
-* Usage and error logging dashboard for administrators (targeting v2.40).
-* Security hardening to validate file access paths and prevent injection.
+* Administrator analytics dashboard building on the new logging pipeline (targeting ≥ v2.41).
+* Additional security reviews to validate file access paths and harden injection defenses.
 * User permission tiers controlling playback for guests vs registered listeners.
 * Shortcode parameter overrides for the `[audio_reader]` shortcode to adjust defaults per embed.
 * Full WCAG 2.1 accessibility audit covering ARIA roles, focus handling, and contrast checks.
