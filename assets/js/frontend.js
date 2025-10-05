@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.43
+ * Version: 2.44
  *
  * Changelog:
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
@@ -74,6 +74,19 @@
     tts: { startedAt: null, total: 0 }
   };
 
+  let playerDetected = !!loggingConfig.hasPlayer;
+  function detectPlayerPresence(forceCheck = false){
+    if (!forceCheck && playerDetected) {
+      return true;
+    }
+    if (typeof document === 'undefined') {
+      return false;
+    }
+    const selector = loggingConfig.playerSelector || '.wp-audio-reader, .war-float';
+    playerDetected = !!document.querySelector(selector);
+    return playerDetected;
+  }
+
   function shouldLog(level){
     const normalized = String(level || 'INFO').toUpperCase();
     const rank = LOG_LEVELS[normalized];
@@ -91,6 +104,7 @@
   function logEvent(level, event, data = {}, options = {}){
     if (!loggingEnabled) return;
     if (!event) return;
+    if (!detectPlayerPresence()) return;
 
     const normalizedLevel = String(level || 'INFO').toUpperCase();
     if (!shouldLog(normalizedLevel)) return;
@@ -115,7 +129,7 @@
       /* ignore */
     }
 
-    const scalarKeys = ['playback_type', 'message', 'stack', 'source', 'notes', 'language', 'voice'];
+    const scalarKeys = ['playback_type', 'message', 'stack', 'source', 'notes', 'language', 'voice', 'trigger'];
     scalarKeys.forEach(key => {
       if (data[key] !== undefined && data[key] !== null) {
         payload[key] = data[key];
@@ -197,6 +211,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      detectPlayerPresence(true);
       const perfNow = (typeof performance !== 'undefined' && performance.now) ? performance.now() : 0;
       logEvent('INFO', 'PAGE_LOAD', {
         playback_type: 'page',
@@ -673,8 +688,17 @@
         }
         if (stopEvents.includes(normalizedEvent)) {
           if (tracker.startedAt) {
-            tracker.total += Math.max(0, (now - tracker.startedAt) / 1000);
+            const deltaSeconds = Math.max(0, (now - tracker.startedAt) / 1000);
+            tracker.total += deltaSeconds;
             tracker.startedAt = null;
+            if (deltaSeconds > 0) {
+              const durationPayload = Object.assign({}, extra);
+              durationPayload.playback_type = isTTS ? 'tts' : 'mp3';
+              durationPayload.duration = normalizeNumber(deltaSeconds);
+              durationPayload.playtime = normalizeNumber(tracker.total);
+              durationPayload.trigger = normalizedEvent;
+              logEvent('INFO', 'PLAYBACK_DURATION', durationPayload);
+            }
           }
         }
       }

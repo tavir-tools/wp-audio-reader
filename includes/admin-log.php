@@ -5,7 +5,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'WP_AUDIO_READER_LOG_SETTINGS_OPTION', 'wp_audio_reader_log_settings' );
 define( 'WP_AUDIO_READER_LOG_STATE_OPTION', 'wp_audio_reader_log_state' );
-define( 'WP_AUDIO_READER_LOG_HTACCESS_CONTENT', "<FilesMatch \"\\.(txt|log)$\">\nRequire all denied\nDeny from all\n</FilesMatch>\n" );
 
 function wp_audio_reader_get_default_log_directory() {
     $uploads = wp_get_upload_dir();
@@ -416,17 +415,34 @@ function wp_audio_reader_maybe_send_log_email( $topic, $subject, $message, $sett
         $state = array();
     }
 
-    $key   = 'email_' . $topic;
-    $now   = time();
-    $delay = HOUR_IN_SECONDS;
+    $topic_key = sanitize_key( $topic );
+    $delay     = HOUR_IN_SECONDS;
+    $now       = current_time( 'timestamp' );
+    $migrated  = false;
 
-    if ( isset( $state[ $key ] ) && ( $now - intval( $state[ $key ] ) ) < $delay ) {
+    if ( empty( $state['email_windows'] ) || ! is_array( $state['email_windows'] ) ) {
+        $state['email_windows'] = array();
+    }
+
+    $legacy_key = 'email_' . $topic_key;
+    if ( isset( $state[ $legacy_key ] ) && ! isset( $state['email_windows'][ $topic_key ] ) ) {
+        $state['email_windows'][ $topic_key ] = intval( $state[ $legacy_key ] ) + $delay;
+        unset( $state[ $legacy_key ] );
+        $migrated = true;
+    }
+
+    if ( $migrated ) {
+        update_option( WP_AUDIO_READER_LOG_STATE_OPTION, $state );
+    }
+
+    $next_allowed = isset( $state['email_windows'][ $topic_key ] ) ? intval( $state['email_windows'][ $topic_key ] ) : 0;
+    if ( $next_allowed > $now ) {
         return;
     }
 
     $sent = wp_mail( get_option( 'admin_email' ), $subject, $message );
     if ( $sent ) {
-        $state[ $key ] = $now;
+        $state['email_windows'][ $topic_key ] = $now + $delay;
         update_option( WP_AUDIO_READER_LOG_STATE_OPTION, $state );
     }
 }
@@ -440,22 +456,8 @@ function wp_audio_reader_ensure_log_directory( $dir, $settings = null ) {
     }
 
     $htaccess = trailingslashit( $dir ) . '.htaccess';
-    $expected = WP_AUDIO_READER_LOG_HTACCESS_CONTENT;
-
     if ( file_exists( $htaccess ) ) {
-        $current = file_get_contents( $htaccess );
-        if ( false !== $current && trim( $current ) !== trim( $expected ) ) {
-            $warning = __( 'Admin log protection file was modified and has been restored.', 'wp-audio-reader' );
-            wp_audio_reader_add_log_notice( $warning, 'warning' );
-            wp_audio_reader_maybe_send_log_email( 'suspicious', __( 'WP Audio Reader admin log warning', 'wp-audio-reader' ), $warning, $settings );
-        }
-    }
-
-    if ( false === file_put_contents( $htaccess, $expected ) ) {
-        $message = __( 'WP Audio Reader could not write the .htaccess protection for admin logs.', 'wp-audio-reader' );
-        wp_audio_reader_add_log_notice( $message );
-        wp_audio_reader_maybe_send_log_email( 'directory', __( 'WP Audio Reader admin log error', 'wp-audio-reader' ), $message, $settings );
-        return false;
+        @unlink( $htaccess );
     }
 
     return true;
@@ -1137,35 +1139,28 @@ function wp_audio_reader_log_cache_flush_result( $result, $settings, $force = fa
 
 function wp_audio_reader_log_general_update( $old_value, $value, $option ) {
     $settings = wp_audio_reader_get_log_settings();
-    wp_audio_reader_log_option_changes( $old_value, $value, __( 'General Settings', 'wp-audio-reader' ), $settings );
+    wp_audio_reader_log_option_changes( $old_value, $value, __( 'General Settings', 'wp-audio-reader' ), $settings, true );
     if ( function_exists( 'wp_audio_reader_flush_detected_caches' ) ) {
         $flush = wp_audio_reader_flush_detected_caches();
-        if ( ! empty( $settings['enabled'] ) ) {
-            wp_audio_reader_log_cache_flush_result( $flush, $settings );
-        }
+        wp_audio_reader_log_cache_flush_result( $flush, $settings, true );
     }
 }
 
 function wp_audio_reader_log_tts_update( $old_value, $value, $option ) {
     $settings = wp_audio_reader_get_log_settings();
-    wp_audio_reader_log_option_changes( $old_value, $value, __( 'TTS Settings', 'wp-audio-reader' ), $settings );
+    wp_audio_reader_log_option_changes( $old_value, $value, __( 'TTS Settings', 'wp-audio-reader' ), $settings, true );
     if ( function_exists( 'wp_audio_reader_flush_detected_caches' ) ) {
         $flush = wp_audio_reader_flush_detected_caches();
-        if ( ! empty( $settings['enabled'] ) ) {
-            wp_audio_reader_log_cache_flush_result( $flush, $settings );
-        }
+        wp_audio_reader_log_cache_flush_result( $flush, $settings, true );
     }
 }
 
 function wp_audio_reader_log_logs_update( $old_value, $value, $option ) {
     $settings = wp_audio_reader_get_log_settings();
-    wp_audio_reader_log_option_changes( $old_value, $value, __( 'Admin Logs', 'wp-audio-reader' ), $settings );
+    wp_audio_reader_log_option_changes( $old_value, $value, __( 'Admin Logs', 'wp-audio-reader' ), $settings, true );
     if ( function_exists( 'wp_audio_reader_flush_detected_caches' ) ) {
         $flush         = wp_audio_reader_flush_detected_caches();
-        $force_logging = empty( $settings['enabled'] );
-        if ( ! empty( $settings['enabled'] ) || $force_logging ) {
-            wp_audio_reader_log_cache_flush_result( $flush, $settings, $force_logging );
-        }
+        wp_audio_reader_log_cache_flush_result( $flush, $settings, true );
     }
 }
 

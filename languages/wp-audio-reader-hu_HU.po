@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.42\n"
+"Project-Id-Version: WP Audio Reader 2.44\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-07 00:00+0000\n"
-"PO-Revision-Date: 2025-10-07 00:00+0000\n"
+"PO-Revision-Date: 2025-10-10 00:00+0000\n"
 "Last-Translator: WP Audio Reader Contributors <info@tavir.hu>\n"
 "Language-Team: Hungarian\n"
 "Language: hu_HU\n"
@@ -12,257 +12,200 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-# TODO: missing Hungarian translation
 msgid "Logs"
-msgstr "Logs"
+msgstr "Naplók"
 
-# TODO: missing Hungarian translation
 msgid "Admin logs"
-msgstr "Admin logs"
+msgstr "Admin naplók"
 
-# TODO: missing Hungarian translation
 msgid "User activity logs"
-msgstr "User activity logs"
+msgstr "Felhasználói aktivitási naplók"
 
-# TODO: missing Hungarian translation
 msgid "Admin log file %1$s moved to quarantine (%2$s)."
-msgstr "Admin log file %1$s moved to quarantine (%2$s)."
+msgstr "A(z) %1$s admin naplófájl karanténba került (%2$s)."
 
-# TODO: missing Hungarian translation
 msgid "WP Audio Reader admin log quarantined"
-msgstr "WP Audio Reader admin log quarantined"
+msgstr "WP Audio Reader admin napló karanténba helyezve"
 
-# TODO: missing Hungarian translation
 msgid "corrupted entry detected"
-msgstr "corrupted entry detected"
+msgstr "sérült bejegyzés észlelve"
 
-# TODO: missing Hungarian translation
 msgid "Plugin Version"
-msgstr "Plugin Version"
+msgstr "Bővítmény verzió"
 
-# TODO: missing Hungarian translation
 msgid "User activity logging is disabled. Enable it below to start collecting events."
-msgstr "User activity logging is disabled. Enable it below to start collecting events."
+msgstr "A felhasználói aktivitás naplózása ki van kapcsolva. Kapcsolja be lentebb az események gyűjtéséhez."
 
-# TODO: missing Hungarian translation
 msgid "Enable user logging"
-msgstr "Enable user logging"
+msgstr "Felhasználói naplózás engedélyezése"
 
-# TODO: missing Hungarian translation
 msgid "Capture playback actions, page timings, and JavaScript errors."
-msgstr "Capture playback actions, page timings, and JavaScript errors."
+msgstr "Rögzíti a lejátszási műveleteket, az oldalidőket és a JavaScript hibákat."
 
-# TODO: missing Hungarian translation
 msgid "User log storage path"
-msgstr "User log storage path"
+msgstr "Felhasználói napló tárolási útvonal"
 
-# TODO: missing Hungarian translation
-msgid "Must reside within wp-content/uploads or the plugin directory. Protected automatically."
-msgstr "Must reside within wp-content/uploads or the plugin directory. Protected automatically."
+msgid "Must reside within wp-content/uploads or the plugin directory. Direct access is allowed for auditing."
+msgstr "A wp-content/uploads vagy a bővítmény könyvtárán belül legyen. Közvetlenül elérhető auditáláshoz."
 
-# TODO: missing Hungarian translation
 msgid "Max user log size (MB)"
-msgstr "Max user log size (MB)"
+msgstr "Felhasználói napló maximális mérete (MB)"
 
-# TODO: missing Hungarian translation
 msgid "Logging stops and an alert is sent when the file exceeds this value."
-msgstr "Logging stops and an alert is sent when the file exceeds this value."
+msgstr "A naplózás leáll, és értesítés küldése történik, ha a fájl túllépi ezt az értéket."
 
-# TODO: missing Hungarian translation
 msgid "Older user log archives are deleted automatically after this many months."
-msgstr "Older user log archives are deleted automatically after this many months."
+msgstr "A régebbi felhasználói naplóarchívumok ennyi hónap után automatikusan törlődnek."
 
-# TODO: missing Hungarian translation
 msgid "GDPR anonymization"
-msgstr "GDPR anonymization"
+msgstr "GDPR anonimizálás"
 
-# TODO: missing Hungarian translation
 msgid "Mask IP addresses before storing them."
-msgstr "Mask IP addresses before storing them."
+msgstr "A mentés előtt maszkolja az IP-címeket."
 
-# TODO: missing Hungarian translation
 msgid "Errors only"
-msgstr "Errors only"
+msgstr "Csak hibák"
 
-# TODO: missing Hungarian translation
 msgid "Errors and usage"
-msgstr "Errors and usage"
+msgstr "Hibák és használat"
 
-# TODO: missing Hungarian translation
 msgid "Debug (verbose)"
-msgstr "Debug (verbose)"
+msgstr "Hibakeresés (részletes)"
 
-# TODO: missing Hungarian translation
 msgid "Send an email when log errors or corruption are detected."
-msgstr "Send an email when log errors or corruption are detected."
+msgstr "Küldjön e-mailt, ha naplóhibát vagy sérülést észlel a rendszer."
 
-# TODO: missing Hungarian translation
 msgid "JS error alert threshold"
-msgstr "JS error alert threshold"
+msgstr "JS hiba riasztási küszöb"
 
-# TODO: missing Hungarian translation
 msgid "Number of errors per hour that triggers an email notification."
-msgstr "Number of errors per hour that triggers an email notification."
+msgstr "Óránkénti hibaszám, amely e-mail értesítést vált ki."
 
-# TODO: missing Hungarian translation
 msgid "Save user log settings"
-msgstr "Save user log settings"
+msgstr "Felhasználói napló beállítások mentése"
 
-# TODO: missing Hungarian translation
 msgid "⚠ User log file exceeds the configured size. Please download or clear it."
-msgstr "⚠ User log file exceeds the configured size. Please download or clear it."
+msgstr "⚠ A felhasználói naplófájl meghaladja a beállított méretet. Kérjük, töltse le vagy törölje."
 
-# TODO: missing Hungarian translation
 msgid "User log status"
-msgstr "User log status"
+msgstr "Felhasználói napló állapota"
 
-# TODO: missing Hungarian translation
 msgid "Download selected user log"
-msgstr "Download selected user log"
+msgstr "Kiválasztott felhasználói napló letöltése"
 
-# TODO: missing Hungarian translation
 msgid "Clear selected user log"
-msgstr "Clear selected user log"
+msgstr "Kiválasztott felhasználói napló törlése"
 
-# TODO: missing Hungarian translation
 msgid "Delete the selected user log file?"
-msgstr "Delete the selected user log file?"
+msgstr "Biztosan törli a kiválasztott felhasználói naplófájlt?"
 
-# TODO: missing Hungarian translation
 msgid "Delete user log archives older than the retention period?"
-msgstr "Delete user log archives older than the retention period?"
+msgstr "Törli a megőrzési időnél régebbi felhasználói naplóarchívumokat?"
 
-# TODO: missing Hungarian translation
 msgid "Delete old user logs"
-msgstr "Delete old user logs"
+msgstr "Régi felhasználói naplók törlése"
 
-# TODO: missing Hungarian translation
 msgid "Filter user log entries"
-msgstr "Filter user log entries"
+msgstr "Felhasználói naplóbejegyzések szűrése"
 
-# TODO: missing Hungarian translation
 msgid "User / session"
-msgstr "User / session"
+msgstr "Felhasználó / munkamenet"
 
-# TODO: missing Hungarian translation
-msgid "Event type"
-msgstr "Event type"
+msgid "Playback type"
+msgstr "Lejátszás típusa"
 
-# TODO: missing Hungarian translation
-msgid "All levels"
-msgstr "All levels"
+msgid "All playback sources"
+msgstr "Összes lejátszási forrás"
 
-# TODO: missing Hungarian translation
 msgid "User log entries"
-msgstr "User log entries"
+msgstr "Felhasználói naplóbejegyzések"
 
-# TODO: missing Hungarian translation
+msgid "MP3"
+msgstr "MP3"
+
+msgid "TTS"
+msgstr "TTS"
+
+msgid "Page URL contains"
+msgstr "Oldal URL tartalmazza"
+
 msgid "No user log entries match the current filters."
-msgstr "No user log entries match the current filters."
+msgstr "Nincs a jelenlegi szűrőkre illeszkedő felhasználói naplóbejegyzés."
 
-# TODO: missing Hungarian translation
 msgid "Playback details"
-msgstr "Playback details"
+msgstr "Lejátszási részletek"
 
-# TODO: missing Hungarian translation
 msgid "Notes"
-msgstr "Notes"
+msgstr "Megjegyzések"
 
-# TODO: missing Hungarian translation
-msgid "Showing the latest %1$d of %2$d matching user events."
-msgstr "Showing the latest %1$d of %2$d matching user events."
+msgid "Entries %1$d–%2$d of %3$d matching events (log contains %4$d records)."
+msgstr "Bejegyzések %1$d–%2$d / %3$d egyező esemény (a napló %4$d rekordot tartalmaz)."
 
-# TODO: missing Hungarian translation
-msgid "Displaying %1$d matching user events."
-msgstr "Displaying %1$d matching user events."
-
-# TODO: missing Hungarian translation
 msgid "Available user log files"
-msgstr "Available user log files"
+msgstr "Elérhető felhasználói naplófájlok"
 
-# TODO: missing Hungarian translation
 msgid "No archived user logs yet – a new file is created every month."
-msgstr "No archived user logs yet – a new file is created every month."
+msgstr "Még nincs archív felhasználói napló – havonta új fájl jön létre."
 
-# TODO: missing Hungarian translation
 msgid "User activity log file does not exist yet."
-msgstr "User activity log file does not exist yet."
+msgstr "A felhasználói aktivitási naplófájl még nem létezik."
 
-# TODO: missing Hungarian translation
 msgid "Selected user log file deleted."
-msgstr "Selected user log file deleted."
+msgstr "A kiválasztott felhasználói naplófájl törölve."
 
-# TODO: missing Hungarian translation
 msgid "Failed to delete the selected user log file."
-msgstr "Failed to delete the selected user log file."
+msgstr "Nem sikerült törölni a kiválasztott felhasználói naplófájlt."
 
-# TODO: missing Hungarian translation
 msgid "No user log files met the deletion criteria."
-msgstr "No user log files met the deletion criteria."
+msgstr "Egyetlen felhasználói naplófájl sem felelt meg a törlési feltételeknek."
 
-# TODO: missing Hungarian translation
 msgid "Deleted %d old user log file(s)."
-msgstr "Deleted %d old user log file(s)."
+msgstr "%d régi felhasználói naplófájlt töröltünk."
 
-# TODO: missing Hungarian translation
 msgid "User activity log detected %1$d JavaScript/API errors within the last hour."
-msgstr "User activity log detected %1$d JavaScript/API errors within the last hour."
+msgstr "A felhasználói aktivitási napló %1$d JavaScript/API hibát észlelt az elmúlt órában."
 
-# TODO: missing Hungarian translation
 msgid "WP Audio Reader user log alert"
-msgstr "WP Audio Reader user log alert"
+msgstr "WP Audio Reader felhasználói napló riasztás"
 
-# TODO: missing Hungarian translation
 msgid "Failed to write to the WP Audio Reader user log file."
-msgstr "Failed to write to the WP Audio Reader user log file."
+msgstr "Nem sikerült írni a WP Audio Reader felhasználói naplófájljába."
 
-# TODO: missing Hungarian translation
 msgid "WP Audio Reader user log error"
-msgstr "WP Audio Reader user log error"
+msgstr "WP Audio Reader felhasználói napló hiba"
 
-# TODO: missing Hungarian translation
 msgid "User activity log file reached the configured size limit (%s)."
-msgstr "User activity log file reached the configured size limit (%s)."
+msgstr "A felhasználói aktivitási naplófájl elérte a beállított méretkorlátot (%s)."
 
-# TODO: missing Hungarian translation
 msgid "WP Audio Reader user log limit reached"
-msgstr "WP Audio Reader user log limit reached"
+msgstr "Elérte a WP Audio Reader felhasználói napló limitjét"
 
-# TODO: missing Hungarian translation
 msgid "User log file %1$s moved to quarantine (%2$s)."
-msgstr "User log file %1$s moved to quarantine (%2$s)."
+msgstr "A(z) %1$s felhasználói naplófájl karanténba került (%2$s)."
 
-# TODO: missing Hungarian translation
 msgid "WP Audio Reader user log quarantined"
-msgstr "WP Audio Reader user log quarantined"
+msgstr "WP Audio Reader felhasználói napló karanténba helyezve"
 
-# TODO: missing Hungarian translation
 msgid "invalid JSON entry detected"
-msgstr "invalid JSON entry detected"
+msgstr "érvénytelen JSON bejegyzés észlelve"
 
-# TODO: missing Hungarian translation
 msgid "Missing payload."
-msgstr "Missing payload."
+msgstr "Hiányzó adatkészlet."
 
-# TODO: missing Hungarian translation
 msgid "Invalid payload."
-msgstr "Invalid payload."
+msgstr "Érvénytelen adatkészlet."
 
-# TODO: missing Hungarian translation
 msgid "User event logging failed."
-msgstr "User event logging failed."
+msgstr "A felhasználói esemény naplózása sikertelen."
 
-# TODO: missing Hungarian translation
 msgid "Audio playback error"
-msgstr "Audio playback error"
+msgstr "Hang lejátszási hiba"
 
-# TODO: missing Hungarian translation
 msgid "Playback start blocked"
-msgstr "Playback start blocked"
+msgstr "A lejátszás indítása blokkolva"
 
-# TODO: missing Hungarian translation
 msgid "TTS playback error"
-msgstr "TTS playback error"
+msgstr "TTS lejátszási hiba"
 #: frontend/player.php:152
 msgid "Error:"
 msgstr "Hiba:"
@@ -1469,19 +1412,16 @@ msgstr "Naplóbeállítások mentése"
 msgid "⚠ Log file exceeds maximum size. Please download or clear."
 msgstr "⚠ A naplófájl túllépte a megengedett méretet. Töltsd le vagy töröld."
 
-# TODO: missing Hungarian translation
 msgid "Audio Reader logs require attention"
-msgstr "Audio Reader logs require attention"
+msgstr "Audio Reader naplók figyelmet igényelnek"
 
-# TODO: missing Hungarian translation
 #, php-format
 msgid "Admin log %1$s is above the configured limit (%2$s)."
-msgstr "Admin log %1$s is above the configured limit (%2$s)."
+msgstr "A(z) %1$s admin napló meghaladja a beállított limitet (%2$s)."
 
-# TODO: missing Hungarian translation
 #, php-format
 msgid "User log %1$s is above the configured limit (%2$s)."
-msgstr "User log %1$s is above the configured limit (%2$s)."
+msgstr "A(z) %1$s felhasználói napló meghaladja a beállított limitet (%2$s)."
 
 #: admin/logs.php:153
 msgid "Log status"
@@ -2211,6 +2151,12 @@ msgid "Visit"
 msgstr "Megnyitás"
 
 #: admin/details.php:23
+msgid "2.44: Log folders now allow direct access (no .htaccess), admin saves record field-level before → after values, and user telemetry logs playback durations with hourly alert throttling."
+msgstr "2.44: A naplókönyvtárak immár közvetlenül elérhetők (.htaccess nélkül), az admin mentések mezőszintű előtte/utána értékeket rögzítenek, a felhasználói napló pedig hallgatási időket mér óránként egyszeri riasztással."
+
+msgid "2.44: A naplókönyvtárak immár közvetlenül elérhetők (.htaccess nélkül), az admin mentések mezőszintű előtte/utána értékeket rögzítenek, a felhasználói napló pedig hallgatási időket mér óránként egyszeri riasztással."
+msgstr "2.44: A naplókönyvtárak immár közvetlenül elérhetők (.htaccess nélkül), az admin mentések mezőszintű előtte/utána értékeket rögzítenek, a felhasználói napló pedig hallgatási időket mér óránként egyszeri riasztással."
+
 msgid "2.42: Admin log viewer gains reliable filtering, 10–1000 entry pagination, and cache flush audit entries."
 msgstr "2.42: Az admin naplónéző megbízható szűrést, 10–1000 soros lapozást és cache ürítés naplózást kapott."
 
@@ -2260,6 +2206,12 @@ msgstr "Részletes dokumentációért látogasd meg a GitHub projektoldalt: %1$s
 #: includes/user-log.php:703
 msgid "User Log Settings"
 msgstr "Felhasználói napló beállítások"
+
+msgid "2.44: Removed .htaccess shielding from logs, enforced admin change logging per field, hourly alert cooldowns, and playback duration summaries for MP3/TTS pages."
+msgstr "2.44: Removed .htaccess shielding from logs, enforced admin change logging per field, hourly alert cooldowns, and playback duration summaries for MP3/TTS pages."
+
+msgid "2.44: Kikerült a naplókból a .htaccess védelem, minden mező mentése naplózásra kerül, az értesítések óránként egyszer küldhetők, a felhasználói napló pedig MP3/TTS oldalakon lejátszási időt összesít."
+msgstr "2.44: Kikerült a naplókból a .htaccess védelem, minden mező mentése naplózásra kerül, az értesítések óránként egyszer küldhetők, a felhasználói napló pedig MP3/TTS oldalakon lejátszási időt összesít."
 
 msgid "2.42: Admin log pagination defaults to 10 entries, filtering reads archived files, and cache flushes are recorded."
 msgstr "2.42: Az admin napló alapértelmezett lapmérete 10 bejegyzés, a szűrők az archív fájlokat is feldolgozzák, és a cache ürítések naplózódnak."

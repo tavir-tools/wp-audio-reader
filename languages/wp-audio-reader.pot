@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.42\n"
+"Project-Id-Version: WP Audio Reader 2.44\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-07 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -50,7 +50,7 @@ msgstr ""
 msgid "User log storage path"
 msgstr ""
 
-msgid "Must reside within wp-content/uploads or the plugin directory. Protected automatically."
+msgid "Must reside within wp-content/uploads or the plugin directory. Direct access is allowed for auditing."
 msgstr ""
 
 msgid "Max user log size (MB)"
@@ -116,13 +116,22 @@ msgstr ""
 msgid "User / session"
 msgstr ""
 
-msgid "Event type"
+msgid "Playback type"
 msgstr ""
 
-msgid "All levels"
+msgid "All playback sources"
 msgstr ""
 
 msgid "User log entries"
+msgstr ""
+
+msgid "MP3"
+msgstr ""
+
+msgid "TTS"
+msgstr ""
+
+msgid "Page URL contains"
 msgstr ""
 
 msgid "No user log entries match the current filters."
@@ -134,10 +143,7 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
-msgid "Showing the latest %1$d of %2$d matching user events."
-msgstr ""
-
-msgid "Displaying %1$d matching user events."
+msgid "Entries %1$d–%2$d of %3$d matching events (log contains %4$d records)."
 msgstr ""
 
 msgid "Available user log files"
@@ -1914,19 +1920,35 @@ msgid "Visit"
 msgstr ""
 
 #: admin/details.php:23
-msgid "2.42: Admin log viewer gains reliable filtering, 10–1000 entry pagination, and cache flush audit entries."
+msgid "2.44: Log folders now allow direct access (no .htaccess), admin saves record field-level before → after values, and user telemetry logs playback durations with hourly alert throttling."
 msgstr ""
 
 #: admin/details.php:24
+msgid "2.44: A naplókönyvtárak immár közvetlenül elérhetők (.htaccess nélkül), az admin mentések mezőszintű előtte/utána értékeket rögzítenek, a felhasználói napló pedig hallgatási időket mér óránként egyszeri riasztással."
+msgstr ""
+
+#: admin/details.php:27
+msgid "2.42: Admin log viewer gains reliable filtering, 10–1000 entry pagination, and cache flush audit entries."
+msgstr ""
+
+#: admin/details.php:28
 msgid "2.42: Az admin naplónéző megbízható szűrést, 10–1000 soros lapozást és cache ürítés naplózást kapott."
 msgstr ""
 
-#: admin/details.php:25
+#: admin/details.php:29
 msgid "2.42: Frontend TTS sliders display numeric tooltips, and documentation links sit below the bilingual selectors."
 msgstr ""
 
-#: admin/details.php:26
+#: admin/details.php:30
 msgid "2.42: A frontend TTS csúszkák számszerű tooltipet mutatnak, a GitHub dokumentációs hivatkozás a kétnyelvű választó alatt jelenik meg."
+msgstr ""
+
+#: admin/details.php:38
+msgid "2.44: Removed .htaccess shielding from logs, enforced admin change logging per field, hourly alert cooldowns, and playback duration summaries for MP3/TTS pages."
+msgstr ""
+
+#: admin/details.php:38
+msgid "2.44: Kikerült a naplókból a .htaccess védelem, minden mező mentése naplózásra kerül, az értesítések óránként egyszer küldhetők, a felhasználói napló pedig MP3/TTS oldalakon lejátszási időt összesít."
 msgstr ""
 
 msgid "Cache Maintenance"
