@@ -1,12 +1,12 @@
-=== WP Audio Reader 2.47 ===
+=== WP Audio Reader 2.48 ===
 Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 6.0
-Tested up to: 6.8.2
+Tested up to: 6.8.3
 Requires PHP: 8.1
-Stable tag: 2.47
-Last updated: 2025-11-22
+Stable tag: 2.48
+Last updated: 2025-12-05
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Adds an accessible floating audio player to WordPress posts and pages with MP3/T
 == Description ==
 
 ### English
-WP Audio Reader delivers a floating audio experience for every post and page. It prefers MP3 sources, falls back to high quality text-to-speech, adapts to the viewer’s language automatically, and records detailed admin/user activity for auditing. Version 2.47 removes compiled translation binaries from the repository so WordPress regenerates them automatically, while 2.46 completes a fresh translation review, unifies the “Action” terminology, and extends log filtering with a status selector.
+WP Audio Reader delivers a floating audio experience for every post and page. It prefers MP3 sources, falls back to high quality text-to-speech, adapts to the viewer’s language automatically, and records detailed admin/user activity for auditing. Version 2.48 resolves the false admin-log quarantine warnings, narrows frontend telemetry to pages that actually render a player, and adds localized “No entries found” fallbacks so filtered views remain accessible.
 
 Key capabilities:
 * Floating controller with play/pause, seek, skip, mute, and shared speed presets.
@@ -24,6 +24,12 @@ Key capabilities:
 * Detailed admin & user logging with pagination, status filtering, retention controls, cache-flush tracking, and read-only downloads.
 * Multilingual UI with automatic English/Hungarian detection, regenerated POT/PO files, and bundled help content (WordPress now builds `.mo` files per-site).
 * Shortcode, debug overlay, and floating title options for embedding the player exactly where you need it.
+
+== Highlights in 2.48 ==
+
+* Improved log integrity checks and display stability (false quarantines resolved).
+* Frontend user logging disabled on non-player pages.
+* Enhanced admin log filtering and localized fallback messages.
 
 == Highlights in 2.47 ==
 
@@ -106,7 +112,7 @@ Key capabilities:
 * Additional hardening for log paths, nonces, direct-access validation, and email notifications when limits are reached.
 
 ### Magyar
-A WP Audio Reader lebegő hangélményt ad minden oldalhoz és bejegyzéshez. Előnyben részesíti a saját MP3 fájlokat, szükség esetén nagy pontosságú szövegfelolvasásra vált, automatikusan igazodik a WordPress nyelvéhez, és részletes admin/felhasználói naplókat vezet ellenőrzéshez. A 2.47-es verzió eltávolítja a lefordított `.mo` binárisokat a tárhelyről, így a WordPress telepítéskor újragenerálja őket, míg a 2.46-os verzió teljes fordítás-ellenőrzést végez, egységesíti az „Akció” megnevezést, és státusz szerinti szűrőt ad a naplókhoz.
+A WP Audio Reader lebegő hangélményt ad minden oldalhoz és bejegyzéshez. Előnyben részesíti a saját MP3 fájlokat, szükség esetén nagy pontosságú szövegfelolvasásra vált, automatikusan igazodik a WordPress nyelvéhez, és részletes admin/felhasználói naplókat vezet ellenőrzéshez. A 2.48-as verzió megszünteti a téves karantén riasztásokat az admin naplóknál, csak a ténylegesen megjelenő lejátszóval rendelkező oldalakon engedi a felhasználói naplózást, és minden szűrt nézetben lokalizált „Nincs találat” üzenetet jelenít meg.
 
 Fő funkciók:
 * Lebegő vezérlő lejátszás/szünet, csúszka, előre/hátra ugrás, némítás és közös sebesség-presettek támogatásával.
@@ -137,6 +143,11 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.48 =
+* Improved log integrity checks and display stability (false quarantines resolved).
+* Frontend user logging disabled on non-player pages.
+* Enhanced admin log filtering and localized fallback messages.
 
 = 2.47 =
 * Removed compiled `.mo` translation binaries from version control so WordPress regenerates them automatically during installs and updates.

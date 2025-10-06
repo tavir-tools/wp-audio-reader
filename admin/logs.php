@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /*
  * Admin – Logs
- * Version: 2.47
+ * Version: 2.48
  */
 
 function wp_audio_reader_render_logs_page() {
@@ -422,7 +422,7 @@ function wp_audio_reader_render_logs_page() {
                 <div class="tablenav"><div class="tablenav-pages"><?php echo wp_kses_post( $user_pagination_links ); ?></div></div>
             <?php endif; ?>
             <?php if ( empty( $user_entries ) ) : ?>
-                <p><?php echo esc_html__( 'No user log entries match the current filters.', 'wp-audio-reader' ); ?></p>
+                <p><?php echo esc_html__( 'No entries found.', 'wp-audio-reader' ); ?></p>
             <?php else : ?>
                 <table class="widefat striped wp-audio-reader-log-table">
                     <thead>
@@ -944,11 +944,7 @@ function wp_audio_reader_render_logs_page() {
                 <div class="tablenav"><div class="tablenav-pages"><?php echo wp_kses_post( $admin_pagination_links ); ?></div></div>
             <?php endif; ?>
             <?php if ( empty( $entries ) ) : ?>
-                <?php if ( $matched > 0 ) : ?>
-                    <p><?php echo esc_html__( 'No log entries are available on this page. Try a lower page number or adjust the filters.', 'wp-audio-reader' ); ?></p>
-                <?php else : ?>
-                    <p><?php echo esc_html__( 'No log entries match the current filters.', 'wp-audio-reader' ); ?></p>
-                <?php endif; ?>
+                <p><?php echo esc_html__( 'No entries found.', 'wp-audio-reader' ); ?></p>
             <?php else : ?>
                 <table class="widefat striped wp-audio-reader-log-table">
                     <thead>
@@ -970,7 +966,18 @@ function wp_audio_reader_render_logs_page() {
                                 <td><?php echo esc_html( $entry['timestamp'] ); ?></td>
                                 <td><?php echo esc_html( $entry['user_name'] ); ?></td>
                                 <td><?php echo esc_html( $entry['action'] ); ?></td>
-                                <td><?php echo esc_html( $entry['context'] ); ?></td>
+                                <td>
+                                    <?php
+                                    $context_value = $entry['context'];
+                                    if ( function_exists( 'wp_audio_reader_get_settings_context_label' ) ) {
+                                        $label = wp_audio_reader_get_settings_context_label( $context_value );
+                                        if ( is_string( $label ) && $label !== $context_value && '' !== $label ) {
+                                            $context_value = sprintf( '%1$s (%2$s)', $context_value, $label );
+                                        }
+                                    }
+                                    echo esc_html( $context_value );
+                                    ?>
+                                </td>
                                 <td><?php echo esc_html( $entry['field'] ); ?></td>
                                 <td><?php echo esc_html( $entry['change'] ); ?></td>
                                 <td><?php echo esc_html( $entry['role'] ?? '' ); ?></td>

@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.47
+ * Version: 2.48
  *
  * Changelog:
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
@@ -43,7 +43,7 @@
 
   const loggingConfig = window.wp_audio_reader_logging || {};
   const LOG_LEVELS = { ERROR: 0, INFO: 1, DEBUG: 2 };
-  const loggingEnabled = !!loggingConfig.enabled;
+  const loggingEnabled = !!(loggingConfig.enabled && loggingConfig.hasPlayer);
   const currentLogLevel = LOG_LEVELS[String(loggingConfig.level || 'INFO').toUpperCase()] ?? LOG_LEVELS.INFO;
   const sessionStart = Date.now();
   const pageUrl = window.location && window.location.href ? String(window.location.href) : '';
@@ -99,6 +99,32 @@
     const num = Number(value);
     if (!Number.isFinite(num)) return undefined;
     return Math.round(num * 1000) / 1000;
+  }
+
+  function flushPlaybackTotals(trigger, options = {}){
+    if (!loggingEnabled) return;
+    const now = Date.now();
+    Object.keys(playbackTotals).forEach((key) => {
+      const tracker = playbackTotals[key];
+      if (!tracker || !tracker.startedAt) {
+        return;
+      }
+      const deltaSeconds = Math.max(0, (now - tracker.startedAt) / 1000);
+      tracker.total += deltaSeconds;
+      tracker.startedAt = null;
+      if (deltaSeconds <= 0 && tracker.total <= 0) {
+        return;
+      }
+      const payload = {
+        playback_type: key === 'tts' ? 'TTS' : 'MP3',
+        playtime: normalizeNumber(tracker.total),
+        trigger: trigger
+      };
+      if (deltaSeconds > 0) {
+        payload.duration = normalizeNumber(deltaSeconds);
+      }
+      logEvent('INFO', 'PLAYBACK_DURATION', payload, options);
+    });
   }
 
   function logEvent(level, event, data = {}, options = {}){
@@ -225,6 +251,7 @@
     });
 
     window.addEventListener('beforeunload', () => {
+      flushPlaybackTotals('PAGE_EXIT', { useBeacon: true });
       const duration = normalizeNumber((Date.now() - sessionStart) / 1000);
       logEvent('INFO', 'PAGE_EXIT', {
         playback_type: 'page',
@@ -668,7 +695,7 @@
     const TTS_VOLUME_KEY = "wp-audio-reader-tts-volume";
     const TTS_RATE_KEY   = "wp-audio-reader-tts-rate";
 
-    function logPlaybackEvent(level, event, extra = {}){
+  function logPlaybackEvent(level, event, extra = {}){
       if (!loggingEnabled) return;
 
       const normalizedEvent = String(event || '').toUpperCase();
@@ -693,7 +720,7 @@
             tracker.startedAt = null;
             if (deltaSeconds > 0) {
               const durationPayload = Object.assign({}, extra);
-              durationPayload.playback_type = isTTS ? 'tts' : 'mp3';
+              durationPayload.playback_type = isTTS ? 'TTS' : 'MP3';
               durationPayload.duration = normalizeNumber(deltaSeconds);
               durationPayload.playtime = normalizeNumber(tracker.total);
               durationPayload.trigger = normalizedEvent;
@@ -704,7 +731,7 @@
       }
 
       const payload = Object.assign({}, extra);
-      payload.playback_type = isTTS ? 'tts' : 'mp3';
+      payload.playback_type = isTTS ? 'TTS' : 'MP3';
       if (isTTS) {
         payload.position = ttsIndex;
         payload.duration = ttsSentences.length;

@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared admin helpers.
- * Version: 2.47
+ * Version: 2.48
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
