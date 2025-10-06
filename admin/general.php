@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – General settings
- * Version: 2.49
+ * Version: 2.50
  *
  * Changelog:
  * - v1.36:

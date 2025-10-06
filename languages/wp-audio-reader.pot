@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.49\n"
+"Project-Id-Version: WP Audio Reader 2.50\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-07 00:00+0000\n"
+"POT-Creation-Date: 2026-02-05 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,6 +27,10 @@ msgstr ""
 
 #: includes/user-log.php:389
 msgid "Invalid playback duration."
+msgstr ""
+
+#: includes/user-log.php:394
+msgid "Invalid playback playtime."
 msgstr ""
 
 #: includes/user-log.php:616 includes/user-log.php:620

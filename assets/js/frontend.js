@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.49
+ * Version: 2.50
  *
  * Changelog:
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
@@ -73,11 +73,6 @@
     return 'sess-' + Math.random().toString(36).slice(2);
   })();
 
-  const playbackTotals = {
-    mp3: { startedAt: null, total: 0 },
-    tts: { startedAt: null, total: 0 }
-  };
-
   let playerDetected = !!loggingConfig.hasPlayer;
   function detectPlayerPresence(forceCheck = false){
     if (!forceCheck && playerDetected) {
@@ -92,9 +87,10 @@
   }
 
   const playbackTelemetry = (() => {
+    const EPSILON = 0.0005;
     const trackers = {
-      MP3: { start: null, lastSent: 0 },
-      TTS: { start: null, lastSent: 0 }
+      MP3: { startedAt: null, total: 0, lastDispatched: 0 },
+      TTS: { startedAt: null, total: 0, lastDispatched: 0 }
     };
 
     function normalizeDuration(seconds){
@@ -105,21 +101,41 @@
       return Math.max(0, Math.round(value * 1000) / 1000);
     }
 
+    function formatSeconds(value){
+      const normalized = normalizeDuration(value);
+      if (normalized <= 0) {
+        return '';
+      }
+      return normalized.toFixed(3);
+    }
+
     function getTracker(type){
       const key = String(type).toUpperCase() === 'TTS' ? 'TTS' : 'MP3';
       return trackers[key];
     }
 
-    function canTrack(){
-      if (!playbackLoggingEnabled || !playbackAjaxUrl) {
-        return false;
+    function getTotals(type){
+      const tracker = getTracker(type);
+      if (!tracker) {
+        return { total: 0, active: false, delta: 0 };
       }
-      return detectPlayerPresence();
+      let extra = 0;
+      if (tracker.startedAt) {
+        extra = Math.max(0, (Date.now() - tracker.startedAt) / 1000);
+      }
+      return {
+        total: normalizeDuration(tracker.total + extra),
+        active: !!tracker.startedAt,
+        delta: normalizeDuration(extra)
+      };
     }
 
-    function send(type, duration, details = {}){
-      const normalized = normalizeDuration(duration);
-      if (normalized <= 0 || !playbackAjaxUrl) {
+    function send(type, metrics, details = {}){
+      if (!playbackLoggingEnabled || !playbackAjaxUrl) {
+        return;
+      }
+
+      if (!detectPlayerPresence()) {
         return;
       }
 
@@ -129,69 +145,103 @@
         payload.append('nonce', playbackNonce);
       }
       payload.append('mode', String(type).toLowerCase() === 'tts' ? 'tts' : 'mp3');
-      payload.append('duration', String(normalized));
+      if (metrics.duration && metrics.duration > 0) {
+        payload.append('duration', formatSeconds(metrics.duration));
+      }
+      if (metrics.total && metrics.total > 0) {
+        payload.append('playtime', formatSeconds(metrics.total));
+      }
       if (pageUrl) {
         payload.append('page', pageUrl);
-      }
-      try {
-        payload.append('timestamp', new Date().toISOString());
-      } catch (err) {
-        /* ignore timestamp errors */
       }
       if (details && details.trigger) {
         payload.append('trigger', String(details.trigger));
       }
-
-      const sendRequest = () => {
-        fetch(playbackAjaxUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-          body: payload.toString()
-        }).catch(() => {});
-      };
-
-      if (details && details.useBeacon && navigator.sendBeacon) {
-        navigator.sendBeacon(playbackAjaxUrl, payload.toString());
+      if (metrics.clientTimestamp) {
+        payload.append('client_ts', metrics.clientTimestamp);
+        payload.append('timestamp', metrics.clientTimestamp);
       } else {
-        sendRequest();
+        try {
+          const stamp = new Date().toISOString();
+          payload.append('client_ts', stamp);
+          payload.append('timestamp', stamp);
+        } catch (err) {
+          /* ignore */
+        }
       }
+      if (sessionId) {
+        payload.append('session', sessionId);
+      }
+
+      const body = payload.toString();
+      if (details && details.useBeacon && navigator.sendBeacon) {
+        navigator.sendBeacon(playbackAjaxUrl, body);
+        return;
+      }
+
+      fetch(playbackAjaxUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+        body
+      }).catch(() => {});
     }
 
     function start(type){
-      if (!canTrack()) {
-        return;
-      }
       const tracker = getTracker(type);
-      if (!tracker || tracker.start) {
+      if (!tracker || tracker.startedAt) {
         return;
       }
-      tracker.start = Date.now();
+      tracker.startedAt = Date.now();
     }
 
     function stop(type, details = {}){
       const tracker = getTracker(type);
-      if (!tracker || !tracker.start) {
-        return;
+      if (!tracker) {
+        return { duration: 0, total: 0, clientTimestamp: '' };
       }
 
-      const startedAt = tracker.start;
-      tracker.start = null;
-
-      if (!canTrack()) {
-        return;
+      let segment = 0;
+      if (tracker.startedAt) {
+        segment = Math.max(0, (Date.now() - tracker.startedAt) / 1000);
+        tracker.total += segment;
+        tracker.startedAt = null;
       }
 
-      const duration = (Date.now() - startedAt) / 1000;
-      const normalized = normalizeDuration(duration);
-      if (normalized <= 0) {
-        return;
+      const duration = normalizeDuration(segment);
+      const total = normalizeDuration(tracker.total);
+      let clientTimestamp = '';
+      if (details && details.clientTimestamp) {
+        clientTimestamp = String(details.clientTimestamp);
+      }
+      if (!clientTimestamp) {
+        try {
+          clientTimestamp = new Date().toISOString();
+        } catch (err) {
+          clientTimestamp = '';
+        }
       }
 
-      tracker.lastSent = Date.now();
-      send(type, normalized, details);
+      const metrics = { duration, total, clientTimestamp };
+      const hasNewDuration = duration > 0;
+      const hasNewTotal = total > tracker.lastDispatched + EPSILON;
+
+      if (hasNewDuration || hasNewTotal) {
+        send(type, metrics, details);
+        tracker.lastDispatched = total;
+      }
+
+      if (!hasNewDuration && !hasNewTotal) {
+        tracker.lastDispatched = total;
+      }
+
+      return metrics;
     }
 
-    return { start, stop };
+    return {
+      start,
+      stop,
+      getTotals
+    };
   })();
 
   function shouldLog(level){
@@ -206,32 +256,6 @@
     const num = Number(value);
     if (!Number.isFinite(num)) return undefined;
     return Math.round(num * 1000) / 1000;
-  }
-
-  function flushPlaybackTotals(trigger, options = {}){
-    if (!loggingEnabled) return;
-    const now = Date.now();
-    Object.keys(playbackTotals).forEach((key) => {
-      const tracker = playbackTotals[key];
-      if (!tracker || !tracker.startedAt) {
-        return;
-      }
-      const deltaSeconds = Math.max(0, (now - tracker.startedAt) / 1000);
-      tracker.total += deltaSeconds;
-      tracker.startedAt = null;
-      if (deltaSeconds <= 0 && tracker.total <= 0) {
-        return;
-      }
-      const payload = {
-        playback_type: key === 'tts' ? 'TTS' : 'MP3',
-        playtime: normalizeNumber(tracker.total),
-        trigger: trigger
-      };
-      if (deltaSeconds > 0) {
-        payload.duration = normalizeNumber(deltaSeconds);
-      }
-      logEvent('INFO', 'PLAYBACK_DURATION', payload, options);
-    });
   }
 
   function logEvent(level, event, data = {}, options = {}){
@@ -358,9 +382,32 @@
     });
 
     window.addEventListener('beforeunload', () => {
-      playbackTelemetry.stop('TTS', { trigger: 'PAGE_EXIT', useBeacon: true });
-      playbackTelemetry.stop('MP3', { trigger: 'PAGE_EXIT', useBeacon: true });
-      flushPlaybackTotals('PAGE_EXIT', { useBeacon: true });
+      ['TTS', 'MP3'].forEach((typeKey) => {
+        const metrics = playbackTelemetry.stop(typeKey, { trigger: 'PAGE_EXIT', useBeacon: true });
+        if (!loggingEnabled) {
+          return;
+        }
+        if (!metrics) {
+          return;
+        }
+        if (metrics.duration <= 0 && metrics.total <= 0) {
+          return;
+        }
+        const summaryPayload = {
+          playback_type: typeKey,
+          trigger: 'PAGE_EXIT'
+        };
+        if (metrics.duration > 0) {
+          summaryPayload.duration = metrics.duration;
+        }
+        if (metrics.total > 0) {
+          summaryPayload.playtime = metrics.total;
+        }
+        if (metrics.clientTimestamp) {
+          summaryPayload.client_timestamp = metrics.clientTimestamp;
+        }
+        logEvent('INFO', 'PLAYBACK_DURATION', summaryPayload, { useBeacon: true });
+      });
       const duration = normalizeNumber((Date.now() - sessionStart) / 1000);
       logEvent('INFO', 'PAGE_EXIT', {
         playback_type: 'page',
@@ -808,46 +855,36 @@
       if (!loggingEnabled) return;
 
       const normalizedEvent = String(event || '').toUpperCase();
-      const trackerKey = isTTS ? 'tts' : 'mp3';
-      const tracker = playbackTotals[trackerKey];
-      const now = Date.now();
+      const telemetryKey = isTTS ? 'TTS' : 'MP3';
       const startEvents = isTTS ? ['TTS_PLAY'] : ['MP3_PLAY'];
       const stopEvents = isTTS
         ? ['TTS_PAUSE', 'TTS_COMPLETE', 'PLAYER_STOP', 'PLAYER_CLOSE', 'TTS_LANGUAGE_SWITCH']
         : ['MP3_PAUSE', 'MP3_ENDED', 'PLAYER_STOP', 'PLAYER_CLOSE'];
 
       if (startEvents.includes(normalizedEvent)) {
-        playbackTelemetry.start(isTTS ? 'TTS' : 'MP3');
+        playbackTelemetry.start(telemetryKey);
       }
       if (stopEvents.includes(normalizedEvent)) {
-        playbackTelemetry.stop(isTTS ? 'TTS' : 'MP3', { trigger: normalizedEvent });
-      }
-
-      if (tracker) {
-        if (startEvents.includes(normalizedEvent)) {
-          if (!tracker.startedAt) {
-            tracker.startedAt = now;
+        const metrics = playbackTelemetry.stop(telemetryKey, { trigger: normalizedEvent });
+        if (metrics && loggingEnabled && (metrics.duration > 0 || metrics.total > 0)) {
+          const summaryPayload = Object.assign({}, extra);
+          summaryPayload.playback_type = telemetryKey;
+          if (metrics.duration > 0) {
+            summaryPayload.duration = normalizeNumber(metrics.duration);
           }
-        }
-        if (stopEvents.includes(normalizedEvent)) {
-          if (tracker.startedAt) {
-            const deltaSeconds = Math.max(0, (now - tracker.startedAt) / 1000);
-            tracker.total += deltaSeconds;
-            tracker.startedAt = null;
-            if (deltaSeconds > 0) {
-              const durationPayload = Object.assign({}, extra);
-              durationPayload.playback_type = isTTS ? 'TTS' : 'MP3';
-              durationPayload.duration = normalizeNumber(deltaSeconds);
-              durationPayload.playtime = normalizeNumber(tracker.total);
-              durationPayload.trigger = normalizedEvent;
-              logEvent('INFO', 'PLAYBACK_DURATION', durationPayload);
-            }
+          if (metrics.total > 0) {
+            summaryPayload.playtime = normalizeNumber(metrics.total);
           }
+          summaryPayload.trigger = normalizedEvent;
+          if (metrics.clientTimestamp) {
+            summaryPayload.client_timestamp = metrics.clientTimestamp;
+          }
+          logEvent('INFO', 'PLAYBACK_DURATION', summaryPayload);
         }
       }
 
       const payload = Object.assign({}, extra);
-      payload.playback_type = isTTS ? 'TTS' : 'MP3';
+      payload.playback_type = telemetryKey;
       if (isTTS) {
         payload.position = ttsIndex;
         payload.duration = ttsSentences.length;
@@ -863,8 +900,9 @@
         payload.speed = audio.playbackRate || 1;
         payload.volume = audio.muted ? 0 : audio.volume;
       }
-      if (tracker && tracker.total > 0) {
-        payload.playtime = normalizeNumber(tracker.total);
+      const totals = playbackTelemetry.getTotals(telemetryKey);
+      if (totals && totals.total > 0) {
+        payload.playtime = normalizeNumber(totals.total);
       }
       logEvent(level, event, payload);
     }

@@ -2,8 +2,17 @@ WP Audio Reader — CHANGELOG
 =================================
 
 Project: WP Audio Reader (MP3 + TTS player)
-Generated: 2025-10-10
+Generated: 2026-02-05
 Language: hu-HU
+
+## Version 2.50 (2026-02-05) — Stable Release
+
+### Highlights
+- Restored PLAYBACK_DURATION logging with cumulative PlayTime, trigger metadata, session identifiers, and ISO timestamps written to the user log.
+- AJAX telemetry now submits the final PlayTime snapshot on pause, stop, or unload while ignoring zero-length/duplicate segments.
+- User log playback entries adopt a columnar pipe-separated format (Timestamp | Status | Action | User/session | Page | Playback details | Notes | IP) for easier filtering in the admin UI.
+- Admin Help `<pre>` samples gain highlighted backgrounds, borders, and WordPress-consistent typography for improved readability.
+- Version constants, documentation, and language headers bumped to 2.50 alongside updated WordPress/PHP minimum requirements.
 
 ## Version 2.49 (2026-01-15)
 
