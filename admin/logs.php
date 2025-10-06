@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /*
  * Admin – Logs
- * Version: 2.48
+ * Version: 2.49
  */
 
 function wp_audio_reader_render_logs_page() {
@@ -55,9 +55,10 @@ function wp_audio_reader_render_logs_page() {
             }
 
             $user_filter_name   = isset( $_GET['user_filter_name'] ) ? sanitize_text_field( wp_unslash( $_GET['user_filter_name'] ) ) : '';
-            $user_filter_event  = isset( $_GET['user_filter_event'] ) ? sanitize_text_field( wp_unslash( $_GET['user_filter_event'] ) ) : '';
-            $user_filter_status = isset( $_GET['user_filter_status'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_GET['user_filter_status'] ) ) ) : '';
-            $user_filter_type   = isset( $_GET['user_filter_type'] ) ? sanitize_key( wp_unslash( $_GET['user_filter_type'] ) ) : '';
+            $user_filter_event       = isset( $_GET['user_filter_event'] ) ? sanitize_text_field( wp_unslash( $_GET['user_filter_event'] ) ) : '';
+            $user_filter_status      = isset( $_GET['user_filter_status'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_GET['user_filter_status'] ) ) ) : '';
+            $user_filter_type        = isset( $_GET['user_filter_type'] ) ? sanitize_key( wp_unslash( $_GET['user_filter_type'] ) ) : '';
+            $user_filter_entry_type  = isset( $_GET['user_filter_entry_type'] ) ? sanitize_key( wp_unslash( $_GET['user_filter_entry_type'] ) ) : '';
             $user_filter_url  = isset( $_GET['user_filter_url'] ) ? sanitize_text_field( wp_unslash( $_GET['user_filter_url'] ) ) : '';
 
             $user_filter_start = isset( $_GET['user_filter_start'] ) ? preg_replace( '/[^0-9\-]/', '', wp_unslash( $_GET['user_filter_start'] ) ) : '';
@@ -87,6 +88,7 @@ function wp_audio_reader_render_logs_page() {
                     'event'      => $user_filter_event,
                     'level'      => $user_filter_status,
                     'type'       => $user_filter_type,
+                    'entry_type' => $user_filter_entry_type,
                     'page_url'   => $user_filter_url,
                     'start_date' => $user_filter_start,
                     'end_date'   => $user_filter_end,
@@ -99,10 +101,12 @@ function wp_audio_reader_render_logs_page() {
             $user_events  = $user_entries_result['events'];
             $user_levels  = isset( $user_entries_result['levels'] ) ? (array) $user_entries_result['levels'] : array();
             $user_types   = isset( $user_entries_result['types'] ) ? (array) $user_entries_result['types'] : array();
+            $user_entry_types = isset( $user_entries_result['entry_types'] ) ? (array) $user_entries_result['entry_types'] : array();
             sort( $user_users, SORT_NATURAL | SORT_FLAG_CASE );
             sort( $user_events, SORT_NATURAL | SORT_FLAG_CASE );
             sort( $user_levels, SORT_NATURAL | SORT_FLAG_CASE );
             sort( $user_types, SORT_NATURAL | SORT_FLAG_CASE );
+            sort( $user_entry_types, SORT_NATURAL | SORT_FLAG_CASE );
             $user_matched  = intval( $user_entries_result['matched'] );
             $user_total_records = intval( $user_entries_result['total'] );
 
@@ -122,6 +126,7 @@ function wp_audio_reader_render_logs_page() {
                         'event'      => $user_filter_event,
                         'level'      => $user_filter_status,
                         'type'       => $user_filter_type,
+                        'entry_type' => $user_filter_entry_type,
                         'page_url'   => $user_filter_url,
                         'start_date' => $user_filter_start,
                         'end_date'   => $user_filter_end,
@@ -139,6 +144,8 @@ function wp_audio_reader_render_logs_page() {
                 $user_total_records = intval( $user_entries_result['total'] );
                 $user_types         = isset( $user_entries_result['types'] ) ? (array) $user_entries_result['types'] : array();
                 sort( $user_types, SORT_NATURAL | SORT_FLAG_CASE );
+                $user_entry_types   = isset( $user_entries_result['entry_types'] ) ? (array) $user_entries_result['entry_types'] : array();
+                sort( $user_entry_types, SORT_NATURAL | SORT_FLAG_CASE );
             }
 
 
@@ -166,6 +173,7 @@ function wp_audio_reader_render_logs_page() {
                 'user_filter_event'=> $user_filter_event,
                 'user_filter_status' => $user_filter_status,
                 'user_filter_type' => $user_filter_type,
+                'user_filter_entry_type' => $user_filter_entry_type,
                 'user_filter_url'  => $user_filter_url,
                 'user_filter_start'=> $user_filter_start,
                 'user_filter_end'  => $user_filter_end,
@@ -369,6 +377,16 @@ function wp_audio_reader_render_logs_page() {
                                 <?php foreach ( $user_events as $event_label ) : ?>
                                     <option value="<?php echo esc_attr( $event_label ); ?>" <?php selected( $user_filter_event, $event_label ); ?>><?php echo esc_html( $event_label ); ?></option>
                                 <?php endforeach; ?>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="wp-audio-reader-user-filter-entry-type"><?php echo esc_html__( 'Type', 'wp-audio-reader' ); ?></label></th>
+                        <td>
+                            <select id="wp-audio-reader-user-filter-entry-type" name="user_filter_entry_type">
+                                <option value="" <?php selected( $user_filter_entry_type, '' ); ?>><?php echo esc_html__( 'All log types', 'wp-audio-reader' ); ?></option>
+                                <option value="playback" <?php selected( $user_filter_entry_type, 'playback' ); ?>><?php echo esc_html__( 'Playback entries only', 'wp-audio-reader' ); ?></option>
+                                <option value="event" <?php selected( $user_filter_entry_type, 'event' ); ?>><?php echo esc_html__( 'Event entries only', 'wp-audio-reader' ); ?></option>
                             </select>
                         </td>
                     </tr>

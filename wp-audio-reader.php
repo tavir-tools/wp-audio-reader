@@ -3,7 +3,7 @@
 Plugin Name: WP Audio Reader by TavIR
 Plugin URI: https://www.tavir.hu/wp-audio-reader
 Description: Adds MP3 and TTS playback to posts and pages with a floating player, multilingual controls, and resilient admin/user logging with integrity safeguards.
-Version: 2.48
+Version: 2.49
 Author: TavIR (Robert Cseh)
 Author URI: https://www.tavir.hu/
 Text Domain: wp-audio-reader
@@ -11,12 +11,12 @@ Domain Path: /languages
 Requires at least: 6.0
 Tested up to: 6.8.3
 Requires PHP: 8.1
-Stable tag: 2.48
+Stable tag: 2.49
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.48' );
+define( 'WP_AUDIO_READER_VERSION', '2.49' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
@@ -151,9 +151,9 @@ function wp_audio_reader_get_default_tts_rules() {
         'sentence_endings' => array( '.', '!', '?', '…', ':', ';' ),
         'abbreviation_replacements' => array(
             'etc.' => __( 'et cetera', 'wp-audio-reader' ),
-            'pl.'  => __( 'például', 'wp-audio-reader' ),
-            'kb.'  => __( 'körülbelül', 'wp-audio-reader' ),
-            'stb.' => __( 'és a többi', 'wp-audio-reader' ),
+            'pl.'  => __( 'for example', 'wp-audio-reader' ),
+            'kb.'  => __( 'approximately', 'wp-audio-reader' ),
+            'stb.' => __( 'and so on', 'wp-audio-reader' ),
             'Dr.'  => __( 'Doctor', 'wp-audio-reader' ),
             'Mr.'  => __( 'Mister', 'wp-audio-reader' ),
         ),

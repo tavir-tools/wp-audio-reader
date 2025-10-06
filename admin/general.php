@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – General settings
- * Version: 2.48
+ * Version: 2.49
  *
  * Changelog:
  * - v1.36:
@@ -268,7 +268,6 @@ function wp_audio_reader_render_general_page() {
                             <option value="custom" <?php selected( $opts['floating_title_mode'], 'custom' ); ?>><?php echo esc_html__( 'Custom text', 'wp-audio-reader' ); ?></option>
                         </select>
                         <p class="description"><?php echo esc_html__( 'Choose what should appear in the floating player title bar.', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( 'Válaszd ki, mi jelenjen meg a lebegő lejátszó címsorában.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
                 <tr>
@@ -276,7 +275,6 @@ function wp_audio_reader_render_general_page() {
                     <td>
                         <input type="text" name="wp_audio_reader_general[floating_title_custom_text]" value="<?php echo esc_attr( $opts['floating_title_custom_text'] ); ?>" class="regular-text" placeholder="Audio Reader – {title}">
                         <p class="description"><?php echo esc_html__( 'Used when “Custom text” is selected. Placeholders: {title}, {author}, {date}, {plugin}, {custom}.', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( '“Custom text” módnál használható. A fenti változók érhetők el: {title}, {author}, {date}, {plugin}, {custom}.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
                 <tr>
@@ -284,7 +282,6 @@ function wp_audio_reader_render_general_page() {
                     <td>
                         <input type="number" id="wp-audio-reader-floating-title-length" name="wp_audio_reader_general[floating_title_length]" value="<?php echo esc_attr( $opts['floating_title_length'] ); ?>" min="20" max="120" />
                         <p class="description"><?php echo esc_html__( 'Maximum number of characters to display before truncation or scrolling applies (20–120).', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( 'Ennyi karakter jelenjen meg a címben, mielőtt a levágás vagy a görgetés életbe lép (20–120).', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
                 <tr>
@@ -297,7 +294,6 @@ function wp_audio_reader_render_general_page() {
                             <option value="none" <?php selected( $opts['floating_title_behavior'], 'none' ); ?>><?php echo esc_html__( 'None', 'wp-audio-reader' ); ?></option>
                         </select>
                         <p class="description"><?php echo esc_html__( 'Choose how long titles behave: truncate to the limit, scroll left or right, or disable special effects.', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( 'Válaszd ki, hogyan viselkedjenek a hosszú címek: levágás, balra/jobbra futtatás vagy hatás kikapcsolása.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
 

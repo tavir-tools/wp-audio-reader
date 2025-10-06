@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.48
+ * Version: 2.49
  *
  * Changelog:
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
@@ -45,6 +45,10 @@
   const LOG_LEVELS = { ERROR: 0, INFO: 1, DEBUG: 2 };
   const loggingEnabled = !!(loggingConfig.enabled && loggingConfig.hasPlayer);
   const currentLogLevel = LOG_LEVELS[String(loggingConfig.level || 'INFO').toUpperCase()] ?? LOG_LEVELS.INFO;
+  const playbackAjaxUrl = loggingConfig.ajaxUrl || '';
+  const playbackAction = loggingConfig.playbackAction || 'wp_audio_reader_userlog';
+  const playbackNonce = loggingConfig.playbackNonce || loggingConfig.nonce || '';
+  const playbackLoggingEnabled = !!(loggingConfig.playbackEnabled && playbackAjaxUrl);
   const sessionStart = Date.now();
   const pageUrl = window.location && window.location.href ? String(window.location.href) : '';
   const pageTitle = typeof document !== 'undefined' && document.title ? String(document.title) : '';
@@ -86,6 +90,109 @@
     playerDetected = !!document.querySelector(selector);
     return playerDetected;
   }
+
+  const playbackTelemetry = (() => {
+    const trackers = {
+      MP3: { start: null, lastSent: 0 },
+      TTS: { start: null, lastSent: 0 }
+    };
+
+    function normalizeDuration(seconds){
+      const value = Number(seconds);
+      if (!Number.isFinite(value)) {
+        return 0;
+      }
+      return Math.max(0, Math.round(value * 1000) / 1000);
+    }
+
+    function getTracker(type){
+      const key = String(type).toUpperCase() === 'TTS' ? 'TTS' : 'MP3';
+      return trackers[key];
+    }
+
+    function canTrack(){
+      if (!playbackLoggingEnabled || !playbackAjaxUrl) {
+        return false;
+      }
+      return detectPlayerPresence();
+    }
+
+    function send(type, duration, details = {}){
+      const normalized = normalizeDuration(duration);
+      if (normalized <= 0 || !playbackAjaxUrl) {
+        return;
+      }
+
+      const payload = new URLSearchParams();
+      payload.append('action', playbackAction);
+      if (playbackNonce) {
+        payload.append('nonce', playbackNonce);
+      }
+      payload.append('mode', String(type).toLowerCase() === 'tts' ? 'tts' : 'mp3');
+      payload.append('duration', String(normalized));
+      if (pageUrl) {
+        payload.append('page', pageUrl);
+      }
+      try {
+        payload.append('timestamp', new Date().toISOString());
+      } catch (err) {
+        /* ignore timestamp errors */
+      }
+      if (details && details.trigger) {
+        payload.append('trigger', String(details.trigger));
+      }
+
+      const sendRequest = () => {
+        fetch(playbackAjaxUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+          body: payload.toString()
+        }).catch(() => {});
+      };
+
+      if (details && details.useBeacon && navigator.sendBeacon) {
+        navigator.sendBeacon(playbackAjaxUrl, payload.toString());
+      } else {
+        sendRequest();
+      }
+    }
+
+    function start(type){
+      if (!canTrack()) {
+        return;
+      }
+      const tracker = getTracker(type);
+      if (!tracker || tracker.start) {
+        return;
+      }
+      tracker.start = Date.now();
+    }
+
+    function stop(type, details = {}){
+      const tracker = getTracker(type);
+      if (!tracker || !tracker.start) {
+        return;
+      }
+
+      const startedAt = tracker.start;
+      tracker.start = null;
+
+      if (!canTrack()) {
+        return;
+      }
+
+      const duration = (Date.now() - startedAt) / 1000;
+      const normalized = normalizeDuration(duration);
+      if (normalized <= 0) {
+        return;
+      }
+
+      tracker.lastSent = Date.now();
+      send(type, normalized, details);
+    }
+
+    return { start, stop };
+  })();
 
   function shouldLog(level){
     const normalized = String(level || 'INFO').toUpperCase();
@@ -251,6 +358,8 @@
     });
 
     window.addEventListener('beforeunload', () => {
+      playbackTelemetry.stop('TTS', { trigger: 'PAGE_EXIT', useBeacon: true });
+      playbackTelemetry.stop('MP3', { trigger: 'PAGE_EXIT', useBeacon: true });
       flushPlaybackTotals('PAGE_EXIT', { useBeacon: true });
       const duration = normalizeNumber((Date.now() - sessionStart) / 1000);
       logEvent('INFO', 'PAGE_EXIT', {
@@ -267,9 +376,9 @@
     sentence_endings: ['.', '!', '?', '…', ':', ';'],
     abbreviations: [
       { search: 'etc.', replacement: __( 'et cetera', 'wp-audio-reader' ) },
-      { search: 'pl.', replacement: __( 'például', 'wp-audio-reader' ) },
-      { search: 'kb.', replacement: __( 'körülbelül', 'wp-audio-reader' ) },
-      { search: 'stb.', replacement: __( 'és a többi', 'wp-audio-reader' ) },
+      { search: 'pl.', replacement: __( 'for example', 'wp-audio-reader' ) },
+      { search: 'kb.', replacement: __( 'approximately', 'wp-audio-reader' ) },
+      { search: 'stb.', replacement: __( 'and so on', 'wp-audio-reader' ) },
       { search: 'Dr.', replacement: __( 'Doctor', 'wp-audio-reader' ) },
       { search: 'Mr.', replacement: __( 'Mister', 'wp-audio-reader' ) }
     ],
@@ -706,6 +815,13 @@
       const stopEvents = isTTS
         ? ['TTS_PAUSE', 'TTS_COMPLETE', 'PLAYER_STOP', 'PLAYER_CLOSE', 'TTS_LANGUAGE_SWITCH']
         : ['MP3_PAUSE', 'MP3_ENDED', 'PLAYER_STOP', 'PLAYER_CLOSE'];
+
+      if (startEvents.includes(normalizedEvent)) {
+        playbackTelemetry.start(isTTS ? 'TTS' : 'MP3');
+      }
+      if (stopEvents.includes(normalizedEvent)) {
+        playbackTelemetry.stop(isTTS ? 'TTS' : 'MP3', { trigger: normalizedEvent });
+      }
 
       if (tracker) {
         if (startEvents.includes(normalizedEvent)) {

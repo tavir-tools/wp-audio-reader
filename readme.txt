@@ -1,12 +1,12 @@
-=== WP Audio Reader 2.48 ===
+=== WP Audio Reader 2.49 ===
 Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 6.0
 Tested up to: 6.8.3
 Requires PHP: 8.1
-Stable tag: 2.48
-Last updated: 2025-12-05
+Stable tag: 2.49
+Last updated: 2026-01-15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,7 @@ Adds an accessible floating audio player to WordPress posts and pages with MP3/T
 == Description ==
 
 ### English
-WP Audio Reader delivers a floating audio experience for every post and page. It prefers MP3 sources, falls back to high quality text-to-speech, adapts to the viewer’s language automatically, and records detailed admin/user activity for auditing. Version 2.48 resolves the false admin-log quarantine warnings, narrows frontend telemetry to pages that actually render a player, and adds localized “No entries found” fallbacks so filtered views remain accessible.
+WP Audio Reader delivers a floating audio experience for every post and page. It prefers MP3 sources, falls back to high quality text-to-speech, adapts to the viewer’s language automatically, and records detailed admin/user activity for auditing. Version 2.49 restores frontend playback-duration tracking with AJAX logging to the user log, tightens telemetry to active players, and synchronizes translations/documentation for the new release.
 
 Key capabilities:
 * Floating controller with play/pause, seek, skip, mute, and shared speed presets.
@@ -24,6 +24,12 @@ Key capabilities:
 * Detailed admin & user logging with pagination, status filtering, retention controls, cache-flush tracking, and read-only downloads.
 * Multilingual UI with automatic English/Hungarian detection, regenerated POT/PO files, and bundled help content (WordPress now builds `.mo` files per-site).
 * Shortcode, debug overlay, and floating title options for embedding the player exactly where you need it.
+
+== Highlights in 2.49 ==
+
+* Restored frontend playback duration tracking with reliable play/pause/stop listeners.
+* Reintroduced AJAX user-log writes with per-session duration, URL, and playback mode metadata.
+* Updated translations, changelog, and metadata for the 2.49 release cadence.
 
 == Highlights in 2.48 ==
 
@@ -112,7 +118,7 @@ Key capabilities:
 * Additional hardening for log paths, nonces, direct-access validation, and email notifications when limits are reached.
 
 ### Magyar
-A WP Audio Reader lebegő hangélményt ad minden oldalhoz és bejegyzéshez. Előnyben részesíti a saját MP3 fájlokat, szükség esetén nagy pontosságú szövegfelolvasásra vált, automatikusan igazodik a WordPress nyelvéhez, és részletes admin/felhasználói naplókat vezet ellenőrzéshez. A 2.48-as verzió megszünteti a téves karantén riasztásokat az admin naplóknál, csak a ténylegesen megjelenő lejátszóval rendelkező oldalakon engedi a felhasználói naplózást, és minden szűrt nézetben lokalizált „Nincs találat” üzenetet jelenít meg.
+A WP Audio Reader lebegő hangélményt ad minden oldalhoz és bejegyzéshez. Előnyben részesíti a saját MP3 fájlokat, szükség esetén nagy pontosságú szövegfelolvasásra vált, automatikusan igazodik a WordPress nyelvéhez, és részletes admin/felhasználói naplókat vezet ellenőrzéshez. A 2.49-es verzió visszaállítja a lejátszási idő követését AJAX naplózással, a felületen csak az aktív lejátszót figyeli, és frissíti a fordításokat/dokumentációt az új kiadáshoz.
 
 Fő funkciók:
 * Lebegő vezérlő lejátszás/szünet, csúszka, előre/hátra ugrás, némítás és közös sebesség-presettek támogatásával.

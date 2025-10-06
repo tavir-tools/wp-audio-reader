@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.48\n"
+"Project-Id-Version: WP Audio Reader 2.49\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-05 00:00+0000\n"
-"PO-Revision-Date: 2025-12-05 00:00+0000\n"
+"POT-Creation-Date: 2024-05-07 00:00+0000\n"
+"PO-Revision-Date: 2024-05-07 00:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_US\n"
@@ -419,16 +419,16 @@ msgid "et cetera"
 msgstr "et cetera"
 
 #: wp-audio-reader.php:40 assets/js/frontend.js:50
-msgid "például"
-msgstr "például"
+msgid "for example"
+msgstr "for example"
 
 #: wp-audio-reader.php:41 assets/js/frontend.js:51
-msgid "körülbelül"
-msgstr "körülbelül"
+msgid "approximately"
+msgstr "approximately"
 
 #: wp-audio-reader.php:42 assets/js/frontend.js:52
-msgid "és a többi"
-msgstr "és a többi"
+msgid "and so on"
+msgstr "and so on"
 
 #: wp-audio-reader.php:43 wp-audio-reader.php:79 admin/help.php:44
 #: admin/help.php:89 admin/help.php:140 admin/help.php:185 admin/tts.php:284
@@ -1679,25 +1679,17 @@ msgstr "Delete this log file?"
 msgid "Delete"
 msgstr "Delete"
 
-#: admin/tts.php:144
-msgid "Árvíztűrő tükörfúrógép."
-msgstr "Árvíztűrő tükörfúrógép."
+#: admin/tts.php:147
+msgid "Sample Hungarian pangram for testing voices."
+msgstr "Sample Hungarian pangram for testing voices."
 
-#: admin/tts.php:151
+#: admin/tts.php:154
 msgid ""
 "⚠ Incorrect regex or selector may break playback. Use Reset to defaults if "
 "broken."
 msgstr ""
 "⚠ Incorrect regex or selector may break playback. Use Reset to defaults if "
 "broken."
-
-#: admin/tts.php:152
-msgid ""
-"⚠ Hibás regex vagy szelektor tönkreteheti a lejátszást. Ha gond van, "
-"kattints a Reset to defaults gombra."
-msgstr ""
-"⚠ Hibás regex vagy szelektor tönkreteheti a lejátszást. Ha gond van, "
-"kattints a Reset to defaults gombra."
 
 #: admin/tts.php:153 admin/tts.php:154
 msgid "Dismiss this notice."
@@ -1839,11 +1831,21 @@ msgstr ""
 
 #: admin/tts.php:263
 msgid ""
-"Expand abbreviations before playback. One rule per line, for example: \"pl. "
-"=> például\". Leave empty to keep the built-in defaults."
+"Expand abbreviations before playback. One rule per line, for example: \"e.g. "
+"=> for example\". Leave empty to keep the built-in defaults."
 msgstr ""
-"Expand abbreviations before playback. One rule per line, for example: \"pl. "
-"=> például\". Leave empty to keep the built-in defaults."
+"Expand abbreviations before playback. One rule per line, for example: \"e.g. "
+"=> for example\". Leave empty to keep the built-in defaults."
+
+#: admin/tts.php:264
+msgid ""
+"e.g. => for example\n"
+"approx. => approximately\n"
+"etc. => and so on"
+msgstr ""
+"e.g. => for example\n"
+"approx. => approximately\n"
+"etc. => and so on"
 
 #: admin/tts.php:273
 msgid ""
@@ -2252,4 +2254,37 @@ msgstr "Displaying %1$s–%2$s of %3$s log entries (page %4$s of %5$s)."
 #: admin/logs.php:854
 msgid "No log entries are available on this page. Try a lower page number or adjust the filters."
 msgstr "No log entries are available on this page. Try a lower page number or adjust the filters."
+
+#: includes/user-log.php:384
+msgid "Invalid playback mode."
+msgstr "Invalid playback mode."
+
+#: includes/user-log.php:389
+msgid "Invalid playback duration."
+msgstr "Invalid playback duration."
+
+#: includes/user-log.php:616 includes/user-log.php:620
+msgid "Anonymous listener"
+msgstr "Anonymous listener"
+
+#: includes/user-log.php:623
+#, php-format
+msgid "User #%d"
+msgstr "User #%d"
+
+#: admin/logs.php:384
+msgid "Type"
+msgstr "Type"
+
+#: admin/logs.php:387
+msgid "All log types"
+msgstr "All log types"
+
+#: admin/logs.php:388
+msgid "Playback entries only"
+msgstr "Playback entries only"
+
+#: admin/logs.php:389
+msgid "Event entries only"
+msgstr "Event entries only"
 
