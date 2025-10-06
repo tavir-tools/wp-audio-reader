@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – General Settings JS
- * Version: 2.48
+ * Version: 2.49
  *
  * Changelog:
  * - v1.36m: (JAVÍTÁS)

@@ -1,6 +1,6 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.48 release (post-2.48 roadmap)
+Last updated for v2.49 release (post-2.49 roadmap)
 
 [Status for v2.47]
 --------------------------------
@@ -14,6 +14,10 @@ Last updated for v2.48 release (post-2.48 roadmap)
 ✔ Resolved false-positive admin log quarantine triggers and logged the file recreation event.
 ✔ Restricted frontend telemetry to pages with active players and flushed playback totals on exit.
 ✔ Added localized “No entries found” fallbacks plus sorted action/status filters across the admin log viewer.
+
+[Status for v2.49]
+--------------------------------
+✔ Restored user playback duration tracking with AJAX logging into the monthly user log (DONE 2.49).
 
 [Status for v2.46]
 --------------------------------
@@ -60,7 +64,7 @@ Last updated for v2.48 release (post-2.48 roadmap)
 ✔ Help centre expanded with regex examples, bilingual anchors, and GitHub reference material.
 ✔ Full i18n synchronization, refreshed POT/PO bundles, and locale detection improvements.
 
-[Planning for v2.49]
+[Planning for v2.50]
 --------------------------------
 ⏳ CSV/JSON export workflow for admin and user logs (column picker, filter presets, scheduled delivery).
 ⏳ Analytics dashboard view with playback/error charts, top content tables, and locale breakdowns.

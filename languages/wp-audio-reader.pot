@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.48\n"
+"Project-Id-Version: WP Audio Reader 2.49\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-05 00:00+0000\n"
+"POT-Creation-Date: 2024-05-07 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,6 +19,38 @@ msgstr ""
 
 #: wp-audio-reader.php:59
 msgid "The following WP Audio Reader assets are missing: %s"
+msgstr ""
+
+#: includes/user-log.php:384
+msgid "Invalid playback mode."
+msgstr ""
+
+#: includes/user-log.php:389
+msgid "Invalid playback duration."
+msgstr ""
+
+#: includes/user-log.php:616 includes/user-log.php:620
+msgid "Anonymous listener"
+msgstr ""
+
+#: includes/user-log.php:623
+msgid "User #%d"
+msgstr ""
+
+#: admin/logs.php:384
+msgid "Type"
+msgstr ""
+
+#: admin/logs.php:387
+msgid "All log types"
+msgstr ""
+
+#: admin/logs.php:388
+msgid "Playback entries only"
+msgstr ""
+
+#: admin/logs.php:389
+msgid "Event entries only"
 msgstr ""
 
 #: admin/logs.php:24 admin/logs.php:230 includes/admin-common.php:28
@@ -415,15 +447,15 @@ msgid "et cetera"
 msgstr ""
 
 #: wp-audio-reader.php:40 assets/js/frontend.js:50
-msgid "például"
+msgid "for example"
 msgstr ""
 
 #: wp-audio-reader.php:41 assets/js/frontend.js:51
-msgid "körülbelül"
+msgid "approximately"
 msgstr ""
 
 #: wp-audio-reader.php:42 assets/js/frontend.js:52
-msgid "és a többi"
+msgid "and so on"
 msgstr ""
 
 #: wp-audio-reader.php:43 wp-audio-reader.php:79 admin/help.php:44
@@ -1519,20 +1551,14 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: admin/tts.php:144
-msgid "Árvíztűrő tükörfúrógép."
+#: admin/tts.php:147
+msgid "Sample Hungarian pangram for testing voices."
 msgstr ""
 
-#: admin/tts.php:151
+#: admin/tts.php:154
 msgid ""
 "⚠ Incorrect regex or selector may break playback. Use Reset to defaults if "
 "broken."
-msgstr ""
-
-#: admin/tts.php:152
-msgid ""
-"⚠ Hibás regex vagy szelektor tönkreteheti a lejátszást. Ha gond van, "
-"kattints a Reset to defaults gombra."
 msgstr ""
 
 #: admin/tts.php:153 admin/tts.php:154
@@ -1664,8 +1690,15 @@ msgstr ""
 
 #: admin/tts.php:263
 msgid ""
-"Expand abbreviations before playback. One rule per line, for example: \"pl. "
-"=> például\". Leave empty to keep the built-in defaults."
+"Expand abbreviations before playback. One rule per line, for example: \"e.g. "
+"=> for example\". Leave empty to keep the built-in defaults."
+msgstr ""
+
+#: admin/tts.php:264
+msgid ""
+"e.g. => for example\n"
+"approx. => approximately\n"
+"etc. => and so on"
 msgstr ""
 
 #: admin/tts.php:273

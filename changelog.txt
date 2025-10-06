@@ -5,6 +5,13 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-10
 Language: hu-HU
 
+## Version 2.49 (2026-01-15)
+
+### Highlights
+- Restored frontend playback-duration tracking with dedicated play/pause/stop listeners.
+- Reinstated AJAX user log entries capturing duration, playback mode, URL, and timestamps.
+- Updated localization files and documentation for the 2.49 release alignment.
+
 ## Version 2.48 (2025-12-05)
 
 ### Highlights
@@ -101,6 +108,11 @@ Language: hu-HU
 - User logs only generated when a player is present
 - Added Playback Duration tracking
 - Versioning, changelog, and documentation synced
+
+= 2.49 =
+* Restored playback duration tracking in frontend and user log outputs.
+* Reintroduced AJAX playback logging with mode, URL, and timestamp metadata.
+* Minor localization and documentation synchronization for version 2.49.
 
 = 2.47 =
 - Removed compiled `.mo` binaries from version control so WordPress rebuilds them during installation.

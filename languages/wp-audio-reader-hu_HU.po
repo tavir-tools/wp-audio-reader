@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.48\n"
+"Project-Id-Version: WP Audio Reader 2.49\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-05 00:00+0000\n"
-"PO-Revision-Date: 2025-12-05 00:00+0000\n"
+"POT-Creation-Date: 2024-05-07 00:00+0000\n"
+"PO-Revision-Date: 2024-05-07 00:00+0000\n"
 "Last-Translator: WP Audio Reader Contributors <info@tavir.hu>\n"
 "Language-Team: Hungarian\n"
 "Language: hu_HU\n"
@@ -301,23 +301,23 @@ msgstr[1] "Ugrás előre %s mondatot"
 
 #: frontend/player.php:239
 msgid "Play / Pause"
-msgstr ""
+msgstr "Lejátszás / Szünet"
 
 #: frontend/player.php:240
 msgid "Mute / Unmute"
-msgstr ""
+msgstr "Némítás / Némítás feloldása"
 
 #: frontend/player.php:241
 msgid "Open TTS setup"
-msgstr ""
+msgstr "TTS beállítások megnyitása"
 
 #: frontend/player.php:242
 msgid "More details (floating player)"
-msgstr ""
+msgstr "További részletek (lebegő lejátszó)"
 
 #: frontend/player.php:243
 msgid "Toggle compact player mode"
-msgstr ""
+msgstr "Kompakt lejátszó mód váltása"
 
 #: frontend/player.php:244
 msgid "Close floating player"
@@ -329,11 +329,11 @@ msgstr "Lejátszási sebesség módosítása"
 
 #: frontend/player.php:248
 msgid "Progress bar"
-msgstr ""
+msgstr "Idősáv"
 
 #: frontend/player.php:249
 msgid "Volume control"
-msgstr ""
+msgstr "Hangerőszabályzó"
 
 #: frontend/player.php:255 wp-audio-reader.php:411 wp-audio-reader.php:412
 msgid "Audio Reader"
@@ -345,7 +345,7 @@ msgstr "A böngésző nem támogatja az audio elemet."
 
 #: frontend/player.php:328 frontend/player.php:352
 msgid "--:-- / --:--"
-msgstr ""
+msgstr "--:-- / --:--"
 
 #: frontend/player.php:369 admin/tts.php:143 assets/js/frontend.js:1063
 msgid "The quick brown fox jumps over the lazy dog."
@@ -386,23 +386,23 @@ msgstr "Ez egy TTS mintamondat: A barna róka átugorja a lusta kutyát."
 
 #: frontend/player.php:393
 msgid "In Firefox or unsupported browsers, the TTS voice may not be audible."
-msgstr ""
+msgstr "Firefoxban vagy nem támogatott böngészőkben előfordulhat, hogy a TTS hang nem hallható."
 
 #: frontend/player.php:396
 msgid "TTS debug info will appear here…"
-msgstr ""
+msgstr "A TTS hibakeresési információi itt jelennek meg…"
 
 #: frontend/player.php:403
 msgid "DEBUG INFO"
-msgstr ""
+msgstr "HIBAKERESÉSI INFORMÁCIÓ"
 
 #: frontend/player.php:407 frontend/player.php:409
 msgid "Source:"
-msgstr ""
+msgstr "Forrás:"
 
 #: frontend/player.php:409
 msgid "TTS (frontend)"
-msgstr ""
+msgstr "TTS (frontend)"
 
 #: frontend/player.php:411
 msgid "Lang:"
@@ -413,15 +413,15 @@ msgid "et cetera"
 msgstr "et cetera"
 
 #: wp-audio-reader.php:40 assets/js/frontend.js:50
-msgid "például"
+msgid "for example"
 msgstr "például"
 
 #: wp-audio-reader.php:41 assets/js/frontend.js:51
-msgid "körülbelül"
+msgid "approximately"
 msgstr "körülbelül"
 
 #: wp-audio-reader.php:42 assets/js/frontend.js:52
-msgid "és a többi"
+msgid "and so on"
 msgstr "és a többi"
 
 #: wp-audio-reader.php:43 wp-audio-reader.php:79 admin/help.php:44
@@ -496,7 +496,7 @@ msgstr "Napló letöltése"
 
 #: wp-audio-reader.php:453 wp-audio-reader.php:454 includes/admin-common.php:32
 msgid "Help"
-msgstr ""
+msgstr "Súgó"
 
 #: wp-audio-reader.php:474
 msgid "WP Audio Reader by TavIR"
@@ -504,7 +504,7 @@ msgstr "WP Audio Reader – TavIR"
 
 #: wp-audio-reader.php:477
 msgid "TavIR (Robert Cseh)"
-msgstr ""
+msgstr "TavIR (Cseh Róbert)"
 
 #: wp-audio-reader.php:524
 msgid "Settings"
@@ -512,7 +512,7 @@ msgstr "Beállítások"
 
 #: wp-audio-reader.php:542
 msgid "View details"
-msgstr ""
+msgstr "Részletek megtekintése"
 
 #: admin/help.php:12 admin/help.php:208
 msgid "English"
@@ -1165,12 +1165,16 @@ msgid ""
 "Maximum number of characters to display before truncation or scrolling "
 "applies (20–120)."
 msgstr ""
+"Megjeleníthető karakterek maximális száma levágás vagy görgetés előtt "
+"(20–120)."
 
 #: admin/general.php:278
 msgid ""
 "Ennyi karakter jelenjen meg a címben, mielőtt a levágás vagy a görgetés "
 "életbe lép (20–120)."
 msgstr ""
+"Ennyi karakter jelenjen meg a címben, mielőtt a levágás vagy a görgetés "
+"életbe lép (20–120)."
 
 #: admin/general.php:282
 msgid "Title behavior"
@@ -1270,23 +1274,31 @@ msgid ""
 "2.40: Dual logging with admin upgrade history and anonymizable user "
 "activity."
 msgstr ""
+"2.40: Kétszintű naplózás admin frissítési előzményekkel és anonimizálható "
+"felhasználói aktivitással."
 
 #: admin/details.php:22 admin/details.php:37
 msgid ""
 "2.40: Kétszintű naplózás admin frissítési előzményekkel és anonimizálható "
 "felhasználói aktivitással."
 msgstr ""
+"2.40: Kétszintű naplózás admin frissítési előzményekkel és anonimizálható "
+"felhasználói aktivitással."
 
 #: admin/details.php:23 admin/details.php:38
 msgid ""
 "2.40: I18n audit automation with TODO markers plus hardened security alerts."
 msgstr ""
+"2.40: Automatizált i18n audit TODO jelölésekkel és megerősített "
+"biztonsági riasztásokkal."
 
 #: admin/details.php:23 admin/details.php:38
 msgid ""
 "2.40: Automatizált i18n audit TODO jelölésekkel és megerősített biztonsági "
 "riasztásokkal."
 msgstr ""
+"2.40: Automatizált i18n audit TODO jelölésekkel és megerősített biztonsági "
+"riasztásokkal."
 
 #: admin/details.php:24
 msgid ""
@@ -1390,7 +1402,7 @@ msgstr "You do not have permission to access this page."
 
 #: admin/logs.php:91
 msgid "Admin logging is disabled. Enable it in General Settings."
-msgstr ""
+msgstr "Az admin naplózás ki van kapcsolva. Engedélyezd az Általános beállításokban."
 
 #: admin/logs.php:98
 msgid "Enable logging"
@@ -1652,31 +1664,23 @@ msgstr "Törölni szeretnéd ezt a naplófájlt?"
 
 #: admin/logs.php:327
 msgid "Delete"
-msgstr ""
+msgstr "Törlés"
 
-#: admin/tts.php:144
-msgid "Árvíztűrő tükörfúrógép."
+#: admin/tts.php:147
+msgid "Sample Hungarian pangram for testing voices."
 msgstr "Árvíztűrő tükörfúrógép."
 
-#: admin/tts.php:151
+#: admin/tts.php:154
 msgid ""
 "⚠ Incorrect regex or selector may break playback. Use Reset to defaults if "
 "broken."
-msgstr ""
-"⚠ Incorrect regex or selector may break playback. Use Reset to defaults if "
-"broken."
-
-#: admin/tts.php:152
-msgid ""
-"⚠ Hibás regex vagy szelektor tönkreteheti a lejátszást. Ha gond van, "
-"kattints a Reset to defaults gombra."
 msgstr ""
 "⚠ Hibás regex vagy szelektor tönkreteheti a lejátszást. Ha gond van, "
 "kattints a Reset to defaults gombra."
 
 #: admin/tts.php:153 admin/tts.php:154
 msgid "Dismiss this notice."
-msgstr "Dismiss this notice."
+msgstr "Értesítés bezárása."
 
 #: admin/tts.php:162
 msgid "TTS Language"
@@ -1816,11 +1820,21 @@ msgstr ""
 
 #: admin/tts.php:263
 msgid ""
-"Expand abbreviations before playback. One rule per line, for example: \"pl. "
-"=> például\". Leave empty to keep the built-in defaults."
+"Expand abbreviations before playback. One rule per line, for example: \"e.g. "
+"=> for example\". Leave empty to keep the built-in defaults."
 msgstr ""
 "A felolvasás előtt bővíti a rövidítéseket. Egy sor = egy szabály, például: "
 "\"pl. => például\". Üresen hagyva megmaradnak az alapértelmezett szabályok."
+
+#: admin/tts.php:264
+msgid ""
+"e.g. => for example\n"
+"approx. => approximately\n"
+"etc. => and so on"
+msgstr ""
+"pl. => például\n"
+"kb. => körülbelül\n"
+"stb. => és a többi"
 
 #: admin/tts.php:273
 msgid ""
@@ -2296,4 +2310,37 @@ msgstr "Megjelenítve: %1$s–%2$s / %3$s naplóbejegyzés (%4$s. oldal / %5$s).
 #: admin/logs.php:854
 msgid "No log entries are available on this page. Try a lower page number or adjust the filters."
 msgstr "Ezen az oldalon nincs megjeleníthető naplóbejegyzés. Próbálj kisebb oldalszámot vagy módosítsd a szűrőket."
+
+#: includes/user-log.php:384
+msgid "Invalid playback mode."
+msgstr "Érvénytelen lejátszási mód."
+
+#: includes/user-log.php:389
+msgid "Invalid playback duration."
+msgstr "Érvénytelen lejátszási idő."
+
+#: includes/user-log.php:616 includes/user-log.php:620
+msgid "Anonymous listener"
+msgstr "Névtelen hallgató"
+
+#: includes/user-log.php:623
+#, php-format
+msgid "User #%d"
+msgstr "Felhasználó #%d"
+
+#: admin/logs.php:384
+msgid "Type"
+msgstr "Típus"
+
+#: admin/logs.php:387
+msgid "All log types"
+msgstr "Összes naplótípus"
+
+#: admin/logs.php:388
+msgid "Playback entries only"
+msgstr "Csak lejátszási bejegyzések"
+
+#: admin/logs.php:389
+msgid "Event entries only"
+msgstr "Csak esemény bejegyzések"
 
