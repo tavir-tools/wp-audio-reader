@@ -1,6 +1,13 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.49 release (post-2.49 roadmap)
+Last updated for v2.50 release (post-2.50 roadmap)
+
+[Status for v2.50]
+--------------------------------
+✔ Restored PLAYBACK_DURATION telemetry with cumulative PlayTime, trigger metadata, session IDs, and column-based log formatting (DONE 2.50).
+✔ AJAX playback endpoint now submits the final PlayTime snapshot on pause/stop/unload and ignores zero-length requests (DONE 2.50).
+✔ Admin Help `<pre>` blocks redesigned with highlighted backgrounds, borders, and WordPress-consistent typography (DONE 2.50).
+✔ Version constants, documentation, and minimum WP/PHP requirements synchronised to 2.50 (DONE 2.50).
 
 [Status for v2.47]
 --------------------------------

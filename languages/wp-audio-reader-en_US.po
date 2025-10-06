@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.49\n"
+"Project-Id-Version: WP Audio Reader 2.50\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-07 00:00+0000\n"
-"PO-Revision-Date: 2024-05-07 00:00+0000\n"
+"POT-Creation-Date: 2026-02-05 00:00+0000\n"
+"PO-Revision-Date: 2026-02-05 00:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_US\n"
@@ -2262,6 +2262,10 @@ msgstr "Invalid playback mode."
 #: includes/user-log.php:389
 msgid "Invalid playback duration."
 msgstr "Invalid playback duration."
+
+#: includes/user-log.php:394
+msgid "Invalid playback playtime."
+msgstr "Invalid playback playtime."
 
 #: includes/user-log.php:616 includes/user-log.php:620
 msgid "Anonymous listener"
