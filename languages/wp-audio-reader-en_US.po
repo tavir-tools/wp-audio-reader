@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.50\n"
+"Project-Id-Version: WP Audio Reader 2.51\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-05 00:00+0000\n"
-"PO-Revision-Date: 2026-02-05 00:00+0000\n"
+"POT-Creation-Date: 2026-03-15 00:00+0000\n"
+"PO-Revision-Date: 2026-03-15 00:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_US\n"
@@ -172,11 +172,14 @@ msgstr "MP3"
 msgid "TTS"
 msgstr "TTS"
 
+msgid "Duration"
+msgstr "Duration"
+
 msgid "Page URL contains"
 msgstr "Page URL contains"
 
-msgid "No user log entries match the current filters."
-msgstr "No user log entries match the current filters."
+msgid "No user entries found."
+msgstr "No user entries found."
 
 msgid "Playback details"
 msgstr "Playback details"
@@ -216,6 +219,24 @@ msgstr "WP Audio Reader user log alert"
 
 msgid "Failed to write to the WP Audio Reader user log file."
 msgstr "Failed to write to the WP Audio Reader user log file."
+
+msgid "User activity log file is not writable."
+msgstr "User activity log file is not writable."
+
+msgid "User activity log directory is not writable."
+msgstr "User activity log directory is not writable."
+
+msgid "New user log file initialized"
+msgstr "New user log file initialized"
+
+msgid "Log recreated successfully"
+msgstr "Log recreated successfully"
+
+msgid "User log file recreated automatically"
+msgstr "User log file recreated automatically"
+
+msgid "System"
+msgstr "System"
 
 msgid "WP Audio Reader user log error"
 msgstr "WP Audio Reader user log error"
@@ -2019,6 +2040,10 @@ msgstr "Volume: %s"
 #, javascript-format
 msgid "Speed: %s"
 msgstr "Speed: %s"
+
+#: assets/js/frontend.js:1405 frontend/player.php:415
+msgid "Playback duration:"
+msgstr "Playback duration:"
 
 #: assets/js/frontend.js:755
 #, javascript-format

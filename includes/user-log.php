@@ -1,7 +1,7 @@
 <?php
 /**
  * User activity logging subsystem.
- * Version: 2.50
+ * Version: 2.51
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -120,6 +120,78 @@ function wp_audio_reader_get_user_log_file_path( $timestamp = null, $settings = 
     $filename  = 'wp-audio-reader-userlog-' . wp_date( 'Y-m', $timestamp ) . '.txt';
 
     return trailingslashit( $directory ) . $filename;
+}
+
+function wp_audio_reader_maybe_initialize_user_log_file( $settings = null ) {
+    $settings = $settings ? $settings : wp_audio_reader_get_user_log_settings();
+
+    $dir = wp_audio_reader_get_user_log_directory( $settings );
+    if ( ! wp_audio_reader_ensure_log_directory( $dir, $settings ) ) {
+        return new WP_Error( 'user_log_directory', __( 'Failed to write to the WP Audio Reader user log file.', 'wp-audio-reader' ) );
+    }
+
+    $file = wp_audio_reader_get_user_log_file_path( null, $settings );
+    $needs_header = ! file_exists( $file ) || 0 === filesize( $file );
+    if ( ! $needs_header ) {
+        return true;
+    }
+
+    if ( ! file_exists( $file ) ) {
+        @touch( $file );
+        @chmod( $file, 0644 );
+    }
+
+    if ( ! is_writable( $file ) ) {
+        return new WP_Error( 'user_log_permission', __( 'User activity log file is not writable.', 'wp-audio-reader' ) );
+    }
+
+    $timestamp = wp_date( 'Y-m-d H:i:s', current_time( 'timestamp' ) );
+    $ip        = wp_audio_reader_maybe_anonymize_ip( wp_audio_reader_get_ip_address(), $settings );
+    $ip        = $ip ? $ip : '-';
+
+    $header_lines = array(
+        '# WP Audio Reader — User Activity Log',
+        '# Columns: Status | Action | User | Page | Playback | Notes | IP',
+    );
+
+    $message = __( 'New user log file initialized', 'wp-audio-reader' );
+    $notes   = sprintf(
+        'Message: %1$s; Timestamp: %2$s; Trigger: LOG_INIT',
+        $message,
+        $timestamp
+    );
+
+    $columns = array(
+        'INFO',
+        'LOG_CREATED',
+        'User: ' . __( 'System', 'wp-audio-reader' ),
+        'Page: -',
+        'Type: system; Duration: 0.000; PlayTime: 0.000',
+        $notes,
+        'IP: ' . $ip,
+    );
+
+    $line     = '[' . $timestamp . '] ' . implode( ' | ', $columns );
+    $contents = implode( "\n", $header_lines ) . "\n" . $line . "\n";
+
+    $written = file_put_contents( $file, $contents, LOCK_EX );
+    if ( false === $written ) {
+        return new WP_Error( 'user_log_permission', __( 'Failed to write to the WP Audio Reader user log file.', 'wp-audio-reader' ) );
+    }
+
+    wp_audio_reader_add_log_notice( __( 'Log recreated successfully', 'wp-audio-reader' ), 'success' );
+    wp_audio_reader_write_admin_log(
+        'LOG_CREATED',
+        __( 'System', 'wp-audio-reader' ),
+        __( 'User log file recreated automatically', 'wp-audio-reader' ),
+        '-',
+        '-',
+        'info',
+        null,
+        true
+    );
+
+    return true;
 }
 
 function wp_audio_reader_user_log_levels() {
@@ -260,7 +332,15 @@ function wp_audio_reader_write_user_log( $level, $event, $data = array(), $setti
         return false;
     }
 
+    $initialized = wp_audio_reader_maybe_initialize_user_log_file( $settings );
+    if ( is_wp_error( $initialized ) ) {
+        return false;
+    }
+
     $file      = wp_audio_reader_get_user_log_file_path( null, $settings );
+    if ( file_exists( $file ) && ! is_writable( $file ) ) {
+        return false;
+    }
     $max_bytes = (float) $settings['max_size_mb'] * MB_IN_BYTES;
     if ( $max_bytes > 0 && file_exists( $file ) && filesize( $file ) >= $max_bytes ) {
         $message = sprintf( __( 'User activity log file reached the configured size limit (%s).', 'wp-audio-reader' ), wp_audio_reader_human_size( $max_bytes ) );
@@ -398,8 +478,19 @@ function wp_audio_reader_append_playback_log_entry( $data = array(), $settings =
     if ( ! wp_audio_reader_ensure_log_directory( $dir, $settings ) ) {
         return new WP_Error( 'log_directory', __( 'Failed to write to the WP Audio Reader user log file.', 'wp-audio-reader' ) );
     }
+    if ( ! is_writable( $dir ) ) {
+        return new WP_Error( 'user_log_permission', __( 'User activity log directory is not writable.', 'wp-audio-reader' ) );
+    }
+
+    $initialized = wp_audio_reader_maybe_initialize_user_log_file( $settings );
+    if ( is_wp_error( $initialized ) ) {
+        return $initialized;
+    }
 
     $file      = wp_audio_reader_get_user_log_file_path( null, $settings );
+    if ( file_exists( $file ) && ! is_writable( $file ) ) {
+        return new WP_Error( 'user_log_permission', __( 'User activity log file is not writable.', 'wp-audio-reader' ) );
+    }
     $max_bytes = (float) $settings['max_size_mb'] * MB_IN_BYTES;
     if ( $max_bytes > 0 && file_exists( $file ) && filesize( $file ) >= $max_bytes ) {
         $message = sprintf( __( 'User activity log file reached the configured size limit (%s).', 'wp-audio-reader' ), wp_audio_reader_human_size( $max_bytes ) );
@@ -773,6 +864,20 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
     $total     = 0;
 
     foreach ( $lines as $raw ) {
+        $trimmed_line = trim( (string) $raw );
+        if ( '' === $trimmed_line ) {
+            continue;
+        }
+
+        $normalized_line = ltrim( $trimmed_line );
+        if ( '' === $normalized_line ) {
+            continue;
+        }
+
+        if ( 0 === strpos( $normalized_line, '#' ) ) {
+            continue;
+        }
+
         $decoded    = json_decode( $raw, true );
         $entry_kind = 'event';
         if ( ! is_array( $decoded ) ) {
@@ -839,9 +944,16 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
         }
 
         if ( '' !== $type_filter ) {
-            $entry_type = strtolower( (string) ( $decoded['playback']['type'] ?? '' ) );
-            if ( $entry_type !== $type_filter ) {
-                continue;
+            $event_name = strtoupper( (string) ( $decoded['event'] ?? '' ) );
+            if ( 'duration' === $type_filter ) {
+                if ( 'PLAYBACK_DURATION' !== $event_name ) {
+                    continue;
+                }
+            } else {
+                $entry_type = strtolower( (string) ( $decoded['playback']['type'] ?? '' ) );
+                if ( $entry_type !== $type_filter ) {
+                    continue;
+                }
             }
         }
 
@@ -873,6 +985,9 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
         if ( ! empty( $decoded['playback']['type'] ) ) {
             $types[ strtolower( $decoded['playback']['type'] ) ] = strtolower( $decoded['playback']['type'] );
         }
+        if ( 'PLAYBACK_DURATION' === strtoupper( (string) ( $decoded['event'] ?? '' ) ) ) {
+            $types['duration'] = 'duration';
+        }
     }
 
     return array(
@@ -891,6 +1006,13 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
 
 function wp_audio_reader_prepare_user_log_status( $settings = null ) {
     $settings = $settings ? $settings : wp_audio_reader_get_user_log_settings();
+
+    if ( ! empty( $settings['enabled'] ) ) {
+        $initialization = wp_audio_reader_maybe_initialize_user_log_file( $settings );
+        if ( is_wp_error( $initialization ) ) {
+            wp_audio_reader_add_log_notice( $initialization->get_error_message(), 'error' );
+        }
+    }
 
     $file      = wp_audio_reader_get_user_log_file_path( null, $settings );
     $file_exists = file_exists( $file );
@@ -1103,6 +1225,10 @@ function wp_audio_reader_handle_playback_log_ajax() {
     }
     $playtime = isset( $_POST['playtime'] ) ? floatval( wp_unslash( $_POST['playtime'] ) ) : 0;
     $session  = isset( $_POST['session'] ) ? wp_unslash( $_POST['session'] ) : '';
+
+    if ( $duration <= 0 || $playtime <= 0 ) {
+        wp_send_json_success( array( 'logged' => false ) );
+    }
 
     $result = wp_audio_reader_append_playback_log_entry(
         array(

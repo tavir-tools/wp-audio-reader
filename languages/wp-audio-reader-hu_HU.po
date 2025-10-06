@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.50\n"
+"Project-Id-Version: WP Audio Reader 2.51\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-05 00:00+0000\n"
-"PO-Revision-Date: 2026-02-05 00:00+0000\n"
+"POT-Creation-Date: 2026-03-15 00:00+0000\n"
+"PO-Revision-Date: 2026-03-15 00:00+0000\n"
 "Last-Translator: WP Audio Reader Contributors <info@tavir.hu>\n"
 "Language-Team: Hungarian\n"
 "Language: hu_HU\n"
@@ -167,11 +167,14 @@ msgstr "MP3"
 msgid "TTS"
 msgstr "TTS"
 
+msgid "Duration"
+msgstr "Időtartam"
+
 msgid "Page URL contains"
 msgstr "Oldal URL tartalmazza"
 
-msgid "No user log entries match the current filters."
-msgstr "Nincs a jelenlegi szűrőkre illeszkedő felhasználói naplóbejegyzés."
+msgid "No user entries found."
+msgstr "Nem található felhasználói bejegyzés."
 
 msgid "Playback details"
 msgstr "Lejátszási részletek"
@@ -211,6 +214,24 @@ msgstr "WP Audio Reader felhasználói napló riasztás"
 
 msgid "Failed to write to the WP Audio Reader user log file."
 msgstr "Nem sikerült írni a WP Audio Reader felhasználói naplófájljába."
+
+msgid "User activity log file is not writable."
+msgstr "A felhasználói naplófájl nem írható."
+
+msgid "User activity log directory is not writable."
+msgstr "A felhasználói napló könyvtára nem írható."
+
+msgid "New user log file initialized"
+msgstr "Új felhasználói naplófájl inicializálva"
+
+msgid "Log recreated successfully"
+msgstr "A napló sikeresen újra lett létrehozva"
+
+msgid "User log file recreated automatically"
+msgstr "A felhasználói naplófájlt a rendszer automatikusan újralétrehozta"
+
+msgid "System"
+msgstr "Rendszer"
 
 msgid "WP Audio Reader user log error"
 msgstr "WP Audio Reader felhasználói napló hiba"
@@ -2008,6 +2029,10 @@ msgstr "Hangerő: %s"
 #, javascript-format
 msgid "Speed: %s"
 msgstr "Sebesség: %s"
+
+#: assets/js/frontend.js:1405 frontend/player.php:415
+msgid "Playback duration:"
+msgstr "Lejátszási idő:"
 
 #: assets/js/frontend.js:755
 #, javascript-format

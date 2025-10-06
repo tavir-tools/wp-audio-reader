@@ -3,20 +3,20 @@
 Plugin Name: WP Audio Reader by TavIR
 Plugin URI: https://www.tavir.hu/wp-audio-reader
 Description: Adds MP3 and TTS playback to posts and pages with a floating player, multilingual controls, and resilient admin/user logging with integrity safeguards.
-Version: 2.50
+Version: 2.51
 Author: TavIR (Robert Cseh)
 Author URI: https://www.tavir.hu/
 Text Domain: wp-audio-reader
 Domain Path: /languages
-Requires at least: 6.1
+Requires at least: 6.2
 Tested up to: 6.8.3
 Requires PHP: 8.2
-Stable tag: 2.50
+Stable tag: 2.51
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.50' );
+define( 'WP_AUDIO_READER_VERSION', '2.51' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 

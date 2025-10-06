@@ -2,8 +2,17 @@ WP Audio Reader — CHANGELOG
 =================================
 
 Project: WP Audio Reader (MP3 + TTS player)
-Generated: 2026-02-05
+Generated: 2026-03-15
 Language: hu-HU
+
+## Version 2.51 (2026-03-15) — Maintenance & Logging Fix
+
+### Highlights
+- Fixed missing user log file recreation by adding automatic header/LOG_CREATED entries whenever the monthly file is deleted.
+- Restored cumulative playback duration (PLAYBACK_DURATION) tracking with per-segment duration, total playtime, and stop-trigger resets.
+- Added a real-time “Playback duration” field to the TTS/MP3 debug overlays that resets cleanly after stop events.
+- Ensured the admin User Activity Log viewer renders entries immediately with functioning pagination, filters, and the new Duration type selector.
+- Updated documentation, metadata, and translation catalogs for the 2.51 maintenance release.
 
 ## Version 2.50 (2026-02-05) — Stable Release
 

@@ -1,6 +1,11 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.50 release (post-2.50 roadmap)
+Last updated for v2.51 release (post-2.51 roadmap)
+
+[Status for v2.51]
+--------------------------------
+✔ Fix missing user log creation (DONE 2.51).
+✔ Restore playback duration tracking (DONE 2.51).
 
 [Status for v2.50]
 --------------------------------

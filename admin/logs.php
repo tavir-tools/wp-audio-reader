@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /*
  * Admin – Logs
- * Version: 2.50
+ * Version: 2.51
  */
 
 function wp_audio_reader_render_logs_page() {
@@ -403,6 +403,8 @@ function wp_audio_reader_render_logs_page() {
                                         $label = esc_html__( 'TTS', 'wp-audio-reader' );
                                     } elseif ( 'mp3' === $type_slug ) {
                                         $label = esc_html__( 'MP3', 'wp-audio-reader' );
+                                    } elseif ( 'duration' === $type_slug ) {
+                                        $label = esc_html__( 'Duration', 'wp-audio-reader' );
                                     }
                                     ?>
                                     <option value="<?php echo esc_attr( $type_slug ); ?>" <?php selected( $user_filter_type, $type_slug ); ?>><?php echo esc_html( $label ); ?></option>
@@ -440,7 +442,7 @@ function wp_audio_reader_render_logs_page() {
                 <div class="tablenav"><div class="tablenav-pages"><?php echo wp_kses_post( $user_pagination_links ); ?></div></div>
             <?php endif; ?>
             <?php if ( empty( $user_entries ) ) : ?>
-                <p><?php echo esc_html__( 'No entries found.', 'wp-audio-reader' ); ?></p>
+                <p><?php echo esc_html__( 'No user entries found.', 'wp-audio-reader' ); ?></p>
             <?php else : ?>
                 <table class="widefat striped wp-audio-reader-log-table">
                     <thead>

@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.50
+ * Version: 2.51
  *
  * Changelog:
  * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
@@ -221,6 +221,10 @@
         }
       }
 
+      const triggerName = details && details.trigger ? String(details.trigger).toUpperCase() : '';
+      const resetTriggers = ['PLAYER_STOP', 'PLAYER_CLOSE', 'MP3_ENDED', 'TTS_COMPLETE'];
+      const shouldReset = resetTriggers.includes(triggerName);
+
       const metrics = { duration, total, clientTimestamp };
       const hasNewDuration = duration > 0;
       const hasNewTotal = total > tracker.lastDispatched + EPSILON;
@@ -232,6 +236,11 @@
 
       if (!hasNewDuration && !hasNewTotal) {
         tracker.lastDispatched = total;
+      }
+
+      if (shouldReset) {
+        tracker.total = 0;
+        tracker.lastDispatched = 0;
       }
 
       return metrics;
@@ -828,11 +837,14 @@
     const ttsPitchInp = ttsSetup ? ttsSetup.querySelector("#war-tts-pitch") : null;
     const ttsRateInp  = ttsSetup ? ttsSetup.querySelector("#war-tts-rate") : null;
     const ttsDebugBox = ttsSetup ? ttsSetup.querySelector(".war-tts-debug") : null;
+    const debugPlaybackSpans = Array.from(root.querySelectorAll('.war-debug-playback'));
     const ttsTestBtn  = ttsSetup ? ttsSetup.querySelector(".war-tts-test-btn") : null;
     const ttsWarning  = ttsSetup ? ttsSetup.querySelector(".war-tts-warning") : null;
     const ttsTestSample = ttsSetup ? (ttsSetup.dataset.testSentence || "") : "";
     let activeTestSample = null;
     let activeTestSampleText = '';
+    let ttsDebugPlaybackEl = null;
+    let playbackDurationTimer = null;
 
     const debugHeading = pluginVersion
       ? sprintf( __( 'WP Audio Reader by TavIR — version %s', 'wp-audio-reader' ), pluginVersion )
@@ -851,6 +863,38 @@
     const TTS_VOLUME_KEY = "wp-audio-reader-tts-volume";
     const TTS_RATE_KEY   = "wp-audio-reader-tts-rate";
 
+    function formatPlaybackSeconds(value){
+      const normalized = normalizeNumber(value);
+      if (normalized === undefined || !Number.isFinite(normalized)) {
+        return '0.000';
+      }
+      return normalized.toFixed(3);
+    }
+
+    function updatePlaybackDurationUI(){
+      const totals = playbackTelemetry.getTotals(isTTS ? 'TTS' : 'MP3');
+      const formatted = `${formatPlaybackSeconds(totals.total || 0)} s`;
+      debugPlaybackSpans.forEach((el) => {
+        if (el) {
+          el.textContent = formatted;
+        }
+      });
+      if (ttsDebugPlaybackEl) {
+        ttsDebugPlaybackEl.textContent = formatted;
+      }
+    }
+
+    function ensurePlaybackDurationTimer(active){
+      if (active) {
+        if (!playbackDurationTimer) {
+          playbackDurationTimer = setInterval(() => updatePlaybackDurationUI(), 500);
+        }
+      } else if (playbackDurationTimer) {
+        clearInterval(playbackDurationTimer);
+        playbackDurationTimer = null;
+      }
+    }
+
   function logPlaybackEvent(level, event, extra = {}){
       if (!loggingEnabled) return;
 
@@ -863,9 +907,12 @@
 
       if (startEvents.includes(normalizedEvent)) {
         playbackTelemetry.start(telemetryKey);
+        ensurePlaybackDurationTimer(true);
+        updatePlaybackDurationUI();
       }
       if (stopEvents.includes(normalizedEvent)) {
         const metrics = playbackTelemetry.stop(telemetryKey, { trigger: normalizedEvent });
+        ensurePlaybackDurationTimer(false);
         if (metrics && loggingEnabled && (metrics.duration > 0 || metrics.total > 0)) {
           const summaryPayload = Object.assign({}, extra);
           summaryPayload.playback_type = telemetryKey;
@@ -881,6 +928,7 @@
           }
           logEvent('INFO', 'PLAYBACK_DURATION', summaryPayload);
         }
+        updatePlaybackDurationUI();
       }
 
       const payload = Object.assign({}, extra);
@@ -905,6 +953,9 @@
         payload.playtime = normalizeNumber(totals.total);
       }
       logEvent(level, event, payload);
+      if (!startEvents.includes(normalizedEvent) && !stopEvents.includes(normalizedEvent)) {
+        updatePlaybackDurationUI();
+      }
     }
 
     function readStored(key, fallback = null){
@@ -1022,6 +1073,7 @@
         if (miniProg) { miniProg.max = audio.duration || 0; miniProg.value = audio.currentTime || 0; }
         if (fProg)    { fProg.max    = audio.duration || 0; fProg.value    = audio.currentTime || 0; }
       }
+      updatePlaybackDurationUI();
     }
 
     function splitIntoSentences(text){
@@ -1349,7 +1401,8 @@
           sprintf( __( 'Voice: %s', 'wp-audio-reader' ), ttsVoice?.name || __( '(default)', 'wp-audio-reader' ) ),
           sprintf( __( 'Pitch: %s', 'wp-audio-reader' ), formatNumber(utter.pitch) ),
           sprintf( __( 'Volume: %s', 'wp-audio-reader' ), formatNumber(utter.volume) ),
-          sprintf( __( 'Speed: %s', 'wp-audio-reader' ), formatNumber(utter.rate) )
+          sprintf( __( 'Speed: %s', 'wp-audio-reader' ), formatNumber(utter.rate) ),
+          `${escapeHtml( __( 'Playback duration:', 'wp-audio-reader' ) )} <span class="war-tts-debug-playtime">0.000 s</span>`
         ];
 
         const adminDefaultsItems = [
@@ -1409,6 +1462,8 @@
           ${sentenceCount}
           ${warningsBlock}
         `;
+        ttsDebugPlaybackEl = ttsDebugBox.querySelector('.war-tts-debug-playtime');
+        updatePlaybackDurationUI();
       }
     }
 
@@ -1902,6 +1957,7 @@
     setPlayUI(false);
     updateMuteUI();
     updateTimeUI();
+    updatePlaybackDurationUI();
     ensureInViewport(true);
   }
 

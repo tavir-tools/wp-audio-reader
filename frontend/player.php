@@ -1,7 +1,7 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.50
+ * Version: 2.51
  *
  * Changelog:
  * - v2.11: TTS setup panel: tesztmondat gomb + Firefox figyelmeztetés.
@@ -412,6 +412,7 @@ add_shortcode( 'audio_reader', function($atts){
                 <strong><?php echo esc_html__( 'DEBUG INFO', 'wp-audio-reader' ); ?></strong><br>
                 <?php echo esc_html__( 'Slug:', 'wp-audio-reader' ); ?> <?php echo esc_html($slug); ?><br>
                 <?php echo esc_html__( 'Decision:', 'wp-audio-reader' ); ?> <?php echo esc_html($decision); ?><br>
+                <?php echo esc_html__( 'Playback duration:', 'wp-audio-reader' ); ?> <span class="war-debug-playback">0.000 s</span><br>
                 <?php if (!$is_tts): ?>
                     <?php echo esc_html__( 'Source:', 'wp-audio-reader' ); ?> <code><?php echo esc_html($source_url); ?></code><br>
                 <?php else: ?>

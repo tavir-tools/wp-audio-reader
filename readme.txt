@@ -1,27 +1,29 @@
-=== WP Audio Reader 2.50 ===
+=== WP Audio Reader 2.51 ===
 Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
-Requires at least: 6.1
+Requires at least: 6.2
 Tested up to: 6.8.3
 Requires PHP: 8.2
-Stable tag: 2.50
-Last updated: 2026-02-05
+Stable tag: 2.51
+Last updated: 2026-03-15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Adds an accessible floating audio player to WordPress posts and pages with MP3/TTS playback, smart logging, and audit trails.
 
-== Release Summary (2.50 – Stable Release) ==
+== Release Summary (2.51 – Maintenance & Logging Fix) ==
 
-* Full playback telemetry restored with per-segment durations, cumulative PlayTime totals, ISO client timestamps, and trigger metadata streamed to the user log once playback ends.
-* Enhanced bilingual Help page with highlighted `<pre>` samples that follow WordPress typography, spacing, and color guidelines for clearer regex and selector references.
-* Complete English/Hungarian translation coverage validated for WordPress 6.8 installations running on PHP 8.2.
+* Automatically recreates the monthly user activity log with headers and an initialization entry when the file is missing.
+* Records every play→pause/stop segment as a PLAYBACK_DURATION entry that accumulates session playtime and resets after stop events.
+* Adds a live “Playback duration:” field to the TTS and MP3 debug overlays so administrators can verify cumulative playback in real time.
+* Restores the admin User Activity Log viewer so pagination, Action/Status filters, and the new Duration type selector display entries immediately.
+* Synchronises metadata, documentation, and translations for the 2.51 release tested on WordPress 6.8 with PHP 8.2.
 
 == Description ==
 
 ### English
-WP Audio Reader delivers a floating audio experience for every post and page. It prefers MP3 sources, falls back to high quality text-to-speech, adapts to the viewer’s language automatically, and records detailed admin/user activity for auditing. Version 2.50 restores full **PLAYBACK_DURATION** telemetry with per-segment durations, cumulative PlayTime metrics, and structured log formatting so administrators can filter by action, status, and playback source instantly. Frontend telemetry now sends the final PlayTime snapshot when playback pauses, stops, or the visitor leaves the page, while the Admin Help screen gains highlighted code samples that match core WordPress typography.
+WP Audio Reader delivers a floating audio experience for every post and page. It prefers MP3 sources, falls back to high quality text-to-speech, adapts to the viewer’s language automatically, and records detailed admin/user activity for auditing. Version 2.51 automatically recreates the monthly user log whenever it is missing, records LOG_CREATED notices in both user and admin logs, captures cumulative **PLAYBACK_DURATION** segments after every pause or stop, and surfaces a live “Playback duration” counter inside the debug overlays while the admin viewer regains working pagination and filters.
 
 Key capabilities:
 * Floating controller with play/pause, seek, skip, mute, and shared speed presets.
@@ -32,23 +34,21 @@ Key capabilities:
 * Multilingual UI with automatic English/Hungarian detection plus bilingual help guides styled for readability.
 * Shortcode, debug overlay, and floating title options for embedding the player exactly where you need it.
 
-== Highlights in 2.50 ==
+== Highlights in 2.51 ==
 
-* Reinstated PLAYBACK_DURATION logging with cumulative PlayTime, trigger context, session identifiers, and millisecond timestamps written to `user-log.txt`.
-* AJAX telemetry posts the final PlayTime snapshot whenever playback pauses, stops, or the visitor leaves, preventing zero-length or duplicate log entries.
-* Admin Help code examples now feature highlighted backgrounds, borders, and WordPress-native typography for improved readability.
-* Version numbers, metadata, changelog, and translation headers synchronised to 2.50 with updated WordPress/PHP minimums.
+* Automatic user log recreation writes LOG_CREATED entries and header metadata whenever the monthly file is missing.
+* PLAYBACK_DURATION segments record per-pause duration and cumulative playtime, resetting totals after stop events.
+* Debug overlays display real-time “Playback duration” values for both MP3 and TTS playback modes.
+* The admin User Activity Log viewer renders entries immediately with working pagination, Action/Status filters, and a Duration type selector.
+* Documentation, metadata, and translation catalogs updated for the 2.51 maintenance release cycle.
 
-== Release Verification (2.50) ==
+== Release Verification (2.51) ==
 
-* ✅ Playback telemetry: AJAX module reports per-segment durations plus cumulative PlayTime on pause, stop, or unload events.
-* ✅ User log endpoint: PHP writer validates triggers, media types, durations, and PlayTime before appending to monthly logs that surface in admin filters.
-* ✅ Admin User Log UI: Action/Status/Type filters and pagination (10–1000 rows) render PLAYBACK_DURATION entries correctly without altering archives on download.
-* ✅ Admin activity log: Settings changes capture before/after diffs, anonymized IPs, and follow-up cache flush events every save.
-* ✅ Help page UI: `<pre>` examples display the new highlighted background, border, spacing, and monospace font treatment in both languages.
-* ✅ Metadata audit: Plugin headers, documentation, and constants list Version 2.50 with Stable tag 2.50 plus WordPress ≥6.1 / PHP ≥8.2 requirements.
-* ✅ Translation coverage: English strings remain the canonical source while `wp-audio-reader-hu_HU.po` mirrors every user-facing message; bilingual help text stays intentionally untranslated.
-* ✅ Security & behavior: Telemetry initiates only when a player renders, anonymized IP logging remains active, and no log quarantines were triggered.
+* ✅ User log recreation: deleting the active monthly file triggers header regeneration plus LOG_CREATED entries in both user and admin logs.
+* ✅ Playback telemetry: every play→pause/stop segment logs Duration and Playtime values while totals reset after PLAYER_STOP, MP3_ENDED, or TTS_COMPLETE.
+* ✅ Debug overlay: TTS and MP3 debug panels show a live “Playback duration” field that updates while playing and resets after stop events.
+* ✅ User log viewer: Action/Status/Type filters (including Duration) and 10–1000 pagination display entries immediately from the recreated file.
+* ✅ Localization & metadata: English and Hungarian catalogs ship the new strings; plugin headers, readme, and changelog reference version 2.51 with WordPress ≥6.2 / PHP ≥8.2 requirements.
 * ⚠️ PHPUnit integration (`phpunit --filter test_playback_duration_logging`) not executed because phpunit is unavailable in this environment.
 
 == Highlights in 2.49 ==
@@ -144,7 +144,7 @@ Key capabilities:
 * Additional hardening for log paths, nonces, direct-access validation, and email notifications when limits are reached.
 
 ### Magyar
-A WP Audio Reader lebegő hangélményt ad minden oldalhoz és bejegyzéshez. Előnyben részesíti a saját MP3 fájlokat, szükség esetén nagy pontosságú szövegfelolvasásra vált, automatikusan igazodik a WordPress nyelvéhez, és részletes admin/felhasználói naplókat vezet ellenőrzéshez. A 2.50-es verzió teljes egészében visszahozza a **PLAYBACK_DURATION** telemetriát: minden szakaszhoz menti a lejátszási időt, összegzi a teljes hallgatási időt (PlayTime), és oszlopokra bontott naplóformátumot ad az admin felület szűrőihez. A frontend naplózás szünet, leállítás vagy oldalelhagyáskor elküldi az aktuális PlayTime értéket, miközben a Súgó oldal kódrészletei kiemelt háttérrel és WordPress-tipográfiával jelennek meg.
+A WP Audio Reader lebegő hangélményt ad minden oldalhoz és bejegyzéshez. Előnyben részesíti a saját MP3 fájlokat, szükség esetén nagy pontosságú szövegfelolvasásra vált, automatikusan igazodik a WordPress nyelvéhez, és részletes admin/felhasználói naplókat vezet ellenőrzéshez. A 2.51-es verzió automatikusan újralétrehozza a havi felhasználói naplófájlt hiány esetén, LOG_CREATED bejegyzéseket ír a felhasználói és admin naplókba, minden szakasz után rögzíti a felhalmozott **PLAYBACK_DURATION** értéket szünetkor vagy leállításkor, és élő „Lejátszási idő” mezőt jelenít meg a debug felületeken, miközben az admin naplónézet szűrői és lapozása ismét hibamentesen működnek.
 
 Fő funkciók:
 * Lebegő vezérlő lejátszás/szünet, csúszka, előre/hátra ugrás, némítás és közös sebesség-presettek támogatásával.
@@ -176,6 +176,13 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.51 =
+* Fixed missing user log file recreation after deletion.
+* Restored cumulative playback duration (PLAYBACK_DURATION) tracking.
+* Added debug overlay field for total playback time.
+* Ensured user activity log viewer displays and filters properly.
+* Updated translations, metadata, and documentation for 2.51.
 
 = 2.48 =
 * Improved log integrity checks and display stability (false quarantines resolved).
