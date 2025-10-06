@@ -1,6 +1,6 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.47 release (post-2.47 roadmap)
+Last updated for v2.48 release (post-2.48 roadmap)
 
 [Status for v2.47]
 --------------------------------
@@ -8,6 +8,12 @@ Last updated for v2.47 release (post-2.47 roadmap)
 ✔ Documented the runtime translation workflow in the changelog/readme and confirmed WordPress loads `.po` catalogs.
 ✔ Verified metadata, headers, and constants reflect version 2.47 across the plugin.
 ✔ Preserved the regenerated English and Hungarian `.po/.pot` catalogs as the authoritative sources.
+
+[Status for v2.48]
+--------------------------------
+✔ Resolved false-positive admin log quarantine triggers and logged the file recreation event.
+✔ Restricted frontend telemetry to pages with active players and flushed playback totals on exit.
+✔ Added localized “No entries found” fallbacks plus sorted action/status filters across the admin log viewer.
 
 [Status for v2.46]
 --------------------------------
@@ -54,7 +60,7 @@ Last updated for v2.47 release (post-2.47 roadmap)
 ✔ Help centre expanded with regex examples, bilingual anchors, and GitHub reference material.
 ✔ Full i18n synchronization, refreshed POT/PO bundles, and locale detection improvements.
 
-[Planning for v2.48]
+[Planning for v2.49]
 --------------------------------
 ⏳ CSV/JSON export workflow for admin and user logs (column picker, filter presets, scheduled delivery).
 ⏳ Analytics dashboard view with playback/error charts, top content tables, and locale breakdowns.

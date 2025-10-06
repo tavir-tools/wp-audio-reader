@@ -1,7 +1,7 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.47
+ * Version: 2.48
  *
  * Changelog:
  * - v2.11: TTS setup panel: tesztmondat gomb + Firefox figyelmeztetés.
@@ -164,6 +164,9 @@ add_shortcode( 'audio_reader', function($atts){
         $out .= '</div>';
         return $out;
     }
+
+    global $wp_audio_reader_has_player;
+    $wp_audio_reader_has_player = true;
 
     // preload + volume
     $preload  = !empty($appearance['preload']) ? $appearance['preload'] : 'metadata';

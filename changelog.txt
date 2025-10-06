@@ -5,6 +5,13 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-10
 Language: hu-HU
 
+## Version 2.48 (2025-12-05)
+
+### Highlights
+- Resolved false-positive admin log quarantines and rebuilt fresh log files with an audit entry.
+- Limited frontend telemetry to pages containing a player and captured final playback duration on exit.
+- Added localized “No entries found” fallbacks while keeping admin log filters and pagination stable.
+
 ## Version 2.47 (2025-11-22)
 
 ### Highlights
@@ -64,6 +71,11 @@ Language: hu-HU
 
 ### Detailed release notes (migrated from CHANGELOG.md)
 # WP Audio Reader – Changelog
+
+## 2.48 · 2025-12-05
+- Resolved false-positive admin log quarantine triggers and record the recreation event automatically.
+- Limited frontend logging to active player pages and flush accumulated playback time when the window closes.
+- Added localized “No entries found” feedback and tightened admin log filter stability.
 
 ## 2.47 · 2025-11-22
 - Removed compiled `.mo` binaries from version control so WordPress rebuilds them automatically per installation.

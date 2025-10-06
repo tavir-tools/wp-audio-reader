@@ -1,7 +1,7 @@
 <?php
 /**
  * User activity logging subsystem.
- * Version: 2.47
+ * Version: 2.48
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -731,12 +731,16 @@ function wp_audio_reader_log_user_log_settings_update( $old_value, $value, $opti
         return;
     }
 
+    if ( function_exists( 'wp_audio_reader_should_skip_settings_context' ) && wp_audio_reader_should_skip_settings_context( 'user_logs' ) ) {
+        return;
+    }
+
     $log_settings = wp_audio_reader_get_log_settings();
 
     wp_audio_reader_log_option_changes(
         $old_value,
         $value,
-        __( 'User Log Settings', 'wp-audio-reader' ),
+        'user_logs',
         $log_settings,
         true
     );
@@ -802,6 +806,7 @@ function wp_audio_reader_get_user_log_frontend_config() {
     $settings = wp_audio_reader_get_user_log_settings();
     $user_id  = get_current_user_id();
     $user     = $user_id ? get_userdata( $user_id ) : null;
+    $has_player = ! empty( $GLOBALS['wp_audio_reader_has_player'] );
 
     $user_label = '';
     if ( $user && $user->exists() ) {
@@ -817,13 +822,14 @@ function wp_audio_reader_get_user_log_frontend_config() {
     }
 
     return array(
-        'enabled'      => ! empty( $settings['enabled'] ),
+        'enabled'      => ( ! empty( $settings['enabled'] ) && $has_player ),
         'level'        => strtoupper( $settings['log_level'] ?? WP_AUDIO_READER_USER_LOG_DEFAULT_LEVEL ),
         'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
         'nonce'        => wp_create_nonce( 'wp_audio_reader_user_log' ),
         'action'       => WP_AUDIO_READER_USER_LOG_EVENT_ACTION,
         'version'      => WP_AUDIO_READER_VERSION,
         'playerSelector' => '.wp-audio-reader, .war-float',
+        'hasPlayer'    => $has_player,
         'user'         => array(
             'id'    => $user_id,
             'label' => $user_label,

@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.47\n"
+"Project-Id-Version: WP Audio Reader 2.48\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-22 00:00+0000\n"
-"PO-Revision-Date: 2025-11-22 00:00+0000\n"
+"POT-Creation-Date: 2025-12-05 00:00+0000\n"
+"PO-Revision-Date: 2025-12-05 00:00+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_US\n"
@@ -42,6 +42,39 @@ msgstr "WP Audio Reader admin log quarantined"
 
 msgid "corrupted entry detected"
 msgstr "corrupted entry detected"
+
+msgid "script tag detected"
+msgstr "script tag detected"
+
+msgid "incomplete log entry"
+msgstr "incomplete log entry"
+
+msgid "invalid timestamp"
+msgstr "invalid timestamp"
+
+msgid "Skipped incomplete trailing admin log entry while reading %s."
+msgstr "Skipped incomplete trailing admin log entry while reading %s."
+
+msgid "Log file recreated after quarantine (no corruption detected)."
+msgstr "Log file recreated after quarantine (no corruption detected)."
+
+msgid "status"
+msgstr "status"
+
+msgid "quarantine"
+msgstr "quarantine"
+
+msgid "no changes"
+msgstr "no changes"
+
+msgid "changes"
+msgstr "changes"
+
+msgid "No entries found."
+msgstr "No entries found."
+
+msgid "active"
+msgstr "active"
 
 msgid "Plugin Version"
 msgstr "Plugin Version"

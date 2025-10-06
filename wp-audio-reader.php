@@ -2,21 +2,21 @@
 /*
 Plugin Name: WP Audio Reader by TavIR
 Plugin URI: https://www.tavir.hu/wp-audio-reader
-Description: Adds MP3 and TTS playback to posts and pages with floating player, multilingual controls, and activity logging.
-Version: 2.47
+Description: Adds MP3 and TTS playback to posts and pages with a floating player, multilingual controls, and resilient admin/user logging with integrity safeguards.
+Version: 2.48
 Author: TavIR (Robert Cseh)
 Author URI: https://www.tavir.hu/
 Text Domain: wp-audio-reader
 Domain Path: /languages
 Requires at least: 6.0
-Tested up to: 6.8.2
+Tested up to: 6.8.3
 Requires PHP: 8.1
-Stable tag: 2.47
+Stable tag: 2.48
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.47' );
+define( 'WP_AUDIO_READER_VERSION', '2.48' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
@@ -26,6 +26,10 @@ if ( ! isset( $GLOBALS['wp_audio_reader_asset_manifest'] ) || ! is_array( $GLOBA
 
 if ( ! isset( $GLOBALS['wp_audio_reader_missing_assets'] ) || ! is_array( $GLOBALS['wp_audio_reader_missing_assets'] ) ) {
     $GLOBALS['wp_audio_reader_missing_assets'] = array();
+}
+
+if ( ! isset( $GLOBALS['wp_audio_reader_has_player'] ) ) {
+    $GLOBALS['wp_audio_reader_has_player'] = false;
 }
 
 function wp_audio_reader_get_registered_asset_manifest() {

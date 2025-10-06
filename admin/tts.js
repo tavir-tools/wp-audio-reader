@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – TTS Settings JS
- * Version: 2.47
+ * Version: 2.48
  *
  * Provides:
  * - Voice list loading
