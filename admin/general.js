@@ -1,28 +1,27 @@
 /*
  * WP Audio Reader – General Settings JS
- * Version: 2.45
+ * Version: 2.46
  *
  * Changelog:
- * - v1.36m: (JAVÍTÁS)
- *           - Kivettük a TTS Rate / Pitch / Volume ellenőrzéseket,
- *             mert ezek már a TTS külön fülön vannak, nem a General alatt.
- *           - Verziószám frissítve 1.36m-re.
- * - v1.36: (HIBAKEZELÉS BŐVÍTVE)
- *           - Extra ellenőrzés: ha a SpeechSynthesis API lefagyott → hibaüzenet.
- *           - Lejátszás előtt részletes debug ablak minden paraméterrel.
- * - v1.34dx: (HIBAKEZELÉS + INFO)
- *           - Ha nincs speechSynthesis támogatás → hibaüzenet.
- *           - Ha nincs voice list vagy üres → hibaüzenet.
- *           - Ha a kiválasztott voice nem található → hibaüzenet.
- *           - Ha a lejátszás elindul, debug ablakban kiírja a text/lang/voice/rate/pitch/volume értékeket.
- * - v1.34d: (JAVÍTÁS + DEBUG)
- *           - DOM ready wrapper, extra debug logok.
- * - v1.34c: (DEBUG) TTS test gomb alert debug.
- * - v1.34b: (JAVÍTÁS) Voice lista biztos feltöltése, ID egységesítés.
- * - v1.34: Új voice select a teszthez.
- * - v1.32: TTS test mondat támogatás.
- * - v1.31: TTS admin bővítések.
- * - v1.19: Media URL reset, error sound pick, fallback test.
+ * - v1.36m: (FIX)
+ *           - Removed the TTS Rate / Pitch / Volume validation because those controls now live on the dedicated TTS tab.
+ *           - Version updated to 1.36m.
+ * - v1.36: (ENHANCED ERROR HANDLING)
+ *           - Added an extra check: if the SpeechSynthesis API freezes, display an error message.
+ *           - Show a detailed debug panel with every parameter before playback starts.
+ * - v1.34dx: (ERROR HANDLING + INFO)
+ *           - Show an error when speechSynthesis is unsupported.
+ *           - Show an error when the voice list is missing or empty.
+ *           - Show an error when the selected voice cannot be found.
+ *           - When playback starts, print text/lang/voice/rate/pitch/volume in the debug panel.
+ * - v1.34d: (FIX + DEBUG)
+ *           - Added a DOM ready wrapper and extra debug logs.
+ * - v1.34c: (DEBUG) Alert-based diagnostics for the TTS test button.
+ * - v1.34b: (FIX) Ensured the voice list loads and unified element IDs.
+ * - v1.34: Added a new voice selector for testing.
+ * - v1.32: Added support for the TTS test sentence.
+ * - v1.31: Expanded the TTS admin tooling.
+ * - v1.19: Media URL reset helper, error sound picker, and fallback test button.
  */
 (function($){
   const { __, sprintf } = wp.i18n;
@@ -100,8 +99,8 @@
         valid = false;
       }
 
-      // 1.36m: TTS rate/pitch/volume check ELTÁVOLÍTVA innen
-      // mert ezek már a TTS külön fülön vannak!
+      // 1.36m: TTS rate/pitch/volume validation removed from here
+      // because those controls now live on the dedicated TTS tab.
 
       if (!valid) e.preventDefault();
     });

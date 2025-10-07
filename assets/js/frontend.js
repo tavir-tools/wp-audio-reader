@@ -1,41 +1,41 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.45
+ * Version: 2.46
  *
  * Changelog:
- * - v2.11: TTS setup panel tesztmondat gomb + Firefox figyelmeztetés.
- * - v2.10: TTS nyelvszűrés a hallgatói menüben + választás tárolása localStorage-ban.
- * - v2.07: Pause → Play már nem indul el az első mondattól, hanem az aktuális mondattól folytat.
- *          Csúszka húzáskor: ha játszik → folytat új helytől, ha áll → csak index állítás.
- *          Mute: ha áll, csak állapotot vált, nem indít lejátszást.
- * - v2.06: TTS progress bar mondatszám alapú.
- *          Ha húzás közben játszik -> folytat új helytől.
- *          Ha stopban van -> nem indul el, csak beállítja az indexet.
- *          Mute gomb: ha áll, nem indítja el a lejátszást, csak állapotot vált.
- * - v2.05: TTS vezérlés kiegészítve:
- *          progress bar -> mondatra ugrás,
- *          mute -> újrajátszás 0 hangerővel,
- *          rew/fwd -> mondatléptetés,
- *          volume slider -> új hangerő + újrajátszás,
- *          speed gomb -> új sebesség + újrajátszás.
- *          Debug panel frissül (pitch, volume, speed).
- * - v2.03: Szövegkinyerés kiegészítve: kizárja a .ez-toc-title, .ez-toc-title-toggle,
- *          .ez-toc-pull-right elemeket, valamint a .post-item-metadata.entry-meta után
- *          leáll. Play/Pause javítva: Pause nem léptet új mondatra.
- * - v2.02: Szövegkinyerés a cikkből (entry-content/article), kizárások (pl. Tartalomjegyzék),
- *          rövidítésbővítés, mondatlista előállítása. Debug panelben kinyert szöveg és mondatszám.
- * - v2.0: TTS setup panel integrálva (voice select, pitch slider, lang info, debug).
- *         Mondatbontás + queue alapú TTS lejátszás Play/Pause/Stop kezeléssel.
- *         Debug panel kiegészítve voice/lang/rate/pitch/volume értékekkel.
- * - v1.30: TTS ágon nincs <audio>, helyette data-tts="1".
- *          Ha a böngésző támogatja a speechSynthesis API-t,
- *          akkor "Még nem implementált" felolvasás történik.
- *          UI szinkron megmarad (play/pause/mute).
- * - v1.28: Asztali nézetben különválasztva:
- *          - Nyitáskor (beágyazottból) középre-alul igazítás.
- *          - Méretváltáskor az aktuális hely megőrzése, csak kilógás ellenőrzése.
- * - v1.27: Bezáráskor pause, nyitáskor középre igazítás.
- * - v1.26: Mobilon fix pozíció, drag tiltva.
+ * - v2.11: Added TTS setup panel test sentence button plus Firefox warning.
+ * - v2.10: Filtered TTS voices in the listener menu and stored the choice in localStorage.
+ * - v2.07: Pause → Play resumes from the current sentence instead of restarting.
+ *          Dragging the slider while playing resumes from the new point; while stopped it only updates the index.
+ *          Mute toggles state without starting playback when idle.
+ * - v2.06: TTS progress bar is based on sentence counts.
+ *          Dragging during playback resumes from the new position.
+ *          Dragging while stopped updates the index without starting playback.
+ *          Mute button toggles without launching playback while stopped.
+ * - v2.05: Extended TTS controls:
+ *          progress bar → jump to sentence,
+ *          mute → replay at zero volume,
+ *          rewind/forward → sentence skip,
+ *          volume slider → apply new volume and replay,
+ *          speed button → apply new speed and replay.
+ *          Debug panel refreshes pitch, volume, and speed.
+ * - v2.03: Enhanced text extraction excludes .ez-toc-title, .ez-toc-title-toggle,
+ *          and .ez-toc-pull-right, and stops after .post-item-metadata.entry-meta.
+ *          Play/Pause fix ensures pause no longer advances to a new sentence.
+ * - v2.02: Extracted article content (entry-content/article), added selector exclusions (e.g. table of contents),
+ *          expanded abbreviations, generated sentence lists, and surfaced data in the debug panel.
+ * - v2.0: Integrated TTS setup panel (voice select, pitch slider, language info, debug).
+ *         Added sentence splitting plus queue-based TTS playback with Play/Pause/Stop handling.
+ *         Expanded the debug panel with voice/language/rate/pitch/volume values.
+ * - v1.30: TTS branch uses data-tts="1" instead of <audio>.
+ *          When the browser supports the speechSynthesis API,
+ *          a "Not yet implemented" announcement is spoken.
+ *          UI synchronisation remains aligned (play/pause/mute).
+ * - v1.28: Desktop view adjustments:
+ *          - Align floating player to the bottom centre when opened from embeds.
+ *          - Preserve the current position during resize, only checking for overflow.
+ * - v1.27: Pause playback on close and re-centre on open.
+ * - v1.26: Fixed position on mobile with drag disabled.
  */
 
 (function(){
@@ -240,9 +240,9 @@
     sentence_endings: ['.', '!', '?', '…', ':', ';'],
     abbreviations: [
       { search: 'etc.', replacement: __( 'et cetera', 'wp-audio-reader' ) },
-      { search: 'pl.', replacement: __( 'például', 'wp-audio-reader' ) },
-      { search: 'kb.', replacement: __( 'körülbelül', 'wp-audio-reader' ) },
-      { search: 'stb.', replacement: __( 'és a többi', 'wp-audio-reader' ) },
+      { search: 'pl.', replacement: __( 'for example', 'wp-audio-reader' ) },
+      { search: 'kb.', replacement: __( 'approximately', 'wp-audio-reader' ) },
+      { search: 'stb.', replacement: __( 'and so on', 'wp-audio-reader' ) },
       { search: 'Dr.', replacement: __( 'Doctor', 'wp-audio-reader' ) },
       { search: 'Mr.', replacement: __( 'Mister', 'wp-audio-reader' ) }
     ],
@@ -324,6 +324,9 @@
 
   const ruleMessages = Object.assign({}, fallbackMessages, rawRuleData.messages || {});
   const DEFAULT_SPEED_STEPS = [0.75, 1.0, 1.25, 1.5, 2.0];
+
+  const pitchLabelTemplate = __( 'Pitch (%s)', 'wp-audio-reader' );
+  const speedLabelTemplate = __( 'Speed (%s)', 'wp-audio-reader' );
 
   const floatingTitleBehaviorRaw = typeof rawRuleData.floating_title_behavior === 'string'
     ? rawRuleData.floating_title_behavior
@@ -644,6 +647,8 @@
     const ttsLangSel  = ttsSetup ? ttsSetup.querySelector("#war-tts-lang") : null;
     const ttsPitchInp = ttsSetup ? ttsSetup.querySelector("#war-tts-pitch") : null;
     const ttsRateInp  = ttsSetup ? ttsSetup.querySelector("#war-tts-rate") : null;
+    const ttsPitchLabel = ttsSetup ? ttsSetup.querySelector(".war-tts-pitch-label") : null;
+    const ttsRateLabel  = ttsSetup ? ttsSetup.querySelector(".war-tts-rate-label") : null;
     const ttsDebugBox = ttsSetup ? ttsSetup.querySelector(".war-tts-debug") : null;
     const ttsTestBtn  = ttsSetup ? ttsSetup.querySelector(".war-tts-test-btn") : null;
     const ttsWarning  = ttsSetup ? ttsSetup.querySelector(".war-tts-warning") : null;
@@ -667,6 +672,76 @@
     const TTS_PITCH_KEY  = "wp-audio-reader-tts-pitch";
     const TTS_VOLUME_KEY = "wp-audio-reader-tts-volume";
     const TTS_RATE_KEY   = "wp-audio-reader-tts-rate";
+
+    function formatSliderLabelValue(value){
+      return formatOneDecimal(value);
+    }
+
+    function updatePitchLabelDisplay(value){
+      if (!ttsPitchLabel) return;
+      const formatted = formatSliderLabelValue(value);
+      ttsPitchLabel.textContent = sprintf(pitchLabelTemplate, formatted);
+    }
+
+    function updateRateLabelDisplay(value){
+      if (!ttsRateLabel) return;
+      const formatted = formatSliderLabelValue(value);
+      ttsRateLabel.textContent = sprintf(speedLabelTemplate, formatted);
+    }
+
+    function normalizeTtsIndexValue(value, totalCount, clampToEndpoint = false){
+      const totalRaw = Number.isFinite(totalCount) ? totalCount : Number(totalCount);
+      const total = Math.max(0, Math.floor(totalRaw || 0));
+      if (total <= 0) {
+        return 0;
+      }
+
+      const numeric = Number(value);
+      if (!Number.isFinite(numeric) || numeric <= 0) {
+        return 0;
+      }
+
+      const floored = Math.floor(numeric);
+      if (floored < 0) {
+        return 0;
+      }
+
+      if (clampToEndpoint) {
+        if (floored > total) {
+          return total;
+        }
+        return floored;
+      }
+
+      const maxIndex = total - 1;
+      if (floored > maxIndex) {
+        return maxIndex;
+      }
+
+      return floored;
+    }
+
+    function ensureValidTtsIndex(allowEndpoint = false){
+      const total = Math.max(0, ttsSentences.length);
+      if (!Number.isFinite(ttsIndex)) {
+        ttsIndex = 0;
+      }
+      if (ttsIndex < 0) {
+        ttsIndex = 0;
+      }
+      if (total === 0) {
+        if (ttsIndex !== 0) {
+          ttsIndex = 0;
+        }
+        return 0;
+      }
+
+      const normalized = normalizeTtsIndexValue(ttsIndex, total, allowEndpoint);
+      if (normalized !== ttsIndex) {
+        ttsIndex = normalized;
+      }
+      return normalized;
+    }
 
     function logPlaybackEvent(level, event, extra = {}){
       if (!loggingEnabled) return;
@@ -706,8 +781,11 @@
       const payload = Object.assign({}, extra);
       payload.playback_type = isTTS ? 'tts' : 'mp3';
       if (isTTS) {
-        payload.position = ttsIndex;
-        payload.duration = ttsSentences.length;
+        const totalSentences = Math.max(0, ttsSentences.length);
+        const normalizedIndex = ensureValidTtsIndex(true);
+        const safeIndex = totalSentences > 0 ? Math.min(normalizedIndex, totalSentences - 1) : 0;
+        payload.position = safeIndex;
+        payload.duration = totalSentences;
         payload.speed = ttsRate;
         payload.volume = isMuted ? 0 : ttsVolume;
         payload.language = getLangFilter();
@@ -807,10 +885,12 @@
     if (ttsPitchInp) {
       ttsPitchInp.value = formatOneDecimal(ttsPitch);
       updateSliderTooltip(ttsPitchInp, ttsPitch);
+      updatePitchLabelDisplay(ttsPitch);
     }
     if (ttsRateInp) {
       ttsRateInp.value = formatOneDecimal(ttsRate);
       updateSliderTooltip(ttsRateInp, ttsRate);
+      updateRateLabelDisplay(ttsRate);
     }
 
     function setPlayUI(playing){
@@ -829,10 +909,14 @@
     }
     function updateTimeUI(){
       if (isTTS) {
-        if (miniTime) miniTime.textContent = (ttsIndex+1) + " / " + ttsSentences.length;
-        if (fTime)    fTime.textContent    = (ttsIndex+1) + " / " + ttsSentences.length;
-        if (miniProg) { miniProg.max = ttsSentences.length || 0; miniProg.value = ttsIndex || 0; }
-        if (fProg)    { fProg.max    = ttsSentences.length || 0; fProg.value    = ttsIndex || 0; }
+        const totalSentences = Math.max(0, ttsSentences.length);
+        const normalizedIndex = ensureValidTtsIndex(true);
+        const safeIndex = totalSentences > 0 ? Math.min(normalizedIndex, totalSentences - 1) : 0;
+        const displayIndex = totalSentences === 0 ? 0 : (normalizedIndex >= totalSentences ? totalSentences : safeIndex + 1);
+        if (miniTime) miniTime.textContent = displayIndex + " / " + totalSentences;
+        if (fTime)    fTime.textContent    = displayIndex + " / " + totalSentences;
+        if (miniProg) { miniProg.max = totalSentences; miniProg.value = safeIndex; }
+        if (fProg)    { fProg.max    = totalSentences; fProg.value    = safeIndex; }
       } else {
         const cur = fmt(audio.currentTime);
         const dur = fmt(audio.duration);
@@ -940,6 +1024,7 @@
         ttsPitch = val;
         ttsPitchInp.value = formatOneDecimal(val);
         updateSliderTooltip(ttsPitchInp, val);
+        updatePitchLabelDisplay(val);
         writeStored(TTS_PITCH_KEY, formatOneDecimal(val));
       };
       ["input", "change", "blur"].forEach(evt => {
@@ -1033,6 +1118,7 @@
         ttsRate = normalized;
         ttsRateInp.value = formatOneDecimal(normalized);
         updateSliderTooltip(ttsRateInp, normalized);
+        updateRateLabelDisplay(normalized);
         writeStored(TTS_RATE_KEY, formatOneDecimal(normalized));
         if (fSpeed) {
           fSpeed.textContent = formatSpeedButtonLabel(normalized);
@@ -1072,9 +1158,9 @@
         normalized = rawStep > 0 ? 1 : -1;
       }
 
-      const maxIndex = Math.max(0, ttsSentences.length - 1);
-      const previous = ttsIndex;
-      const targetIndex = clamp(ttsIndex + normalized, 0, maxIndex);
+      const totalSentences = Math.max(0, ttsSentences.length);
+      const previous = ensureValidTtsIndex();
+      const targetIndex = normalizeTtsIndexValue(previous + normalized, totalSentences);
 
       if (targetIndex === previous) {
         if (!isPlaying) {
@@ -1094,8 +1180,7 @@
 
     function ttsRestart(){
       if (speechSynthesis.speaking) speechSynthesis.cancel();
-      if (ttsIndex < 0) ttsIndex = 0;
-      if (ttsIndex >= ttsSentences.length) ttsIndex = ttsSentences.length-1;
+      ensureValidTtsIndex();
       if (isPlaying) ttsSpeakNext();
     }
 
@@ -1119,16 +1204,19 @@
         if (!Number.isFinite(targetIndex)) {
           targetIndex = 0;
         }
-        ttsIndex = Math.max(0, Math.min(targetIndex, Math.max(ttsSentences.length - 1, 0)));
+        ttsIndex = normalizeTtsIndexValue(targetIndex, ttsSentences.length);
       } else {
         ttsIndex = 0;
       }
 
+      ensureValidTtsIndex();
       updateTimeUI();
     }
 
     function ttsSpeakNext(){
-      if (ttsIndex >= ttsSentences.length){
+      const totalSentences = Math.max(0, ttsSentences.length);
+      const normalizedIndex = ensureValidTtsIndex(true);
+      if (normalizedIndex >= totalSentences){
         isPlaying = false;
         setPlayUI(false);
         logPlaybackEvent('INFO', 'TTS_COMPLETE');
@@ -1137,7 +1225,9 @@
       userStopped = false;
       const voices = loadVoices();
       ttsVoice = selectVoice();
-      const sentence = ttsSentences[ttsIndex];
+      const safeIndex = Math.min(normalizedIndex, totalSentences - 1);
+      ttsIndex = safeIndex;
+      const sentence = ttsSentences[safeIndex];
       utter = new SpeechSynthesisUtterance(sentence);
       utter.voice = ttsVoice;
       utter.pitch = ttsPitch;
@@ -1145,7 +1235,7 @@
       utter.volume = isMuted ? 0 : ttsVolume;
       utter.onend = ()=>{
         if (userStopped) return;
-        ttsIndex++;
+        ttsIndex = normalizeTtsIndexValue(safeIndex + 1, totalSentences, true);
         updateTimeUI();
         ttsSpeakNext();
         logPlaybackEvent('DEBUG', 'TTS_SENTENCE_COMPLETE', { notes: sentence.slice(0, 160) });
@@ -1251,6 +1341,7 @@
         if (ttsPitchInp) {
           ttsPitchInp.value = formatOneDecimal(normalizedPitch);
           updateSliderTooltip(ttsPitchInp, normalizedPitch);
+          updatePitchLabelDisplay(normalizedPitch);
         }
         writeStored(TTS_PITCH_KEY, formatOneDecimal(normalizedPitch));
       }
@@ -1270,6 +1361,7 @@
         if (ttsRateInp) {
           ttsRateInp.value = formatOneDecimal(normalizedRate);
           updateSliderTooltip(ttsRateInp, normalizedRate);
+          updateRateLabelDisplay(normalizedRate);
         }
         if (fSpeed) {
           fSpeed.textContent = formatSpeedButtonLabel(normalizedRate);
@@ -1348,19 +1440,39 @@
     if (smMute)   smMute.addEventListener("click", toggleMute);
 
     function handleTTSProgress(targetIndex){
-      if (targetIndex < 0) targetIndex = 0;
-      if (targetIndex >= ttsSentences.length) targetIndex = ttsSentences.length-1;
-      const previous = ttsIndex;
-      ttsIndex = targetIndex;
+      const totalSentences = Math.max(0, ttsSentences.length);
+      if (totalSentences === 0) {
+        updateTimeUI();
+        return;
+      }
+
+      const parsed = Number(targetIndex);
+      if (!Number.isFinite(parsed)) {
+        updateTimeUI();
+        return;
+      }
+
+      const previous = ensureValidTtsIndex();
+      const normalizedTarget = normalizeTtsIndexValue(parsed, totalSentences);
+
+      if (normalizedTarget === previous) {
+        if (!isPlaying) {
+          updateTimeUI();
+        }
+        return;
+      }
+
+      ttsIndex = normalizedTarget;
       if (isPlaying) {
         ttsRestart();
+      } else {
+        updateTimeUI();
       }
-      updateTimeUI();
-      logPlaybackEvent('INFO', 'TTS_SKIP', { delta: targetIndex - previous });
+      logPlaybackEvent('INFO', 'TTS_SKIP', { delta: normalizedTarget - previous });
     }
     if (isTTS){
-      if (miniProg) miniProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(miniProg.value||"0")); });
-      if (fProg)    fProg.addEventListener("input", ()=>{ handleTTSProgress(parseInt(fProg.value||"0")); });
+      if (miniProg) miniProg.addEventListener("input", ()=>{ handleTTSProgress(miniProg.value); });
+      if (fProg)    fProg.addEventListener("input", ()=>{ handleTTSProgress(fProg.value); });
       if (fRew) fRew.addEventListener("click", ()=>{
         adjustTtsIndexByCount(-ttsSkipBackwardCount);
       });
@@ -1385,6 +1497,7 @@
         const usableSteps = speedSteps.length ? speedSteps : DEFAULT_SPEED_STEPS;
         ttsRate = normalizeSpeedValue(ttsRate);
         fSpeed.textContent = formatSpeedButtonLabel(ttsRate);
+        updateRateLabelDisplay(ttsRate);
         fSpeed.addEventListener("click", ()=>{
           const next = getNextSpeedStep(ttsRate, usableSteps);
           ttsRate = next;
@@ -1392,6 +1505,7 @@
           if (ttsRateInp) {
             ttsRateInp.value = formatOneDecimal(next);
             updateSliderTooltip(ttsRateInp, next);
+            updateRateLabelDisplay(next);
           }
           writeStored(TTS_RATE_KEY, formatOneDecimal(next));
           if (isPlaying) ttsRestart();
@@ -1602,8 +1716,8 @@
           }
           const sample = ttsTestSample || __( 'The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' );
           if (!sample.trim()) return;
-          if (isPlaying) {
-            ttsPause();
+          if (isPlaying || (isTTS && typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking)) {
+            stopPlayback('tts_demo_sample');
           } else if (speechSynthesis.speaking) {
             const stopped = stopTestSample('replace');
             if (!stopped) {

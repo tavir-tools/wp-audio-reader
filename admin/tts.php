@@ -1,7 +1,7 @@
 <?php 
 /*
  * Admin – TTS Settings
- * Version: 2.45
+ * Version: 2.46
  *
  * Provides detailed configuration for TTS:
  * - Language selection
@@ -143,7 +143,7 @@ function wp_audio_reader_render_tts_page() {
     $regex_default  = wp_audio_reader_format_regex_rules_text( $regex_default );
 
     $quick_example_en = __( 'The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' );
-    $quick_example_hu = __( 'Árvíztűrő tükörfúrógép.', 'wp-audio-reader' );
+    $quick_example_hu = __( 'Pack my box with five dozen liquor jugs.', 'wp-audio-reader' );
 
     ?>
     <div class="wrap" id="top">
@@ -151,7 +151,7 @@ function wp_audio_reader_render_tts_page() {
         <h1><?php echo esc_html__( 'TTS Settings', 'wp-audio-reader' ); ?></h1>
         <div class="notice notice-warning is-dismissible wp-audio-reader-tts-warning" role="alert">
             <p><?php echo esc_html__( '⚠ Incorrect regex or selector may break playback. Use Reset to defaults if broken.', 'wp-audio-reader' ); ?></p>
-            <p><?php echo esc_html__( '⚠ Hibás regex vagy szelektor tönkreteheti a lejátszást. Ha gond van, kattints a Reset to defaults gombra.', 'wp-audio-reader' ); ?></p>
+            <p><?php echo esc_html__( '⚠ Hungarian notice: incorrect regex or selector can break playback. Click Reset to defaults if something goes wrong.', 'wp-audio-reader' ); ?></p>
             <button type="button" class="notice-dismiss" aria-label="<?php echo esc_attr__( 'Dismiss this notice.', 'wp-audio-reader' ); ?>">
                 <span class="screen-reader-text"><?php echo esc_html__( 'Dismiss this notice.', 'wp-audio-reader' ); ?></span>
             </button>
@@ -236,7 +236,7 @@ function wp_audio_reader_render_tts_page() {
                         <label for="wp-audio-reader-tts-skip-backward"><?php echo esc_html__( 'Skip Backward (sentences)', 'wp-audio-reader' ); ?></label>
                         <input type="number" id="wp-audio-reader-tts-skip-backward" name="wp_audio_reader_tts[tts_skip_backward_sentences]" min="1" max="999" value="<?php echo esc_attr( (int) $opts['tts_skip_backward_sentences'] ); ?>">
                         <p class="description"><?php echo esc_html__( 'Controls how many sentences are skipped when pressing forward or backward in the TTS player (minimum 1).', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( 'A TTS lejátszó előre- és visszaugró gombjai ennyi mondatot léptetnek (minimum 1).', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'The TTS player rewind and forward buttons skip this many sentences (minimum 1).', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
 
@@ -245,7 +245,7 @@ function wp_audio_reader_render_tts_page() {
                     <td>
                         <input type="text" id="wp-audio-reader-tts-speed-steps" name="wp_audio_reader_tts[speed_steps]" value="<?php echo esc_attr( $opts['speed_steps'] ); ?>" class="regular-text" placeholder="0.75, 1.0, 1.25, 1.5, 2.0">
                         <p class="description"><?php echo esc_html__( 'Comma separated playback speed presets (0.5 – 3.0, one decimal). Applies to both MP3 and TTS players.', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( 'Vesszővel elválasztott lejátszási sebességek (0,5 – 3,0; egy tizedesjegy). MP3 és TTS lejátszóra is érvényes.', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Comma-separated playback speeds (0.5 – 3.0; one decimal place). Applies to both MP3 and TTS players.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
 
@@ -262,10 +262,10 @@ function wp_audio_reader_render_tts_page() {
                     <th scope="row"><label for="wp-audio-reader-abbreviation-rules"><?php echo esc_html__( 'Abbreviation replacements', 'wp-audio-reader' ); ?></label></th>
                     <td>
                         <textarea id="wp-audio-reader-abbreviation-rules" name="wp_audio_reader_tts[abbreviation_replacements]" rows="6" style="width:100%;font-family:monospace;" data-default="<?php echo esc_attr( $abbrev_default ); ?>"><?php echo esc_textarea( $abbrev_value ); ?></textarea>
-                        <p class="description"><?php echo esc_html__( 'Expand abbreviations before playback. One rule per line, for example: "pl. => például". Leave empty to keep the built-in defaults.', 'wp-audio-reader' ); ?></p>
-                        <pre><code>pl. => például
-kb. => körülbelül
-stb. => és a többi</code></pre>
+                        <p class="description"><?php echo esc_html__( 'Expand abbreviations before playback. One rule per line, for example: "pl. => for example". Leave empty to keep the built-in defaults.', 'wp-audio-reader' ); ?></p>
+                        <pre><code>pl. => for example
+kb. => approximately
+stb. => and so on</code></pre>
                     </td>
                 </tr>
                 <tr>

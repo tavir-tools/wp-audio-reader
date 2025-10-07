@@ -1,29 +1,29 @@
 <?php 
 /*
  * Admin – General settings
- * Version: 2.45
+ * Version: 2.46
  *
  * Changelog:
  * - v1.36:
- *           - Verzió frissítve a TTS külön admin fülre bontása után.
- *           - Script enqueue dinamikus verzióval (filemtime).
- * - v1.34b: (JAVÍTÁS)
- *           - TTS Test Sentence select (#wp-audio-reader-tts-test-voice) alapértelmezett opcióval feltöltve.
- *           - ID-k egységesítve a general.js logikával (#wp-audio-reader-tts-test-voice, #wp-audio-reader-tts-test-play).
- *           - Script enqueue verzió frissítve 1.34b-re (cache elkerülés).
- * - v1.34: TTS Voice mező eltávolítva (gépenként eltérő, nincs értelme).
- *          Új mező a TTS Test Sentence részhez: <select> a gépen elérhető hangokhoz
- *          + Play gomb (választható voice-szal).
- * - v1.33: Új "Play" gomb a TTS Test Sentence mezőhöz (#wp-audio-reader-tts-test).
- * - v1.32: TTS nyelv/hang beállítások bővítése:
- *          - Nyelv választó (hu-HU, en-US, en-GB + szabad szöveges).
- *          - Új mező: TTS Test Sentence (mintamondat) → hangpróbához.
- * - v1.31: Admin UI bővítve: player defaults, MP3 specifikus és TTS specifikus konfiguráció.
- *          - Új mezők: default volume, autoplay, skip times, TTS language/rate/pitch/skip rules
- *          - Minden mezőhöz részletes leírás (description)
- *          - Szakaszokra bontva, navigációs linkekkel (⬆ vissza a tetejére / ⬅ előző szakasz)
- * - v1.30: TTS logika admin beállításainak integrációja (missing_policy, tts_enabled).
- * - v1.29: Nincs MP3 esetén döntési logika (TTS/fallback/error).
+ *           - Version updated after moving TTS to its own admin tab.
+ *           - Script enqueue now uses a dynamic version based on filemtime.
+ * - v1.34b: (FIX)
+ *           - TTS Test Sentence select (#wp-audio-reader-tts-test-voice) prefilled with a default option.
+ *           - IDs aligned with the general.js logic (#wp-audio-reader-tts-test-voice, #wp-audio-reader-tts-test-play).
+ *           - Script enqueue version bumped to 1.34b to avoid cache issues.
+ * - v1.34: Removed the TTS Voice field (browser specific, not reliable).
+ *          Added a <select> element under TTS Test Sentence for available voices
+ *          along with a Play button bound to the chosen voice.
+ * - v1.33: Added a "Play" button to the TTS Test Sentence field (#wp-audio-reader-tts-test).
+ * - v1.32: Expanded TTS language/voice settings:
+ *          - Language selector (hu-HU, en-US, en-GB, plus free text).
+ *          - New TTS Test Sentence field for quick voice checks.
+ * - v1.31: Enhanced admin UI with player defaults, MP3 specific, and TTS specific configuration.
+ *          - Added fields for default volume, autoplay, skip times, and TTS language/rate/pitch/skip rules.
+ *          - Included detailed descriptions for every field.
+ *          - Split into sections with navigation links (⬆ back to top / ⬅ previous section).
+ * - v1.30: Integrated the TTS logic options (missing_policy, tts_enabled).
+ * - v1.29: Added decision handling when MP3 files are missing (TTS/fallback/error).
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -117,7 +117,7 @@ function wp_audio_reader_sanitize_general_options( $input ) {
 function wp_audio_reader_render_general_page() {
     $opts = get_option( 'wp_audio_reader_general', array() );
 
-    // --- alap default értékek (backward kompatibilitás) ---
+    // --- default fallback values (backward compatibility) ---
     if ( empty($opts['base_mode']) ) $opts['base_mode'] = 'uploads';
     if ( empty($opts['media_url']) ) $opts['media_url'] = admin_url('upload.php');
     if ( empty($opts['missing_policy']) ) $opts['missing_policy'] = 'mp3_only';
@@ -146,7 +146,7 @@ function wp_audio_reader_render_general_page() {
     } else {
         $opts['floating_title_length'] = max( 20, min( 120, intval( $opts['floating_title_length'] ) ) );
     }
-    // --- error hangok listázása ---
+    // --- list available error sounds ---
     $error_dir = WP_AUDIO_READER_PATH . 'assets/sound/error/';
     $error_url = WP_AUDIO_READER_URL  . 'assets/sound/error/';
     $error_files = array();
@@ -179,7 +179,7 @@ function wp_audio_reader_render_general_page() {
             <?php settings_fields( 'wp_audio_reader_general_group' ); ?>
             <table class="form-table">
 
-                <!-- === Alap beállítások === -->
+                <!-- === Base settings === -->
                 <tr><th colspan="2"><h2><?php echo esc_html__( 'General Options', 'wp-audio-reader' ); ?></h2></th></tr>
                 <tr>
                     <th><?php echo esc_html__( 'Audio Path Mode', 'wp-audio-reader' ); ?></th>
@@ -238,7 +238,7 @@ function wp_audio_reader_render_general_page() {
                     </td>
                 </tr>
 
-                <!-- === Player defaults (közös) === -->
+                <!-- === Player defaults (shared) === -->
                 <tr><th colspan="2"><h2><?php echo esc_html__( 'Player defaults', 'wp-audio-reader' ); ?></h2></th></tr>
                 <tr>
                     <th><?php echo esc_html__( 'Default Volume', 'wp-audio-reader' ); ?></th>
@@ -267,24 +267,21 @@ function wp_audio_reader_render_general_page() {
                             <option value="author_date" <?php selected( $opts['floating_title_mode'], 'author_date' ); ?>><?php echo esc_html__( 'Author + date', 'wp-audio-reader' ); ?></option>
                             <option value="custom" <?php selected( $opts['floating_title_mode'], 'custom' ); ?>><?php echo esc_html__( 'Custom text', 'wp-audio-reader' ); ?></option>
                         </select>
-                        <p class="description"><?php echo esc_html__( 'Choose what should appear in the floating player title bar.', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( 'Válaszd ki, mi jelenjen meg a lebegő lejátszó címsorában.', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Choose what appears in the floating player title bar.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
                 <tr>
                     <th><?php echo esc_html__( 'Custom title text', 'wp-audio-reader' ); ?></th>
                     <td>
                         <input type="text" name="wp_audio_reader_general[floating_title_custom_text]" value="<?php echo esc_attr( $opts['floating_title_custom_text'] ); ?>" class="regular-text" placeholder="Audio Reader – {title}">
-                        <p class="description"><?php echo esc_html__( 'Used when “Custom text” is selected. Placeholders: {title}, {author}, {date}, {plugin}, {custom}.', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( '“Custom text” módnál használható. A fenti változók érhetők el: {title}, {author}, {date}, {plugin}, {custom}.', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Use this when “Custom text” mode is selected. Available tokens: {title}, {author}, {date}, {plugin}, {custom}.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
                 <tr>
                     <th><label for="wp-audio-reader-floating-title-length"><?php echo esc_html__( 'Floating player title length', 'wp-audio-reader' ); ?></label></th>
                     <td>
                         <input type="number" id="wp-audio-reader-floating-title-length" name="wp_audio_reader_general[floating_title_length]" value="<?php echo esc_attr( $opts['floating_title_length'] ); ?>" min="20" max="120" />
-                        <p class="description"><?php echo esc_html__( 'Maximum number of characters to display before truncation or scrolling applies (20–120).', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( 'Ennyi karakter jelenjen meg a címben, mielőtt a levágás vagy a görgetés életbe lép (20–120).', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Number of title characters to display before truncation or scrolling activates (20–120).', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
                 <tr>
@@ -296,8 +293,7 @@ function wp_audio_reader_render_general_page() {
                             <option value="scroll_right" <?php selected( $opts['floating_title_behavior'], 'scroll_right' ); ?>><?php echo esc_html__( 'Scroll Right', 'wp-audio-reader' ); ?></option>
                             <option value="none" <?php selected( $opts['floating_title_behavior'], 'none' ); ?>><?php echo esc_html__( 'None', 'wp-audio-reader' ); ?></option>
                         </select>
-                        <p class="description"><?php echo esc_html__( 'Choose how long titles behave: truncate to the limit, scroll left or right, or disable special effects.', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( 'Válaszd ki, hogyan viselkedjenek a hosszú címek: levágás, balra/jobbra futtatás vagy hatás kikapcsolása.', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Choose how long titles behave: truncate, scroll left/right, or disable the effect entirely.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
 
@@ -311,7 +307,7 @@ function wp_audio_reader_render_general_page() {
                     </td>
                 </tr>
 
-                <!-- === Fallback és Debug === -->
+                <!-- === Fallback and Debug === -->
                 <tr><th colspan="2"><h2><?php echo esc_html__( 'Fallback and debug', 'wp-audio-reader' ); ?></h2></th></tr>
                 <tr>
                     <th><?php echo esc_html__( 'Global Fallback URL', 'wp-audio-reader' ); ?></th>
