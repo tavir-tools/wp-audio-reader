@@ -3,7 +3,7 @@
 Plugin Name: WP Audio Reader by TavIR
 Plugin URI: https://www.tavir.hu/wp-audio-reader
 Description: Adds MP3 and TTS playback to posts and pages with floating player, multilingual controls, and activity logging.
-Version: 2.45
+Version: 2.46
 Author: TavIR (Robert Cseh)
 Author URI: https://www.tavir.hu/
 Text Domain: wp-audio-reader
@@ -11,16 +11,16 @@ Domain Path: /languages
 Requires at least: 6.0
 Tested up to: 6.8.2
 Requires PHP: 8.1
-Stable tag: 2.45
+Stable tag: 2.46
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.45' );
+define( 'WP_AUDIO_READER_VERSION', '2.46' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
-// Nyelvi fájlok betöltése automatikus felderítéssel
+// Load language files with automatic discovery
 function wp_audio_reader_load_textdomain() {
     $locale = determine_locale();
     $locale = apply_filters( 'plugin_locale', $locale, 'wp-audio-reader' );
@@ -41,9 +41,9 @@ function wp_audio_reader_get_default_tts_rules() {
         'sentence_endings' => array( '.', '!', '?', '…', ':', ';' ),
         'abbreviation_replacements' => array(
             'etc.' => __( 'et cetera', 'wp-audio-reader' ),
-            'pl.'  => __( 'például', 'wp-audio-reader' ),
-            'kb.'  => __( 'körülbelül', 'wp-audio-reader' ),
-            'stb.' => __( 'és a többi', 'wp-audio-reader' ),
+            'pl.'  => __( 'for example', 'wp-audio-reader' ),
+            'kb.'  => __( 'approximately', 'wp-audio-reader' ),
+            'stb.' => __( 'and so on', 'wp-audio-reader' ),
             'Dr.'  => __( 'Doctor', 'wp-audio-reader' ),
             'Mr.'  => __( 'Mister', 'wp-audio-reader' ),
         ),
@@ -434,21 +434,21 @@ function wp_audio_reader_get_tts_rules_for_frontend() {
     );
 }
 
-// Fájlok
+// File inclusions
 require_once WP_AUDIO_READER_PATH . 'includes/admin-common.php';
 require_once WP_AUDIO_READER_PATH . 'includes/admin-log.php';
 require_once WP_AUDIO_READER_PATH . 'includes/user-log.php';
 require_once WP_AUDIO_READER_PATH . 'admin/general.php';
 require_once WP_AUDIO_READER_PATH . 'admin/help.php';
 require_once WP_AUDIO_READER_PATH . 'frontend/player.php';
-// 1.35: Új TTS admin oldal
+// 1.35: Added dedicated TTS admin page
 require_once WP_AUDIO_READER_PATH . 'admin/tts.php';
 require_once WP_AUDIO_READER_PATH . 'admin/details.php';
 require_once WP_AUDIO_READER_PATH . 'admin/logs.php';
 
-// Admin menü (központilag)
+// Admin menu (central registration)
 function wp_audio_reader_add_admin_menu() {
-    // Főmenü: a General oldalra mutat
+    // Main menu: points to the General page
     add_menu_page(
         esc_html__( 'Audio Reader', 'wp-audio-reader' ),
         esc_html__( 'Audio Reader', 'wp-audio-reader' ),
@@ -458,7 +458,7 @@ function wp_audio_reader_add_admin_menu() {
         'dashicons-megaphone'
     );
 
-    // General (a top-levelre mutató első almenü)
+    // General (first submenu pointing to the top-level screen)
     add_submenu_page(
         'wp_audio_reader_settings',
         esc_html__( 'General Settings', 'wp-audio-reader' ),
@@ -468,7 +468,7 @@ function wp_audio_reader_add_admin_menu() {
         'wp_audio_reader_render_general_page'
     );
 
-    // 1.35: Új almenü a TTS Settings oldalhoz
+    // 1.35: Added submenu for the TTS Settings screen
     add_submenu_page(
         'wp_audio_reader_settings',
         esc_html__( 'TTS Settings', 'wp-audio-reader' ),

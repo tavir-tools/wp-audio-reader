@@ -1,12 +1,12 @@
-=== WP Audio Reader 2.45 ===
+=== WP Audio Reader 2.46 ===
 Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 6.0
 Tested up to: 6.8.2
 Requires PHP: 8.1
-Stable tag: 2.45
-Last updated: 2025-10-12
+Stable tag: 2.46
+Last updated: 2025-10-20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,14 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Bilingual Help page with detailed TTS rule cookbook, regex and selector examples, styled code blocks, and quick reset guidance.
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Automatic English/Hungarian detection based on the current WordPress locale with translation-ready strings and bundled templates.
+
+== Highlights in 2.46 ==
+
+* Reclassified routine user log alerts as informational entries with deduplicated counters so normal playback no longer triggers warning noise.
+* Log quarantine routines now validate files before moving them and append `reason=` details whenever a corruption is detected.
+* Floating TTS pitch and speed sliders display live numeric values that update instantly on load and while dragging.
+* Sentence navigation clamps indices to valid ranges and silently ignores invalid jumps during progress scrubbing and skip buttons.
+* Demo sentence playback now stops the active session and resets the play/pause button before previewing the sample.
 
 == Highlights in 2.45 ==
 
@@ -133,6 +141,14 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.46 =
+* Reclassified user log alerts to info-level audit entries with one-per-hour buckets and clearer threshold messaging.
+* Added explicit quarantine reasons for admin/user log actions and skipped moves when validation passes.
+* Displayed real-time numeric values beside the TTS pitch and speed sliders and wired them to slider events.
+* Hardened TTS navigation to clamp sentence indices within bounds for display, playback, and progress input.
+* The demo sentence button now stops the main playback immediately and refreshes the UI before speaking the sample.
+* Regenerated documentation and translations for the 2.46 release.
 
 = 2.43 =
 * Added WP and PHP version requirements.

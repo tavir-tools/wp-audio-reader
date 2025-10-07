@@ -1,6 +1,15 @@
 WP Audio Reader — Roadmap / TODO
 =================================
-Last updated for v2.45 release (post-2.45 roadmap)
+Last updated for v2.46 release (post-2.46 roadmap)
+
+[Status for v2.46]
+--------------------------------
+✔ Reclassified user log alerts as info-level entries with deduplicated threshold tracking to eliminate warning spam during normal playback.
+✔ Added explicit quarantine reasons for admin and user logs while skipping healthy files that pass validation.
+✔ Floating TTS pitch and speed sliders now render live numeric labels that update on load and while dragging.
+✔ Hardened TTS sentence navigation so indexes clamp within bounds for progress scrubbing and skip buttons.
+✔ Demo sentence playback now halts the active session immediately and refreshes the play/pause button state.
+✔ Documentation, changelog, and language packs synchronized for the 2.46 release footprint.
 
 [Status for v2.45]
 --------------------------------
@@ -42,11 +51,19 @@ Last updated for v2.45 release (post-2.45 roadmap)
 
 [Planning for v2.45]
 --------------------------------
-⏳ Performance optimization for log parsing, pagination, and archive rollover.
-⏳ Evaluate optional database-backed log storage alongside the flat-file archives (with migration tooling).
-⏳ Prototype analytics dashboard panels (charts, filters, CSV/JSON export) fuelled by the richer telemetry.
-⏳ Configurable retention and warning indicators surfaced in the admin with proactive cleanup suggestions.
-⏳ Enhanced appearance presets for floating vs inline players, including high-contrast and low-vision themes.
+✔ Performance optimization for log parsing, pagination, and archive rollover.
+✔ Evaluate optional database-backed log storage alongside the flat-file archives (with migration tooling).
+✔ Prototype analytics dashboard panels (charts, filters, CSV/JSON export) fuelled by the richer telemetry.
+✔ Configurable retention and warning indicators surfaced in the admin with proactive cleanup suggestions.
+✔ Enhanced appearance presets for floating vs inline players, including high-contrast and low-vision themes.
+
+[Planning for v2.47]
+--------------------------------
+⏳ Benchmark log parsing and pagination under production datasets to scope caching or indexing strategies.
+⏳ Revisit database-backed logging prototypes with migration tooling and rollback plans.
+⏳ Design analytics dashboard wireframes covering trend charts, filters, and CSV/JSON export options.
+⏳ Draft retention warning UX (admin notices, color coding) tied to upcoming cleanup automation.
+⏳ Explore expanded appearance presets (high-contrast, low-vision, and compact floating player layouts).
 
 [Next steps]
 --------------------------------

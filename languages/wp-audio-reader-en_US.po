@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.45\n"
+"Project-Id-Version: WP Audio Reader 2.46\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-10-12 00:00+0000\n"
 "PO-Revision-Date: 2025-10-12 00:00+0000\n"
@@ -341,6 +341,14 @@ msgstr "English voices"
 #: frontend/player.php:382 admin/tts.php:215
 msgid "Pitch"
 msgstr "Pitch"
+
+#: frontend/player.php:189 assets/js/frontend.js:328
+msgid "Pitch (%s)"
+msgstr "Pitch (%s)"
+
+#: frontend/player.php:190 assets/js/frontend.js:329
+msgid "Speed (%s)"
+msgstr "Speed (%s)"
 
 #: frontend/player.php:389
 msgid "Play test sentence"

@@ -1,36 +1,36 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.45
+ * Version: 2.46
  *
  * Changelog:
- * - v2.11: TTS setup panel: tesztmondat gomb + Firefox figyelmeztetés.
- * - v2.10: TTS nyelvválasztó (HU/EN/All) és reszponzív hanglista megjelenítés.
- * - v2.01: TTS setup panel átalakítva:
- *          - Voice és Pitch egy sorban
- *          - Pitch végpontok (0.5 és 2.0) slider mellett
- *          - Language sor eltávolítva (debugba költözött)
- * - v2.0: TTS setup panel és debug kiegészítés.
- *         Új ⚙ setup ikon a beágyazott lejátszóban (csak TTS esetén),
- *         amely megnyit egy külön lebegő panelt (voice selector, pitch, language, debug).
- * - v1.30: TTS ág hozzáadva. Ha nincs MP3 és a beállítás engedi,
- *          akkor a lejátszó data-tts="1" attribútummal jelenik meg.
- *          Debug módban "tts_attempt" decision látható.
- * - v1.29: Bevezetve a hiányzó MP3 kezelés logikája:
- *          - Új admin opciók: tts_enabled, missing_policy, fallback_order
- *          - Döntési fa: MP3 → Fallback (előtte) → TTS → Fallback (utána) → Error/Hide
- *          - Debug módban pontos ág és hiány jelzése a frontendben
- * - v1.22: Supermini UI javítás: címsor teljesen elrejtve, ⇆ és ✕ gomb csak egyszer
- * - v1.21: Szupermini UI átalakítva: címsor nélkül, háromsoros elrendezés (⇆/X, rew/fwd, play/mute).
- * - v1.20: Szupermini mód hozzáadva (play/pause, rew/fwd, mute).
- * - v1.15: Fő lejátszó progress + idő egy sorban, lebegő skálázódik desktop nézetben.
- * - v1.14: Mini mute gomb, lebegő reszponzív fixek.
- * - v1.13: Lebegő reszponzív + egérrel mozgatható.
+ * - v2.11: TTS setup panel adds a test sentence button plus Firefox warning.
+ * - v2.10: TTS language selector (HU/EN/All) with responsive voice list display.
+ * - v2.01: TTS setup panel refined:
+ *          - Voice and Pitch in one row
+ *          - Pitch slider endpoints (0.5 and 2.0) displayed alongside
+ *          - Language row removed (moved to debug section)
+ * - v2.0: Extended TTS setup panel and debug experience.
+ *         Added a ⚙ setup icon in the embedded player (TTS only)
+ *         opening a floating panel (voice selector, pitch, language, debug).
+ * - v1.30: Added the TTS branch. When MP3 is absent and settings allow it,
+ *          the player renders with a data-tts="1" attribute.
+ *          Debug mode highlights the "tts_attempt" decision path.
+ * - v1.29: Introduced missing MP3 handling logic:
+ *          - New admin options: tts_enabled, missing_policy, fallback_order
+ *          - Decision tree: MP3 → Fallback (before) → TTS → Fallback (after) → Error/Hide
+ *          - Debug mode shows the chosen branch and missing asset
+ * - v1.22: Supermini UI fix: hide the title entirely and only show ⇆ and ✕ once.
+ * - v1.21: Supermini UI redesigned without a title bar and a three-row layout (⇆/X, rewind/forward, play/mute).
+ * - v1.20: Added supermini mode (play/pause, rewind/forward, mute).
+ * - v1.15: Main player progress and time combined in a single row, floating player scales on desktop.
+ * - v1.14: Added mini mute button and responsive fixes for the floating layout.
+ * - v1.13: Floating player became responsive with mouse dragging support.
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-// HEAD probe a fájllelérhetőséghez
+// HEAD probe to verify file availability
 if ( ! function_exists('wp_audio_reader_url_exists') ) {
     function wp_audio_reader_url_exists( $url ) {
         $resp = wp_remote_head( $url, array( 'timeout' => 5, 'redirection' => 3 ) );
@@ -65,7 +65,7 @@ add_shortcode( 'audio_reader', function($atts){
     $slug      = $post->post_name;
     $player_id = 'war-player-' . $post->ID;
 
-    // --- 0. lépés: MP3 keresés ---
+    // --- Step 0: search for MP3 ---
     $base_mode = $general['base_mode'] ?? 'uploads';
     $base_path = $general['base_path'] ?? '';
 
@@ -109,26 +109,26 @@ add_shortcode( 'audio_reader', function($atts){
         }
     }
 
-    // --- 1. lépés: fallback before_tts ---
+    // --- Step 1: fallback before_tts ---
     if (empty($source_url) && $atts['fallback']==='before_tts') {
             $source_url   = $general['fallback_global'];
             $decision     = 'fallback_before_tts';        
     }
 
-    // --- 2. lépés: TTS ág ---
+    // --- Step 2: TTS branch ---
     if (empty($source_url) && $atts['tts'] && in_array($atts['missing'], ['tts_error','tts_hide'])) {
         $decision = 'tts_attempt';
         $is_tts   = true;
         // nincs URL, a frontend fogja kezelni
     }
 
-    // --- 3. lépés: fallback after_tts ---
+    // --- Step 3: fallback after_tts ---
     if (empty($source_url) && !$is_tts && $atts['fallback']==='after_tts') {
             $source_url   = $general['fallback_global'];
             $decision     = 'fallback_after_tts';
     }
 
-    // --- 3.1 / 3.2 lépés: Error / Hide ---
+    // --- Step 3.1 / 3.2: Error / Hide ---
     if (empty($source_url) && !$is_tts) {
         if ($atts['missing']==='tts_error' || $atts['missing']==='error_only') {
             if (!empty($general['fallback_global'])) {
@@ -143,10 +143,10 @@ add_shortcode( 'audio_reader', function($atts){
         }
     }
 
-    // --- végső kimenet ---
+    // --- final output ---
     if (empty($source_url) && !$is_tts) {
         if ($decision==='hide_player') {
-            return ''; // teljesen elrejtjük
+            return ''; // hide completely
         }
         $out = '<div style="color:#c00;background:#fee;padding:10px;border:1px solid #caa;">';
         $out .= '<strong>' . esc_html__( 'Error:', 'wp-audio-reader' ) . '</strong> ' . esc_html__( 'No audio source available.', 'wp-audio-reader' ) . '<br>';
@@ -185,6 +185,9 @@ add_shortcode( 'audio_reader', function($atts){
         },
         $speed_steps
     );
+
+    $pitch_label_text = sprintf( __( 'Pitch (%s)', 'wp-audio-reader' ), wp_audio_reader_format_decimal( $tts_pitch, 2 ) );
+    $rate_label_text  = sprintf( __( 'Speed (%s)', 'wp-audio-reader' ), wp_audio_reader_format_decimal( $tts_rate, 2 ) );
 
     if ( isset( $general['tts_volume'] ) ) {
         $tts_volume = max( 0.0, min( 1.0, (float) $general['tts_volume'] ) );
@@ -333,7 +336,7 @@ add_shortcode( 'audio_reader', function($atts){
             <button type="button" class="war-btn war-btn-more" title="<?php echo esc_attr( $button_labels['more'] ); ?>" aria-label="<?php echo esc_attr( $button_labels['more'] ); ?>">ⓘ</button>
         </div>
 
-        <!-- LEBEGŐ PANEL -->
+        <!-- FLOATING PANEL -->
         <div class="war-float" aria-hidden="true">
             <header>
                 <strong class="<?php echo esc_attr( $floating_title_class ); ?>"><span class="war-float-title-text"><?php echo esc_html( $floating_title_text ); ?></span></strong>
@@ -365,7 +368,7 @@ add_shortcode( 'audio_reader', function($atts){
         </div>
 
         <?php if ($is_tts): ?>
-        <!-- v2.01: TTS Setup Panel átalakítva -->
+                    <!-- v2.01: TTS Setup Panel refactored -->
         <div class="war-tts-setup" style="display:none;" data-test-sentence="<?php echo esc_attr__( 'The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' ); ?>">
             <div class="war-tts-line">
                 <label class="war-tts-voice"><?php echo esc_html__( 'Voice', 'wp-audio-reader' ); ?>:
@@ -379,13 +382,13 @@ add_shortcode( 'audio_reader', function($atts){
                     </select>
                 </label>
                 <label class="war-tts-pitch">
-                    <?php echo esc_html__( 'Pitch', 'wp-audio-reader' ); ?>:
+                    <span class="war-tts-label war-tts-pitch-label"><?php echo esc_html( $pitch_label_text ); ?></span>:
                     <span class="min">0.5</span>
                     <input type="range" id="war-tts-pitch" min="0.5" max="2.0" step="0.1" value="<?php echo esc_attr( $tts_pitch ); ?>" title="<?php echo esc_attr( number_format_i18n( $tts_pitch, 1 ) ); ?>" aria-valuetext="<?php echo esc_attr( number_format_i18n( $tts_pitch, 1 ) ); ?>">
                     <span class="max">2.0</span>
                 </label>
                 <label class="war-tts-rate">
-                    <?php echo esc_html__( 'Speed', 'wp-audio-reader' ); ?>:
+                    <span class="war-tts-label war-tts-rate-label"><?php echo esc_html( $rate_label_text ); ?></span>:
                     <span class="min">0.5</span>
                     <input type="range" id="war-tts-rate" min="0.5" max="3.0" step="0.1" value="<?php echo esc_attr( $tts_rate ); ?>" title="<?php echo esc_attr( number_format_i18n( $tts_rate, 1 ) ); ?>" aria-valuetext="<?php echo esc_attr( number_format_i18n( $tts_rate, 1 ) ); ?>">
                     <span class="max">3.0</span>
@@ -413,7 +416,7 @@ add_shortcode( 'audio_reader', function($atts){
                     <?php echo esc_html__( 'Source:', 'wp-audio-reader' ); ?> <code><?php echo esc_html($source_url); ?></code><br>
                 <?php else: ?>
                     <?php echo esc_html__( 'Source:', 'wp-audio-reader' ); ?> <em><?php echo esc_html__( 'TTS (frontend)', 'wp-audio-reader' ); ?></em><br>
-                    <!-- v2.01: Language debug ide került -->
+                    <!-- v2.01: Language debug moved here -->
                     <?php echo esc_html__( 'Lang:', 'wp-audio-reader' ); ?> <?php echo esc_html($general['tts_lang'] ?? $locale); ?><br>
                 <?php endif; ?>
                 <?php if ($tried): ?>

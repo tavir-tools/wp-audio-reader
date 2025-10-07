@@ -1,7 +1,7 @@
 <?php
 /**
  * User activity logging subsystem.
- * Version: 2.45
+ * Version: 2.46
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -220,21 +220,47 @@ function wp_audio_reader_track_user_log_error_frequency( $settings ) {
     }
 
     if ( ! isset( $state['user_error_counts'][ $bucket ] ) ) {
-        $state['user_error_counts'] = array( $bucket => 1 );
+        $state['user_error_counts'][ $bucket ] = 1;
     } else {
         $state['user_error_counts'][ $bucket ]++;
     }
 
-    $count = intval( $state['user_error_counts'][ $bucket ] );
+    $count = max( 1, intval( $state['user_error_counts'][ $bucket ] ) );
+
+    if ( count( $state['user_error_counts'] ) > 48 ) {
+        $state['user_error_counts'] = array_slice( $state['user_error_counts'], -48, null, true );
+    }
+
+    if ( empty( $state['user_error_alerts'] ) || ! is_array( $state['user_error_alerts'] ) ) {
+        $state['user_error_alerts'] = array();
+    }
+
+    $threshold    = max( 1, intval( $settings['error_threshold'] ) );
+    $should_alert = false;
+
+    if ( $count >= $threshold ) {
+        $previous_alert_count = isset( $state['user_error_alerts'][ $bucket ] ) ? intval( $state['user_error_alerts'][ $bucket ] ) : 0;
+        if ( $count > $previous_alert_count ) {
+            $should_alert = true;
+            $state['user_error_alerts'][ $bucket ] = $count;
+        }
+    }
+
+    if ( count( $state['user_error_alerts'] ) > 48 ) {
+        $state['user_error_alerts'] = array_slice( $state['user_error_alerts'], -48, null, true );
+    }
+
     update_option( WP_AUDIO_READER_LOG_STATE_OPTION, $state );
 
-    if ( $count >= intval( $settings['error_threshold'] ) ) {
+    if ( $should_alert ) {
         $message = sprintf(
             __( 'User activity log detected %1$d JavaScript/API errors within the last hour.', 'wp-audio-reader' ),
             $count
         );
         wp_audio_reader_maybe_send_log_email( 'user_errors', __( 'WP Audio Reader user log alert', 'wp-audio-reader' ), $message, $settings );
-        wp_audio_reader_write_admin_log( 'USER_LOG_ALERT', __( 'User Logs', 'wp-audio-reader' ), 'errors', $count, $count, 'warning', $settings, true );
+        $old_value = 'threshold:' . $threshold;
+        $new_value = 'count:' . $count;
+        wp_audio_reader_write_admin_log( 'USER_LOG_ALERT', __( 'User Logs', 'wp-audio-reader' ), 'errors', $old_value, $new_value, 'info', $settings, true );
     }
 }
 
@@ -429,6 +455,11 @@ function wp_audio_reader_quarantine_user_log( $file, $reason, $settings = null )
         return false;
     }
 
+    $reason = wp_audio_reader_sanitize_user_log_string( $reason, 200 );
+    if ( '' === $reason ) {
+        return false;
+    }
+
     $dir = dirname( $file );
     $name = basename( $file );
     $suffix = '.quarantine-' . gmdate( 'Ymd-His' );
@@ -517,9 +548,15 @@ function wp_audio_reader_query_user_log_entries( $args = array(), $settings = nu
     foreach ( $lines as $raw ) {
         $decoded = json_decode( $raw, true );
         if ( null === $decoded || ! is_array( $decoded ) ) {
-            $quarantined = wp_audio_reader_quarantine_user_log( $file, __( 'invalid JSON entry detected', 'wp-audio-reader' ), $settings );
+            $reason      = __( 'invalid JSON entry detected', 'wp-audio-reader' );
+            $quarantined = wp_audio_reader_quarantine_user_log( $file, $reason, $settings );
             if ( $quarantined ) {
-                wp_audio_reader_write_admin_log( 'QUARANTINE', __( 'User Logs', 'wp-audio-reader' ), basename( $file ), 'active', basename( $quarantined ), 'warning', $settings, true );
+                $reason_note = wp_audio_reader_sanitize_user_log_string( $reason, 200 );
+                $new_value   = basename( $quarantined );
+                if ( '' !== $reason_note ) {
+                    $new_value .= ' reason=' . $reason_note;
+                }
+                wp_audio_reader_write_admin_log( 'QUARANTINE', __( 'User Logs', 'wp-audio-reader' ), basename( $file ), 'active', $new_value, 'warning', $settings, true );
             }
             break;
         }

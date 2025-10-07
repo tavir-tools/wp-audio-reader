@@ -188,6 +188,16 @@ function wp_audio_reader_quarantine_log_file( $file, $reason, $settings = null )
         return false;
     }
 
+    if ( ! is_scalar( $reason ) ) {
+        $reason = wp_json_encode( $reason );
+    }
+
+    $reason = preg_replace( '/[\r\n]+/', ' ', wp_strip_all_tags( (string) $reason ) );
+    $reason = trim( (string) $reason );
+    if ( '' === $reason ) {
+        return false;
+    }
+
     $dir = dirname( $file );
     $name = basename( $file );
     $suffix = '.quarantine-' . gmdate( 'Ymd-His' );
@@ -526,6 +536,23 @@ function wp_audio_reader_write_admin_log( $action, $context, $field, $old, $new,
         return false;
     }
 
+    $result = strtolower( (string) $result );
+    if ( '' === $result ) {
+        $result = 'success';
+    }
+
+    if ( ! $force && ! in_array( $result, array( 'error', 'warning' ), true ) ) {
+        if ( wp_audio_reader_log_values_equal( $old, $new ) ) {
+            return false;
+        }
+
+        $formatted_old = wp_audio_reader_format_log_value( $old );
+        $formatted_new = wp_audio_reader_format_log_value( $new );
+        if ( $formatted_old === $formatted_new ) {
+            return false;
+        }
+    }
+
     $dir = wp_audio_reader_resolve_log_directory( $settings );
     if ( ! wp_audio_reader_ensure_log_directory( $dir, $settings ) ) {
         return false;
@@ -563,7 +590,9 @@ function wp_audio_reader_write_admin_log( $action, $context, $field, $old, $new,
 
     $ip = wp_audio_reader_maybe_anonymize_ip( wp_audio_reader_get_ip_address(), $settings );
     $timestamp = wp_date( 'Y-m-d H:i:s', current_time( 'timestamp' ) );
-    $change = wp_audio_reader_format_log_value( $old ) . '→' . wp_audio_reader_format_log_value( $new );
+    $formatted_old = isset( $formatted_old ) ? $formatted_old : wp_audio_reader_format_log_value( $old );
+    $formatted_new = isset( $formatted_new ) ? $formatted_new : wp_audio_reader_format_log_value( $new );
+    $change        = $formatted_old . '→' . $formatted_new;
     $parts = array(
         '[' . $timestamp . ']',
         sprintf( '%s(ID:%d)', $user_name, $user_id ),
@@ -571,7 +600,7 @@ function wp_audio_reader_write_admin_log( $action, $context, $field, $old, $new,
         $context,
         $field,
         $change,
-        strtolower( $result ),
+        $result,
         'ROLE:' . $user_roles,
         'IP:' . $ip,
     );
@@ -781,9 +810,16 @@ function wp_audio_reader_query_log_entries( $args = array(), $settings = null ) 
 
     foreach ( $lines as $raw ) {
         if ( ! wp_audio_reader_is_valid_admin_log_line( $raw ) ) {
-            $quarantined = wp_audio_reader_quarantine_log_file( $file, __( 'corrupted entry detected', 'wp-audio-reader' ), $settings );
+            $reason      = __( 'corrupted entry detected', 'wp-audio-reader' );
+            $quarantined = wp_audio_reader_quarantine_log_file( $file, $reason, $settings );
             if ( $quarantined ) {
-                wp_audio_reader_write_admin_log( 'QUARANTINE', __( 'Admin Logs', 'wp-audio-reader' ), basename( $file ), 'active', basename( $quarantined ), 'warning', $settings, true );
+                $reason_note = preg_replace( '/[\r\n]+/', ' ', wp_strip_all_tags( (string) $reason ) );
+                $reason_note = trim( (string) $reason_note );
+                $new_value   = basename( $quarantined );
+                if ( '' !== $reason_note ) {
+                    $new_value .= ' reason=' . $reason_note;
+                }
+                wp_audio_reader_write_admin_log( 'QUARANTINE', __( 'Admin Logs', 'wp-audio-reader' ), basename( $file ), 'active', $new_value, 'warning', $settings, true );
             }
             break;
         }
