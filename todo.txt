@@ -1,0 +1,100 @@
+WP Audio Reader — Roadmap / TODO
+=================================
+Last updated for v2.45 release (post-2.45 roadmap)
+
+[Status for v2.45]
+--------------------------------
+✔ Fix admin log quarantine / filtering — DONE (2.45): validation now ignores harmless whitespace/BOMs and downloads stay read-only while logging access events.
+✔ Restored admin/user log viewer output with event-type filters plus 10–1000 pagination defaults.
+✔ Unified admin headers under the native WordPress `<h1>` with consistent navigation across all settings pages.
+✔ Version 2.45 metadata, documentation, and translations regenerated for English and Hungarian locales.
+
+[Status for v2.44]
+--------------------------------
+✔ Removed legacy .htaccess rules from the log directory and verified direct access for monthly archives.
+✔ Automatic admin logging now captures per-field before → after deltas across General, TTS, MP3, and Log tabs with immediate cache flushes.
+✔ Email notifications for log corruption/size alerts persist a next-send timestamp to enforce a one-hour cooldown per topic.
+✔ User telemetry only initializes when a player renders and records new Playback Duration summaries plus refined log filtering (type, URL, ranges).
+✔ Documentation, changelog, readme, and language files updated for the 2.44 release footprint.
+
+[Status for v2.42]
+--------------------------------
+✔ Admin and user log viewers default to 10 entries per page with selectable ranges and working filters across archived files.
+✔ Settings saves now record username, role, IP, field deltas, and cache flush integrations for General, TTS, Admin Log, and User Log tabs.
+✔ Cache maintenance entries summarise WordPress, WP Rocket, LiteSpeed, W3 Total Cache, and SiteGround Optimizer flush attempts.
+✔ Frontend telemetry logs play, pause, stop, and close events with cumulative playback time and page metadata into monthly files.
+✔ Floating TTS sliders surface numeric tooltips seeded from admin defaults, and the Help page GitHub link sits beneath the bilingual anchors.
+
+[Status for v2.43]
+--------------------------------
+✔ Updated plugin metadata with WordPress 6.0 / PHP 7.4 requirements and aligned documentation.
+✔ Hardened admin log filtering, pagination totals, and quarantine notices while logging every settings save.
+✔ Reformatted regex examples and the frontend debug overlay to surface the plugin version with clearer tooltips.
+✔ Regenerated POT/PO bundles to include the new strings and verified slider tooltip translations.
+
+[Completed for v2.41]
+--------------------------------
+✔ Admin and user logging suite delivered with pagination, filters, retention cleanup, and download tracking.
+✔ Real-time TTS language switching with synchronized speed presets and expanded slider controls.
+✔ Telemetry captured play, pause, stop, and close events alongside cumulative playback analytics.
+✔ Help centre expanded with regex examples, bilingual anchors, and GitHub reference material.
+✔ Full i18n synchronization, refreshed POT/PO bundles, and locale detection improvements.
+
+[Planning for v2.45]
+--------------------------------
+⏳ Performance optimization for log parsing, pagination, and archive rollover.
+⏳ Evaluate optional database-backed log storage alongside the flat-file archives (with migration tooling).
+⏳ Prototype analytics dashboard panels (charts, filters, CSV/JSON export) fuelled by the richer telemetry.
+⏳ Configurable retention and warning indicators surfaced in the admin with proactive cleanup suggestions.
+⏳ Enhanced appearance presets for floating vs inline players, including high-contrast and low-vision themes.
+
+[Next steps]
+--------------------------------
+⏳ CSV/JSON log export option.
+⏳ Admin visual alerts (warning/error color coding).
+⏳ Enhanced accessibility (keyboard navigation in logs).
+⏳ Future: External TTS provider API integration
+⏳ Future: Advanced theme customization
+
+[Backlog]
+--------------------------------
+- MP3 generation API integration with storage management for generated audio assets.
+- Audio archive view that lists generated MP3 episodes for long-form content.
+- Per-post toggle to choose MP3 or TTS as the default playback source.
+- Playback analytics and visualization dashboard (post-2.41).
+- Hardened path validation and additional security checks around audio lookups.
+- Role-based playback permissions (guest vs. registered listeners).
+- Shortcode parameters to override defaults per `[audio_reader]` embed.
+- Full WCAG 2.1 accessibility audit covering ARIA roles, focus states, and contrast.
+
+[Hungarian summary – nyitott feladatok]
+--------------------------------
+- Appearance customization (player skin opciók, lebegő vs. beágyazott elrendezés finomhangolása).
+- Fejezetjelölők H2/H3 címsorok alapján, hogy a lejátszó tartalomjegyzékként működhessen.
+- Külső TTS szolgáltató integráció (OpenAI/Google stb.) opcionális fallbackként.
+- Admin napló vizualizáció és szűrhető export (diagramok, hibastatisztika).
+- MP3 generáló API integráció és tárhelykezelés a legenerált fájlokhoz.
+- Audio blog könyvtár / archívum a legenerált MP3 epizódok listázásához.
+- Bejegyzésenként állítható MP3 ↔︎ TTS alapértelmezett váltó az adminban.
+- Lejátszási naplózás és hibastatisztika (2.41-es cél teljesítve – következő lépés a vizualizáció).
+- Biztonsági ellenőrzések fájlelérésekre és injekciók elleni védelemre.
+- Felhasználói jogosultságok kezelése (vendég vs regisztrált hallgatók).
+- Shortcode paraméter felülírások az [audio_reader] shortcode-ban (beágyazásonként választható alapbeállítások).
+- Teljes WCAG 2.1 akadálymentesítési audit, ARIA/fókusz viselkedés felülvizsgálata.
+
+[Elvégzett főbb fejlesztések – referenciaként]
+--------------------------------
+- v2.38: Admin napló alrendszer (forgás, megőrzés, letöltés/megtekintés) + i18n audit és kétnyelvű frissítések.
+- v2.36: TTS skip controls / color unification / title customization (független mondatléptetés, sebesség presetek, lebegő címsor animációk).
+- v2.35: Quick TTS teszt áthelyezve a TTS Settings fülre, regex mező formázás (soronkénti megjelenítés), figyelmeztető doboz, kibővített súgó és stílusos példablokkok.
+- Help: detailed TTS rules with examples – v2.32 (kétnyelvű, egymás alatt megjelenő súgóoldal, horgonylinkek, részletes mondat-, rövidítés-, regex- és szelektor-útmutató).
+- i18n audit of buttons – v2.32 (PHP és JS gombfeliratok, tooltippek, hibajelzések egységesen a `wp-audio-reader` szövegdomaindal, frissített POT sablon).
+- Fix exclude selectors not passed to frontend – v2.31 (admin szabályok localize-olva JS-be, debug panel mutatja az aktív listát).
+- TTS debug, defaults, Help examples – v2.31 (HTML attribútum sorok, debug panel bővítés, alapértelmezett hangerők és szabályok szinkronja, egységes TTS teszt gomb, reset funkció).
+- TTS konfiguráció (mondatzáró jelek, rövidítés bővítések, kizáró szelektorok, regex) – v2.30.
+- Mini player (play/pause, mute, seek bar, idő kijelzés).
+- Lebegő player (play/pause, rewind/forward, speed, volume, drag&drop).
+- Error sounds (3 beépített fájl, gombokkal választható).
+- Debug mód (részletes hibaüzenetek és URL-ek).
+- Global fallback URL mező validáció + tesztlejátszás.
+- Fix reszponzív hibák, egységes UI stílus.
