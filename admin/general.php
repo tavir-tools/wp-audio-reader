@@ -1,9 +1,10 @@
 <?php 
 /*
  * Admin – General settings
- * Version: 2.46
+ * Version: 2.48rev0
  *
  * Changelog:
+ * - v2.48rev0: Admin assets use the global plugin version for cache busting.
  * - v1.36:
  *           - Version updated after moving TTS to its own admin tab.
  *           - Script enqueue now uses a dynamic version based on filemtime.
@@ -347,7 +348,7 @@ add_action('admin_enqueue_scripts', function($hook){
             'wp-audio-reader-general',
             WP_AUDIO_READER_URL.'admin/general.js',
             array('jquery', 'wp-i18n'),
-            filemtime(WP_AUDIO_READER_PATH.'admin/general.js'),
+            WP_AUDIO_READER_VERSION,
             true
         );
         wp_set_script_translations( 'wp-audio-reader-general', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );

@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.46
+ * Version: 2.48rev0
  *
  * Changelog:
  * - v2.11: Added TTS setup panel test sentence button plus Firefox warning.
@@ -634,14 +634,20 @@
 
     let isPlaying = false;
     let isMuted   = false;
-    let utter     = null;
-    let userStopped = false;
 
-    let ttsSentences = [];
+    const ttsState = {
+      sentences: [],
+      currentIndex: 0,
+      isPlaying: false,
+      isPaused: false,
+      generationId: 0,
+      pendingCancel: false,
+      utterance: null,
+      userStopped: false,
+    };
+
     let ttsWarnings = [];
     let ttsProcessedText = '';
-    let ttsIndex     = 0;
-    let currentSentenceIndex = 0;
     let ttsVoice     = null;
     const ttsSetup    = root.querySelector(".war-tts-setup");
     const ttsVoiceSel = ttsSetup ? ttsSetup.querySelector("#war-tts-voice") : null;
@@ -723,49 +729,50 @@
     }
 
     function ensureValidTtsIndex(allowEndpoint = false){
-      const total = Math.max(0, ttsSentences.length);
-      if (!Number.isFinite(ttsIndex)) {
-        ttsIndex = 0;
-      }
-      if (ttsIndex < 0) {
-        ttsIndex = 0;
+      const total = Math.max(0, ttsState.sentences.length);
+      let idx = Number.isFinite(ttsState.currentIndex) ? ttsState.currentIndex : 0;
+      if (idx < 0) {
+        idx = 0;
       }
       if (total === 0) {
-        if (ttsIndex !== 0) {
-          ttsIndex = 0;
+        if (idx !== 0) {
+          idx = 0;
         }
-        return 0;
+        ttsState.currentIndex = idx;
+        return idx;
       }
 
-      const normalized = normalizeTtsIndexValue(ttsIndex, total, allowEndpoint);
-      if (normalized !== ttsIndex) {
-        ttsIndex = normalized;
+      const normalized = normalizeTtsIndexValue(idx, total, allowEndpoint);
+      if (normalized !== idx) {
+        idx = normalized;
       }
-      currentSentenceIndex = ttsIndex;
+      ttsState.currentIndex = idx;
       return normalized;
     }
-
-    function delay(ms){
-      return new Promise(resolve => setTimeout(resolve, ms));
-    }
-
-    async function cancelSpeechAndWait(){
-      if (typeof speechSynthesis === 'undefined') {
+    async function flushSpeech(timeoutMs = 800) {
+      if (typeof window === 'undefined' || !window.speechSynthesis) {
+        ttsState.pendingCancel = false;
         return;
       }
-      userStopped = true;
+      ttsState.generationId += 1;
+      ttsState.pendingCancel = true;
+      ttsState.userStopped = true;
       try {
-        speechSynthesis.cancel();
-      } catch (err) {
+        window.speechSynthesis.cancel();
+      } catch (_) {
         /* noop */
       }
-      let attempts = 0;
-      const maxAttempts = 20;
-      while ((speechSynthesis.speaking || speechSynthesis.pending) && attempts < maxAttempts) {
-        await delay(50);
-        attempts += 1;
+
+      const start = Date.now();
+      while ((window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        if (Date.now() - start > timeoutMs) {
+          break;
+        }
+        await new Promise(resolve => setTimeout(resolve, 25));
       }
-      await delay(100);
+      ttsState.pendingCancel = false;
+      ttsState.userStopped = false;
+      ttsState.utterance = null;
     }
 
     function logPlaybackEvent(level, event, extra = {}){
@@ -806,7 +813,7 @@
       const payload = Object.assign({}, extra);
       payload.playback_type = isTTS ? 'tts' : 'mp3';
       if (isTTS) {
-        const totalSentences = Math.max(0, ttsSentences.length);
+        const totalSentences = Math.max(0, ttsState.sentences.length);
         const normalizedIndex = ensureValidTtsIndex(true);
         const safeIndex = totalSentences > 0 ? Math.min(normalizedIndex, totalSentences - 1) : 0;
         payload.position = safeIndex;
@@ -814,6 +821,7 @@
         payload.speed = ttsRate;
         payload.volume = isMuted ? 0 : ttsVolume;
         payload.language = getLangFilter();
+        payload.generationId = ttsState.generationId;
         if (!payload.voice) {
           payload.voice = (ttsVoice && ttsVoice.name) || storedVoiceName || (ttsVoiceSel ? ttsVoiceSel.value : '');
         }
@@ -932,16 +940,29 @@
         btn.textContent = isMuted ? "🔇" : "🔊";
       });
     }
+    function renderSliderToIndex(index){
+      const totalSentences = Math.max(0, ttsState.sentences.length);
+      const normalizedIndex = totalSentences > 0
+        ? Math.max(0, Math.min(Math.floor(index), totalSentences - 1))
+        : 0;
+      const displayIndex = totalSentences === 0
+        ? 0
+        : (index >= totalSentences ? totalSentences : normalizedIndex + 1);
+      if (miniTime) miniTime.textContent = displayIndex + " / " + totalSentences;
+      if (fTime)    fTime.textContent    = displayIndex + " / " + totalSentences;
+      if (miniProg) {
+        miniProg.max = totalSentences;
+        miniProg.value = normalizedIndex;
+      }
+      if (fProg) {
+        fProg.max = totalSentences;
+        fProg.value = normalizedIndex;
+      }
+    }
     function updateTimeUI(){
       if (isTTS) {
-        const totalSentences = Math.max(0, ttsSentences.length);
-        const normalizedIndex = ensureValidTtsIndex(true);
-        const safeIndex = totalSentences > 0 ? Math.min(normalizedIndex, totalSentences - 1) : 0;
-        const displayIndex = totalSentences === 0 ? 0 : (normalizedIndex >= totalSentences ? totalSentences : safeIndex + 1);
-        if (miniTime) miniTime.textContent = displayIndex + " / " + totalSentences;
-        if (fTime)    fTime.textContent    = displayIndex + " / " + totalSentences;
-        if (miniProg) { miniProg.max = totalSentences; miniProg.value = safeIndex; }
-        if (fProg)    { fProg.max    = totalSentences; fProg.value    = safeIndex; }
+        ensureValidTtsIndex(true);
+        renderSliderToIndex(ttsState.currentIndex);
       } else {
         const cur = fmt(audio.currentTime);
         const dur = fmt(audio.duration);
@@ -1148,7 +1169,7 @@
         if (fSpeed) {
           fSpeed.textContent = formatSpeedButtonLabel(normalized);
         }
-        if (isPlaying) {
+        if (isActivelyPlaying()) {
           void ttsRestart();
         }
         if (activeTestSample) {
@@ -1164,15 +1185,19 @@
       ttsRateInp.addEventListener('blur', () => updateRateFromInput(true));
     }
 
-    async function adjustTtsIndexByCount(step){
-      if (!ttsSentences.length) {
+    function isActivelyPlaying(){
+      return ttsState.isPlaying && !ttsState.isPaused;
+    }
+
+    async function stepBy(delta){
+      if (!ttsState.sentences.length) {
         updateTimeUI();
         return;
       }
 
-      const rawStep = Number(step);
+      const rawStep = Number(delta);
       if (!Number.isFinite(rawStep) || rawStep === 0) {
-        if (!isPlaying) {
+        if (!isActivelyPlaying()) {
           updateTimeUI();
         }
         return;
@@ -1183,121 +1208,204 @@
         normalized = rawStep > 0 ? 1 : -1;
       }
 
-      const totalSentences = Math.max(0, ttsSentences.length);
+      const wasPlaying = isActivelyPlaying();
+      await flushSpeech();
+      ttsState.isPlaying = wasPlaying;
+
+      const totalSentences = Math.max(0, ttsState.sentences.length);
       const previous = ensureValidTtsIndex();
       const targetIndex = normalizeTtsIndexValue(previous + normalized, totalSentences);
 
       if (targetIndex === previous) {
-        if (!isPlaying) {
+        if (!wasPlaying) {
           updateTimeUI();
         }
         return;
       }
 
-      const wasPlaying = isPlaying;
-      const hasSpeechEngine = typeof speechSynthesis !== 'undefined';
-      if (hasSpeechEngine && (wasPlaying || speechSynthesis.speaking || speechSynthesis.pending)) {
-        await cancelSpeechAndWait();
-      }
-
-      ttsIndex = targetIndex;
-      currentSentenceIndex = targetIndex;
+      const beforeIndex = previous;
+      ttsState.currentIndex = targetIndex;
+      ensureValidTtsIndex();
       updateTimeUI();
 
-      const delta = targetIndex - previous;
-      const eventName = delta > 0 ? 'STEP_FORWARD' : 'STEP_BACKWARD';
+      if (wasPlaying) {
+        startFromCurrentIndex();
+      } else {
+        renderSliderToIndex(ttsState.currentIndex);
+      }
+
+      const deltaIndex = ttsState.currentIndex - beforeIndex;
+      const eventName = deltaIndex > 0 ? 'STEP_FORWARD' : 'STEP_BACKWARD';
       logPlaybackEvent('INFO', eventName, {
-        index: targetIndex,
-        delta,
+        index_before: beforeIndex,
+        index_after: ttsState.currentIndex,
+        delta: deltaIndex,
+        generationId: ttsState.generationId,
+        wasPlaying,
         timestamp: Date.now(),
       });
+    }
 
-      if (wasPlaying) {
-        ttsSpeakNext();
-      }
+    async function adjustTtsIndexByCount(step){
+      await stepBy(step);
     }
 
     async function ttsRestart(){
-      await cancelSpeechAndWait();
+      const shouldResume = isActivelyPlaying();
+      await flushSpeech();
       ensureValidTtsIndex();
-      currentSentenceIndex = ttsIndex;
-      if (isPlaying) ttsSpeakNext();
+      if (shouldResume) {
+        ttsState.isPlaying = true;
+        ttsState.isPaused = false;
+        startFromCurrentIndex();
+      } else {
+        renderSliderToIndex(ttsState.currentIndex);
+        updateTimeUI();
+      }
     }
 
     function rebuildTtsContent(preservePosition = false){
-      const previousLength = ttsSentences.length;
-      const previousIndex = ttsIndex;
+      const previousLength = ttsState.sentences.length;
+      const previousIndex = ttsState.currentIndex;
 
       ttsWarnings = [];
       const text = extractArticleText(ttsWarnings);
       ttsProcessedText = applyReplacements(text, ttsWarnings);
-      ttsSentences = splitIntoSentences(ttsProcessedText);
+      ttsState.sentences = splitIntoSentences(ttsProcessedText);
 
-      if (preservePosition && ttsSentences.length) {
+      if (preservePosition && ttsState.sentences.length) {
         let targetIndex = 0;
         if (previousLength > 1) {
           const ratio = Math.max(0, Math.min(1, previousIndex / Math.max(previousLength - 1, 1)));
-          targetIndex = Math.round(ratio * Math.max(ttsSentences.length - 1, 0));
+          targetIndex = Math.round(ratio * Math.max(ttsState.sentences.length - 1, 0));
         } else if (previousLength === 1) {
-          targetIndex = Math.min(previousIndex, ttsSentences.length - 1);
+          targetIndex = Math.min(previousIndex, ttsState.sentences.length - 1);
         }
         if (!Number.isFinite(targetIndex)) {
           targetIndex = 0;
         }
-        ttsIndex = normalizeTtsIndexValue(targetIndex, ttsSentences.length);
+        ttsState.currentIndex = normalizeTtsIndexValue(targetIndex, ttsState.sentences.length);
       } else {
-        ttsIndex = 0;
+        ttsState.currentIndex = 0;
       }
 
       ensureValidTtsIndex();
-      currentSentenceIndex = ttsIndex;
       updateTimeUI();
     }
 
-    function ttsSpeakNext(){
-      const totalSentences = Math.max(0, ttsSentences.length);
+    function startFromCurrentIndex(){
+      const totalSentences = Math.max(0, ttsState.sentences.length);
       const normalizedIndex = ensureValidTtsIndex(true);
-      if (normalizedIndex >= totalSentences){
+      if (totalSentences === 0) {
+        ttsState.isPlaying = false;
+        ttsState.isPaused = false;
         isPlaying = false;
         setPlayUI(false);
-        logPlaybackEvent('INFO', 'TTS_COMPLETE');
+        renderSliderToIndex(0);
         return;
       }
-      userStopped = false;
-      const voices = loadVoices();
-      ttsVoice = selectVoice();
+
+      if (normalizedIndex >= totalSentences) {
+        ttsState.isPlaying = false;
+        ttsState.isPaused = false;
+        isPlaying = false;
+        setPlayUI(false);
+        logPlaybackEvent('INFO', 'TTS_COMPLETE', { generationId: ttsState.generationId });
+        return;
+      }
+
+      if (typeof window === 'undefined' || !window.speechSynthesis) {
+        renderSliderToIndex(ttsState.currentIndex);
+        updateTimeUI();
+        ttsState.isPlaying = false;
+        ttsState.isPaused = false;
+        isPlaying = false;
+        setPlayUI(false);
+        return;
+      }
+
+      const gid = ++ttsState.generationId;
       const safeIndex = Math.min(normalizedIndex, totalSentences - 1);
-      ttsIndex = safeIndex;
-      currentSentenceIndex = safeIndex;
-      const sentence = ttsSentences[currentSentenceIndex];
-      utter = new SpeechSynthesisUtterance(sentence);
+      const sentence = ttsState.sentences[safeIndex] || '';
+      if (!sentence) {
+        ttsState.isPlaying = false;
+        ttsState.isPaused = false;
+        isPlaying = false;
+        setPlayUI(false);
+        renderSliderToIndex(safeIndex);
+        return;
+      }
+
+      ttsState.currentIndex = safeIndex;
+      loadVoices();
+      ttsVoice = selectVoice();
+      const utter = new SpeechSynthesisUtterance(sentence);
       utter.voice = ttsVoice;
       utter.pitch = ttsPitch;
       utter.rate  = ttsRate;
       utter.volume = isMuted ? 0 : ttsVolume;
-      utter.onend = ()=>{
-        if (userStopped) return;
-        const nextIndex = normalizeTtsIndexValue(currentSentenceIndex + 1, totalSentences, true);
-        currentSentenceIndex = nextIndex;
-        ttsIndex = nextIndex;
-        updateTimeUI();
-        ttsSpeakNext();
-        logPlaybackEvent('DEBUG', 'TTS_SENTENCE_COMPLETE', { notes: sentence.slice(0, 160) });
-      };
-      utter.onerror = (event)=>{
-        const message = event && event.error ? event.error : __( 'TTS playback error', 'wp-audio-reader' );
-        logPlaybackEvent('ERROR', 'TTS_ERROR', { message });
-      };
-      speechSynthesis.speak(utter);
+
+      ttsState.utterance = utter;
+      ttsState.isPlaying = true;
+      ttsState.isPaused = false;
+      ttsState.userStopped = false;
       isPlaying = true;
       setPlayUI(true);
+      renderSliderToIndex(ttsState.currentIndex);
       updateTimeUI();
-      logPlaybackEvent('DEBUG', 'TTS_SENTENCE', { notes: sentence.slice(0, 160) });
+
+      utter.onend = () => {
+        if (gid !== ttsState.generationId) return;
+        if (ttsState.pendingCancel) return;
+        if (ttsState.userStopped) return;
+
+        const total = Math.max(0, ttsState.sentences.length);
+        const nextIndex = total === 0 ? 0 : Math.min(ttsState.currentIndex + 1, Math.max(total - 1, 0));
+        const reachedEnd = total === 0 || (ttsState.currentIndex >= total - 1 && nextIndex === ttsState.currentIndex);
+        ttsState.currentIndex = nextIndex;
+        renderSliderToIndex(ttsState.currentIndex);
+        updateTimeUI();
+        logPlaybackEvent('DEBUG', 'TTS_SENTENCE_COMPLETE', { notes: sentence.slice(0, 160), generationId: gid });
+
+        if (reachedEnd) {
+          ttsState.isPlaying = false;
+          ttsState.isPaused = false;
+          isPlaying = false;
+          setPlayUI(false);
+          logPlaybackEvent('INFO', 'TTS_COMPLETE', { generationId: gid });
+          return;
+        }
+
+        if (ttsState.isPlaying && !ttsState.pendingCancel) {
+          startFromCurrentIndex();
+        }
+      };
+
+      utter.onerror = (event) => {
+        if (gid !== ttsState.generationId) return;
+        const message = event && event.error ? event.error : __( 'TTS playback error', 'wp-audio-reader' );
+        ttsState.isPlaying = false;
+        ttsState.isPaused = false;
+        isPlaying = false;
+        setPlayUI(false);
+        logPlaybackEvent('ERROR', 'TTS_ERROR', { message, generationId: gid });
+      };
+
+      try {
+        window.speechSynthesis.speak(utter);
+        logPlaybackEvent('DEBUG', 'TTS_SENTENCE', { notes: sentence.slice(0, 160), generationId: gid });
+      } catch (err) {
+        ttsState.isPlaying = false;
+        ttsState.isPaused = false;
+        isPlaying = false;
+        setPlayUI(false);
+        logPlaybackEvent('ERROR', 'TTS_ERROR', { message: err && err.message ? err.message : String(err), generationId: gid });
+      }
 
       if (ttsDebugBox){
         const debugLines = [
           `<strong>${ __( 'TTS Debug', 'wp-audio-reader' ) }</strong>`,
-          sprintf( __( 'Sentence: %1$d/%2$d', 'wp-audio-reader' ), ttsIndex + 1, ttsSentences.length ),
+          sprintf( __( 'Sentence: %1$d/%2$d', 'wp-audio-reader' ), safeIndex + 1, ttsState.sentences.length ),
           sprintf( __( 'Lang: %s', 'wp-audio-reader' ), utter.lang || __( '(auto)', 'wp-audio-reader' ) ),
           sprintf( __( 'Voice: %s', 'wp-audio-reader' ), ttsVoice?.name || __( '(default)', 'wp-audio-reader' ) ),
           sprintf( __( 'Pitch: %s', 'wp-audio-reader' ), formatNumber(utter.pitch) ),
@@ -1344,7 +1452,7 @@
           .join('');
 
         const extractedTextLabel = `<div><strong>${ __( 'Extracted Text:', 'wp-audio-reader' ) }</strong></div>`;
-        const sentenceCount = `<div><strong>${ __( 'Sentence count:', 'wp-audio-reader' ) }</strong> ${ ttsSentences.length }</div>`;
+        const sentenceCount = `<div><strong>${ __( 'Sentence count:', 'wp-audio-reader' ) }</strong> ${ ttsState.sentences.length }</div>`;
         const warningsTitle = ruleMessages.warnings_title || fallbackMessages.warnings_title;
         const warningsBlock = ttsWarnings.length
           ? `<div class="war-tts-warnings"><strong>${escapeHtml(warningsTitle)}</strong><ul>${ttsWarnings.map(msg => `<li>${escapeHtml(msg)}</li>`).join('')}</ul></div>`
@@ -1358,7 +1466,7 @@
           ${rulesBlock}
           <hr>
           ${extractedTextLabel}
-          <pre style="white-space: pre-wrap; font-family: monospace;">${escapeHtml(ttsProcessedText || ttsSentences.join(' '))}</pre>
+          <pre style="white-space: pre-wrap; font-family: monospace;">${escapeHtml(ttsProcessedText || ttsState.sentences.join(' '))}</pre>
           ${sentenceCount}
           ${warningsBlock}
         `;
@@ -1371,11 +1479,11 @@
         return;
       }
       stopTestSample('main_playback_start');
-      if (ttsSentences.length === 0){
+      if (ttsState.sentences.length === 0){
         ttsWarnings = [];
         const text = extractArticleText(ttsWarnings);
         ttsProcessedText = applyReplacements(text, ttsWarnings);
-        ttsSentences = splitIntoSentences(ttsProcessedText);
+        ttsState.sentences = splitIntoSentences(ttsProcessedText);
       }
       const sliderPitch = parseFloat(ttsPitchInp?.value ?? ttsPitch);
       if (Number.isFinite(sliderPitch)) {
@@ -1411,11 +1519,11 @@
         }
         writeStored(TTS_RATE_KEY, formatOneDecimal(normalizedRate));
       }
-      await cancelSpeechAndWait();
+      await flushSpeech();
       ensureValidTtsIndex();
-      currentSentenceIndex = ttsIndex;
-      userStopped = false;
-      ttsSpeakNext();
+      ttsState.isPlaying = true;
+      ttsState.isPaused = false;
+      startFromCurrentIndex();
       let payload = {};
       if (resumeNote) {
         if (typeof resumeNote === 'object' && resumeNote !== null) {
@@ -1424,22 +1532,27 @@
           payload = { notes: resumeNote };
         }
       }
+      payload.index_start = ttsState.currentIndex;
+      payload.generationId = ttsState.generationId;
       logPlaybackEvent('INFO', 'TTS_PLAY', payload);
     }
     function ttsPause(){
-      if (speechSynthesis.speaking) {
-        userStopped = true;
-        speechSynthesis.cancel();
+      if (typeof window !== 'undefined' && window.speechSynthesis) {
+        ttsState.userStopped = true;
+        try { window.speechSynthesis.cancel(); } catch (_) { /* noop */ }
+        void flushSpeech();
       }
+      ttsState.isPaused = true;
+      ttsState.isPlaying = false;
       isPlaying = false;
       setPlayUI(false);
-      logPlaybackEvent('INFO', 'TTS_PAUSE');
+      logPlaybackEvent('INFO', 'TTS_PAUSE', { generationId: ttsState.generationId });
     }
 
     function stopPlayback(reason = 'manual'){
       stopTestSample('player_stop');
       if (isTTS) {
-        if (isPlaying || (typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking)) {
+        if (isActivelyPlaying() || (typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking)) {
           ttsPause();
         }
       } else if (audio) {
@@ -1452,7 +1565,7 @@
 
     function togglePlay(){
       if (isTTS) {
-        if (isPlaying) { ttsPause(); } else { void ttsPlay(); }
+        if (isActivelyPlaying()) { ttsPause(); } else { void ttsPlay(); }
       } else {
         if (audio.paused) {
           audio.play().catch(err => {
@@ -1473,7 +1586,7 @@
       if (isTTS) {
         isMuted = !isMuted;
         updateMuteUI();
-        if (isPlaying) void ttsRestart();
+        if (isActivelyPlaying()) void ttsRestart();
         logPlaybackEvent('INFO', 'TTS_MUTE', { notes: isMuted ? 'muted' : 'unmuted' });
       } else {
         audio.muted=!audio.muted;
@@ -1486,7 +1599,7 @@
     if (smMute)   smMute.addEventListener("click", toggleMute);
 
     function handleTTSProgress(targetIndex){
-      const totalSentences = Math.max(0, ttsSentences.length);
+      const totalSentences = Math.max(0, ttsState.sentences.length);
       if (totalSentences === 0) {
         updateTimeUI();
         return;
@@ -1502,20 +1615,23 @@
       const normalizedTarget = normalizeTtsIndexValue(parsed, totalSentences);
 
       if (normalizedTarget === previous) {
-        if (!isPlaying) {
+        if (!isActivelyPlaying()) {
           updateTimeUI();
         }
         return;
       }
 
-      ttsIndex = normalizedTarget;
-      currentSentenceIndex = normalizedTarget;
-      if (isPlaying) {
-        void ttsRestart();
+      const delta = normalizedTarget - previous;
+      logPlaybackEvent('INFO', 'TTS_SKIP', { delta, generationId: ttsState.generationId });
+
+      if (isActivelyPlaying()) {
+        void stepBy(delta);
       } else {
+        ttsState.currentIndex = normalizedTarget;
+        ensureValidTtsIndex();
+        renderSliderToIndex(ttsState.currentIndex);
         updateTimeUI();
       }
-      logPlaybackEvent('INFO', 'TTS_SKIP', { delta: normalizedTarget - previous });
     }
     if (isTTS){
       if (miniProg) miniProg.addEventListener("input", ()=>{ handleTTSProgress(miniProg.value); });
@@ -1537,7 +1653,7 @@
         ttsVolume = val;
         fVol.value = formatOneDecimal(val);
         writeStored(TTS_VOLUME_KEY, formatOneDecimal(val));
-        if (isPlaying) void ttsRestart();
+        if (isActivelyPlaying()) void ttsRestart();
         logPlaybackEvent('INFO', 'TTS_VOLUME');
       });
       if (fSpeed){
@@ -1555,7 +1671,7 @@
             updateRateLabelDisplay(next);
           }
           writeStored(TTS_RATE_KEY, formatOneDecimal(next));
-          if (isPlaying) void ttsRestart();
+          if (isActivelyPlaying()) void ttsRestart();
           logPlaybackEvent('INFO', 'TTS_SPEED', { speed: next });
         });
       }
@@ -1713,7 +1829,7 @@
           if (activeTestSample) {
             playTtsSample(activeTestSampleText || ttsTestSample, { reason: 'language_change' });
           }
-          const wasPlaying = isPlaying;
+          const wasPlaying = isActivelyPlaying();
           if (wasPlaying) {
             ttsPause();
           } else if (speechSynthesis.speaking) {
@@ -1738,7 +1854,7 @@
           if (activeTestSample) {
             playTtsSample(activeTestSampleText || ttsTestSample, { reason: 'voice_change' });
           }
-          const wasPlaying = isPlaying;
+          const wasPlaying = isActivelyPlaying();
           if (wasPlaying) {
             ttsPause();
           } else if (speechSynthesis.speaking) {
@@ -1763,7 +1879,7 @@
           }
           const sample = ttsTestSample || __( 'The quick brown fox jumps over the lazy dog.', 'wp-audio-reader' );
           if (!sample.trim()) return;
-          if (isPlaying || (isTTS && typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking)) {
+          if (isActivelyPlaying() || (isTTS && typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking)) {
             stopPlayback('tts_demo_sample');
           } else if (speechSynthesis.speaking) {
             const stopped = stopTestSample('replace');
