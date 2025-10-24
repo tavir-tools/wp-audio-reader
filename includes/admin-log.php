@@ -344,11 +344,17 @@ function wp_audio_reader_handle_suspicious_pattern( $context, $field, $pattern, 
     wp_audio_reader_write_admin_log( 'SECURITY_ALERT', $context, $field, $pattern, $pattern, 'warning', $settings, true );
 }
 
-function wp_audio_reader_update_log_state( $updates, $merge = true ) {
+function wp_audio_reader_get_log_state() {
     $state = get_option( WP_AUDIO_READER_LOG_STATE_OPTION, array() );
     if ( ! is_array( $state ) ) {
         $state = array();
     }
+
+    return $state;
+}
+
+function wp_audio_reader_update_log_state( $updates, $merge = true ) {
+    $state = wp_audio_reader_get_log_state();
 
     if ( $merge ) {
         $state = array_merge( $state, $updates );
@@ -362,10 +368,7 @@ function wp_audio_reader_update_log_state( $updates, $merge = true ) {
 }
 
 function wp_audio_reader_add_log_notice( $message, $type = 'error' ) {
-    $state = get_option( WP_AUDIO_READER_LOG_STATE_OPTION, array() );
-    if ( ! is_array( $state ) ) {
-        $state = array();
-    }
+    $state = wp_audio_reader_get_log_state();
 
     if ( empty( $state['notices'] ) || ! is_array( $state['notices'] ) ) {
         $state['notices'] = array();
@@ -384,7 +387,7 @@ function wp_audio_reader_output_log_notices() {
         return;
     }
 
-    $state = get_option( WP_AUDIO_READER_LOG_STATE_OPTION, array() );
+    $state = wp_audio_reader_get_log_state();
     if ( empty( $state['notices'] ) || ! is_array( $state['notices'] ) ) {
         return;
     }
@@ -400,6 +403,27 @@ function wp_audio_reader_output_log_notices() {
 
     $state['notices'] = array();
     update_option( WP_AUDIO_READER_LOG_STATE_OPTION, $state );
+}
+
+function wp_audio_reader_get_log_limit_keys( $type ) {
+    $type = ( 'user' === $type ) ? 'user' : 'admin';
+    $prefix = ( 'admin' === $type ) ? 'admin_log' : 'user_log';
+
+    return array(
+        'email'     => $prefix . '_email_sent',
+        'suspended' => $prefix . '_suspended',
+    );
+}
+
+function wp_audio_reader_reset_log_limit_state( $type ) {
+    $keys = wp_audio_reader_get_log_limit_keys( $type );
+
+    wp_audio_reader_update_log_state(
+        array(
+            $keys['email']     => false,
+            $keys['suspended'] => false,
+        )
+    );
 }
 
 function wp_audio_reader_maybe_send_log_email( $topic, $subject, $message, $settings = null ) {
@@ -558,13 +582,65 @@ function wp_audio_reader_write_admin_log( $action, $context, $field, $old, $new,
         return false;
     }
 
-    $file = wp_audio_reader_get_log_file_path( null, $settings );
-    $max_bytes = (float) $settings['max_size_mb'] * MB_IN_BYTES;
-    if ( $max_bytes > 0 && file_exists( $file ) && filesize( $file ) >= $max_bytes ) {
+    $file        = wp_audio_reader_get_log_file_path( null, $settings );
+    $file_exists = file_exists( $file );
+    $max_bytes   = (float) $settings['max_size_mb'] * MB_IN_BYTES;
+    $state       = wp_audio_reader_get_log_state();
+    $keys        = wp_audio_reader_get_log_limit_keys( 'admin' );
+    $email_sent  = ! empty( $state[ $keys['email'] ] );
+    $suspended   = ! empty( $state[ $keys['suspended'] ] );
+    $size        = $file_exists ? filesize( $file ) : 0;
+    if ( false === $size ) {
+        $size = 0;
+    }
+
+    if ( ! $file_exists || $max_bytes <= 0 || $size < $max_bytes ) {
+        if ( $email_sent || $suspended ) {
+            wp_audio_reader_update_log_state(
+                array(
+                    $keys['email']     => false,
+                    $keys['suspended'] => false,
+                )
+            );
+            $email_sent = false;
+            $suspended  = false;
+        }
+    }
+
+    if ( $max_bytes > 0 && $file_exists && $size >= $max_bytes ) {
         $message = sprintf( __( 'Admin log file reached the configured size limit (%s).', 'wp-audio-reader' ), wp_audio_reader_human_size( $max_bytes ) );
-        wp_audio_reader_add_log_notice( $message, 'warning' );
-        wp_audio_reader_maybe_send_log_email( 'size', __( 'WP Audio Reader admin log limit reached', 'wp-audio-reader' ), $message, $settings );
-        if ( ! $force ) {
+        if ( ! $email_sent ) {
+            wp_audio_reader_add_log_notice( $message, 'warning' );
+            wp_audio_reader_maybe_send_log_email( 'size', __( 'WP Audio Reader admin log limit reached', 'wp-audio-reader' ), $message, $settings );
+            wp_audio_reader_update_log_state( array( $keys['email'] => true ) );
+            $email_sent = true;
+        }
+
+        if ( $size >= ( 2 * $max_bytes ) ) {
+            if ( ! $suspended ) {
+                $timestamp       = wp_date( 'Y-m-d H:i:s', current_time( 'timestamp' ) );
+                $suspension_note = '[SYSTEM] Log suspended due to file size >2x limit.';
+                $parts           = array(
+                    '[' . $timestamp . ']',
+                    'system(ID:0)',
+                    'SYSTEM',
+                    'LOG',
+                    'SUSPEND',
+                    $suspension_note,
+                    'notice',
+                    'ROLE:system',
+                    'IP:-',
+                );
+                $system_line = implode( '|', array_map( 'wp_audio_reader_escape_log_segment', $parts ) ) . "\n";
+                $system_written = file_put_contents( $file, $system_line, FILE_APPEND | LOCK_EX );
+                if ( false === $system_written ) {
+                    $error_message = __( 'Failed to append suspension notice to the WP Audio Reader admin log.', 'wp-audio-reader' );
+                    wp_audio_reader_add_log_notice( $error_message );
+                    wp_audio_reader_maybe_send_log_email( 'write', __( 'WP Audio Reader admin log error', 'wp-audio-reader' ), $error_message, $settings );
+                }
+            }
+
+            wp_audio_reader_update_log_state( array( $keys['suspended'] => true ) );
             return false;
         }
     }
@@ -1059,6 +1135,7 @@ function wp_audio_reader_handle_delete_current_log() {
     if ( @unlink( $file ) ) {
         wp_audio_reader_add_log_notice( __( 'Current admin log file deleted.', 'wp-audio-reader' ), 'success' );
         wp_audio_reader_write_admin_log( 'DELETE_LOG', __( 'Admin Logs', 'wp-audio-reader' ), $basename, 'present', 'deleted', 'success', $settings, true );
+        wp_audio_reader_reset_log_limit_state( 'admin' );
     } else {
         wp_audio_reader_add_log_notice( __( 'Failed to delete the current admin log file.', 'wp-audio-reader' ) );
         wp_audio_reader_write_admin_log( 'DELETE_LOG', __( 'Admin Logs', 'wp-audio-reader' ), $basename, 'present', 'failed', 'error', $settings, true );
