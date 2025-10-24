@@ -5,6 +5,12 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2025-10-20
 Language: hu-HU
 
+## Version 2.48rev0 (2025-10-21)
+
+### Highlights
+- Hardened TTS stepping to flush old utterances, gate callbacks by generation, and restart playback from the exact target sentence on every forward/back jump.
+- Unified admin/frontend asset versioning with WP_AUDIO_READER_VERSION so cache busting follows the plugin release number.
+
 ## Version 2.46 (2025-10-20)
 
 ### Highlights
@@ -60,6 +66,10 @@ Language: hu-HU
 
 ### Detailed release notes (migrated from CHANGELOG.md)
 # WP Audio Reader – Changelog
+
+## 2.48rev0 · 2025-10-21
+- Hardened TTS stepping to flush old utterances, gate callbacks by generation, and restart playback from the requested sentence after every skip.
+- Unified admin/frontend asset versioning with WP_AUDIO_READER_VERSION so cache busting follows the plugin release number.
 
 ## 2.46 · 2025-10-20
 - Reclassified user log alerts as info-level entries with deduplicated counters and threshold context.
