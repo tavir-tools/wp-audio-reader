@@ -1,7 +1,7 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.49
+ * Version: 2.49r1
  *
  * Changelog:
  * - v2.11: TTS setup panel adds a test sentence button plus Firefox warning.

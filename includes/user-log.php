@@ -1,7 +1,7 @@
 <?php
 /**
  * User activity logging subsystem.
- * Version: 2.49
+ * Version: 2.49r1
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
