@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.48rev0
+ * Version: 2.49
  *
  * Changelog:
  * - v2.11: Added TTS setup panel test sentence button plus Firefox warning.

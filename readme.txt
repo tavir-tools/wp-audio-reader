@@ -1,11 +1,11 @@
-=== WP Audio Reader 2.48rev0 ===
+=== WP Audio Reader 2.49 ===
 Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 6.0
 Tested up to: 6.8.2
 Requires PHP: 8.1
-Stable tag: 2.48rev0
+Stable tag: 2.49
 Last updated: 2025-10-21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -30,7 +30,7 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Automatic English/Hungarian detection based on the current WordPress locale with translation-ready strings and bundled templates.
 
-== Highlights in 2.48rev0 ==
+== Highlights in 2.49 ==
 
 * Deterministic TTS stepping now guarantees stop → step → play sequencing with generation guards so forward/back jumps always restart at the intended sentence even during rapid clicks.
 * All enqueued CSS/JS assets share the WP_AUDIO_READER_VERSION constant for predictable cache busting across admin and frontend screens.
@@ -147,7 +147,8 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 
 == Changelog ==
 
-= 2.48rev0 =
+= 2.49 =
+* Fix: Frontend TTS regex rule parsing now trims trailing semicolons and filters invalid flags to avoid SyntaxError / JSON parse cascades from malformed rule input.
 * Fix: Deterministic TTS stepping during playback with generation-based guards to drop stale callbacks.
 * Maintenance: Asset versions now stay aligned with WP_AUDIO_READER_VERSION for consistent cache busting.
 

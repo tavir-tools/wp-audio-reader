@@ -3,7 +3,7 @@
 Plugin Name: WP Audio Reader by TavIR
 Plugin URI: https://www.tavir.hu/wp-audio-reader
 Description: Adds MP3 and TTS playback to posts and pages with floating player, multilingual controls, and activity logging.
-Version: 2.48rev0
+Version: 2.49
 Author: TavIR (Robert Cseh)
 Author URI: https://www.tavir.hu/
 Text Domain: wp-audio-reader
@@ -11,12 +11,12 @@ Domain Path: /languages
 Requires at least: 6.0
 Tested up to: 6.8.2
 Requires PHP: 8.1
-Stable tag: 2.48rev0
+Stable tag: 2.49
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.48rev0' );
+define( 'WP_AUDIO_READER_VERSION', '2.49' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
@@ -225,6 +225,7 @@ function wp_audio_reader_parse_regex_rules( $raw, $defaults ) {
             continue;
         }
         list( $pattern, $replacement ) = array_map( 'trim', explode( '=>', $line, 2 ) );
+        $pattern = rtrim( $pattern, " ;\t\n\r\0\x0B" );
         if ( '' === $pattern ) {
             continue;
         }
@@ -236,9 +237,11 @@ function wp_audio_reader_parse_regex_rules( $raw, $defaults ) {
             'raw'         => $pattern,
         );
 
-        if ( preg_match( '#^/(.*?)/(\w*)$#', $pattern, $matches ) ) {
+        if ( preg_match( '#^/(.*?)/([a-zA-Z]*)$#', $pattern, $matches ) ) {
+            $flags = strtolower( $matches[2] );
+            $flags = preg_replace( '/[^dgimsuvy]/', '', $flags );
             $regex['pattern'] = $matches[1];
-            $regex['flags']   = $matches[2] !== '' ? $matches[2] : 'g';
+            $regex['flags']   = '' !== $flags ? $flags : 'g';
         }
 
         $parsed[] = $regex;
