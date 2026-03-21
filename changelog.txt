@@ -2,8 +2,15 @@ WP Audio Reader — CHANGELOG
 =================================
 
 Project: WP Audio Reader (MP3 + TTS player)
-Generated: 2025-10-20
+Generated: 2026-03-21
 Language: hu-HU
+
+## Version 2.49r1 (2026-03-21)
+
+### Highlights
+- Version references updated from 2.49 to 2.49r1 across plugin metadata and related files.
+- Added built-in Help intro documentation for WordPress embedding, shortcode usage, supported formats, and shortcode parameter options.
+- Corrected remaining English text in the Hungarian Help section to Hungarian.
 
 ## Version 2.49 (2025-10-21)
 
