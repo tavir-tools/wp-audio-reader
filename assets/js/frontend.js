@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.49r1
+ * Version: 2.49r2
  *
  * Changelog:
  * - v2.11: Added TTS setup panel test sentence button plus Firefox warning.
@@ -41,7 +41,61 @@
 (function(){
   const { __, sprintf } = wp.i18n;
 
-  const loggingConfig = window.wp_audio_reader_logging || {};
+  function safeSerialize(value){
+    const seen = new WeakSet();
+    try {
+      return JSON.stringify(value, (key, current) => {
+        if (typeof current === 'object' && current !== null) {
+          if (seen.has(current)) {
+            return '[Circular]';
+          }
+          seen.add(current);
+        }
+        if (typeof current === 'function') {
+          return `[Function:${current.name || 'anonymous'}]`;
+        }
+        if (current instanceof Error) {
+          return {
+            name: current.name || 'Error',
+            message: current.message || '',
+            stack: current.stack || ''
+          };
+        }
+        if (typeof current === 'bigint') {
+          return `${String(current)}n`;
+        }
+        return current;
+      });
+    } catch (err) {
+      try {
+        return String(value);
+      } catch (_) {
+        return '[Unserializable]';
+      }
+    }
+  }
+
+  function normalizeLocalizedObject(value, fallback = {}){
+    if (value && typeof value === 'object') {
+      return value;
+    }
+    if (typeof value !== 'string') {
+      return fallback;
+    }
+    const trimmed = value.trim();
+    if (!trimmed) {
+      return fallback;
+    }
+    const normalized = trimmed.endsWith(';') ? trimmed.slice(0, -1).trim() : trimmed;
+    try {
+      const parsed = JSON.parse(normalized);
+      return (parsed && typeof parsed === 'object') ? parsed : fallback;
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  const loggingConfig = normalizeLocalizedObject(window.wp_audio_reader_logging, {});
   const LOG_LEVELS = { ERROR: 0, INFO: 1, DEBUG: 2 };
   const loggingEnabled = !!loggingConfig.enabled;
   const currentLogLevel = LOG_LEVELS[String(loggingConfig.level || 'INFO').toUpperCase()] ?? LOG_LEVELS.INFO;
@@ -129,7 +183,7 @@
       /* ignore */
     }
 
-    const scalarKeys = ['playback_type', 'message', 'stack', 'source', 'notes', 'language', 'voice', 'trigger'];
+    const scalarKeys = ['playback_type', 'message', 'stack', 'source', 'notes', 'language', 'voice', 'trigger', 'error_name', 'event_type', 'page_url', 'referrer'];
     scalarKeys.forEach(key => {
       if (data[key] !== undefined && data[key] !== null) {
         payload[key] = data[key];
@@ -144,23 +198,37 @@
       }
     });
 
-    const objectKeys = ['context', 'debug', 'errors'];
+    const objectKeys = ['context', 'debug', 'errors', 'bridge', 'player_state', 'source_meta', 'error_details', 'rejection'];
     objectKeys.forEach(key => {
       if (data[key] !== undefined && data[key] !== null) {
         payload[key] = data[key];
       }
     });
 
+    payload.document_ready_state = (typeof document !== 'undefined' && document.readyState) ? document.readyState : '';
+    payload.current_script = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) ? document.currentScript.src : '';
+    payload.user_agent = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+    payload.platform = (typeof navigator !== 'undefined' && navigator.platform) ? navigator.platform : '';
+    payload.post_id = data.post_id !== undefined ? data.post_id : null;
+    payload.backend = data.backend || null;
+    payload.line = normalizeNumber(data.line);
+    payload.column = normalizeNumber(data.column);
+
+    if (payload.line === undefined) delete payload.line;
+    if (payload.column === undefined) delete payload.column;
+
     const body = new URLSearchParams({
       action: loggingConfig.action || 'wp_audio_reader_user_event',
       nonce: loggingConfig.nonce || '',
-      payload: JSON.stringify(payload)
+      payload: safeSerialize(payload)
     });
 
     if (options.useBeacon && navigator.sendBeacon) {
       navigator.sendBeacon(loggingConfig.ajaxUrl, body.toString());
       return;
     }
+
+    if (!loggingConfig.ajaxUrl) return;
 
     fetch(loggingConfig.ajaxUrl, {
       method: 'POST',
@@ -169,13 +237,55 @@
     }).catch(() => {});
   }
 
+  function collectBridgeSnapshot(){
+    const webkit = (typeof window !== 'undefined' && window.webkit) ? window.webkit : null;
+    const handlers = webkit && webkit.messageHandlers ? webkit.messageHandlers : null;
+    return {
+      has_webkit: !!webkit,
+      has_message_handlers: !!handlers,
+      handler_keys: handlers ? Object.keys(handlers).slice(0, 25) : [],
+      has_autofill_callback_handler: (typeof window !== 'undefined' && typeof window._AutofillCallbackHandler !== 'undefined')
+    };
+  }
+
+  function normalizeErrorDetails(err){
+    if (!err) return null;
+    if (err instanceof Error) {
+      return {
+        name: err.name || 'Error',
+        message: err.message || '',
+        stack: err.stack || ''
+      };
+    }
+    if (typeof err === 'object') {
+      return {
+        object: safeSerialize(err)
+      };
+    }
+    return {
+      value: String(err)
+    };
+  }
+
   if (loggingEnabled) {
     window.addEventListener('error', (evt) => {
       if (!evt) return;
+      const err = evt.error || null;
       logEvent('ERROR', 'JS_ERROR', {
-        message: evt.message || 'Unknown error',
+        message: evt.message || (err && err.message) || 'Unknown error',
+        error_name: err && err.name ? err.name : 'Error',
         source: evt.filename || (evt.target && evt.target.src) || '',
-        stack: evt.error && evt.error.stack ? evt.error.stack : ''
+        stack: err && err.stack ? err.stack : '',
+        line: evt.lineno || 0,
+        column: evt.colno || 0,
+        event_type: evt.type || 'error',
+        context: {
+          page_url: pageUrl,
+          referrer: pageReferrer,
+          timestamp: new Date().toISOString()
+        },
+        bridge: collectBridgeSnapshot(),
+        error_details: normalizeErrorDetails(err)
       });
     });
 
@@ -185,7 +295,16 @@
       const message = reason && reason.message ? reason.message : (reason ? String(reason) : 'Unhandled promise rejection');
       logEvent('ERROR', 'PROMISE_REJECTION', {
         message,
-        stack: reason && reason.stack ? reason.stack : ''
+        error_name: reason && reason.name ? reason.name : 'UnhandledRejection',
+        stack: reason && reason.stack ? reason.stack : '',
+        event_type: evt.type || 'unhandledrejection',
+        rejection: {
+          reason_type: reason === null ? 'null' : typeof reason,
+          reason_message: reason && reason.message ? reason.message : '',
+          reason_stack: reason && reason.stack ? reason.stack : '',
+          serialized_reason: safeSerialize(reason)
+        },
+        bridge: collectBridgeSnapshot()
       });
     });
 
@@ -199,11 +318,16 @@
               return arg.message || arg.toString();
             }
             if (typeof arg === 'object') {
-              return JSON.stringify(arg);
+              return safeSerialize(arg);
             }
             return String(arg);
           }).join(' ');
-          logEvent('ERROR', 'CONSOLE_ERROR', { message, debug: args.slice(1) });
+          logEvent('ERROR', 'CONSOLE_ERROR', {
+            message,
+            event_type: 'console.error',
+            debug: { arguments: safeSerialize(args.slice(1)) },
+            bridge: collectBridgeSnapshot()
+          });
         } catch (err) {
           /* ignore */
         }
@@ -233,7 +357,7 @@
     });
   }
 
-  const rawRuleData = window.wp_audio_reader_tts_rules || {};
+  const rawRuleData = normalizeLocalizedObject(window.wp_audio_reader_tts_rules, {});
   const pluginVersion = String(rawRuleData.version || loggingConfig.version || '').trim();
   const defaultsData = rawRuleData.defaults || {};
   const defaultRuleData = {
@@ -600,6 +724,7 @@
 
   function initPlayer(root){
     const isTTS = root.dataset.tts === "1";
+    const postId = root.dataset.postId ? String(root.dataset.postId) : '';
     const audio = isTTS ? null : root.querySelector(".war-audio");
 
     const miniPlay  = root.querySelector(".war-mini .war-btn-play");
@@ -822,6 +947,18 @@
         payload.volume = isMuted ? 0 : ttsVolume;
         payload.language = getLangFilter();
         payload.generationId = ttsState.generationId;
+        payload.backend = (typeof window !== 'undefined' && window.speechSynthesis) ? 'speechSynthesis' : 'none';
+        payload.player_state = {
+          is_playing: !!ttsState.isPlaying,
+          is_paused: !!ttsState.isPaused,
+          is_muted: !!isMuted,
+          sentence_count: totalSentences,
+          current_index: safeIndex
+        };
+        payload.source_meta = {
+          has_processed_text: !!ttsProcessedText,
+          warning_count: Array.isArray(ttsWarnings) ? ttsWarnings.length : 0
+        };
         if (!payload.voice) {
           payload.voice = (ttsVoice && ttsVoice.name) || storedVoiceName || (ttsVoiceSel ? ttsVoiceSel.value : '');
         }
@@ -830,7 +967,9 @@
         payload.duration = Number.isFinite(audio.duration) ? audio.duration : undefined;
         payload.speed = audio.playbackRate || 1;
         payload.volume = audio.muted ? 0 : audio.volume;
+        payload.backend = 'html5_audio';
       }
+      payload.post_id = postId || null;
       if (tracker && tracker.total > 0) {
         payload.playtime = normalizeNumber(tracker.total);
       }
