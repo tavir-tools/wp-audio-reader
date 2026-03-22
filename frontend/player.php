@@ -1,7 +1,7 @@
 <?php
 /*
  * Frontend Player
- * Version: 2.49r1
+ * Version: 2.49r2
  *
  * Changelog:
  * - v2.11: TTS setup panel adds a test sentence button plus Firefox warning.
@@ -199,6 +199,7 @@ add_shortcode( 'audio_reader', function($atts){
     $root_attrs = array(
         'class="wp-audio-reader"',
         'id="' . esc_attr( $player_id ) . '"',
+        'data-post-id="' . esc_attr( $post->ID ) . '"',
         'data-volume="' . esc_attr( $volume_value ) . '"',
         'data-mp3-default-volume="' . esc_attr( $mp3_volume ) . '"',
         'data-mp3-skip="' . esc_attr( $mp3_skip ) . '"',

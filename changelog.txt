@@ -5,6 +5,13 @@ Project: WP Audio Reader (MP3 + TTS player)
 Generated: 2026-03-21
 Language: hu-HU
 
+## Version 2.49r2 (2026-03-22)
+
+### Highlights
+- Fixed TTS frontend JavaScript/runtime failure points by hardening localized object handling and avoiding unsafe JSON parsing paths when incoming data is malformed.
+- Expanded JS error telemetry payloads with detailed runtime metadata (error name/message/stack, source URL, line/column, event type, timestamp, page/referrer, user agent/platform, readyState/currentScript, rejection details, and TTS player state/context fields).
+- Added defensive bridge/environment snapshots and safe serialization (including circular references) so logging remains stable in WebView/in-app browser contexts where webkit/message handlers/autofill bridge objects may be missing.
+
 ## Version 2.49r1 (2026-03-21)
 
 ### Highlights
