@@ -1,10 +1,10 @@
 <?php 
 /*
  * Admin – General settings
- * Version: 2.49r1
+ * Version: 2.49.r3
  *
  * Changelog:
- * - v2.49r1: Admin assets use the global plugin version for cache busting.
+ * - v2.49.r3: Admin assets use the global plugin version for cache busting.
  * - v1.36:
  *           - Version updated after moving TTS to its own admin tab.
  *           - Script enqueue now uses a dynamic version based on filemtime.

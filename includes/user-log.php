@@ -1,7 +1,7 @@
 <?php
 /**
  * User activity logging subsystem.
- * Version: 2.49r1
+ * Version: 2.49.r3
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -157,6 +157,35 @@ function wp_audio_reader_sanitize_user_log_string( $value, $limit = 400 ) {
     }
 
     return $value;
+}
+
+function wp_audio_reader_sanitize_user_log_detail_value( $value, $depth = 0 ) {
+    if ( $depth >= 6 ) {
+        return wp_audio_reader_sanitize_user_log_string( $value, 4000 );
+    }
+
+    if ( is_array( $value ) ) {
+        $clean = array();
+        foreach ( $value as $key => $item ) {
+            $clean_key          = is_string( $key ) ? wp_audio_reader_sanitize_user_log_string( $key, 120 ) : $key;
+            $clean[ $clean_key ] = wp_audio_reader_sanitize_user_log_detail_value( $item, $depth + 1 );
+        }
+        return $clean;
+    }
+
+    if ( is_object( $value ) ) {
+        return wp_audio_reader_sanitize_user_log_detail_value( (array) $value, $depth + 1 );
+    }
+
+    if ( is_bool( $value ) || null === $value || is_int( $value ) ) {
+        return $value;
+    }
+
+    if ( is_float( $value ) ) {
+        return is_finite( $value ) ? $value : null;
+    }
+
+    return wp_audio_reader_sanitize_user_log_string( $value, 4000 );
 }
 
 function wp_audio_reader_cleanup_user_logs( $settings = null, $manual = false ) {
@@ -377,15 +406,53 @@ function wp_audio_reader_write_user_log( $level, $event, $data = array(), $setti
     }
 
     $details = array();
-    $extra_keys = array( 'message', 'stack', 'source', 'context', 'debug', 'notes', 'errors', 'client_timestamp' );
+    if ( isset( $data['details'] ) ) {
+        $normalized_details = wp_audio_reader_sanitize_user_log_detail_value( $data['details'] );
+        if ( is_array( $normalized_details ) ) {
+            $details = $normalized_details;
+        }
+    }
+
+    $extra_keys = array(
+        'message',
+        'stack',
+        'source',
+        'context',
+        'debug',
+        'notes',
+        'errors',
+        'client_timestamp',
+        'bridge',
+        'player_state',
+        'source_meta',
+        'error_details',
+        'rejection',
+    );
     foreach ( $extra_keys as $key ) {
         if ( isset( $data[ $key ] ) ) {
-            $details[ $key ] = wp_audio_reader_sanitize_user_log_string( $data[ $key ] );
+            $details[ $key ] = wp_audio_reader_sanitize_user_log_detail_value( $data[ $key ] );
         }
     }
 
     if ( isset( $data['trigger'] ) && '' !== $data['trigger'] ) {
         $details['trigger'] = wp_audio_reader_sanitize_user_log_string( $data['trigger'], 80 );
+    }
+
+    $browser_identifier = isset( $data['browser_identifier'] ) ? wp_audio_reader_sanitize_user_log_string( $data['browser_identifier'], 120 ) : '';
+    $os_identifier      = isset( $data['os_identifier'] ) ? wp_audio_reader_sanitize_user_log_string( $data['os_identifier'], 120 ) : '';
+    if ( '' !== $browser_identifier || '' !== $os_identifier ) {
+        $existing_notes = isset( $details['notes'] ) ? wp_audio_reader_sanitize_user_log_string( $details['notes'], 4000 ) : '';
+        $env_parts      = array();
+        if ( '' !== $browser_identifier ) {
+            $env_parts[] = 'browser=' . $browser_identifier;
+        }
+        if ( '' !== $os_identifier ) {
+            $env_parts[] = 'os=' . $os_identifier;
+        }
+        $env_note = 'client[' . implode( '; ', $env_parts ) . ']';
+        $details['notes'] = '' !== $existing_notes
+            ? wp_audio_reader_sanitize_user_log_string( $existing_notes . ' | ' . $env_note, 4000 )
+            : $env_note;
     }
 
     $page = array();

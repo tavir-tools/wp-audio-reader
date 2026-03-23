@@ -1,11 +1,11 @@
-=== WP Audio Reader 2.49r1 ===
+=== WP Audio Reader 2.49.r3 ===
 Contributors: TavIR
 Plugin URI: https://github.com/tavir/wp-audio-reader
 Tags: audio, mp3, player, wordpress, tts, accessibility, text-to-speech
 Requires at least: 6.0
 Tested up to: 6.8.2
 Requires PHP: 8.1
-Stable tag: 2.49r1
+Stable tag: 2.49.r3
 Last updated: 2026-03-21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -30,10 +30,10 @@ WP Audio Reader automatically attaches an audio player to every post and page. I
 * Translation workflow keeps `.mo` binaries out of version control—WordPress generates them during installation while `.po` and `.pot` stay tracked.
 * Automatic English/Hungarian detection based on the current WordPress locale with translation-ready strings and bundled templates.
 
-== Highlights in 2.49r1 ==
+== Highlights in 2.49.r3 ==
 
-* Deterministic TTS stepping now guarantees stop → step → play sequencing with generation guards so forward/back jumps always restart at the intended sentence even during rapid clicks.
-* All enqueued CSS/JS assets share the WP_AUDIO_READER_VERSION constant for predictable cache busting across admin and frontend screens.
+* JS user-event log notes now append compact browser/OS identifiers (`client[browser=...; os=...]`) while preserving existing note content.
+* Follow-up frontend logging hardening for the recent TTS/frontend localization fixes.
 
 == Highlights in 2.46 ==
 
@@ -146,6 +146,10 @@ Yes. Place `.po` files inside the `languages` directory (WordPress will generate
 2. Admin settings pages (General, TTS, Help).
 
 == Changelog ==
+
+= 2.49.r3 =
+* JS event log notes now include browser and operating system identifiers without removing existing notes content.
+* Follow-up logging refinement after the recent frontend/TTS robustness fixes.
 
 = 2.49r1 =
 * Fix: Frontend TTS regex rule parsing now trims trailing semicolons and filters invalid flags to avoid SyntaxError / JSON parse cascades from malformed rule input.
