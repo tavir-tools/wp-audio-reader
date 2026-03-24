@@ -2,8 +2,14 @@ WP Audio Reader — CHANGELOG
 =================================
 
 Project: WP Audio Reader (MP3 + TTS player)
-Generated: 2026-03-21
+Generated: 2026-03-23
 Language: hu-HU
+
+## Version 2.49.r3 (2026-03-23)
+
+### Highlights
+- JS user-event log notes now append browser and OS identifiers in a stable compact format while preserving existing notes content.
+- Follow-up logging refinement aligned with the recent frontend/TTS localization hardening release.
 
 ## Version 2.49r2 (2026-03-22)
 

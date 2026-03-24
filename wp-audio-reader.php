@@ -3,7 +3,7 @@
 Plugin Name: WP Audio Reader by TavIR
 Plugin URI: https://www.tavir.hu/wp-audio-reader
 Description: Adds MP3 and TTS playback to posts and pages with floating player, multilingual controls, and activity logging.
-Version: 2.49r2
+Version: 2.49.r3
 Author: TavIR (Robert Cseh)
 Author URI: https://www.tavir.hu/
 Text Domain: wp-audio-reader
@@ -11,12 +11,12 @@ Domain Path: /languages
 Requires at least: 6.0
 Tested up to: 6.8.2
 Requires PHP: 8.1
-Stable tag: 2.49r2
+Stable tag: 2.49.r3
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'WP_AUDIO_READER_VERSION', '2.49r2' );
+define( 'WP_AUDIO_READER_VERSION', '2.49.r3' );
 define( 'WP_AUDIO_READER_PATH', plugin_dir_path(__FILE__) );
 define( 'WP_AUDIO_READER_URL', plugin_dir_url(__FILE__) );
 
@@ -334,6 +334,22 @@ function wp_audio_reader_normalize_skip_count( $value, $default = 1 ) {
     return $normalized;
 }
 
+function wp_audio_reader_prepare_localized_data( $value ) {
+    if ( is_array( $value ) ) {
+        $prepared = array();
+        foreach ( $value as $key => $item ) {
+            $prepared[ $key ] = wp_audio_reader_prepare_localized_data( $item );
+        }
+        return $prepared;
+    }
+
+    if ( is_string( $value ) ) {
+        return wp_check_invalid_utf8( $value, true );
+    }
+
+    return $value;
+}
+
 function wp_audio_reader_get_tts_rules_for_frontend() {
     $defaults = wp_audio_reader_get_default_tts_rules();
     $options  = get_option( 'wp_audio_reader_tts', array() );
@@ -558,13 +574,13 @@ function wp_audio_reader_enqueue_frontend_assets() {
     wp_localize_script(
         'wp-audio-reader-frontend',
         'wp_audio_reader_tts_rules',
-        wp_audio_reader_get_tts_rules_for_frontend()
+        wp_audio_reader_prepare_localized_data( wp_audio_reader_get_tts_rules_for_frontend() )
     );
     if ( function_exists( 'wp_audio_reader_get_user_log_frontend_config' ) ) {
         wp_localize_script(
             'wp-audio-reader-frontend',
             'wp_audio_reader_logging',
-            wp_audio_reader_get_user_log_frontend_config()
+            wp_audio_reader_prepare_localized_data( wp_audio_reader_get_user_log_frontend_config() )
         );
     }
     wp_set_script_translations( 'wp-audio-reader-frontend', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );

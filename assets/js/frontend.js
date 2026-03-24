@@ -1,6 +1,6 @@
 /*
  * WP Audio Reader – Frontend
- * Version: 2.49r2
+ * Version: 2.49.r3
  *
  * Changelog:
  * - v2.11: Added TTS setup panel test sentence button plus Firefox warning.
@@ -103,6 +103,46 @@
   const pageUrl = window.location && window.location.href ? String(window.location.href) : '';
   const pageTitle = typeof document !== 'undefined' && document.title ? String(document.title) : '';
   const pageReferrer = typeof document !== 'undefined' && document.referrer ? String(document.referrer) : '';
+  const clientIdentifiers = (() => {
+    const unknown = { browser: '', os: '' };
+    if (typeof navigator === 'undefined') return unknown;
+
+    const ua = navigator.userAgent ? String(navigator.userAgent) : '';
+    const uaData = navigator.userAgentData || null;
+    const rawPlatform = (uaData && uaData.platform) ? String(uaData.platform) : (navigator.platform ? String(navigator.platform) : '');
+
+    const detectBrowser = () => {
+      if (uaData && Array.isArray(uaData.brands) && uaData.brands.length) {
+        const preferred = uaData.brands.find(item => item && item.brand && item.brand !== 'Not;A Brand') || uaData.brands[0];
+        if (preferred && preferred.brand) {
+          return String(preferred.brand);
+        }
+      }
+      if (/Edg\//.test(ua)) return 'Edge';
+      if (/OPR\//.test(ua) || /Opera/.test(ua)) return 'Opera';
+      if (/Chrome\//.test(ua) || /CriOS\//.test(ua)) return 'Chrome';
+      if (/Firefox\//.test(ua) || /FxiOS\//.test(ua)) return 'Firefox';
+      if (/Safari\//.test(ua) && !/Chrome\//.test(ua) && !/CriOS\//.test(ua)) return 'Safari';
+      if (/MSIE|Trident\//.test(ua)) return 'IE';
+      return '';
+    };
+
+    const detectOs = () => {
+      const source = `${rawPlatform} ${ua}`.toLowerCase();
+      if (source.includes('windows')) return 'Windows';
+      if (source.includes('android')) return 'Android';
+      if (source.includes('iphone') || source.includes('ipad') || source.includes('ipod') || source.includes('ios')) return 'iOS';
+      if (source.includes('mac')) return 'macOS';
+      if (source.includes('cros')) return 'ChromeOS';
+      if (source.includes('linux')) return 'Linux';
+      return '';
+    };
+
+    return {
+      browser: detectBrowser(),
+      os: detectOs()
+    };
+  })();
   const sessionId = (() => {
     const storageKey = 'wp_audio_reader_session_id';
     try {
@@ -174,6 +214,12 @@
 
     payload.page_url = pageUrl;
     payload.page_title = pageTitle;
+    if (clientIdentifiers.browser) {
+      payload.browser_identifier = clientIdentifiers.browser;
+    }
+    if (clientIdentifiers.os) {
+      payload.os_identifier = clientIdentifiers.os;
+    }
     if (pageReferrer) {
       payload.referrer = pageReferrer;
     }
@@ -183,7 +229,7 @@
       /* ignore */
     }
 
-    const scalarKeys = ['playback_type', 'message', 'stack', 'source', 'notes', 'language', 'voice', 'trigger', 'error_name', 'event_type', 'page_url', 'referrer'];
+    const scalarKeys = ['playback_type', 'message', 'stack', 'source', 'notes', 'language', 'voice', 'trigger', 'error_name', 'event_type', 'page_url', 'referrer', 'browser_identifier', 'os_identifier'];
     scalarKeys.forEach(key => {
       if (data[key] !== undefined && data[key] !== null) {
         payload[key] = data[key];
