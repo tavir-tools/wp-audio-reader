@@ -1,6 +1,6 @@
 /*
- * WP Audio Reader – TTS Settings JS
- * Version: 2.49.r3
+ * WP Audio Reader - TTS Settings JS
+ * Version: 4.1
  *
  * Provides:
  * - Voice list loading
@@ -9,7 +9,7 @@
  * - Validation (regex filters + rate/pitch ranges)
  *
  * Changelog:
- * - v1.36M: Added validation for Rate / Pitch ranges (0.5–2.0).
+ * - v1.36M: Added validation for Rate / Pitch ranges (0.5-2.0).
  * - v1.36: Removed fallback validation (field removed from PHP).
  */
 (function($){
@@ -168,3 +168,10 @@
 
   });
 })(jQuery);
+
+
+
+
+
+
+

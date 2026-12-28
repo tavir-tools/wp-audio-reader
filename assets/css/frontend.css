@@ -1,30 +1,30 @@
 /*  
- * WP Audio Reader – CSS
- * Version: 2.49r1
+ * WP Audio Reader - CSS
+ * Version: 4.1
  *
  * Changelog:
- * - v2.11: TTS tesztgomb és figyelmeztetés stílusai (Firefox / nem támogatott).
- * - v2.10: TTS setup panel szélességkorlát mobilon a hangválasztóhoz.
- * - v20.1: TTS setup panel átalakítva:
- *          - Voice és Pitch egy sorban (.war-tts-line)
- *          - Pitch végpont értékek slider mellett (0.5 és 2.0)
- *          - Language sor eltávolítva (debugba költözött)
- * - v20.0: TTS setup panel és debug stílusok hozzáadva.
- * - v1.28: Asztali nézetben a középre-alul pozíciót csak nyitáskor állítjuk be (JS),
- *          CSS oldalról nem kényszerítjük váltásnál.
- * - v1.27: Asztali elrendezésnél alapból középen alul nyílik meg a lebegő player.
- *          Biztonsági margóval bent marad az ablakban.
- * - v1.26: Mobil elrendezés (max 600px): lebegő középen alul, szupermini jobb alul. Drag nincs mobilon.
- * - v1.24: Lebegő címsor max 40 karakter (CSS ellipsis), szupermini felső sor keskenyebb.
- * - v1.23: Szupermini módban a .war-float méretét csökkentjük (supermini-active class).
- * - v1.22: Szupermini módban a címsor (.war-float strong) elrejtve.
- * - v1.21: Szupermini elrendezés átalakítva (három sor: ⇆/X, rew/fwd, play/mute). Balra zárt, kompakt méret.
- * - v1.20: Szupermini mód stílusok + váltógomb (⇆).
- * - v1.16: Lebegő playerből kivéve a reszponzív logika. Fix szélesség: az ablak legkeskenyebb méretének ~80%-a.
- *          Egérrel továbbra is mozgatható. Fő player változatlan, progress és idő egy sorban.
- * - v1.15: Progress és idő egy sorban. Lebegő player skálázódó méret.
- * - v1.14: Mini playerhez mute gomb, reszponzív javítás.
- * - v1.13: Reszponzív lebegő player, mozgatható egérrel.
+ * - v2.11: TTS tesztgomb Ă©s figyelmeztetĂ©s stĂ­lusai (Firefox / nem tamogatott).
+ * - v2.10: TTS setup panel szĂ©lessĂ©gkorlat mobilon a hangvalasztĂłhoz.
+ * - v20.1: TTS setup panel atalakĂ­tva:
+ *          - Voice Ă©s Pitch egy sorban (.war-tts-line)
+ *          - Pitch vĂ©gpont Ă©rtĂ©kek slider mellett (0.5 Ă©s 2.0)
+ *          - Language sor eltavolĂ­tva (debugba kĂ¶ltĂ¶zĂ¶tt)
+ * - v20.0: TTS setup panel Ă©s debug stĂ­lusok hozzaadva.
+ * - v1.28: Asztali nĂ©zetben a kĂ¶zĂ©pre-alul pozĂ­ciĂłt csak nyitaskor allĂ­tjuk be (JS),
+ *          CSS oldalrĂłl nem kĂ©nyszerĂ­tjĂĽk valtasnal.
+ * - v1.27: Asztali elrendezĂ©snĂ©l alapbĂłl kĂ¶zĂ©pen alul nyĂ­lik meg a lebegĹ‘ player.
+ *          Biztonsagi margĂłval bent marad az ablakban.
+ * - v1.26: Mobil elrendezĂ©s (max 600px): lebegĹ‘ kĂ¶zĂ©pen alul, szupermini jobb alul. Drag nincs mobilon.
+ * - v1.24: LebegĹ‘ cĂ­msor max 40 karakter (CSS ellipsis), szupermini felsĹ‘ sor keskenyebb.
+ * - v1.23: Szupermini mĂłdban a .war-float mĂ©retĂ©t csĂ¶kkentjĂĽk (supermini-active class).
+ * - v1.22: Szupermini mĂłdban a cĂ­msor (.war-float strong) elrejtve.
+ * - v1.21: Szupermini elrendezĂ©s atalakĂ­tva (harom sor: <>/X, rew/fwd, play/mute). Balra zart, kompakt mĂ©ret.
+ * - v1.20: Szupermini mĂłd stĂ­lusok + valtĂłgomb (<>).
+ * - v1.16: LebegĹ‘ playerbĹ‘l kivĂ©ve a reszponzĂ­v logika. Fix szĂ©lessĂ©g: az ablak legkeskenyebb mĂ©retĂ©nek ~80%-a.
+ *          EgĂ©rrel tovabbra is mozgathatĂł. FĹ‘ player valtozatlan, progress Ă©s idĹ‘ egy sorban.
+ * - v1.15: Progress Ă©s idĹ‘ egy sorban. LebegĹ‘ player skalazĂłdĂł mĂ©ret.
+ * - v1.14: Mini playerhez mute gomb, reszponzĂ­v javĂ­tas.
+ * - v1.13: ReszponzĂ­v lebegĹ‘ player, mozgathatĂł egĂ©rrel.
  */
 
 .wp-audio-reader {
@@ -55,14 +55,19 @@
   color: #111;
   display: grid;
   place-items: center;
+  font-family: ui-sans-serif, system-ui, "Segoe UI Symbol", "Segoe UI Emoji", "Segoe UI", Arial, sans-serif;
   font-size: 15px;
+  font-weight: 400;
   line-height: 1;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
 }
 .wp-audio-reader .war-btn-play { width: 40px; height: 32px; }
 .wp-audio-reader .war-btn-mute { width: 36px; height: 28px; font-size: 16px; }
 .wp-audio-reader .war-btn-more { width: 36px; height: 28px; }
-/* v20.0: új setup ikon méret */
-.wp-audio-reader .war-btn-setup { width: 36px; height: 28px; }
+/* v20.0: Ăşj setup ikon mĂ©ret */
+.wp-audio-reader .war-btn-setup { width: 36px; height: 28px; font-size: 17px; }
 .wp-audio-reader .war-progress {
   flex: 1;
   accent-color: var(--war-accent);
@@ -73,10 +78,10 @@
   white-space: nowrap;
 }
 
-/* === Lebegő panel === */
+/* === LebegĹ‘ panel === */
 .wp-audio-reader .war-float {
   position: fixed;
-  /* v1.28: asztalin JS állítja középre nyitáskor → itt csak alapbeállítás */
+  /* v1.28: asztalin JS allĂ­tja kĂ¶zĂ©pre nyitaskor -> itt csak alapbeallĂ­tas */
   background: #111;
   color: #fff;
   border-radius: 12px;
@@ -100,7 +105,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 40ch;       /* v1.24 módosítás: címsor max 40 karakter */
+  max-width: 40ch;       /* v1.24 mĂłdosĂ­tas: cĂ­msor max 40 karakter */
   display: block;
 }
 
@@ -174,7 +179,7 @@
   line-height: 1;
 }
 
-/* v1.20 módosítás: váltógomb stílus */
+/* v1.20 mĂłdosĂ­tas: valtĂłgomb stĂ­lus */
 .wp-audio-reader .war-float .war-float-toggle {
   background: #222;
   border: 1px solid #333;
@@ -186,7 +191,7 @@
   line-height: 1;
 }
 
-/* Lebegő vezérlők */
+/* LebegĹ‘ vezĂ©rlĹ‘k */
 .wp-audio-reader .war-float .controls {
   display: flex;
   align-items: center;
@@ -206,7 +211,7 @@
 .wp-audio-reader .war-float .war-btn-speed { width: 50px; margin-left: auto; }
 .wp-audio-reader .war-float .war-btn-mute { width: 44px; font-size: 18px; }
 
-/* Lebegő alsó sor */
+/* LebegĹ‘ alsĂł sor */
 .wp-audio-reader .war-float .bottom {
   display: flex;
   align-items: center;
@@ -228,7 +233,7 @@
   accent-color: var(--war-accent);
 }
 
-/* v1.21 módosítás: Szupermini UI új elrendezés */
+/* v1.21 mĂłdosĂ­tas: Szupermini UI Ăşj elrendezĂ©s */
 .wp-audio-reader .war-float .war-supermini {
   display: none;
   flex-direction: column;
@@ -255,7 +260,7 @@
   width: 44px;
   font-size: 16px;
 }
-/* v1.24 módosítás: felső sor keskenyebb */
+/* v1.24 mĂłdosĂ­tas: felsĹ‘ sor keskenyebb */
 .wp-audio-reader .war-float .war-supermini .sm-top {
   justify-content: flex-start;
   width: auto;
@@ -267,13 +272,13 @@
   font-size: 14px;
 }
 
-/* v1.22 módosítás: címsor elrejtése szuperminiben */
+/* v1.22 mĂłdosĂ­tas: cĂ­msor elrejtĂ©se szuperminiben */
 .wp-audio-reader .war-float .war-supermini ~ .war-float-title,
 .wp-audio-reader .war-float .war-supermini .war-float-title {
   display: none !important;
 }
 
-/* v1.23-v1.24 módosítás: szupermini méret kompakt */
+/* v1.23-v1.24 mĂłdosĂ­tas: szupermini mĂ©ret kompakt */
 .wp-audio-reader .war-float.supermini-active {
   width: auto !important;
   max-width: 220px;
@@ -291,9 +296,9 @@
   min-width: 36px;
 }
 
-/* v1.26-28 módosítás: Mobil elrendezés */
+/* v1.26-28 mĂłdosĂ­tas: Mobil elrendezĂ©s */
 @media (max-width: 600px) {
-  /* Lebegő középen alul */
+  /* LebegĹ‘ kĂ¶zĂ©pen alul */
   .wp-audio-reader .war-float {
     left: 50% !important;
     transform: translateX(-50%);
@@ -304,7 +309,7 @@
     width: 95vw !important;
   }
 
-  /* Szupermini jobb alsó sarok */
+  /* Szupermini jobb alsĂł sarok */
   .wp-audio-reader .war-float.supermini-active {
     left: auto !important;
     right: 8px !important;
@@ -315,7 +320,7 @@
   }
 }
 
-/* === v20.1: TTS Setup Panel átalakítva === */
+/* === v20.1: TTS Setup Panel atalakĂ­tva === */
 .wp-audio-reader .war-tts-setup {
   margin: 0.5rem 0;
   padding: 0.75rem;
@@ -453,3 +458,122 @@
     align-items: flex-start;
   }
 }
+.wp-audio-reader .war-chapters {
+  margin: 0.45rem 0 0.55rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #d6dee8;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #1f2937;
+  max-height: 170px;
+  overflow-y: auto;
+}
+.wp-audio-reader .war-chapters strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 12px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: #475569;
+}
+.wp-audio-reader .war-chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+.wp-audio-reader .war-chapter-row {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wp-audio-reader .war-chapter-row::before,
+.wp-audio-reader .war-chapter-row::marker {
+  content: none !important;
+  display: none !important;
+}
+.wp-audio-reader .war-chapters .war-chapter-sub {
+  padding-left: 0.75rem;
+}
+.wp-audio-reader .war-chapters button {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.25rem;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0.02rem 0;
+  border: 0;
+  background: transparent;
+  color: #0f172a;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+}
+.wp-audio-reader .war-chapters-small {
+  margin: 0.3rem 0 0.35rem;
+  padding: 0.35rem 0.45rem;
+  max-height: 110px;
+  font-size: 11px;
+}
+.wp-audio-reader .war-chapters-small strong {
+  font-size: 11px;
+  margin-bottom: 0.15rem;
+}
+.wp-audio-reader .war-chapters-small button {
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0.2rem;
+}
+.wp-audio-reader .war-chapters-small .war-chapter-sub {
+  padding-left: 0.55rem;
+}
+.wp-audio-reader .war-chapter-number {
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wp-audio-reader .war-chapter-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wp-audio-reader .war-chapters button:hover,
+.wp-audio-reader .war-chapters button:focus-visible {
+  color: #0b5cad;
+  text-decoration: underline;
+  outline: none;
+}
+@media (max-width: 600px) {
+  .wp-audio-reader .war-chapters {
+    max-height: 130px;
+  }
+}
+.wp-audio-reader:focus-visible,
+.wp-audio-reader button:focus-visible,
+.wp-audio-reader input:focus-visible,
+.wp-audio-reader select:focus-visible {
+  outline: 3px solid #0b5cad;
+  outline-offset: 3px;
+}
+.wp-audio-reader .war-tts-setup .war-tts-toggles {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.wp-audio-reader .war-tts-setup .war-tts-chapters {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.wp-audio-reader .war-tts-setup .war-tts-chapters input {
+  margin: 0;
+}
+

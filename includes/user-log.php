@@ -1,9 +1,12 @@
 <?php
 /**
- * User activity logging subsystem.
- * Version: 2.49.r3
+ * WP Audio Reader - User Log
+ *
+ * Version: 4.2
+ * Source: https://www.tavir.hu/wp-audio-reader
+ * Author: TavIR (Robert Cseh)
+ * Date: 2026-07-03
  */
-
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -924,9 +927,20 @@ function wp_audio_reader_handle_user_log_ajax() {
 
     check_ajax_referer( 'wp_audio_reader_user_log', 'nonce' );
 
+    $client_key = 'wp_audio_reader_user_log_' . md5( wp_audio_reader_get_ip_address() . '|' . ( $_SERVER['HTTP_USER_AGENT'] ?? '' ) );
+    $hits       = (int) get_transient( $client_key );
+    if ( $hits >= 120 ) {
+        wp_send_json_error( array( 'message' => __( 'Too many log events.', 'wp-audio-reader' ) ), 429 );
+    }
+    set_transient( $client_key, $hits + 1, MINUTE_IN_SECONDS );
+
     $payload = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : '';
     if ( '' === $payload ) {
         wp_send_json_error( array( 'message' => __( 'Missing payload.', 'wp-audio-reader' ) ), 400 );
+    }
+
+    if ( strlen( (string) $payload ) > 65536 ) {
+        wp_send_json_error( array( 'message' => __( 'Payload too large.', 'wp-audio-reader' ) ), 413 );
     }
 
     $decoded = json_decode( $payload, true );
@@ -984,3 +998,12 @@ function wp_audio_reader_get_user_log_frontend_config() {
         'errorLimit'   => intval( $settings['error_threshold'] ),
     );
 }
+
+
+
+
+
+
+
+
+

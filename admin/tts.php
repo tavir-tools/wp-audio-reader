@@ -1,20 +1,12 @@
-<?php 
-/*
- * Admin – TTS Settings
- * Version: 2.49.r3
+<?php
+/**
+ * WP Audio Reader - Admin TTS Settings
  *
- * Provides detailed configuration for TTS:
- * - Language selection
- * - Rate / Pitch
- * - Sample sentence playback
- * - Regex filters
- * - Sentence segmentation rules
- *
- * Removed in 1.36:
- * - Language & Voice Fallback (moved out)
- * - Debug toggle
+ * Version: 4.2
+ * Source: https://www.tavir.hu/wp-audio-reader
+ * Author: TavIR (Robert Cseh)
+ * Date: 2026-07-03
  */
-
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function wp_audio_reader_format_regex_rules_text( $value ) {
@@ -150,8 +142,8 @@ function wp_audio_reader_render_tts_page() {
         <?php wp_audio_reader_admin_header( 'tts' ); ?>
         <h1><?php echo esc_html__( 'TTS Settings', 'wp-audio-reader' ); ?></h1>
         <div class="notice notice-warning is-dismissible wp-audio-reader-tts-warning" role="alert">
-            <p><?php echo esc_html__( '⚠ Incorrect regex or selector may break playback. Use Reset to defaults if broken.', 'wp-audio-reader' ); ?></p>
-            <p><?php echo esc_html__( '⚠ Hungarian notice: incorrect regex or selector can break playback. Click Reset to defaults if something goes wrong.', 'wp-audio-reader' ); ?></p>
+            <p><?php echo esc_html__( 'Warning: Incorrect regex or selector may break playback. Use Reset to defaults if broken.', 'wp-audio-reader' ); ?></p>
+            <p><?php echo esc_html__( 'Warning: Hungarian notice: incorrect regex or selector can break playback. Click Reset to defaults if something goes wrong.', 'wp-audio-reader' ); ?></p>
             <button type="button" class="notice-dismiss" aria-label="<?php echo esc_attr__( 'Dismiss this notice.', 'wp-audio-reader' ); ?>">
                 <span class="screen-reader-text"><?php echo esc_html__( 'Dismiss this notice.', 'wp-audio-reader' ); ?></span>
             </button>
@@ -166,8 +158,8 @@ function wp_audio_reader_render_tts_page() {
                     <th><?php echo esc_html__( 'Primary Language', 'wp-audio-reader' ); ?></th>
                     <td>
                         <select name="wp_audio_reader_tts[tts_lang]">
-                            <option value="en-US" <?php selected($opts['tts_lang'],'en-US'); ?>><?php echo esc_html__( 'English – US (en-US)', 'wp-audio-reader' ); ?></option>
-                            <option value="en-GB" <?php selected($opts['tts_lang'],'en-GB'); ?>><?php echo esc_html__( 'English – UK (en-GB)', 'wp-audio-reader' ); ?></option>
+                            <option value="en-US" <?php selected($opts['tts_lang'],'en-US'); ?>><?php echo esc_html__( 'English - US (en-US)', 'wp-audio-reader' ); ?></option>
+                            <option value="en-GB" <?php selected($opts['tts_lang'],'en-GB'); ?>><?php echo esc_html__( 'English - UK (en-GB)', 'wp-audio-reader' ); ?></option>
                             <option value="hu-HU" <?php selected($opts['tts_lang'],'hu-HU'); ?>><?php echo esc_html__( 'Hungarian (hu-HU)', 'wp-audio-reader' ); ?></option>
                         </select>
                         <br>
@@ -244,8 +236,8 @@ function wp_audio_reader_render_tts_page() {
                     <th><?php echo esc_html__( 'Available playback speeds', 'wp-audio-reader' ); ?></th>
                     <td>
                         <input type="text" id="wp-audio-reader-tts-speed-steps" name="wp_audio_reader_tts[speed_steps]" value="<?php echo esc_attr( $opts['speed_steps'] ); ?>" class="regular-text" placeholder="0.75, 1.0, 1.25, 1.5, 2.0">
-                        <p class="description"><?php echo esc_html__( 'Comma separated playback speed presets (0.5 – 3.0, one decimal). Applies to both MP3 and TTS players.', 'wp-audio-reader' ); ?></p>
-                        <p class="description"><?php echo esc_html__( 'Comma-separated playback speeds (0.5 – 3.0; one decimal place). Applies to both MP3 and TTS players.', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Comma separated playback speed presets (0.5 - 3.0, one decimal). Applies to both MP3 and TTS players.', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'Comma-separated playback speeds (0.5 - 3.0; one decimal place). Applies to both MP3 and TTS players.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
 
@@ -255,7 +247,7 @@ function wp_audio_reader_render_tts_page() {
                     <th scope="row"><label for="wp-audio-reader-sentence-endings"><?php echo esc_html__( 'Sentence segmentation rules', 'wp-audio-reader' ); ?></label></th>
                     <td>
                         <textarea id="wp-audio-reader-sentence-endings" name="wp_audio_reader_tts[sentence_endings]" rows="2" style="width:100%;font-family:monospace;" data-default="<?php echo esc_attr( $sentence_default ); ?>"><?php echo esc_textarea( $sentence_value ); ?></textarea>
-                        <p class="description"><?php echo esc_html__( 'List the punctuation marks that end a sentence (separate by spaces or commas). Leave empty to fall back to the default set (. ! ? … : ;). Numbers like 3.3 are treated as decimals, not sentence endings.', 'wp-audio-reader' ); ?></p>
+                        <p class="description"><?php echo esc_html__( 'List the punctuation marks that end a sentence (separate by spaces or commas). Leave empty to fall back to the default set (. ! ? ... : ;). Numbers like 3.3 are treated as decimals, not sentence endings.', 'wp-audio-reader' ); ?></p>
                     </td>
                 </tr>
                 <tr>
@@ -349,3 +341,11 @@ add_action('admin_enqueue_scripts', function($hook){
         wp_set_script_translations( 'wp-audio-reader-tts', 'wp-audio-reader', WP_AUDIO_READER_PATH . 'languages' );
     }
 });
+
+
+
+
+
+
+
+

@@ -1,4 +1,12 @@
 <?php
+/**
+ * WP Audio Reader - Admin Log
+ *
+ * Version: 4.2
+ * Source: https://www.tavir.hu/wp-audio-reader
+ * Author: TavIR (Robert Cseh)
+ * Date: 2026-07-03
+ */
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -51,8 +59,8 @@ function wp_audio_reader_sanitize_log_directory( $path ) {
     $allowed[] = wp_normalize_path( WP_AUDIO_READER_PATH );
 
     foreach ( $allowed as $base ) {
-        $base = untrailingslashit( $base );
-        if ( 0 === strpos( $path, $base ) ) {
+        $base = untrailingslashit( wp_normalize_path( $base ) );
+        if ( $path === $base || 0 === strpos( $path, trailingslashit( $base ) ) ) {
             return $path;
         }
     }
@@ -149,7 +157,7 @@ function wp_audio_reader_escape_log_segment( $value ) {
 
     $value = (string) $value;
     $value = wp_strip_all_tags( $value );
-    $value = str_replace( array( '\r', '\n', '|' ), array( ' ', ' ', '¦' ), $value );
+    $value = str_replace( array( '\r', '\n', '|' ), array( ' ', ' ', 'Ă‚Â¦' ), $value );
 
     return trim( $value );
 }
@@ -225,13 +233,13 @@ function wp_audio_reader_format_log_value( $value ) {
     } elseif ( is_bool( $value ) ) {
         $formatted = $value ? '1' : '0';
     } elseif ( null === $value ) {
-        $formatted = '∅';
+        $formatted = 'Ă˘Ââ€¦';
     } else {
         $formatted = (string) $value;
     }
 
     if ( '' === trim( $formatted ) ) {
-        $formatted = '∅';
+        $formatted = 'Ă˘Ââ€¦';
     }
 
     return $formatted;
@@ -333,7 +341,7 @@ function wp_audio_reader_handle_suspicious_pattern( $context, $field, $pattern, 
     }
 
     $message = sprintf(
-        __( 'Suspicious input detected for %1$s → %2$s (pattern: %3$s).', 'wp-audio-reader' ),
+        __( 'Suspicious input detected for %1$s -> %2$s (pattern: %3$s).', 'wp-audio-reader' ),
         $context,
         $field,
         $pattern
@@ -472,6 +480,31 @@ function wp_audio_reader_maybe_send_log_email( $topic, $subject, $message, $sett
     }
 }
 
+function wp_audio_reader_write_log_protection_file( $path, $contents ) {
+    if ( file_exists( $path ) ) {
+        $existing = file_get_contents( $path );
+        if ( $existing === $contents ) {
+            return true;
+        }
+    }
+
+    return false !== file_put_contents( $path, $contents, LOCK_EX );
+}
+
+function wp_audio_reader_protect_log_directory( $dir ) {
+    $dir = untrailingslashit( $dir );
+
+    $htaccess = "# WP Audio Reader log protection\n<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Deny from all\n</IfModule>\n";
+    $web_config = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<configuration>\n  <system.webServer>\n    <security>\n      <authorization>\n        <remove users=\"*\" roles=\"\" verbs=\"\" />\n        <add accessType=\"Deny\" users=\"*\" />\n      </authorization>\n    </security>\n  </system.webServer>\n</configuration>\n";
+    $index = "<!doctype html>\n<html><head><meta charset=\"utf-8\"><title>Forbidden</title></head><body>Forbidden</body></html>\n";
+
+    $ok = wp_audio_reader_write_log_protection_file( trailingslashit( $dir ) . '.htaccess', $htaccess );
+    $ok = wp_audio_reader_write_log_protection_file( trailingslashit( $dir ) . 'web.config', $web_config ) && $ok;
+    $ok = wp_audio_reader_write_log_protection_file( trailingslashit( $dir ) . 'index.html', $index ) && $ok;
+
+    return $ok;
+}
+
 function wp_audio_reader_ensure_log_directory( $dir, $settings = null ) {
     if ( ! wp_mkdir_p( $dir ) ) {
         $message = __( 'WP Audio Reader could not create the admin log directory.', 'wp-audio-reader' );
@@ -480,9 +513,10 @@ function wp_audio_reader_ensure_log_directory( $dir, $settings = null ) {
         return false;
     }
 
-    $htaccess = trailingslashit( $dir ) . '.htaccess';
-    if ( file_exists( $htaccess ) ) {
-        @unlink( $htaccess );
+    if ( ! wp_audio_reader_protect_log_directory( $dir ) ) {
+        $message = __( 'WP Audio Reader could not write log directory protection files.', 'wp-audio-reader' );
+        wp_audio_reader_add_log_notice( $message, 'warning' );
+        wp_audio_reader_maybe_send_log_email( 'directory_protection', __( 'WP Audio Reader log protection warning', 'wp-audio-reader' ), $message, $settings );
     }
 
     return true;
@@ -668,7 +702,7 @@ function wp_audio_reader_write_admin_log( $action, $context, $field, $old, $new,
     $timestamp = wp_date( 'Y-m-d H:i:s', current_time( 'timestamp' ) );
     $formatted_old = isset( $formatted_old ) ? $formatted_old : wp_audio_reader_format_log_value( $old );
     $formatted_new = isset( $formatted_new ) ? $formatted_new : wp_audio_reader_format_log_value( $new );
-    $change        = $formatted_old . '→' . $formatted_new;
+    $change        = $formatted_old . '->' . $formatted_new;
     $parts = array(
         '[' . $timestamp . ']',
         sprintf( '%s(ID:%d)', $user_name, $user_id ),
@@ -756,7 +790,7 @@ function wp_audio_reader_parse_log_line( $raw ) {
             $ip_value = trim( substr( $segment, 3 ) );
             continue;
         }
-        if ( '' === $change && ( false !== strpos( $segment, '→' ) || false !== strpos( $segment, '->' ) ) ) {
+        if ( '' === $change && ( false !== strpos( $segment, '->' ) || false !== strpos( $segment, '->' ) ) ) {
             $change = $segment;
             continue;
         }
@@ -790,8 +824,8 @@ function wp_audio_reader_parse_log_line( $raw ) {
         $change = '';
     }
 
-    if ( false === strpos( $change, '→' ) && false !== strpos( $change, '->' ) ) {
-        $change = str_replace( '->', '→', $change );
+    if ( false === strpos( $change, '->' ) && false !== strpos( $change, '->' ) ) {
+        $change = str_replace( '->', '->', $change );
     }
 
     $entry = array(
@@ -1334,7 +1368,7 @@ function wp_audio_reader_admin_bar_log_alert( $admin_bar ) {
     $admin_bar->add_node(
         array(
             'id'    => 'wp-audio-reader-log-alert',
-            'title' => '⚠ ' . esc_html__( 'Audio Reader logs require attention', 'wp-audio-reader' ),
+            'title' => 'Warning: ' . esc_html__( 'Audio Reader logs require attention', 'wp-audio-reader' ),
             'href'  => $href,
             'meta'  => array(
                 'title' => implode( ' | ', $messages ),
@@ -1355,4 +1389,13 @@ function wp_audio_reader_admin_bar_log_alert( $admin_bar ) {
     }
 }
 add_action( 'admin_bar_menu', 'wp_audio_reader_admin_bar_log_alert', 200 );
+
+
+
+
+
+
+
+
+
 

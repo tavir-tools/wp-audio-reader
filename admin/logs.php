@@ -1,11 +1,19 @@
 <?php
+/**
+ * WP Audio Reader - Admin Logs
+ *
+ * Version: 4.2
+ * Source: https://www.tavir.hu/wp-audio-reader
+ * Author: TavIR (Robert Cseh)
+ * Date: 2026-07-03
+ */
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
 /*
- * Admin – Logs
- * Version: 2.49.r3
+ * Admin - Logs
+ * Version: 4.2
  */
 
 function wp_audio_reader_render_logs_page() {
@@ -271,7 +279,7 @@ function wp_audio_reader_render_logs_page() {
             </form>
 
             <?php if ( ! empty( $user_status['over_limit'] ) ) : ?>
-                <div class="notice notice-error"><p><?php echo esc_html__( '⚠ User log file exceeds the configured size. Please download or clear it.', 'wp-audio-reader' ); ?></p></div>
+                <div class="notice notice-error"><p><?php echo esc_html__( 'Warning: User log file exceeds the configured size. Please download or clear it.', 'wp-audio-reader' ); ?></p></div>
             <?php elseif ( ! empty( $user_status['near_limit'] ) && $user_status['max_size'] > 0 ) : ?>
                 <div class="notice notice-warning"><p><?php printf( esc_html__( 'User activity log is %1$s%% of the configured limit (%2$s). Consider rotating or downloading it.', 'wp-audio-reader' ), esc_html( number_format_i18n( $user_status['percent'], 1 ) ), esc_html( $user_status['max_size_hr'] ) ); ?></p></div>
             <?php endif; ?>
@@ -384,7 +392,7 @@ function wp_audio_reader_render_logs_page() {
                                 <span class="screen-reader-text"><?php echo esc_html__( 'Start date', 'wp-audio-reader' ); ?></span>
                                 <input type="date" name="user_filter_start" value="<?php echo esc_attr( $user_filter_start ); ?>" />
                             </label>
-                            <span class="wp-audio-reader-filter-separator">→</span>
+                            <span class="wp-audio-reader-filter-separator">-></span>
                             <label>
                                 <span class="screen-reader-text"><?php echo esc_html__( 'End date', 'wp-audio-reader' ); ?></span>
                                 <input type="date" name="user_filter_end" value="<?php echo esc_attr( $user_filter_end ); ?>" />
@@ -483,7 +491,7 @@ function wp_audio_reader_render_logs_page() {
                     <p class="description">
                         <?php
                         printf(
-                            esc_html__( 'Entries %1$d–%2$d of %3$d matching events (log contains %4$d records).', 'wp-audio-reader' ),
+                            esc_html__( 'Entries %1$d-%2$d of %3$d matching events (log contains %4$d records).', 'wp-audio-reader' ),
                             number_format_i18n( $range_start ),
                             number_format_i18n( $range_end ),
                             number_format_i18n( $user_matched ),
@@ -501,7 +509,7 @@ function wp_audio_reader_render_logs_page() {
 
             <h2><?php echo esc_html__( 'Available user log files', 'wp-audio-reader' ); ?></h2>
             <?php if ( empty( $user_files ) ) : ?>
-                <p><?php echo esc_html__( 'No archived user logs yet – a new file is created every month.', 'wp-audio-reader' ); ?></p>
+                <p><?php echo esc_html__( 'No archived user logs yet - a new file is created every month.', 'wp-audio-reader' ); ?></p>
             <?php else : ?>
                 <table class="widefat striped wp-audio-reader-log-archive">
                     <thead>
@@ -764,7 +772,7 @@ function wp_audio_reader_render_logs_page() {
             </form>
 
             <?php if ( ! empty( $status['over_limit'] ) ) : ?>
-                <div class="notice notice-error"><p><?php echo esc_html__( '⚠ Log file exceeds maximum size. Please download or clear.', 'wp-audio-reader' ); ?></p></div>
+                <div class="notice notice-error"><p><?php echo esc_html__( 'Warning: Log file exceeds maximum size. Please download or clear.', 'wp-audio-reader' ); ?></p></div>
             <?php endif; ?>
 
             <h2><?php echo esc_html__( 'Log status', 'wp-audio-reader' ); ?></h2>
@@ -858,7 +866,7 @@ function wp_audio_reader_render_logs_page() {
                                 <span class="screen-reader-text"><?php echo esc_html__( 'Start date', 'wp-audio-reader' ); ?></span>
                                 <input type="date" name="filter_start" value="<?php echo esc_attr( $filter_start ); ?>" />
                             </label>
-                            <span class="wp-audio-reader-filter-separator">→</span>
+                            <span class="wp-audio-reader-filter-separator">-></span>
                             <label>
                                 <span class="screen-reader-text"><?php echo esc_html__( 'End date', 'wp-audio-reader' ); ?></span>
                                 <input type="date" name="filter_end" value="<?php echo esc_attr( $filter_end ); ?>" />
@@ -887,7 +895,7 @@ function wp_audio_reader_render_logs_page() {
                 <p class="wp-audio-reader-log-summary">
                     <?php
                     printf(
-                        esc_html__( 'Displaying %1$s–%2$s of %3$s log entries (page %4$s of %5$s).', 'wp-audio-reader' ),
+                        esc_html__( 'Displaying %1$s-%2$s of %3$s log entries (page %4$s of %5$s).', 'wp-audio-reader' ),
                         esc_html( number_format_i18n( $current_start ) ),
                         esc_html( number_format_i18n( $current_end ) ),
                         esc_html( number_format_i18n( $matched ) ),
@@ -960,7 +968,7 @@ function wp_audio_reader_render_logs_page() {
 
             <h2><?php echo esc_html__( 'Available log files', 'wp-audio-reader' ); ?></h2>
             <?php if ( empty( $log_files ) ) : ?>
-                <p><?php echo esc_html__( 'No archived log files yet – a new one is created every month.', 'wp-audio-reader' ); ?></p>
+                <p><?php echo esc_html__( 'No archived log files yet - a new one is created every month.', 'wp-audio-reader' ); ?></p>
             <?php else : ?>
                 <table class="widefat striped wp-audio-reader-log-archive">
                     <thead>
@@ -1011,3 +1019,11 @@ function wp_audio_reader_render_logs_page() {
     </div>
     <?php
 }
+
+
+
+
+
+
+
+

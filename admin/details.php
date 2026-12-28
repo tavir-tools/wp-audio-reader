@@ -1,8 +1,12 @@
 <?php
 /**
- * Plugin details modal content.
+ * WP Audio Reader - Admin Details
+ *
+ * Version: 4.2
+ * Source: https://www.tavir.hu/wp-audio-reader
+ * Author: TavIR (Robert Cseh)
+ * Date: 2026-07-03
  */
-
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -19,10 +23,10 @@ function wp_audio_reader_get_plugin_details_sections() {
     ob_start();
     ?>
     <ul>
-        <li><?php echo esc_html__( '2.44: Log folders now allow direct access (no .htaccess), admin saves record field-level before → after values, and user telemetry logs playback durations with hourly alert throttling.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Version 2.44 makes log folders directly accessible (no .htaccess), records field-level before/after values for admin saves, and tracks playback duration with hourly alert throttling.', 'wp-audio-reader' ); ?></li>
-        <li><?php echo esc_html__( '2.42: Admin log viewer gains reliable filtering, 10–1000 entry pagination, and cache flush audit entries.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Version 2.42 adds dependable filtering, 10–1000 entry pagination, and cache flush audit logs to the admin viewer.', 'wp-audio-reader' ); ?></li>
+        <li><?php echo esc_html__( '3.1: Log folders remain protected, admin/user log actions stay capability and nonce guarded, and frontend accessibility now includes focus, Escape close, ARIA state, keyboard shortcuts, Media Session metadata, and AudioObject JSON-LD for MP3 sources.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Version 3.1 keeps log folders protected, guards log actions with capability and nonce checks, and adds focus, Escape close, ARIA state, keyboard shortcuts, Media Session metadata, and AudioObject JSON-LD for MP3 sources.', 'wp-audio-reader' ); ?></li>
+        <li><?php echo esc_html__( '2.42: Admin log viewer gains reliable filtering, 10-1000 entry pagination, and cache flush audit entries.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Version 2.42 adds dependable filtering, 10-1000 entry pagination, and cache flush audit logs to the admin viewer.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( '2.42: Frontend TTS sliders display numeric tooltips, and documentation links sit below the bilingual selectors.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Version 2.42 shows numeric tooltips on the frontend TTS sliders and places the GitHub documentation link beneath the language selector.', 'wp-audio-reader' ); ?></li>
-        <li><?php echo esc_html__( 'Floating player with configurable title, animations, and compact “supermini” mode.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Floating player with configurable title, animations, and a compact “supermini” mode.', 'wp-audio-reader' ); ?></li>
+        <li><?php echo esc_html__( 'Floating player with configurable title, animations, and compact supermini mode.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Floating player with configurable title, animations, and a compact supermini mode.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( 'MP3 playback with global skip controls and volume defaults.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: MP3 playback with global skip controls and default volume presets.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( 'SpeechSynthesis based TTS fallback with sentence level navigation and setup panel.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: SpeechSynthesis-based TTS fallback with sentence-level navigation and a setup panel.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( 'Admin settings for language rules, skip counts, playback speeds, and global defaults.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Admin settings cover language rules, skip counts, playback speeds, and global defaults.', 'wp-audio-reader' ); ?></li>
@@ -35,7 +39,7 @@ function wp_audio_reader_get_plugin_details_sections() {
     ?>
     <p><strong><?php echo esc_html__( 'Version', 'wp-audio-reader' ); ?></strong>: <?php echo esc_html( WP_AUDIO_READER_VERSION ); ?></p>
     <ul>
-        <li><?php echo esc_html__( '2.44: Removed .htaccess shielding from logs, enforced admin change logging per field, hourly alert cooldowns, and playback duration summaries for MP3/TTS pages.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Version 2.44 drops .htaccess protection from logs, logs every field change, throttles alerts hourly, and summarises MP3/TTS playback durations.', 'wp-audio-reader' ); ?></li>
+        <li><?php echo esc_html__( '3.1: Confirmed protected log delivery, tightened accessibility state handling, and added optional schema/Media Session output controlled from General settings.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Version 3.1 keeps protected log delivery, improves accessibility state handling, and adds optional schema/Media Session output from General settings.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( '2.42: Admin log pagination defaults to 10 entries, filtering reads archived files, and cache flushes are recorded.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Version 2.42 keeps the admin log pagination at 10 entries by default, scans archived files during filtering, and records cache flushes.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( '2.42: User log telemetry captures play/pause/stop/close events with total playback time per session.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Version 2.42 tracks play, pause, stop, and close events with total listening time per session.', 'wp-audio-reader' ); ?></li>
         <li><?php echo esc_html__( '2.36: Independent TTS sentence skip configuration and unified button styling.', 'wp-audio-reader' ); ?><br><?php echo esc_html__( 'Hungarian translation: Version 2.36 adds independent TTS sentence skipping and unified button styling.', 'wp-audio-reader' ); ?></li>
@@ -51,3 +55,11 @@ function wp_audio_reader_get_plugin_details_sections() {
         'changelog'   => $changelog,
     );
 }
+
+
+
+
+
+
+
+

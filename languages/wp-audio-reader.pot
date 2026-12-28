@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Audio Reader 2.49r1\n"
+"Project-Id-Version: WP Audio Reader 4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-07 04:55+0000\n"
+"POT-Creation-Date: 2026-07-03 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,17 +23,25 @@ msgstr ""
 msgid "You do not have permission to access this page."
 msgstr ""
 
+
+
 #: admin/logs.php:26 admin/general.php:174 includes/admin-common.php:28
 msgid "Logs"
 msgstr ""
+
+
 
 #: admin/logs.php:29
 msgid "Admin logs"
 msgstr ""
 
+
+
 #: admin/logs.php:30
 msgid "User activity logs"
 msgstr ""
+
+
 
 #: admin/logs.php:191
 msgid ""
@@ -41,17 +49,25 @@ msgid ""
 "events."
 msgstr ""
 
+
+
 #: admin/logs.php:198
 msgid "Enable user logging"
 msgstr ""
+
+
 
 #: admin/logs.php:202
 msgid "Capture playback actions, page timings, and JavaScript errors."
 msgstr ""
 
+
+
 #: admin/logs.php:207
 msgid "User log storage path"
 msgstr ""
+
+
 
 #: admin/logs.php:210
 msgid ""
@@ -59,71 +75,105 @@ msgid ""
 "automatically."
 msgstr ""
 
+
+
 #: admin/logs.php:214
 msgid "Max user log size (MB)"
 msgstr ""
+
+
 
 #: admin/logs.php:217
 msgid "Logging stops and an alert is sent when the file exceeds this value."
 msgstr ""
 
+
+
 #: admin/logs.php:221 admin/logs.php:738
 msgid "Retention (months)"
 msgstr ""
+
+
 
 #: admin/logs.php:224
 msgid ""
 "Older user log archives are deleted automatically after this many months."
 msgstr ""
 
+
+
 #: admin/logs.php:228
 msgid "GDPR anonymization"
 msgstr ""
+
+
 
 #: admin/logs.php:232
 msgid "Mask IP addresses before storing them."
 msgstr ""
 
+
+
 #: admin/logs.php:237
 msgid "Log level"
 msgstr ""
+
+
 
 #: admin/logs.php:242
 msgid "Errors only"
 msgstr ""
 
+
+
 #: admin/logs.php:243
 msgid "Errors and usage"
 msgstr ""
+
+
 
 #: admin/logs.php:244
 msgid "Debug (verbose)"
 msgstr ""
 
+
+
 #: admin/logs.php:254
 msgid "Email alerts"
 msgstr ""
+
+
 
 #: admin/logs.php:258
 msgid "Send an email when log errors or corruption are detected."
 msgstr ""
 
+
+
 #: admin/logs.php:263
 msgid "JS error alert threshold"
 msgstr ""
+
+
 
 #: admin/logs.php:266
 msgid "Number of errors per hour that triggers an email notification."
 msgstr ""
 
+
+
 #: admin/logs.php:270
 msgid "Save user log settings"
 msgstr ""
 
+
+
 #: admin/logs.php:274
 msgid ""
-"⚠ User log file exceeds the configured size. Please download or clear it."
+"Warning: User log file exceeds the configured size. Please download or clear it."
 msgstr ""
+
+
 
 #: admin/logs.php:276
 #, php-format
@@ -132,210 +182,314 @@ msgid ""
 "rotating or downloading it."
 msgstr ""
 
+
+
 #: admin/logs.php:279
 msgid "User log status"
 msgstr ""
+
+
 
 #: admin/logs.php:283 admin/logs.php:774
 msgid "Current file"
 msgstr ""
 
+
+
 #: admin/logs.php:284 admin/logs.php:775
 msgid "Not created yet"
 msgstr ""
+
+
 
 #: admin/logs.php:287 admin/logs.php:778
 msgid "File size"
 msgstr ""
 
+
+
 #: admin/logs.php:291 admin/logs.php:782
 msgid "Log directory"
 msgstr ""
+
+
 
 #: admin/logs.php:298
 msgid "Download selected user log"
 msgstr ""
 
+
+
 #: admin/logs.php:299
 msgid "Delete the selected user log file?"
 msgstr ""
+
+
 
 #: admin/logs.php:299
 msgid "Clear selected user log"
 msgstr ""
 
+
+
 #: admin/logs.php:300
 msgid "Delete user log archives older than the retention period?"
 msgstr ""
+
+
 
 #: admin/logs.php:300
 msgid "Delete old user logs"
 msgstr ""
 
+
+
 #: admin/logs.php:307
 msgid "Filter user log entries"
 msgstr ""
+
+
 
 #: admin/logs.php:310 admin/logs.php:804
 msgid "Log file"
 msgstr ""
 
+
+
 #: admin/logs.php:314 admin/logs.php:808
 msgid "Current month (auto-generated)"
 msgstr ""
+
+
 
 #: admin/logs.php:323 admin/logs.php:817
 msgid "Entries per page"
 msgstr ""
 
+
+
 #: admin/logs.php:333 admin/logs.php:412
 msgid "User / session"
 msgstr ""
+
+
 
 #: admin/logs.php:344 admin/logs.php:838
 msgid "Event type"
 msgstr ""
 
+
+
 #: admin/logs.php:347 admin/logs.php:841
 msgid "All event types"
 msgstr ""
+
+
 
 #: admin/logs.php:355
 msgid "Playback type"
 msgstr ""
 
+
+
 #: admin/logs.php:358
 msgid "All playback sources"
 msgstr ""
+
+
 
 #: admin/logs.php:362 admin/logs.php:413
 msgid "Page"
 msgstr ""
 
+
+
 #: admin/logs.php:364
 msgid "TTS"
 msgstr ""
+
+
 
 #: admin/logs.php:366
 msgid "MP3"
 msgstr ""
 
+
+
 #: admin/logs.php:375
 msgid "Page URL contains"
 msgstr ""
+
+
 
 #: admin/logs.php:381 admin/logs.php:855
 msgid "Date range"
 msgstr ""
 
+
+
 #: admin/logs.php:384 admin/logs.php:858
 msgid "Start date"
 msgstr ""
+
+
 
 #: admin/logs.php:389 admin/logs.php:863
 msgid "End date"
 msgstr ""
 
+
+
 #: admin/logs.php:395 admin/logs.php:870
 msgid "Apply filters"
 msgstr ""
+
+
 
 #: admin/logs.php:396 admin/logs.php:871
 msgid "Reset filters"
 msgstr ""
 
+
+
 #: admin/logs.php:399
 msgid "User log entries"
 msgstr ""
+
+
 
 #: admin/logs.php:404
 msgid "No user log entries match the current filters."
 msgstr ""
 
+
+
 #: admin/logs.php:409 admin/logs.php:913
 msgid "Timestamp"
 msgstr ""
+
+
 
 #: admin/logs.php:410
 msgid "Level"
 msgstr ""
 
+
+
 #: admin/logs.php:411
 msgid "Event"
 msgstr ""
+
+
 
 #: admin/logs.php:414
 msgid "Playback details"
 msgstr ""
 
+
+
 #: admin/logs.php:415
 msgid "Notes"
 msgstr ""
+
+
 
 #: admin/logs.php:416 admin/logs.php:921
 msgid "IP"
 msgstr ""
 
+
+
 #: admin/logs.php:439
 msgid "Visit"
 msgstr ""
 
+
+
 #: admin/logs.php:486
 #, php-format
-msgid "Entries %1$d–%2$d of %3$d matching events (log contains %4$d records)."
+msgid "Entries %1$d-%2$d of %3$d matching events (log contains %4$d records)."
 msgstr ""
+
+
 
 #: admin/logs.php:502
 msgid "Available user log files"
 msgstr ""
 
+
+
 #: admin/logs.php:504
-msgid "No archived user logs yet – a new file is created every month."
+msgid "No archived user logs yet - a new file is created every month."
 msgstr ""
+
+
 
 #: admin/logs.php:509 admin/logs.php:968
 msgid "File"
 msgstr ""
 
+
+
 #: admin/logs.php:510 admin/logs.php:969
 msgid "Size"
 msgstr ""
+
+
 
 #: admin/logs.php:511 admin/logs.php:970
 msgid "Last modified"
 msgstr ""
 
+
+
 #: admin/logs.php:512 admin/logs.php:971
 msgid "Actions"
 msgstr ""
+
+
 
 #: admin/logs.php:543 admin/logs.php:1002
 msgid "Download"
 msgstr ""
 
+
+
 #: admin/logs.php:544 admin/logs.php:1003
 msgid "Delete this log file?"
 msgstr ""
+
+
 
 #: admin/logs.php:544 admin/logs.php:1003
 msgid "Delete"
 msgstr ""
 
+
+
 #: admin/logs.php:708
 msgid "Admin logging is disabled. Enable it in General Settings."
 msgstr ""
+
+
 
 #: admin/logs.php:715
 msgid "Enable logging"
 msgstr ""
 
+
+
 #: admin/logs.php:719
 msgid "Record administrative actions to the secure log file."
 msgstr ""
 
+
+
 #: admin/logs.php:724
 msgid "Log storage path"
 msgstr ""
+
+
 
 #: admin/logs.php:727
 msgid ""
@@ -343,9 +497,13 @@ msgid ""
 "access is allowed for auditing."
 msgstr ""
 
+
+
 #: admin/logs.php:731
 msgid "Max log file size (MB)"
 msgstr ""
+
+
 
 #: admin/logs.php:734
 msgid ""
@@ -353,22 +511,32 @@ msgid ""
 "warning."
 msgstr ""
 
+
+
 #: admin/logs.php:741
 msgid ""
 "Logs older than the selected number of months are deleted automatically."
 msgstr ""
 
+
+
 #: admin/logs.php:745
 msgid "Anonymize IPs"
 msgstr ""
+
+
 
 #: admin/logs.php:749
 msgid "Mask the last segment of IPv4/IPv6 addresses in the log."
 msgstr ""
 
+
+
 #: admin/logs.php:754
 msgid "Email alert on error/limit"
 msgstr ""
+
+
 
 #: admin/logs.php:758
 msgid ""
@@ -376,66 +544,98 @@ msgid ""
 "reaches the size limit."
 msgstr ""
 
+
+
 #: admin/logs.php:763
 msgid "Save Log Settings"
 msgstr ""
 
+
+
 #: admin/logs.php:767
-msgid "⚠ Log file exceeds maximum size. Please download or clear."
+msgid "Warning: Log file exceeds maximum size. Please download or clear."
 msgstr ""
+
+
 
 #: admin/logs.php:770
 msgid "Log status"
 msgstr ""
 
+
+
 #: admin/logs.php:786
 msgid "Next rotation"
 msgstr ""
+
+
 
 #: admin/logs.php:793
 msgid "Download selected log"
 msgstr ""
 
+
+
 #: admin/logs.php:794
 msgid "Delete the selected log file?"
 msgstr ""
+
+
 
 #: admin/logs.php:794
 msgid "Reset selected log"
 msgstr ""
 
+
+
 #: admin/logs.php:795
 msgid "Delete all log files older than the retention period?"
 msgstr ""
+
+
 
 #: admin/logs.php:795
 msgid "Delete old logs"
 msgstr ""
 
+
+
 #: admin/logs.php:801
 msgid "Filter log entries"
 msgstr ""
+
+
 
 #: admin/logs.php:827 admin/logs.php:914
 msgid "User"
 msgstr ""
 
+
+
 #: admin/logs.php:849
 msgid "Keyword"
 msgstr ""
+
+
 
 #: admin/logs.php:866
 msgid "Use YYYY-MM-DD format to limit the results to a specific window."
 msgstr ""
 
+
+
 #: admin/logs.php:874
 msgid "Log entries"
 msgstr ""
 
+
+
 #: admin/logs.php:890
 #, php-format
-msgid "Displaying %1$s–%2$s of %3$s log entries (page %4$s of %5$s)."
+msgid "Displaying %1$s-%2$s of %3$s log entries (page %4$s of %5$s)."
 msgstr ""
+
+
 
 #: admin/logs.php:905
 msgid ""
@@ -443,33 +643,49 @@ msgid ""
 "the filters."
 msgstr ""
 
+
+
 #: admin/logs.php:907
 msgid "No log entries match the current filters."
 msgstr ""
+
+
 
 #: admin/logs.php:915
 msgid "Action"
 msgstr ""
 
+
+
 #: admin/logs.php:916
 msgid "Context"
 msgstr ""
+
+
 
 #: admin/logs.php:917
 msgid "Field"
 msgstr ""
 
+
+
 #: admin/logs.php:918
 msgid "Change"
 msgstr ""
+
+
 
 #: admin/logs.php:919
 msgid "Role"
 msgstr ""
 
+
+
 #: admin/logs.php:920
 msgid "Status"
 msgstr ""
+
+
 
 #: admin/logs.php:944
 #, php-format
@@ -478,136 +694,200 @@ msgid ""
 "refine the results."
 msgstr ""
 
+
+
 #: admin/logs.php:950
 #, php-format
 msgid "Displaying %1$d matching entries."
 msgstr ""
 
+
+
 #: admin/logs.php:961
 msgid "Available log files"
 msgstr ""
 
+
+
 #: admin/logs.php:963
-msgid "No archived log files yet – a new one is created every month."
+msgid "No archived log files yet - a new one is created every month."
 msgstr ""
+
+
 
 #: admin/tts.php:145 frontend/player.php:372 assets/js/frontend.js:1717
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr ""
 
+
+
 #: admin/tts.php:146
 msgid "Pack my box with five dozen liquor jugs."
 msgstr ""
+
+
 
 #: admin/tts.php:151 admin/general.php:173 includes/admin-log.php:1195
 #: includes/admin-common.php:24 wp-audio-reader.php:474 wp-audio-reader.php:475
 msgid "TTS Settings"
 msgstr ""
 
+
+
 #: admin/tts.php:153
 msgid ""
-"⚠ Incorrect regex or selector may break playback. Use Reset to defaults if "
+"Warning: Incorrect regex or selector may break playback. Use Reset to defaults if "
 "broken."
 msgstr ""
 
+
+
 #: admin/tts.php:154
 msgid ""
-"⚠ Hungarian notice: incorrect regex or selector can break playback. Click "
+"Warning: Hungarian notice: incorrect regex or selector can break playback. Click "
 "Reset to defaults if something goes wrong."
 msgstr ""
+
+
 
 #: admin/tts.php:155 admin/tts.php:156
 msgid "Dismiss this notice."
 msgstr ""
 
+
+
 #: admin/tts.php:164
 msgid "TTS Language"
 msgstr ""
+
+
 
 #: admin/tts.php:166
 msgid "Primary Language"
 msgstr ""
 
+
+
 #: admin/tts.php:169
-msgid "English – US (en-US)"
+msgid "English - US (en-US)"
 msgstr ""
 
+
+
 #: admin/tts.php:170
-msgid "English – UK (en-GB)"
+msgid "English - UK (en-GB)"
 msgstr ""
+
+
 
 #: admin/tts.php:171
 msgid "Hungarian (hu-HU)"
 msgstr ""
 
+
+
 #: admin/tts.php:176
 msgid "e.g. de-DE"
 msgstr ""
+
+
 
 #: admin/tts.php:177
 msgid "Primary TTS language (choose from dropdown or custom code)."
 msgstr ""
 
+
+
 #: admin/tts.php:182
 msgid "Voice & Playback Test"
 msgstr ""
+
+
 
 #: admin/tts.php:184
 msgid "TTS Test Sentence"
 msgstr ""
 
+
+
 #: admin/tts.php:192 admin/tts.js:47
 msgid "(Default browser voice)"
 msgstr ""
+
+
 
 #: admin/tts.php:195 admin/general.php:316 admin/general.js:66
 #: admin/general.js:74 admin/general.js:80
 msgid "Play"
 msgstr ""
 
+
+
 #: admin/tts.php:198
 msgid "Enter a sentence, pick a voice and play."
 msgstr ""
+
+
 
 #: admin/tts.php:199
 msgid "English example:"
 msgstr ""
 
+
+
 #: admin/tts.php:200
 msgid "Hungarian example:"
 msgstr ""
+
+
 
 #: admin/tts.php:207
 msgid "Rate / Pitch"
 msgstr ""
 
+
+
 #: admin/tts.php:209
 msgid "Rate"
 msgstr ""
+
+
 
 #: admin/tts.php:214 admin/tts.php:222
 msgid "Reset"
 msgstr ""
 
+
+
 #: admin/tts.php:217
 msgid "Pitch"
 msgstr ""
+
+
 
 #: admin/tts.php:225
 msgid "Rate = speed, Pitch = tone. Volume follows the General settings page."
 msgstr ""
 
+
+
 #: admin/tts.php:231
 msgid "Skip sentences"
 msgstr ""
+
+
 
 #: admin/tts.php:233
 msgid "Skip Forward (sentences)"
 msgstr ""
 
+
+
 #: admin/tts.php:236
 msgid "Skip Backward (sentences)"
 msgstr ""
+
+
 
 #: admin/tts.php:238
 msgid ""
@@ -615,46 +895,64 @@ msgid ""
 "the TTS player (minimum 1)."
 msgstr ""
 
+
+
 #: admin/tts.php:239
 msgid ""
 "The TTS player rewind and forward buttons skip this many sentences (minimum "
 "1)."
 msgstr ""
 
+
+
 #: admin/tts.php:244
 msgid "Available playback speeds"
 msgstr ""
 
+
+
 #: admin/tts.php:247
 msgid ""
-"Comma separated playback speed presets (0.5 – 3.0, one decimal). Applies to "
+"Comma separated playback speed presets (0.5 - 3.0, one decimal). Applies to "
 "both MP3 and TTS players."
 msgstr ""
 
+
+
 #: admin/tts.php:248
 msgid ""
-"Comma-separated playback speeds (0.5 – 3.0; one decimal place). Applies to "
+"Comma-separated playback speeds (0.5 - 3.0; one decimal place). Applies to "
 "both MP3 and TTS players."
 msgstr ""
+
+
 
 #: admin/tts.php:253
 msgid "TTS Rules"
 msgstr ""
 
+
+
 #: admin/tts.php:255
 msgid "Sentence segmentation rules"
 msgstr ""
 
+
+
 #: admin/tts.php:258
 msgid ""
 "List the punctuation marks that end a sentence (separate by spaces or "
-"commas). Leave empty to fall back to the default set (. ! ? … : ;). Numbers "
+"commas). Leave empty to fall back to the default set (. ! ? ... : ;). Numbers "
 "like 3.3 are treated as decimals, not sentence endings."
 msgstr ""
+
+
 
 #: admin/tts.php:262 admin/help.php:25 admin/help.php:72 admin/help.php:163
 msgid "Abbreviation replacements"
 msgstr ""
+
+
 
 #: admin/tts.php:265
 msgid ""
@@ -662,10 +960,14 @@ msgid ""
 "=> for example\". Leave empty to keep the built-in defaults."
 msgstr ""
 
+
+
 #: admin/tts.php:272 admin/help.php:55 admin/help.php:83 admin/help.php:179
 #: assets/js/frontend.js:1283
 msgid "Exclude selectors"
 msgstr ""
+
+
 
 #: admin/tts.php:275
 msgid ""
@@ -674,9 +976,13 @@ msgid ""
 "safe defaults."
 msgstr ""
 
+
+
 #: admin/tts.php:279 admin/help.php:39 admin/help.php:81 admin/help.php:172
 msgid "Regex filters"
 msgstr ""
+
+
 
 #: admin/tts.php:282
 msgid ""
@@ -684,19 +990,27 @@ msgid ""
 "=> replacement\" (flags allowed). Leave empty if unsure."
 msgstr ""
 
+
+
 #: admin/tts.php:284
 msgid "Reset to defaults"
 msgstr ""
 
+
+
 #: admin/tts.php:285
 msgid "Restores the standard sentence, abbreviation, selector and regex rules."
 msgstr ""
+
+
 
 #: admin/general.php:168 admin/general.php:172 includes/admin-log.php:1186
 #: includes/admin-common.php:20 wp-audio-reader.php:464 wp-audio-reader.php:465
 #: wp-audio-reader.php:585
 msgid "General Settings"
 msgstr ""
+
+
 
 #: admin/general.php:170
 msgid ""
@@ -705,14 +1019,20 @@ msgid ""
 "the dedicated subpages."
 msgstr ""
 
+
+
 #: admin/general.php:172
 msgid "Paths, defaults, floating player presentation, and playback policies."
 msgstr ""
+
+
 
 #: admin/general.php:173
 msgid ""
 "Configure voices, language rules, skip counts, and shared speed presets."
 msgstr ""
+
+
 
 #: admin/general.php:174
 msgid ""
@@ -720,35 +1040,51 @@ msgid ""
 "policies."
 msgstr ""
 
+
+
 #: admin/general.php:175 includes/admin-common.php:32 wp-audio-reader.php:495
 #: wp-audio-reader.php:496
 msgid "Help"
 msgstr ""
+
+
 
 #: admin/general.php:175
 msgid ""
 "Reference regex, selectors, trimming rules, and multilingual quick tips."
 msgstr ""
 
+
+
 #: admin/general.php:183
 msgid "General Options"
 msgstr ""
+
+
 
 #: admin/general.php:185
 msgid "Audio Path Mode"
 msgstr ""
 
+
+
 #: admin/general.php:187
 msgid "Directly in /uploads/"
 msgstr ""
+
+
 
 #: admin/general.php:188
 msgid "In /uploads/audio/ subfolder"
 msgstr ""
 
+
+
 #: admin/general.php:189
 msgid "Custom path (set below)"
 msgstr ""
+
+
 
 #: admin/general.php:190
 msgid ""
@@ -756,186 +1092,276 @@ msgid ""
 "custom path)."
 msgstr ""
 
+
+
 #: admin/general.php:194
 msgid "Custom Base Path"
 msgstr ""
+
+
 
 #: admin/general.php:196
 msgid "e.g. https://example.com/uploads/"
 msgstr ""
 
+
+
 #: admin/general.php:197
 msgid "If \"Custom\" is selected above, enter the base URL here."
 msgstr ""
+
+
 
 #: admin/general.php:201
 msgid "Media Library / File Manager URL"
 msgstr ""
 
+
+
 #: admin/general.php:204
 msgid "Open"
 msgstr ""
+
+
 
 #: admin/general.php:205
 msgid "Reset to default"
 msgstr ""
 
+
+
 #: admin/general.php:206
 msgid "URL of the admin media library (opens the library in a new tab)."
 msgstr ""
+
+
 
 #: admin/general.php:211
 msgid "MP3 / TTS logic"
 msgstr ""
 
+
+
 #: admin/general.php:213
 msgid "TTS Enabled"
 msgstr ""
 
+
+
 #: admin/general.php:215
 msgid "Enable TTS when there is no MP3."
 msgstr ""
+
+
 
 #: admin/general.php:216
 msgid ""
 "When enabled, the system attempts text-to-speech if no MP3 is available."
 msgstr ""
 
+
+
 #: admin/general.php:220
 msgid "Missing MP3 Policy"
 msgstr ""
+
+
 
 #: admin/general.php:222
 msgid "MP3 only (hide the player if missing)"
 msgstr ""
 
+
+
 #: admin/general.php:223
 msgid "Try TTS, play the error sound if it fails"
 msgstr ""
+
+
 
 #: admin/general.php:224
 msgid "Try TTS, hide the player if it fails"
 msgstr ""
 
+
+
 #: admin/general.php:225
 msgid "Skip TTS and immediately play the error sound"
 msgstr ""
+
+
 
 #: admin/general.php:226
 msgid "Choose what should happen when an MP3 file is missing."
 msgstr ""
 
+
+
 #: admin/general.php:230
 msgid "Fallback Audio Order"
 msgstr ""
+
+
 
 #: admin/general.php:233
 msgid "Disabled"
 msgstr ""
 
+
+
 #: admin/general.php:234
 msgid "Fallback before TTS"
 msgstr ""
+
+
 
 #: admin/general.php:235
 msgid "Fallback after TTS"
 msgstr ""
 
+
+
 #: admin/general.php:237
 msgid "Use the fallback audio before or after TTS if one is provided."
 msgstr ""
+
+
 
 #: admin/general.php:242
 msgid "Player defaults"
 msgstr ""
 
+
+
 #: admin/general.php:244
 msgid "Default Volume"
 msgstr ""
 
+
+
 #: admin/general.php:247
-msgid "Initial player volume (0–100%)."
+msgid "Initial player volume (0-100%)."
 msgstr ""
+
+
 
 #: admin/general.php:251
 msgid "Autoplay"
 msgstr ""
 
+
+
 #: admin/general.php:253
 msgid "Start playing automatically"
 msgstr ""
+
+
 
 #: admin/general.php:254
 msgid "When enabled, playback starts as soon as the page loads."
 msgstr ""
 
+
+
 #: admin/general.php:259
 msgid "Floating player title"
 msgstr ""
+
+
 
 #: admin/general.php:261
 msgid "Floating player title display mode"
 msgstr ""
 
+
+
 #: admin/general.php:264 admin/general.php:294
 msgid "None"
 msgstr ""
+
+
 
 #: admin/general.php:265
 msgid "Plugin name only"
 msgstr ""
 
+
+
 #: admin/general.php:266
 msgid "Page title"
 msgstr ""
+
+
 
 #: admin/general.php:267
 msgid "Author + date"
 msgstr ""
 
+
+
 #: admin/general.php:268
 msgid "Custom text"
 msgstr ""
+
+
 
 #: admin/general.php:270
 msgid "Choose what appears in the floating player title bar."
 msgstr ""
 
+
+
 #: admin/general.php:274
 msgid "Custom title text"
 msgstr ""
 
+
+
 #: admin/general.php:277
 msgid ""
-"Use this when “Custom text” mode is selected. Available tokens: {title}, "
+"Use this when "Custom text" mode is selected. Available tokens: {title}, "
 "{author}, {date}, {plugin}, {custom}."
 msgstr ""
+
+
 
 #: admin/general.php:281
 msgid "Floating player title length"
 msgstr ""
 
+
+
 #: admin/general.php:284
 msgid ""
 "Number of title characters to display before truncation or scrolling "
-"activates (20–120)."
+"activates (20-120)."
 msgstr ""
+
+
 
 #: admin/general.php:288
 msgid "Title behavior"
 msgstr ""
 
+
+
 #: admin/general.php:291
 msgid "Truncate"
 msgstr ""
+
+
 
 #: admin/general.php:292
 msgid "Scroll Left"
 msgstr ""
 
+
+
 #: admin/general.php:293
 msgid "Scroll Right"
 msgstr ""
+
+
 
 #: admin/general.php:296
 msgid ""
@@ -943,37 +1369,55 @@ msgid ""
 "effect entirely."
 msgstr ""
 
+
+
 #: admin/general.php:301
 msgid "MP3-specific settings"
 msgstr ""
+
+
 
 #: admin/general.php:303
 msgid "Skip Time (seconds)"
 msgstr ""
 
+
+
 #: admin/general.php:306
 msgid "Skip interval in seconds for forward/back jumps (e.g. 10s)."
 msgstr ""
+
+
 
 #: admin/general.php:311
 msgid "Fallback and debug"
 msgstr ""
 
+
+
 #: admin/general.php:313
 msgid "Global Fallback URL"
 msgstr ""
+
+
 
 #: admin/general.php:318
 msgid "Global fallback audio URL if nothing else is available."
 msgstr ""
 
+
+
 #: admin/general.php:329
 msgid "Debug Mode"
 msgstr ""
 
+
+
 #: admin/general.php:331
 msgid "Display errors and the decision tree on the frontend"
 msgstr ""
+
+
 
 #: admin/general.php:332
 msgid ""
@@ -981,11 +1425,15 @@ msgid ""
 "source."
 msgstr ""
 
+
+
 #: admin/details.php:14
 msgid ""
 "WP Audio Reader enhances accessibility by adding floating and embedded audio "
 "players with MP3 and TTS support."
 msgstr ""
+
+
 
 #: admin/details.php:15
 msgid ""
@@ -993,12 +1441,16 @@ msgid ""
 "players with MP3 and TTS support to improve accessibility."
 msgstr ""
 
+
+
 #: admin/details.php:22
 msgid ""
-"2.44: Log folders now allow direct access (no .htaccess), admin saves record "
-"field-level before → after values, and user telemetry logs playback "
+"2.44: Log folders now allow protected log access, admin saves record "
+"field-level before -> after values, and user telemetry logs playback "
 "durations with hourly alert throttling."
 msgstr ""
+
+
 
 #: admin/details.php:22
 msgid ""
@@ -1007,23 +1459,31 @@ msgid ""
 "tracks playback duration with hourly alert throttling."
 msgstr ""
 
-#: admin/details.php:23
-msgid ""
-"2.42: Admin log viewer gains reliable filtering, 10–1000 entry pagination, "
-"and cache flush audit entries."
-msgstr ""
+
 
 #: admin/details.php:23
 msgid ""
-"Hungarian translation: Version 2.42 adds dependable filtering, 10–1000 entry "
+"2.42: Admin log viewer gains reliable filtering, 10-1000 entry pagination, "
+"and cache flush audit entries."
+msgstr ""
+
+
+
+#: admin/details.php:23
+msgid ""
+"Hungarian translation: Version 2.42 adds dependable filtering, 10-1000 entry "
 "pagination, and cache flush audit logs to the admin viewer."
 msgstr ""
+
+
 
 #: admin/details.php:24
 msgid ""
 "2.42: Frontend TTS sliders display numeric tooltips, and documentation links "
 "sit below the bilingual selectors."
 msgstr ""
+
+
 
 #: admin/details.php:24
 msgid ""
@@ -1032,21 +1492,29 @@ msgid ""
 "selector."
 msgstr ""
 
+
+
 #: admin/details.php:25
 msgid ""
-"Floating player with configurable title, animations, and compact “supermini” "
+"Floating player with configurable title, animations, and compact "supermini" "
 "mode."
 msgstr ""
+
+
 
 #: admin/details.php:25
 msgid ""
 "Hungarian translation: Floating player with configurable title, animations, "
-"and a compact “supermini” mode."
+"and a compact "supermini" mode."
 msgstr ""
+
+
 
 #: admin/details.php:26
 msgid "MP3 playback with global skip controls and volume defaults."
 msgstr ""
+
+
 
 #: admin/details.php:26
 msgid ""
@@ -1054,11 +1522,15 @@ msgid ""
 "volume presets."
 msgstr ""
 
+
+
 #: admin/details.php:27
 msgid ""
 "SpeechSynthesis based TTS fallback with sentence level navigation and setup "
 "panel."
 msgstr ""
+
+
 
 #: admin/details.php:27
 msgid ""
@@ -1066,11 +1538,15 @@ msgid ""
 "level navigation and a setup panel."
 msgstr ""
 
+
+
 #: admin/details.php:28
 msgid ""
 "Admin settings for language rules, skip counts, playback speeds, and global "
 "defaults."
 msgstr ""
+
+
 
 #: admin/details.php:28
 msgid ""
@@ -1078,10 +1554,14 @@ msgid ""
 "playback speeds, and global defaults."
 msgstr ""
 
+
+
 #: admin/details.php:29
 msgid ""
 "Translatable interface with English and Hungarian strings and help hints."
 msgstr ""
+
+
 
 #: admin/details.php:29
 msgid ""
@@ -1089,29 +1569,39 @@ msgid ""
 "strings plus inline help guidance."
 msgstr ""
 
+
+
 #: admin/details.php:36
 msgid "Version"
 msgstr ""
 
+
+
 #: admin/details.php:38
 msgid ""
-"2.44: Removed .htaccess shielding from logs, enforced admin change logging "
+"2.44: Confirmed protected log shielding from logs, enforced admin change logging "
 "per field, hourly alert cooldowns, and playback duration summaries for MP3/"
 "TTS pages."
 msgstr ""
 
+
+
 #: admin/details.php:38
 msgid ""
-"Hungarian translation: Version 2.44 drops .htaccess protection from logs, "
+"Hungarian translation: Version 2.44 keeps protected log delivery from logs, "
 "logs every field change, throttles alerts hourly, and summarises MP3/TTS "
 "playback durations."
 msgstr ""
+
+
 
 #: admin/details.php:39
 msgid ""
 "2.42: Admin log pagination defaults to 10 entries, filtering reads archived "
 "files, and cache flushes are recorded."
 msgstr ""
+
+
 
 #: admin/details.php:39
 msgid ""
@@ -1120,11 +1610,15 @@ msgid ""
 "flushes."
 msgstr ""
 
+
+
 #: admin/details.php:40
 msgid ""
 "2.42: User log telemetry captures play/pause/stop/close events with total "
 "playback time per session."
 msgstr ""
+
+
 
 #: admin/details.php:40
 msgid ""
@@ -1132,10 +1626,14 @@ msgid ""
 "events with total listening time per session."
 msgstr ""
 
+
+
 #: admin/details.php:41
 msgid ""
 "2.36: Independent TTS sentence skip configuration and unified button styling."
 msgstr ""
+
+
 
 #: admin/details.php:41
 msgid ""
@@ -1143,9 +1641,13 @@ msgid ""
 "and unified button styling."
 msgstr ""
 
+
+
 #: admin/details.php:42
 msgid "2.36: Global playback speed presets configurable for MP3 and TTS."
 msgstr ""
+
+
 
 #: admin/details.php:42
 msgid ""
@@ -1153,10 +1655,14 @@ msgid ""
 "for MP3 and TTS."
 msgstr ""
 
+
+
 #: admin/details.php:43
 msgid ""
 "2.36: Floating player title customization with scroll and marquee modes."
 msgstr ""
+
+
 
 #: admin/details.php:43
 msgid ""
@@ -1164,16 +1670,22 @@ msgid ""
 "title with scroll and marquee modes."
 msgstr ""
 
+
+
 #: admin/help.php:14 admin/help.php:212
 msgid "English"
 msgstr ""
 
+
+
 #: admin/help.php:15
 msgid ""
-"Configure every Text-to-Speech (TTS) rule under Audio Reader → TTS Settings. "
+"Configure every Text-to-Speech (TTS) rule under Audio Reader -> TTS Settings. "
 "Each textarea accepts one entry per line, trims empty rows, and the Reset to "
 "defaults button restores the safe presets whenever experiments misbehave."
 msgstr ""
+
+
 
 #: admin/help.php:16
 msgid ""
@@ -1181,9 +1693,13 @@ msgid ""
 "so you can roll back quickly."
 msgstr ""
 
+
+
 #: admin/help.php:18
 msgid "Sentence splitting"
 msgstr ""
+
+
 
 #: admin/help.php:19
 msgid ""
@@ -1191,6 +1707,8 @@ msgid ""
 "removes duplicates and keeps decimals such as 3.3 or 12.5% intact, so dots "
 "inside numbers never split the text."
 msgstr ""
+
+
 
 #: admin/help.php:20
 msgid ""
@@ -1201,17 +1719,23 @@ msgid ""
 "Result: stays one sentence"
 msgstr ""
 
+
+
 #: admin/help.php:21
 msgid ""
 "Recommended baseline list (copy into the Sentence segmentation field when "
 "unsure):"
 msgstr ""
 
+
+
 #: admin/help.php:23 admin/help.php:37 admin/help.php:53 admin/help.php:66
 #: admin/help.php:92 admin/help.php:109 admin/help.php:123 admin/help.php:144
 #: admin/help.php:157 admin/help.php:188
-msgid "Back to top ↑"
+msgid "Back to top â†‘"
 msgstr ""
+
+
 
 #: admin/help.php:26
 msgid ""
@@ -1220,6 +1744,8 @@ msgid ""
 "behave the same."
 msgstr ""
 
+
+
 #: admin/help.php:27
 msgid ""
 "Rules run before playback so the voice reads the expanded text instead of "
@@ -1227,35 +1753,51 @@ msgid ""
 "abbreviations you actually publish."
 msgstr ""
 
+
+
 #: admin/help.php:29 admin/help.php:74 admin/help.php:115 admin/help.php:165
 msgid "etc. => et cetera"
 msgstr ""
+
+
 
 #: admin/help.php:30 admin/help.php:75 admin/help.php:116 admin/help.php:166
 msgid "pl. => for example"
 msgstr ""
 
+
+
 #: admin/help.php:31 admin/help.php:76 admin/help.php:117 admin/help.php:167
 msgid "kb. => approximately"
 msgstr ""
+
+
 
 #: admin/help.php:32 admin/help.php:77 admin/help.php:118 admin/help.php:168
 msgid "stb. => and so on"
 msgstr ""
 
+
+
 #: admin/help.php:33 admin/help.php:78 admin/help.php:119 admin/help.php:169
 msgid "Dr. => Doctor"
 msgstr ""
 
+
+
 #: admin/help.php:34 admin/help.php:79 admin/help.php:120 admin/help.php:170
 msgid "Mr. => Mister"
 msgstr ""
+
+
 
 #: admin/help.php:36 admin/help.php:122
 msgid ""
 "Copy the block above into the Abbreviation replacements textarea to restore "
 "the defaults quickly."
 msgstr ""
+
+
 
 #: admin/help.php:40
 msgid ""
@@ -1264,11 +1806,15 @@ msgid ""
 "patterns as small as possible to avoid deleting whole paragraphs."
 msgstr ""
 
+
+
 #: admin/help.php:41
 msgid ""
 "Test new expressions in an online regex tester first. A typo can stop "
 "playback until you press Reset to defaults."
 msgstr ""
+
+
 
 #: admin/help.php:48
 #, php-format
@@ -1277,11 +1823,15 @@ msgid ""
 "backslash the dot would match any trailing character."
 msgstr ""
 
+
+
 #: admin/help.php:56
 msgid ""
 "The plugin clones the article content and removes any nodes matching the "
 "selectors before speech begins. Separate selectors with commas or new lines."
 msgstr ""
+
+
 
 #: admin/help.php:57
 msgid ""
@@ -1290,24 +1840,30 @@ msgid ""
 "plays from start to finish."
 msgstr ""
 
+
+
 #: admin/help.php:65
 msgid ""
 "Before pruning:\n"
 "article\n"
-" ├─ header.site-header\n"
-" ├─ nav.breadcrumbs\n"
-" ├─ div.article-body\n"
-" │   ├─ p.intro\n"
-" │   └─ div.summary\n"
-" └─ footer.site-footer\n"
+" â”śâ”€ header.site-header\n"
+" â”śâ”€ nav.breadcrumbs\n"
+" â”śâ”€ div.article-body\n"
+" â”‚   â”śâ”€ p.intro\n"
+" â”‚   â””â”€ div.summary\n"
+" â””â”€ footer.site-footer\n"
 "\n"
 "After excluding .site-header, nav, and footer only div.article-body remains "
 "for playback."
 msgstr ""
 
+
+
 #: admin/help.php:68
 msgid "Copy-ready defaults"
 msgstr ""
+
+
 
 #: admin/help.php:69
 msgid ""
@@ -1315,9 +1871,13 @@ msgid ""
 "build your own preset bundle."
 msgstr ""
 
+
+
 #: admin/help.php:70 admin/help.php:161
 msgid "Sentence endings"
 msgstr ""
+
+
 
 #: admin/help.php:91
 msgid ""
@@ -1325,17 +1885,23 @@ msgid ""
 "page if playback breaks while experimenting."
 msgstr ""
 
+
+
 #: admin/help.php:100 admin/help.php:213
 msgid "Hungarian"
 msgstr ""
 
+
+
 #: admin/help.php:101
 msgid ""
 "This section mirrors the tips above with Hungarian-centric defaults. "
-"Configure every Text-to-Speech (TTS) rule under Audio Reader → TTS Settings. "
+"Configure every Text-to-Speech (TTS) rule under Audio Reader -> TTS Settings. "
 "Each textarea accepts one entry per line, skips empty rows, and the Reset to "
 "defaults button can restore the safe baseline at any time."
 msgstr ""
+
+
 
 #: admin/help.php:102
 msgid ""
@@ -1343,9 +1909,13 @@ msgid ""
 "so you can revert quickly while experimenting."
 msgstr ""
 
+
+
 #: admin/help.php:104
 msgid "Sentence splitting (Hungarian defaults)"
 msgstr ""
+
+
 
 #: admin/help.php:105
 msgid ""
@@ -1353,6 +1923,8 @@ msgid ""
 "automatically removes duplicates and keeps decimals (for example 3.3 or "
 "12.5%) intact so numbers are not split apart."
 msgstr ""
+
+
 
 #: admin/help.php:106
 msgid ""
@@ -1363,22 +1935,30 @@ msgid ""
 "Result: remains one sentence"
 msgstr ""
 
+
+
 #: admin/help.php:107
 msgid ""
 "Recommended baseline list (if unsure, paste into the Sentence segmentation "
 "field):"
 msgstr ""
 
+
+
 #: admin/help.php:111
 msgid "Abbreviation replacements (Hungarian)"
 msgstr ""
 
+
+
 #: admin/help.php:112
 msgid ""
-"Write each rule in the “abbreviation => expansion” format. The engine "
-"normalises whitespace around the arrow so “Dr.=>Doctor” and “Dr. => Doctor” "
+"Write each rule in the "abbreviation => expansion" format. The engine "
+"normalises whitespace around the arrow so "Dr.=>Doctor" and "Dr. => Doctor" "
 "behave the same."
 msgstr ""
+
+
 
 #: admin/help.php:113
 msgid ""
@@ -1387,16 +1967,22 @@ msgid ""
 "appear in your articles."
 msgstr ""
 
+
+
 #: admin/help.php:125
 msgid "Regex filters (Hungarian)"
 msgstr ""
 
+
+
 #: admin/help.php:126
 msgid ""
-"Advanced cleanup uses the “/pattern/ => replacement” format. Escape literal "
+"Advanced cleanup uses the "/pattern/ => replacement" format. Escape literal "
 "dots with \\. , double backslashes inside replacements, and keep expressions "
 "short to avoid deleting entire paragraphs."
 msgstr ""
+
+
 
 #: admin/help.php:127
 msgid ""
@@ -1404,25 +1990,35 @@ msgid ""
 "until you press Reset to defaults."
 msgstr ""
 
+
+
 #: admin/help.php:129 admin/help.php:174 wp-audio-reader.php:65
 #: assets/js/frontend.js:262
 msgid "volt"
 msgstr ""
+
+
 
 #: admin/help.php:130 admin/help.php:175 wp-audio-reader.php:71
 #: assets/js/frontend.js:263
 msgid "milligram"
 msgstr ""
 
+
+
 #: admin/help.php:131 admin/help.php:176 wp-audio-reader.php:77
 #: assets/js/frontend.js:264
 msgid "kilometers per hour"
 msgstr ""
 
+
+
 #: admin/help.php:132 admin/help.php:177 wp-audio-reader.php:47
 #: wp-audio-reader.php:83 assets/js/frontend.js:246 assets/js/frontend.js:265
 msgid "Doctor"
 msgstr ""
+
+
 
 #: admin/help.php:139
 #, php-format
@@ -1431,15 +2027,21 @@ msgid ""
 "backslash the dot would match any character."
 msgstr ""
 
+
+
 #: admin/help.php:146
 msgid "Exclude selectors (Hungarian presets)"
 msgstr ""
+
+
 
 #: admin/help.php:147
 msgid ""
 "The plugin clones the article HTML and removes every element that matches "
 "the listed selectors. Separate selectors with commas or new lines."
 msgstr ""
+
+
 
 #: admin/help.php:148
 msgid ""
@@ -1448,24 +2050,30 @@ msgid ""
 "from start to finish."
 msgstr ""
 
+
+
 #: admin/help.php:156
 msgid ""
 "Before cleanup:\n"
 "article\n"
-" ├─ header.site-header\n"
-" ├─ nav.breadcrumbs\n"
-" ├─ div.article-body\n"
-" │   ├─ p.intro\n"
-" │   └─ div.summary\n"
-" └─ footer.site-footer\n"
+" â”śâ”€ header.site-header\n"
+" â”śâ”€ nav.breadcrumbs\n"
+" â”śâ”€ div.article-body\n"
+" â”‚   â”śâ”€ p.intro\n"
+" â”‚   â””â”€ div.summary\n"
+" â””â”€ footer.site-footer\n"
 "\n"
 "After excluding .site-header, nav, and footer only div.article-body remains "
 "ready for playback."
 msgstr ""
 
+
+
 #: admin/help.php:159
 msgid "Copy-ready defaults (Hungarian)"
 msgstr ""
+
+
 
 #: admin/help.php:160
 msgid ""
@@ -1473,29 +2081,41 @@ msgid ""
 "your own preset set."
 msgstr ""
 
+
+
 #: admin/help.php:187
 msgid ""
 "If an experiment breaks playback, leave the problematic field empty and "
 "click Reset to defaults on the TTS Settings page."
 msgstr ""
 
+
+
 #: admin/help.php:198
 #, php-format
 msgid "For detailed documentation, visit the GitHub project page: %1$s%2$s%3$s"
 msgstr ""
 
+
+
 #: admin/help.php:208
-msgid "Audio Reader – Help"
+msgid "Audio Reader - Help"
 msgstr ""
+
+
 
 #: admin/help.php:211
 msgid "Help language shortcuts"
 msgstr ""
 
+
+
 #: includes/user-log.php:204
 #, php-format
 msgid "Deleted %d old user log file(s)."
 msgstr ""
+
+
 
 #: includes/user-log.php:257
 #, php-format
@@ -1503,9 +2123,13 @@ msgid ""
 "User activity log detected %1$d JavaScript/API errors within the last hour."
 msgstr ""
 
+
+
 #: includes/user-log.php:260
 msgid "WP Audio Reader user log alert"
 msgstr ""
+
+
 
 #: includes/user-log.php:263 includes/user-log.php:376
 #: includes/user-log.php:559 includes/user-log.php:696
@@ -1514,67 +2138,99 @@ msgstr ""
 msgid "User Logs"
 msgstr ""
 
+
+
 #: includes/user-log.php:291
 #, php-format
 msgid "User activity log file reached the configured size limit (%s)."
 msgstr ""
 
+
+
 #: includes/user-log.php:293
 msgid "WP Audio Reader user log limit reached"
 msgstr ""
+
+
 
 #: includes/user-log.php:385
 msgid "Failed to write to the WP Audio Reader user log file."
 msgstr ""
 
+
+
 #: includes/user-log.php:387
 msgid "WP Audio Reader user log error"
 msgstr ""
+
+
 
 #: includes/user-log.php:473
 #, php-format
 msgid "User log file %1$s moved to quarantine (%2$s)."
 msgstr ""
 
+
+
 #: includes/user-log.php:478
 msgid "WP Audio Reader user log quarantined"
 msgstr ""
+
+
 
 #: includes/user-log.php:551
 msgid "invalid JSON entry detected"
 msgstr ""
 
+
+
 #: includes/user-log.php:690 includes/user-log.php:718
 msgid "User activity log file does not exist yet."
 msgstr ""
+
+
 
 #: includes/user-log.php:725
 msgid "Selected user log file deleted."
 msgstr ""
 
+
+
 #: includes/user-log.php:728
 msgid "Failed to delete the selected user log file."
 msgstr ""
+
+
 
 #: includes/user-log.php:753
 msgid "No user log files met the deletion criteria."
 msgstr ""
 
+
+
 #: includes/user-log.php:770
 msgid "User Log Settings"
 msgstr ""
+
+
 
 #: includes/user-log.php:809
 msgid "Missing payload."
 msgstr ""
 
+
+
 #: includes/user-log.php:814
 msgid "Invalid payload."
 msgstr ""
 
+
+
 #: includes/user-log.php:823
 msgid "User event logging failed."
 msgstr ""
+
+
 
 #: includes/admin-log.php:211
 #, php-format
@@ -1583,26 +2239,38 @@ msgid ""
 "and the quarantined copy remains in the same directory for review."
 msgstr ""
 
+
+
 #: includes/admin-log.php:217
 msgid "WP Audio Reader admin log quarantined"
 msgstr ""
 
+
+
 #: includes/admin-log.php:336
 #, php-format
-msgid "Suspicious input detected for %1$s → %2$s (pattern: %3$s)."
+msgid "Suspicious input detected for %1$s -> %2$s (pattern: %3$s)."
 msgstr ""
+
+
 
 #: includes/admin-log.php:343
 msgid "WP Audio Reader security alert"
 msgstr ""
 
+
+
 #: includes/admin-log.php:453
 msgid "WP Audio Reader could not create the admin log directory."
 msgstr ""
 
+
+
 #: includes/admin-log.php:455 includes/admin-log.php:614
 msgid "WP Audio Reader admin log error"
 msgstr ""
+
+
 
 #: includes/admin-log.php:470
 #, php-format
@@ -1611,36 +2279,52 @@ msgid_plural "%s bytes"
 msgstr[0] ""
 msgstr[1] ""
 
+
+
 #: includes/admin-log.php:521
 #, php-format
 msgid "Failed to delete admin log file: %s"
 msgstr ""
+
+
 
 #: includes/admin-log.php:527
 #, php-format
 msgid "Deleted %d old admin log file(s)."
 msgstr ""
 
+
+
 #: includes/admin-log.php:564
 #, php-format
 msgid "Admin log file reached the configured size limit (%s)."
 msgstr ""
 
+
+
 #: includes/admin-log.php:566
 msgid "WP Audio Reader admin log limit reached"
 msgstr ""
+
+
 
 #: includes/admin-log.php:612
 msgid "Failed to write to the WP Audio Reader admin log file."
 msgstr ""
 
+
+
 #: includes/admin-log.php:698
 msgid "system"
 msgstr ""
 
+
+
 #: includes/admin-log.php:813
 msgid "corrupted entry detected"
 msgstr ""
+
+
 
 #: includes/admin-log.php:822 includes/admin-log.php:1030
 #: includes/admin-log.php:1061 includes/admin-log.php:1064
@@ -1649,196 +2333,288 @@ msgstr ""
 msgid "Admin Logs"
 msgstr ""
 
+
+
 #: includes/admin-log.php:1023 includes/admin-log.php:1053
 msgid "Admin log file does not exist yet."
 msgstr ""
+
+
 
 #: includes/admin-log.php:1029
 #, php-format
 msgid "Admin log downloaded (%s)"
 msgstr ""
 
+
+
 #: includes/admin-log.php:1030
 msgid "Download log"
 msgstr ""
+
+
 
 #: includes/admin-log.php:1060
 msgid "Current admin log file deleted."
 msgstr ""
 
+
+
 #: includes/admin-log.php:1063
 msgid "Failed to delete the current admin log file."
 msgstr ""
+
+
 
 #: includes/admin-log.php:1087
 msgid "No log files met the deletion criteria."
 msgstr ""
 
+
+
 #: includes/admin-log.php:1146
 msgid "WordPress Object Cache"
 msgstr ""
+
+
 
 #: includes/admin-log.php:1147
 msgid "WP Super Cache"
 msgstr ""
 
+
+
 #: includes/admin-log.php:1148
 msgid "WP Rocket"
 msgstr ""
+
+
 
 #: includes/admin-log.php:1149
 msgid "W3 Total Cache"
 msgstr ""
 
+
+
 #: includes/admin-log.php:1150
 msgid "LiteSpeed Cache"
 msgstr ""
+
+
 
 #: includes/admin-log.php:1151
 msgid "SiteGround Optimizer"
 msgstr ""
 
+
+
 #: includes/admin-log.php:1169
 msgid "No cache integrations detected"
 msgstr ""
+
+
 
 #: includes/admin-log.php:1174
 msgid "Cache Maintenance"
 msgstr ""
 
+
+
 #: includes/admin-log.php:1175
 msgid "Detected caches"
 msgstr ""
+
+
 
 #: includes/admin-log.php:1232
 #, php-format
 msgid "Admin log %1$s is above the configured limit (%2$s)."
 msgstr ""
 
+
+
 #: includes/admin-log.php:1245
 #, php-format
 msgid "User log %1$s is above the configured limit (%2$s)."
 msgstr ""
 
+
+
 #: includes/admin-log.php:1260
 msgid "Audio Reader logs require attention"
 msgstr ""
 
+
+
 #: includes/admin-common.php:39
 #, php-format
-msgid "WP Audio Reader by TavIR — v%1$s"
+msgid "WP Audio Reader by TavIR - v%1$s"
 msgstr ""
+
+
 
 #: includes/admin-common.php:45
 msgid "WP Audio Reader navigation"
 msgstr ""
 
+
+
 #: wp-audio-reader.php:43 assets/js/frontend.js:242
 msgid "et cetera"
 msgstr ""
+
+
 
 #: wp-audio-reader.php:44 assets/js/frontend.js:243
 msgid "for example"
 msgstr ""
 
+
+
 #: wp-audio-reader.php:45 assets/js/frontend.js:244
 msgid "approximately"
 msgstr ""
 
+
+
 #: wp-audio-reader.php:46 assets/js/frontend.js:245
 msgid "and so on"
 msgstr ""
+
+
 
 #: wp-audio-reader.php:48 wp-audio-reader.php:89 assets/js/frontend.js:247
 #: assets/js/frontend.js:266
 msgid "Mister"
 msgstr ""
 
+
+
 #: wp-audio-reader.php:418 assets/js/frontend.js:271
 #, javascript-format, php-format
-msgid "⚠ Invalid regex skipped: %s"
+msgid "Warning: Invalid regex skipped: %s"
 msgstr ""
+
+
 
 #: wp-audio-reader.php:419 assets/js/frontend.js:272
 #, javascript-format, php-format
-msgid "⚠ Invalid selector ignored: %s"
+msgid "Warning: Invalid selector ignored: %s"
 msgstr ""
+
+
 
 #: wp-audio-reader.php:420 assets/js/frontend.js:273
 msgid "Warnings:"
 msgstr ""
 
+
+
 #: wp-audio-reader.php:453 wp-audio-reader.php:454 frontend/player.php:258
 msgid "Audio Reader"
 msgstr ""
+
+
 
 #: wp-audio-reader.php:516 assets/js/frontend.js:661
 msgid "WP Audio Reader by TavIR"
 msgstr ""
 
+
+
 #: wp-audio-reader.php:519
 msgid "TavIR (Robert Cseh)"
 msgstr ""
+
+
 
 #: wp-audio-reader.php:573
 msgid "Settings"
 msgstr ""
 
+
+
 #: wp-audio-reader.php:591
 msgid "View details"
 msgstr ""
+
+
 
 #: wp-audio-reader.php:616
 msgid "Plugin Version"
 msgstr ""
 
+
+
 #: frontend/player.php:152
 msgid "Error:"
 msgstr ""
+
+
 
 #: frontend/player.php:152
 msgid "No audio source available."
 msgstr ""
 
+
+
 #: frontend/player.php:154 frontend/player.php:414
 msgid "Decision:"
 msgstr ""
+
+
 
 #: frontend/player.php:155 frontend/player.php:413
 msgid "Slug:"
 msgstr ""
 
+
+
 #: frontend/player.php:156
 msgid "Base mode:"
 msgstr ""
+
+
 
 #: frontend/player.php:157
 msgid "Base path:"
 msgstr ""
 
+
+
 #: frontend/player.php:159 frontend/player.php:423
 msgid "Tried URLs:"
 msgstr ""
+
+
 
 #: frontend/player.php:189 assets/js/frontend.js:328
 #, javascript-format, php-format
 msgid "Pitch (%s)"
 msgstr ""
 
+
+
 #: frontend/player.php:190 assets/js/frontend.js:329
 #, javascript-format, php-format
 msgid "Speed (%s)"
 msgstr ""
+
+
 
 #: frontend/player.php:217
 #, php-format
 msgid "Skip backward %ss"
 msgstr ""
 
+
+
 #: frontend/player.php:218
 #, php-format
 msgid "Skip forward %ss"
 msgstr ""
+
+
 
 #: frontend/player.php:223
 #, php-format
@@ -1847,6 +2623,8 @@ msgid_plural "Skip backward %s sentences"
 msgstr[0] ""
 msgstr[1] ""
 
+
+
 #: frontend/player.php:232
 #, php-format
 msgid "Skip forward %s sentence"
@@ -1854,135 +2632,201 @@ msgid_plural "Skip forward %s sentences"
 msgstr[0] ""
 msgstr[1] ""
 
+
+
 #: frontend/player.php:242
 msgid "Play / Pause"
 msgstr ""
+
+
 
 #: frontend/player.php:243
 msgid "Mute / Unmute"
 msgstr ""
 
+
+
 #: frontend/player.php:244
 msgid "Open TTS setup"
 msgstr ""
+
+
 
 #: frontend/player.php:245
 msgid "More details (floating player)"
 msgstr ""
 
+
+
 #: frontend/player.php:246
 msgid "Toggle compact player mode"
 msgstr ""
+
+
 
 #: frontend/player.php:247
 msgid "Close floating player"
 msgstr ""
 
+
+
 #: frontend/player.php:250
 msgid "Change playback speed"
 msgstr ""
+
+
 
 #: frontend/player.php:251
 msgid "Progress bar"
 msgstr ""
 
+
+
 #: frontend/player.php:252
 msgid "Volume control"
 msgstr ""
+
+
 
 #: frontend/player.php:322
 msgid "Your browser does not support the audio element."
 msgstr ""
 
+
+
 #: frontend/player.php:331 frontend/player.php:355
 msgid "--:-- / --:--"
 msgstr ""
+
+
 
 #: frontend/player.php:374
 msgid "Voice"
 msgstr ""
 
+
+
 #: frontend/player.php:377
 msgid "Language"
 msgstr ""
+
+
 
 #: frontend/player.php:379
 msgid "All languages"
 msgstr ""
 
+
+
 #: frontend/player.php:380
 msgid "Hungarian voices"
 msgstr ""
+
+
 
 #: frontend/player.php:381
 msgid "English voices"
 msgstr ""
 
+
+
 #: frontend/player.php:398
 msgid "Play test sentence"
 msgstr ""
+
+
 
 #: frontend/player.php:399
 msgid ""
 "This is a TTS test sentence: The quick brown fox jumps over the lazy dog."
 msgstr ""
 
+
+
 #: frontend/player.php:402
 msgid "In Firefox or unsupported browsers, the TTS voice may not be audible."
 msgstr ""
 
+
+
 #: frontend/player.php:405
-msgid "TTS debug info will appear here…"
+msgid "TTS debug info will appear here..."
 msgstr ""
+
+
 
 #: frontend/player.php:412
 msgid "DEBUG INFO"
 msgstr ""
 
+
+
 #: frontend/player.php:416 frontend/player.php:418
 msgid "Source:"
 msgstr ""
+
+
 
 #: frontend/player.php:418
 msgid "TTS (frontend)"
 msgstr ""
 
+
+
 #: frontend/player.php:420
 msgid "Lang:"
 msgstr ""
+
+
 
 #: admin/general.js:55
 msgid "No URL provided."
 msgstr ""
 
+
+
 #: admin/general.js:59
 msgid "Only audio files are allowed!"
 msgstr ""
 
+
+
 #: admin/general.js:72
 msgid "Stop"
 msgstr ""
+
+
 
 #: admin/general.js:78
 #, javascript-format
 msgid "Playback failed: %s"
 msgstr ""
 
+
+
 #: admin/general.js:91
 msgid "Invalid file type. Only audio files are allowed."
 msgstr ""
+
+
 
 #: admin/general.js:98
 msgid "Default volume must be between 0 and 100."
 msgstr ""
 
+
+
 #: admin/tts.js:50 assets/js/frontend.js:1640
 msgid "default"
 msgstr ""
 
+
+
 #: admin/tts.js:86
 msgid "Your browser does not support TTS."
 msgstr ""
+
+
 
 #: admin/tts.js:114
 #, javascript-format
@@ -1995,148 +2839,407 @@ msgid ""
 "Pitch: %5$s"
 msgstr ""
 
+
+
 #: admin/tts.js:117 assets/js/frontend.js:1258
 msgid "(default)"
 msgstr ""
+
+
 
 #: admin/tts.js:133
 #, javascript-format
 msgid "Abbreviation rule at line %d must contain '=>'."
 msgstr ""
 
+
+
 #: admin/tts.js:143
 #, javascript-format
 msgid "Regex rule at line %d must contain '=>'."
 msgstr ""
+
+
 
 #: admin/tts.js:149
 #, javascript-format
 msgid "Regex rule at line %d should close the pattern with '/'."
 msgstr ""
 
+
+
 #: admin/tts.js:158
 msgid "TTS Rate must be between 0.5 and 2.0"
 msgstr ""
+
+
 
 #: admin/tts.js:162
 msgid "TTS Pitch must be between 0.5 and 2.0"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:323
 msgid "Invalid selector skipped"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:660
 #, javascript-format
-msgid "WP Audio Reader by TavIR — version %s"
+msgid "WP Audio Reader by TavIR - version %s"
 msgstr ""
+
+
 
 #: assets/js/frontend.js:1089 assets/js/frontend.js:1244
 msgid "TTS playback error"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1255
 msgid "TTS Debug"
 msgstr ""
+
+
 
 #: assets/js/frontend.js:1256
 #, javascript-format
 msgid "Sentence: %1$d/%2$d"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1257
 #, javascript-format
 msgid "Lang: %s"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1257
 msgid "(auto)"
 msgstr ""
+
+
 
 #: assets/js/frontend.js:1258
 #, javascript-format
 msgid "Voice: %s"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1259
 #, javascript-format
 msgid "Pitch: %s"
 msgstr ""
+
+
 
 #: assets/js/frontend.js:1260
 #, javascript-format
 msgid "Volume: %s"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1261
 #, javascript-format
 msgid "Speed: %s"
 msgstr ""
+
+
 
 #: assets/js/frontend.js:1265
 #, javascript-format
 msgid "Default pitch (admin): %s"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1266
 #, javascript-format
 msgid "Default volume (admin): %s"
 msgstr ""
+
+
 
 #: assets/js/frontend.js:1267
 #, javascript-format
 msgid "Default speed (admin): %s"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1268
 #, javascript-format
 msgid "Default MP3 volume (admin): %s"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1270
 msgid "Admin defaults"
 msgstr ""
+
+
 
 #: assets/js/frontend.js:1273
 msgid "Sentence rules"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1278
 msgid "Abbreviation rules"
 msgstr ""
+
+
 
 #: assets/js/frontend.js:1288
 msgid "Regex rules"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1302
 msgid "Extracted Text:"
 msgstr ""
+
+
 
 #: assets/js/frontend.js:1303
 msgid "Sentence count:"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1326
 msgid "Speech synthesis is not supported."
 msgstr ""
+
+
 
 #: assets/js/frontend.js:1414
 msgid "Playback start blocked"
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1535
 msgid "Audio playback error"
 msgstr ""
+
+
 
 #: assets/js/frontend.js:1624
 msgid "No TTS voices available."
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1625
 msgid "No voices available for the selected language."
 msgstr ""
 
+
+
 #: assets/js/frontend.js:1714
 msgid "Your browser does not support TTS playback."
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Enable remote audio probing for HTTP(S) custom base paths"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Advanced/risky: remote base paths trigger server-side HEAD/GET probes. Keep this enabled only for trusted hosts."
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Display and insertion"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Auto insert mode"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Shortcode only"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Every singular public post/page/CPT"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Selected post types only"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "If the [audio_reader] shortcode is already present, the player is not inserted again."
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Post types"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Used when Auto insert mode is set to selected post types."
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Player placement"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Shortcode-only"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "After title / before content"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Before content"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "After content"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Frontend enhancements"
+msgstr ""
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Show H2/H3 chapter jump list in the floating panel"
+msgstr ""
+
+
+
+
+
+#: admin/general.php assets/js/frontend.js
+msgid "Chapters"
+msgstr ""
+
+
+
+#: admin/general.php admin/help.php
+msgid "Output AudioObject JSON-LD when an MP3 source is available"
+msgstr ""
+
+
+
+#: admin/general.php admin/help.php
+msgid "Enable Media Session API metadata and lock-screen controls"
+msgstr ""
+
+
+
+#: admin/general.php admin/help.php
+msgid "Enable keyboard shortcuts while the player has focus"
+msgstr ""
+
+
+
+#: admin/general.php admin/help.php
+msgid "Keyboard shortcuts: Space or Enter toggles playback, Left/Right seek or skip, Escape closes the floating or TTS setup panel."
+msgstr ""
+
+
+
+#: admin/general.php admin/help.php
+msgid "3.1 usage and accessibility notes"
+msgstr ""
+
+
+
+#: admin/general.php admin/help.php
+msgid "Use the automatic insertion controls only when the player should appear consistently on a whole post type; keep shortcode-only mode for manual editorial placement."
+msgstr ""
+
+
+
+
+
+#: admin/general.php admin/help.php
+msgid "Keyboard shortcuts work while the player has focus: Space or Enter toggles playback, Left/Right seeks or skips, and Escape closes the open panel."
+msgstr ""
+
+
+
+#: admin/general.php admin/help.php
+msgid "Media Session API metadata and lock-screen controls can be enabled from General settings; browser support varies by device."
+msgstr ""
+
+
+
+#: admin/general.php admin/help.php
+msgid "AudioObject JSON-LD is emitted only when an MP3 source URL is available and the schema option is enabled."
+msgstr ""
+
+
+
+#: admin/general.php admin/help.php
+msgid "Keep remote audio probing disabled unless the custom HTTP(S) base path is trusted and expected to receive server-side HEAD/GET checks."
+msgstr ""
+
+
+
+#: admin/general.php admin/help.php
+msgid "Log files and any future TTS provider keys are sensitive data. Keep log retention short enough for the site privacy policy and download logs only through the admin screen."
+msgstr ""
+
+
+
+
+
+#: admin/help.php
+msgid "0 vagy 1. Shortcode oldalon ez dĂ¶nti el, megjelenjen-e a H2/H3 fejezetlista. Ha nincs megadva, alapbĂłl ki van kapcsolva."
+msgstr ""
+#: frontend/player.php:505
+msgid "Chapters in large player"
+msgstr ""
+
+#: frontend/player.php:509
+msgid "Chapters in small player"
 msgstr ""

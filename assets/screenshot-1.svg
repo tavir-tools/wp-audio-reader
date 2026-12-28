@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">WP Audio Reader floating player mock screenshot</title>
+  <desc id="desc">A documentation mockup showing the floating audio player, chapter list, and TTS setup controls.</desc>
+  <rect width="1200" height="675" fill="#f4f7fb"/>
+  <rect x="110" y="82" width="680" height="500" rx="8" fill="#ffffff" stroke="#d9e2ec"/>
+  <rect x="150" y="130" width="280" height="28" rx="4" fill="#1f2937"/>
+  <rect x="150" y="190" width="560" height="14" rx="4" fill="#dbe4ee"/>
+  <rect x="150" y="226" width="500" height="14" rx="4" fill="#dbe4ee"/>
+  <rect x="150" y="262" width="540" height="14" rx="4" fill="#fff3b0"/>
+  <rect x="150" y="298" width="480" height="14" rx="4" fill="#dbe4ee"/>
+  <rect x="150" y="370" width="230" height="22" rx="4" fill="#334155"/>
+  <rect x="150" y="420" width="520" height="14" rx="4" fill="#dbe4ee"/>
+  <g transform="translate(730 180)">
+    <rect width="330" height="315" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="24" y="24" width="180" height="18" rx="4" fill="#0f172a"/>
+    <rect x="24" y="60" width="282" height="76" rx="6" fill="#f8fafc" stroke="#d6dee8"/>
+    <rect x="42" y="78" width="92" height="12" rx="3" fill="#64748b"/>
+    <rect x="42" y="104" width="220" height="10" rx="3" fill="#94a3b8"/>
+    <rect x="42" y="122" width="170" height="10" rx="3" fill="#94a3b8"/>
+    <circle cx="72" cy="205" r="26" fill="#0b5cad"/>
+    <path d="M65 190 L65 220 L88 205 Z" fill="#ffffff"/>
+    <rect x="118" y="195" width="140" height="20" rx="10" fill="#cbd5e1"/>
+    <rect x="118" y="195" width="86" height="20" rx="10" fill="#0b5cad"/>
+    <rect x="24" y="252" width="282" height="34" rx="6" fill="#eef2f7"/>
+  </g>
+</svg>

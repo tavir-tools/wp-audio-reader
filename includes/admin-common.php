@@ -1,9 +1,12 @@
 <?php
 /**
- * Shared admin helpers.
- * Version: 2.49r1
+ * WP Audio Reader - Admin Common Helpers
+ *
+ * Version: 4.2
+ * Source: https://www.tavir.hu/wp-audio-reader
+ * Author: TavIR (Robert Cseh)
+ * Date: 2026-07-03
  */
-
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -36,7 +39,7 @@ if ( ! function_exists( 'wp_audio_reader_admin_header' ) ) {
 
         $heading = sprintf(
             /* translators: %s: plugin version number. */
-            __( 'WP Audio Reader by TavIR — v%1$s', 'wp-audio-reader' ),
+            __( 'WP Audio Reader by TavIR - v%1$s', 'wp-audio-reader' ),
             esc_html( WP_AUDIO_READER_VERSION )
         );
 
@@ -129,3 +132,12 @@ if ( ! function_exists( 'wp_audio_reader_flush_detected_caches' ) ) {
         );
     }
 }
+
+
+
+
+
+
+
+
+

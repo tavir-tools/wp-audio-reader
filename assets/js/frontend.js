@@ -1,11 +1,11 @@
 /*
- * WP Audio Reader – Frontend
- * Version: 2.49.r3
+ * WP Audio Reader - Frontend
+ * Version: 4.1
  *
  * Changelog:
  * - v2.11: Added TTS setup panel test sentence button plus Firefox warning.
  * - v2.10: Filtered TTS voices in the listener menu and stored the choice in localStorage.
- * - v2.07: Pause → Play resumes from the current sentence instead of restarting.
+ * - v2.07: Pause -> Play resumes from the current sentence instead of restarting.
  *          Dragging the slider while playing resumes from the new point; while stopped it only updates the index.
  *          Mute toggles state without starting playback when idle.
  * - v2.06: TTS progress bar is based on sentence counts.
@@ -13,11 +13,11 @@
  *          Dragging while stopped updates the index without starting playback.
  *          Mute button toggles without launching playback while stopped.
  * - v2.05: Extended TTS controls:
- *          progress bar → jump to sentence,
- *          mute → replay at zero volume,
- *          rewind/forward → sentence skip,
- *          volume slider → apply new volume and replay,
- *          speed button → apply new speed and replay.
+ *          progress bar -> jump to sentence,
+ *          mute -> replay at zero volume,
+ *          rewind/forward -> sentence skip,
+ *          volume slider -> apply new volume and replay,
+ *          speed button -> apply new speed and replay.
  *          Debug panel refreshes pitch, volume, and speed.
  * - v2.03: Enhanced text extraction excludes .ez-toc-title, .ez-toc-title-toggle,
  *          and .ez-toc-pull-right, and stops after .post-item-metadata.entry-meta.
@@ -407,7 +407,7 @@
   const pluginVersion = String(rawRuleData.version || loggingConfig.version || '').trim();
   const defaultsData = rawRuleData.defaults || {};
   const defaultRuleData = {
-    sentence_endings: ['.', '!', '?', '…', ':', ';'],
+    sentence_endings: ['.', '!', '?', '...', ':', ';'],
     abbreviations: [
       { search: 'etc.', replacement: __( 'et cetera', 'wp-audio-reader' ) },
       { search: 'pl.', replacement: __( 'for example', 'wp-audio-reader' ) },
@@ -424,7 +424,7 @@
       '.sidebar',
       '.related-posts',
       '#comments',
-      '.oldalsáv',
+      '.oldalsav',
       '.kapcsolodo-cikkek',
       '#hozzaszolasok'
     ],
@@ -438,8 +438,8 @@
   };
 
   const fallbackMessages = {
-    invalid_regex: __( '⚠ Invalid regex skipped: %s', 'wp-audio-reader' ),
-    invalid_selector: __( '⚠ Invalid selector ignored: %s', 'wp-audio-reader' ),
+    invalid_regex: __( 'Warning: Invalid regex skipped: %s', 'wp-audio-reader' ),
+    invalid_selector: __( 'Warning: Invalid selector ignored: %s', 'wp-audio-reader' ),
     warnings_title: __( 'Warnings:', 'wp-audio-reader' )
   };
 
@@ -593,7 +593,7 @@
     if (behavior === 'truncate') {
       if (original.length > limit) {
         const sliceIndex = Math.max(0, limit - 1);
-        titleTextNode.textContent = `${original.slice(0, sliceIndex)}…`;
+        titleTextNode.textContent = `${original.slice(0, sliceIndex)}...`;
       }
       return;
     }
@@ -708,11 +708,148 @@
     return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
   }
 
-  function extractArticleText(warnings = []){
-    let root = document.querySelector("article") || document.querySelector(".entry-content") || document.querySelector("main");
+  function getArticleRoot(playerRoot = null){
+    const contentSelector = [
+      ".entry-content",
+      ".post-content",
+      ".td-post-content",
+      ".wp-block-post-content",
+      "[itemprop='articleBody']",
+      ".elementor-widget-theme-post-content",
+      "article",
+      "main"
+    ].join(", ");
+
+    if (playerRoot && typeof playerRoot.closest === "function") {
+      const scopedRoot = playerRoot.closest(contentSelector);
+      if (scopedRoot) return scopedRoot;
+    }
+
+    return document.querySelector(contentSelector);
+  }
+
+  function buildChapterList(container, onChapterClick, variant = "large"){
+    const playerRoot = container && typeof container.closest === "function" ? container.closest(".wp-audio-reader") : null;
+    const articleRoot = getArticleRoot(playerRoot);
+    if (!container || !articleRoot) return null;
+    const headings = Array.from(articleRoot.querySelectorAll("h2, h3"))
+      .filter(heading => heading && heading.textContent && heading.textContent.trim() && !shouldSkipChapterHeading(heading));
+    if (!headings.length) return null;
+
+    const nav = document.createElement("nav");
+    nav.className = variant === "small" ? "war-chapters war-chapters-small" : "war-chapters war-chapters-large";
+    nav.setAttribute("aria-label", __( "Chapters", "wp-audio-reader" ));
+    const title = document.createElement("strong");
+    title.textContent = __( "Chapters", "wp-audio-reader" );
+    nav.appendChild(title);
+    const list = document.createElement("div");
+    list.className = "war-chapter-list";
+    list.setAttribute("role", "list");
+
+    let mainNumber = 0;
+    let subNumber = 0;
+    headings.forEach((heading, index) => {
+      if (!heading.id) {
+        heading.id = `war-chapter-${index + 1}-${Math.random().toString(36).slice(2, 7)}`;
+      }
+      const isSubChapter = heading.tagName.toLowerCase() === "h3";
+      if (isSubChapter) {
+        if (mainNumber < 1) mainNumber = 1;
+        subNumber += 1;
+      } else {
+        mainNumber += 1;
+        subNumber = 0;
+      }
+      const item = document.createElement("div");
+      item.className = isSubChapter ? "war-chapter-row war-chapter-sub" : "war-chapter-row";
+      item.setAttribute("role", "listitem");
+      const button = document.createElement("button");
+      button.type = "button";
+      const number = document.createElement("span");
+      number.className = "war-chapter-number";
+      number.textContent = isSubChapter ? `${mainNumber}.${subNumber}.` : `${mainNumber}.`;
+      const label = document.createElement("span");
+      label.className = "war-chapter-label";
+      label.textContent = heading.textContent.trim();
+      button.appendChild(number);
+      button.appendChild(label);
+      button.addEventListener("click", () => {
+        if (typeof onChapterClick === "function") {
+          onChapterClick(heading, index);
+        } else {
+          scrollToChapterHeading(heading);
+        }
+      });
+      item.appendChild(button);
+      list.appendChild(item);
+    });
+    nav.appendChild(list);
+    const beforeNode = variant === "small" ? container.querySelector(".sm-mid") : container.querySelector(".controls");
+    container.insertBefore(nav, beforeNode || null);
+    return nav;
+  }
+
+  function scrollToChapterHeading(heading){
+    if (!heading) return;
+    heading.scrollIntoView({ behavior: "smooth", block: "start" });
+    heading.setAttribute("tabindex", "-1");
+    try { heading.focus({ preventScroll: true }); } catch (_) { /* noop */ }
+  }
+
+  function shouldSkipReadableTarget(el){
+    if (!el || el.closest(".wp-audio-reader, script, style, noscript")) return true;
+    for (const sel of excludeSelectors) {
+      const target = (sel || "").trim();
+      if (!target) continue;
+      try {
+        if (el.matches(target) || el.closest(target)) return true;
+      } catch (_) {
+        /* Invalid selectors are reported during TTS extraction. */
+      }
+    }
+    return false;
+  }
+
+  function shouldSkipChapterHeading(el){
+    if (!el || el.closest(".wp-audio-reader, script, style, noscript")) return true;
+    const structuralSkips = [
+      "nav",
+      "footer",
+      ".ez-toc-container",
+      ".ez-toc-title",
+      ".ez-toc-list",
+      ".toc",
+      ".table-of-contents",
+      ".sidebar",
+      ".related-posts",
+      "#comments"
+    ];
+    for (const sel of structuralSkips) {
+      try {
+        if (el.matches(sel) || el.closest(sel)) return true;
+      } catch (_) {
+        /* noop */
+      }
+    }
+    return false;
+  }
+
+  function getTimelineText(el){
+    if (!el || !el.textContent) return "";
+    let rawText = el.textContent.trim();
+    if (!rawText) return "";
+    if (/^h[1-6]$/i.test(el.tagName || "") && !/[.!?;:\u2026]$/.test(rawText)) {
+      rawText += ".";
+    }
+    return applyReplacements(rawText, []);
+  }
+  function extractArticleText(warnings = [], playerRoot = null){
+    let root = getArticleRoot(playerRoot);
     if (!root) return "";
 
     let clone = root.cloneNode(true);
+
+    clone.querySelectorAll(".wp-audio-reader, script, style, noscript").forEach(el => el.remove());
 
     excludeSelectors.forEach(sel=>{
       const target = (sel || '').trim();
@@ -734,6 +871,13 @@
         el = next;
       }
     }
+
+    clone.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach(heading => {
+      const value = heading.textContent ? heading.textContent.trim() : "";
+      if (value && !/[.!?;:\u2026]$/.test(value)) {
+        heading.appendChild(document.createTextNode("."));
+      }
+    });
 
     return (clone.innerText || "").trim();
   }
@@ -770,7 +914,14 @@
 
   function initPlayer(root){
     const isTTS = root.dataset.tts === "1";
+    let chaptersEnabled = isTTS && root.dataset.chapters === "1";
+    const mediaSessionEnabled = root.dataset.mediaSession === "1";
+    const keyboardShortcutsEnabled = root.dataset.keyboardShortcuts === "1";
+    const mediaTitle = root.dataset.title || document.title || __( 'Audio Reader', 'wp-audio-reader' );
+    const mediaArtist = root.dataset.artist || '';
+    const mediaAudioSrc = root.dataset.audioSrc || '';
     const postId = root.dataset.postId ? String(root.dataset.postId) : '';
+    const playerStorageId = root.id || postId || "global";
     const audio = isTTS ? null : root.querySelector(".war-audio");
 
     const miniPlay  = root.querySelector(".war-mini .war-btn-play");
@@ -798,6 +949,95 @@
     const smFwd      = smBox ? smBox.querySelector(".sm-mid .war-btn-fwd") : null;
     const smMute     = smBox ? smBox.querySelector(".sm-bottom .war-btn-mute") : null;
 
+    function isAtOrAfterTtsStopElement(articleRoot, el){
+      if (!articleRoot || !el || !articleRoot.querySelector) return false;
+      const stopEl = articleRoot.querySelector(".post-item-metadata.entry-meta");
+      if (!stopEl) return false;
+      if (stopEl === el || (stopEl.contains && stopEl.contains(el))) return true;
+      if (typeof stopEl.compareDocumentPosition === "function") {
+        const relation = stopEl.compareDocumentPosition(el);
+        return !!(relation & 4);
+      }
+      return false;
+    }
+
+    function cleanTimelineClone(clone){
+      if (!clone || !clone.querySelectorAll) return clone;
+      clone.querySelectorAll(".wp-audio-reader, script, style, noscript").forEach(node => node.remove());
+      excludeSelectors.forEach(sel => {
+        const target = (sel || "").trim();
+        if (!target) return;
+        try {
+          clone.querySelectorAll(target).forEach(node => node.remove());
+        } catch (_) {
+          /* Invalid selectors are reported during TTS extraction. */
+        }
+      });
+      return clone;
+    }
+
+    function getVisualSourceText(el){
+      if (!el || !el.textContent) return "";
+      const clone = cleanTimelineClone(el.cloneNode(true));
+      let rawText = (clone.textContent || "").trim();
+      if (!rawText) return "";
+      if (/^h[1-6]$/i.test(el.tagName || "") && !/[.!?;:\u2026]$/.test(rawText)) {
+        rawText += ".";
+      }
+      return rawText;
+    }
+
+    function getVisualTimelineText(el){
+      const rawText = getVisualSourceText(el);
+      if (!rawText) return "";
+      return applyReplacements(rawText, []);
+    }
+
+    function getReadableSourceTargets(){
+      const articleRoot = getArticleRoot(root);
+      if (!articleRoot || !articleRoot.querySelectorAll) return [];
+      const selector = "h1, h2, h3, h4, h5, h6, p, li, blockquote, td, th, div";
+      return Array.from(articleRoot.querySelectorAll(selector)).filter(el => {
+        if (!el || !el.textContent || !el.textContent.trim()) return false;
+        if (shouldSkipReadableTarget(el)) return false;
+        if (isAtOrAfterTtsStopElement(articleRoot, el)) return false;
+        const tag = (el.tagName || "").toLowerCase();
+        if (tag === "div") {
+          const child = el.querySelector("h1, h2, h3, h4, h5, h6, p, li, blockquote, td, th");
+          if (child) return false;
+        }
+        return !!getVisualTimelineText(el);
+      });
+    }
+
+    function rebuildProcessedTtsFromSourceBlocks(warnings = []){
+      const blocks = getReadableSourceTargets()
+        .map(el => ({ el, text: getVisualSourceText(el) }))
+        .filter(item => item.el && item.text && item.text.trim());
+
+      const sentences = [];
+      const sentenceTargets = [];
+      const processedBlocks = [];
+
+      blocks.forEach(item => {
+        const processed = applyReplacements(item.text, warnings).trim();
+        if (!processed) return;
+        processedBlocks.push(processed);
+        splitIntoSentences(processed).forEach(sentence => {
+          const trimmed = String(sentence || "").trim();
+          if (!trimmed) return;
+          sentences.push(trimmed);
+          sentenceTargets.push(item.el);
+        });
+      });
+
+      return {
+        processedText: processedBlocks.join("\n"),
+        sentences,
+        sentenceTargets
+      };
+    }
+
     const fTitle     = root.querySelector(".war-float-title");
     if (fTitle) {
       applyFloatingTitleBehavior(fTitle, floatingTitleBehavior, floatingTitleLength);
@@ -808,6 +1048,7 @@
 
     const ttsState = {
       sentences: [],
+      sentenceTargets: [],
       currentIndex: 0,
       isPlaying: false,
       isPaused: false,
@@ -817,14 +1058,19 @@
       userStopped: false,
     };
 
+    let chapterNavLarge = null;
+    let chapterNavSmall = null;
+
     let ttsWarnings = [];
     let ttsProcessedText = '';
     let ttsVoice     = null;
     const ttsSetup    = root.querySelector(".war-tts-setup");
-    const ttsVoiceSel = ttsSetup ? ttsSetup.querySelector("#war-tts-voice") : null;
-    const ttsLangSel  = ttsSetup ? ttsSetup.querySelector("#war-tts-lang") : null;
-    const ttsPitchInp = ttsSetup ? ttsSetup.querySelector("#war-tts-pitch") : null;
-    const ttsRateInp  = ttsSetup ? ttsSetup.querySelector("#war-tts-rate") : null;
+    const ttsVoiceSel = ttsSetup ? ttsSetup.querySelector(".war-tts-voice-select") : null;
+    const ttsLangSel  = ttsSetup ? ttsSetup.querySelector(".war-tts-lang-select") : null;
+    const ttsPitchInp = ttsSetup ? ttsSetup.querySelector(".war-tts-pitch-input") : null;
+    const ttsRateInp  = ttsSetup ? ttsSetup.querySelector(".war-tts-rate-input") : null;
+    const ttsChaptersLargeInp = ttsSetup ? ttsSetup.querySelector(".war-tts-chapters-large-input") : null;
+    const ttsChaptersSmallInp = ttsSetup ? ttsSetup.querySelector(".war-tts-chapters-small-input") : null;
     const ttsPitchLabel = ttsSetup ? ttsSetup.querySelector(".war-tts-pitch-label") : null;
     const ttsRateLabel  = ttsSetup ? ttsSetup.querySelector(".war-tts-rate-label") : null;
     const ttsDebugBox = ttsSetup ? ttsSetup.querySelector(".war-tts-debug") : null;
@@ -834,8 +1080,33 @@
     let activeTestSample = null;
     let activeTestSampleText = '';
 
+    function setDisclosureState(trigger, panel, visible){
+      if (!panel) return;
+      panel.style.display = visible ? "block" : "none";
+      panel.setAttribute("aria-hidden", visible ? "false" : "true");
+      if (trigger) {
+        trigger.setAttribute("aria-expanded", visible ? "true" : "false");
+      }
+    }
+
+    function closeFloatingPanel(reason = "keyboard"){
+      if (!floatBox || floatBox.style.display !== "block") return false;
+      setDisclosureState(btnMore, floatBox, false);
+      stopPlayback(reason);
+      logPlaybackEvent('INFO', 'PLAYER_CLOSE', { notes: reason });
+      if (btnMore && reason === "escape") btnMore.focus({ preventScroll: true });
+      return true;
+    }
+
+    function closeTtsSetup(reason = "keyboard"){
+      if (!ttsSetup || ttsSetup.style.display !== "block") return false;
+      setDisclosureState(btnSetup, ttsSetup, false);
+      if (btnSetup && reason === "escape") btnSetup.focus({ preventScroll: true });
+      return true;
+    }
+
     const debugHeading = pluginVersion
-      ? sprintf( __( 'WP Audio Reader by TavIR — version %s', 'wp-audio-reader' ), pluginVersion )
+      ? sprintf( __( 'WP Audio Reader by TavIR - version %s', 'wp-audio-reader' ), pluginVersion )
       : __( 'WP Audio Reader by TavIR', 'wp-audio-reader' );
     if (ttsDebugBox) {
       const trimmed = ttsDebugBox.innerHTML ? ttsDebugBox.innerHTML.trim() : '';
@@ -850,6 +1121,9 @@
     const TTS_PITCH_KEY  = "wp-audio-reader-tts-pitch";
     const TTS_VOLUME_KEY = "wp-audio-reader-tts-volume";
     const TTS_RATE_KEY   = "wp-audio-reader-tts-rate";
+    const TTS_CHAPTERS_KEY = `wp-audio-reader-tts-chapters-${playerStorageId}`;
+    const TTS_CHAPTERS_LARGE_KEY = `wp-audio-reader-tts-chapters-large-${playerStorageId}`;
+    const TTS_CHAPTERS_SMALL_KEY = `wp-audio-reader-tts-chapters-small-${playerStorageId}`;
 
     function formatSliderLabelValue(value){
       return formatOneDecimal(value);
@@ -1058,7 +1332,20 @@
     const storedTtsPitch  = readStoredNumber(TTS_PITCH_KEY);
     const storedTtsVolume = readStoredNumber(TTS_VOLUME_KEY);
     const storedTtsRate   = readStoredNumber(TTS_RATE_KEY);
+    const storedChapters = readStored(TTS_CHAPTERS_KEY, null);
+    const storedChaptersLarge = readStored(TTS_CHAPTERS_LARGE_KEY, storedChapters);
+    const storedChaptersSmall = readStored(TTS_CHAPTERS_SMALL_KEY, null);
+    let chaptersLargeEnabled = chaptersEnabled;
+    let chaptersSmallEnabled = false;
 
+    if (storedChaptersLarge !== null) {
+      chaptersLargeEnabled = isTTS && storedChaptersLarge === "1";
+    }
+    if (storedChaptersSmall !== null) {
+      chaptersSmallEnabled = isTTS && storedChaptersSmall === "1";
+    }
+    chaptersEnabled = !!(chaptersLargeEnabled || chaptersSmallEnabled);
+    root.dataset.chapters = chaptersEnabled ? "1" : "0";
     let mp3Volume = clamp(storedMp3Volume ?? defaultMp3Volume, 0, 1);
     if (storedMp3Volume === null) {
       writeStored(MP3_VOLUME_KEY, mp3Volume);
@@ -1110,9 +1397,15 @@
       updateSliderTooltip(ttsRateInp, ttsRate);
       updateRateLabelDisplay(ttsRate);
     }
-
+    if (ttsChaptersLargeInp) {
+      ttsChaptersLargeInp.checked = !!chaptersLargeEnabled;
+    }
+    if (ttsChaptersSmallInp) {
+      ttsChaptersSmallInp.checked = !!chaptersSmallEnabled;
+    }
+    setChapterPanels({ large: chaptersLargeEnabled, small: chaptersSmallEnabled }, false);
     function setPlayUI(playing){
-      const icon = playing ? "⏸" : "▶";
+      const icon = playing ? "\u23F8" : "\u25B6";
       [miniPlay, fPlay, smPlay].forEach(btn=>{
         if(!btn) return;
         btn.textContent = icon;
@@ -1122,7 +1415,7 @@
     function updateMuteUI(){
       [miniMute, fMute, smMute].forEach(btn=>{
         if (!btn) return;
-        btn.textContent = isMuted ? "🔇" : "🔊";
+        btn.textContent = isMuted ? "\uD83D\uDD07" : "\uD83D\uDD0A";
       });
     }
     function renderSliderToIndex(index){
@@ -1144,10 +1437,90 @@
         fProg.value = normalizedIndex;
       }
     }
+    function removeChapterNav(nav){
+      if (nav && nav.parentNode) {
+        nav.parentNode.removeChild(nav);
+      }
+    }
+    function syncChapterInputs(){
+      if (ttsChaptersLargeInp) {
+        ttsChaptersLargeInp.checked = !!chaptersLargeEnabled;
+      }
+      if (ttsChaptersSmallInp) {
+        ttsChaptersSmallInp.checked = !!chaptersSmallEnabled;
+      }
+    }
+    function rebuildChapterNav(currentNav, container, variant){
+      removeChapterNav(currentNav);
+      return buildChapterList(container, handleChapterClick, variant) || null;
+    }
+    function setChapterPanels(nextState = {}, persist = false){
+      if (Object.prototype.hasOwnProperty.call(nextState, "large")) {
+        chaptersLargeEnabled = !!nextState.large && isTTS;
+      }
+      if (Object.prototype.hasOwnProperty.call(nextState, "small")) {
+        chaptersSmallEnabled = !!nextState.small && isTTS;
+      }
+      if (!isTTS) {
+        chaptersLargeEnabled = false;
+        chaptersSmallEnabled = false;
+      }
+
+      try {
+        if (chaptersLargeEnabled && floatBox) {
+          chapterNavLarge = rebuildChapterNav(chapterNavLarge, floatBox, "large");
+          if (!chapterNavLarge) chaptersLargeEnabled = false;
+        } else {
+          removeChapterNav(chapterNavLarge);
+          chapterNavLarge = null;
+        }
+
+        if (chaptersSmallEnabled && smBox) {
+          chapterNavSmall = rebuildChapterNav(chapterNavSmall, smBox, "small");
+          if (!chapterNavSmall) chaptersSmallEnabled = false;
+        } else {
+          removeChapterNav(chapterNavSmall);
+          chapterNavSmall = null;
+        }
+      } catch (err) {
+        console.error("WP Audio Reader chapters failed", err);
+        removeChapterNav(chapterNavLarge);
+        removeChapterNav(chapterNavSmall);
+        chapterNavLarge = null;
+        chapterNavSmall = null;
+        chaptersLargeEnabled = false;
+        chaptersSmallEnabled = false;
+      }
+
+      chaptersEnabled = !!(chaptersLargeEnabled || chaptersSmallEnabled);
+      root.dataset.chapters = chaptersEnabled ? "1" : "0";
+
+      if (chapterNavLarge) {
+        chapterNavLarge.hidden = !chaptersLargeEnabled;
+        chapterNavLarge.setAttribute("aria-hidden", chaptersLargeEnabled ? "false" : "true");
+      }
+      if (chapterNavSmall) {
+        chapterNavSmall.hidden = !chaptersSmallEnabled;
+        chapterNavSmall.setAttribute("aria-hidden", chaptersSmallEnabled ? "false" : "true");
+      }
+      syncChapterInputs();
+
+      if (persist) {
+        writeStored(TTS_CHAPTERS_KEY, chaptersEnabled ? "1" : "0");
+        writeStored(TTS_CHAPTERS_LARGE_KEY, chaptersLargeEnabled ? "1" : "0");
+        writeStored(TTS_CHAPTERS_SMALL_KEY, chaptersSmallEnabled ? "1" : "0");
+        logPlaybackEvent("INFO", "TTS_CHAPTERS", {
+          enabled: chaptersEnabled ? 1 : 0,
+          large: chaptersLargeEnabled ? 1 : 0,
+          small: chaptersSmallEnabled ? 1 : 0
+        });
+      }
+    }
     function updateTimeUI(){
       if (isTTS) {
         ensureValidTtsIndex(true);
         renderSliderToIndex(ttsState.currentIndex);
+        updateMediaSessionPosition();
       } else {
         const cur = fmt(audio.currentTime);
         const dur = fmt(audio.duration);
@@ -1155,6 +1528,7 @@
         if (fTime)    fTime.textContent    = cur + " / " + dur;
         if (miniProg) { miniProg.max = audio.duration || 0; miniProg.value = audio.currentTime || 0; }
         if (fProg)    { fProg.max    = audio.duration || 0; fProg.value    = audio.currentTime || 0; }
+        updateMediaSessionPosition();
       }
     }
 
@@ -1342,6 +1716,16 @@
       });
     }
 
+    if (ttsChaptersLargeInp) {
+      ttsChaptersLargeInp.addEventListener("change", () => {
+        setChapterPanels({ large: !!ttsChaptersLargeInp.checked }, true);
+      });
+    }
+    if (ttsChaptersSmallInp) {
+      ttsChaptersSmallInp.addEventListener("change", () => {
+        setChapterPanels({ small: !!ttsChaptersSmallInp.checked }, true);
+      });
+    }
     if (ttsRateInp) {
       const updateRateFromInput = (shouldLog) => {
         const raw = parseFloat(ttsRateInp.value ?? ttsRate);
@@ -1411,7 +1795,8 @@
       const beforeIndex = previous;
       ttsState.currentIndex = targetIndex;
       ensureValidTtsIndex();
-      updateTimeUI();
+      renderSliderToIndex(ttsState.currentIndex);
+      updateMediaSessionPosition();
 
       if (wasPlaying) {
         startFromCurrentIndex();
@@ -1449,15 +1834,98 @@
       }
     }
 
+
+    function normalizeChapterLookupText(value){
+      return String(value || "")
+        .toLowerCase()
+        .replace(/[.!?;:\u2026]+$/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function getChapterSentenceIndex(heading, chapterIndex = 0){
+      if (!heading || !isTTS) return 0;
+      if (!ttsState.sentences.length) {
+        rebuildTtsContent(false);
+      }
+
+      if (Array.isArray(ttsState.sentenceTargets) && ttsState.sentenceTargets.length) {
+        const mappedIndex = ttsState.sentenceTargets.findIndex(el => el === heading);
+        if (mappedIndex >= 0) {
+          return normalizeTtsIndexValue(mappedIndex, ttsState.sentences.length);
+        }
+      }
+
+      const headingSentence = splitIntoSentences(getTimelineText(heading))[0] || heading.textContent || "";
+      const target = normalizeChapterLookupText(headingSentence);
+      if (target && ttsState.sentences.length) {
+        const matches = [];
+        ttsState.sentences.forEach((sentence, index) => {
+          const current = normalizeChapterLookupText(sentence);
+          if (current === target || current.startsWith(target + " ") || target.startsWith(current + " ")) {
+            matches.push(index);
+          }
+        });
+        if (matches.length) {
+          const safeMatchIndex = Math.min(Math.max(0, Number(chapterIndex) || 0), matches.length - 1);
+          return normalizeTtsIndexValue(matches[safeMatchIndex], ttsState.sentences.length);
+        }
+      }
+
+      return 0;
+    }
+
+    async function jumpToTtsIndex(targetIndex, reason = "manual", heading = null){
+      if (!isTTS) return;
+      if (!ttsState.sentences.length) {
+        rebuildTtsContent(false);
+      }
+      const totalSentences = Math.max(0, ttsState.sentences.length);
+      if (!totalSentences) {
+        updateTimeUI();
+        return;
+      }
+      const previous = ensureValidTtsIndex(true);
+      const normalizedTarget = normalizeTtsIndexValue(targetIndex, totalSentences);
+      stopTestSample(reason);
+      await flushSpeech();
+      ttsState.currentIndex = normalizedTarget;
+      ttsState.isPlaying = true;
+      ttsState.isPaused = false;
+      isPlaying = true;
+      renderSliderToIndex(ttsState.currentIndex);
+      updateMediaSessionPosition();
+      startFromCurrentIndex();
+      logPlaybackEvent('INFO', 'TTS_CHAPTER_JUMP', {
+        index_before: previous,
+        index_after: ttsState.currentIndex,
+        notes: reason,
+        chapter: heading && heading.textContent ? heading.textContent.trim().slice(0, 160) : ''
+      });
+    }
+
+    function handleChapterClick(heading, chapterIndex = 0){
+      scrollToChapterHeading(heading);
+      if (!isTTS) return;
+      const targetIndex = getChapterSentenceIndex(heading, chapterIndex);
+      void jumpToTtsIndex(targetIndex, 'chapter_jump', heading);
+    }
     function rebuildTtsContent(preservePosition = false){
       const previousLength = ttsState.sentences.length;
       const previousIndex = ttsState.currentIndex;
 
       ttsWarnings = [];
-      const text = extractArticleText(ttsWarnings);
-      ttsProcessedText = applyReplacements(text, ttsWarnings);
-      ttsState.sentences = splitIntoSentences(ttsProcessedText);
-
+      const sourceMap = rebuildProcessedTtsFromSourceBlocks(ttsWarnings);
+      if (sourceMap.sentences.length) {
+        ttsProcessedText = sourceMap.processedText;
+        ttsState.sentences = sourceMap.sentences;
+        ttsState.sentenceTargets = sourceMap.sentenceTargets;
+      } else {
+        const text = extractArticleText(ttsWarnings, root);
+        ttsProcessedText = applyReplacements(text, ttsWarnings);
+        ttsState.sentences = splitIntoSentences(ttsProcessedText);
+        ttsState.sentenceTargets = [];
+      }
       if (preservePosition && ttsState.sentences.length) {
         let targetIndex = 0;
         if (previousLength > 1) {
@@ -1613,7 +2081,7 @@
         );
         const abbreviationSection = renderListSection(
           __( 'Abbreviation rules', 'wp-audio-reader' ),
-          abbreviationRules.map(rule => `${rule.search || ''} → ${rule.replacement || ''}`),
+          abbreviationRules.map(rule => `${rule.search || ''} -> ${rule.replacement || ''}`),
           { asCode: true }
         );
         const excludeSection = renderListSection(
@@ -1628,7 +2096,7 @@
             const flags = String(rule.flags || '');
             const replacement = String(rule.replacement || '');
             const regexLabel = `/${pattern}/${flags}`;
-            return `${regexLabel} → ${replacement}`;
+            return `${regexLabel} -> ${replacement}`;
           }),
           { asCode: true }
         );
@@ -1665,10 +2133,7 @@
       }
       stopTestSample('main_playback_start');
       if (ttsState.sentences.length === 0){
-        ttsWarnings = [];
-        const text = extractArticleText(ttsWarnings);
-        ttsProcessedText = applyReplacements(text, ttsWarnings);
-        ttsState.sentences = splitIntoSentences(ttsProcessedText);
+        rebuildTtsContent(false);
       }
       const sliderPitch = parseFloat(ttsPitchInp?.value ?? ttsPitch);
       if (Number.isFinite(sliderPitch)) {
@@ -1731,6 +2196,7 @@
       ttsState.isPlaying = false;
       isPlaying = false;
       setPlayUI(false);
+      updateTimeUI();
       logPlaybackEvent('INFO', 'TTS_PAUSE', { generationId: ttsState.generationId });
     }
 
@@ -1956,8 +2422,8 @@
 
     if (btnSetup && ttsSetup){
       btnSetup.addEventListener("click", ()=>{
-        const vis = ttsSetup.style.display==="block";
-        ttsSetup.style.display = vis ? "none" : "block";
+        const vis = ttsSetup.style.display === "block";
+        setDisclosureState(btnSetup, ttsSetup, !vis);
       });
       function fillVoices(preserveCurrent = true){
         if (!ttsVoiceSel) return;
@@ -2114,15 +2580,11 @@
 
     if (btnMore) btnMore.addEventListener("click", ()=>{
       const vis = floatBox.style.display === "block";
-      floatBox.style.display = vis ? "none" : "block";
-      floatBox.setAttribute("aria-hidden", vis ? "true" : "false");
+      setDisclosureState(btnMore, floatBox, !vis);
       if (!vis) ensureInViewport(true);
     });
     if (floatClose) floatClose.addEventListener("click", ()=>{
-      floatBox.style.display="none";
-      floatBox.setAttribute("aria-hidden","true");
-      stopPlayback('close_button');
-      logPlaybackEvent('INFO', 'PLAYER_CLOSE', { notes: 'close_button' });
+      closeFloatingPanel('close_button');
     });
 
     if (fToggle && smBox){
@@ -2136,7 +2598,8 @@
           if (bottom)   bottom.style.display = "flex";
           if (fTitle)   fTitle.style.display = "inline";
           floatBox.classList.remove("supermini-active");
-          fToggle.textContent = "⇆";
+          fToggle.textContent = "<>";
+          fToggle.setAttribute("aria-expanded", "false");
           ensureInViewport(false);
         } else {
           smBox.style.display = "block";
@@ -2144,7 +2607,8 @@
           if (bottom)   bottom.style.display = "none";
           if (fTitle)   fTitle.style.display = "none";
           floatBox.classList.add("supermini-active");
-          fToggle.textContent = "⬒";
+          fToggle.textContent = "\u2192";
+          fToggle.setAttribute("aria-expanded", "true");
           ensureInViewport(false);
         }
       });
@@ -2178,6 +2642,57 @@
       });
     }
 
+    function updateMediaSessionPosition(){
+      if (!mediaSessionEnabled || !("mediaSession" in navigator) || typeof navigator.mediaSession.setPositionState !== "function") return;
+      try {
+        if (!isTTS && audio && Number.isFinite(audio.duration)) {
+          navigator.mediaSession.setPositionState({ duration: audio.duration || 0, playbackRate: audio.playbackRate || 1, position: audio.currentTime || 0 });
+        } else if (isTTS && ttsState.sentences.length) {
+          navigator.mediaSession.setPositionState({ duration: ttsState.sentences.length, playbackRate: ttsRate || 1, position: Math.min(ttsState.currentIndex, ttsState.sentences.length - 1) });
+        }
+      } catch (_) { /* noop */ }
+    }
+
+    function setupMediaSession(){
+      if (!mediaSessionEnabled || !("mediaSession" in navigator)) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: mediaTitle, artist: mediaArtist, album: __( 'Audio Reader', 'wp-audio-reader' ) });
+        navigator.mediaSession.setActionHandler("play", () => { if (!isActivelyPlaying()) togglePlay(); });
+        navigator.mediaSession.setActionHandler("pause", () => { if (isTTS ? isActivelyPlaying() : (audio && !audio.paused)) togglePlay(); });
+        navigator.mediaSession.setActionHandler("seekbackward", () => { if (isTTS) { void adjustTtsIndexByCount(-ttsSkipBackwardCount); } else if (audio) { audio.currentTime = Math.max(0, (audio.currentTime || 0) - mp3SkipSeconds); updateTimeUI(); } });
+        navigator.mediaSession.setActionHandler("seekforward", () => { if (isTTS) { void adjustTtsIndexByCount(ttsSkipForwardCount); } else if (audio) { const duration = Number.isFinite(audio.duration) ? audio.duration : (audio.currentTime || 0) + mp3SkipSeconds; audio.currentTime = Math.min(duration, (audio.currentTime || 0) + mp3SkipSeconds); updateTimeUI(); } });
+        navigator.mediaSession.setActionHandler("seekto", details => { if (!isTTS && audio && details && Number.isFinite(details.seekTime)) { audio.currentTime = details.seekTime; updateTimeUI(); } });
+        updateMediaSessionPosition();
+      } catch (_) { /* noop */ }
+    }
+
+    function handleKeyboardShortcuts(event){
+      if (!keyboardShortcutsEnabled) return;
+      const tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : "";
+      const isFormField = ["input", "select", "textarea"].includes(tag);
+      if (event.key === "Escape") {
+        if (closeTtsSetup("escape") || closeFloatingPanel("escape")) {
+          event.preventDefault();
+        }
+        return;
+      }
+      if (isFormField) return;
+      if (event.key === " " || event.key === "Enter") {
+        event.preventDefault();
+        togglePlay();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        if (isTTS) { void adjustTtsIndexByCount(-ttsSkipBackwardCount); }
+        else if (audio) { audio.currentTime = Math.max(0, (audio.currentTime || 0) - mp3SkipSeconds); updateTimeUI(); }
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        if (isTTS) { void adjustTtsIndexByCount(ttsSkipForwardCount); }
+        else if (audio) { const duration = Number.isFinite(audio.duration) ? audio.duration : (audio.currentTime || 0) + mp3SkipSeconds; audio.currentTime = Math.min(duration, (audio.currentTime || 0) + mp3SkipSeconds); updateTimeUI(); }
+      }
+    }
+
+    root.addEventListener("keydown", handleKeyboardShortcuts);
+    setupMediaSession();
     window.addEventListener("resize", ()=> ensureInViewport(false));
 
     setPlayUI(false);
@@ -2187,6 +2702,21 @@
   }
 
   document.addEventListener("DOMContentLoaded", ()=>{
-    document.querySelectorAll(".wp-audio-reader").forEach(initPlayer);
+    document.querySelectorAll(".wp-audio-reader").forEach(root => {
+      try {
+        initPlayer(root);
+      } catch (err) {
+        console.error("WP Audio Reader init failed", err);
+        try {
+          root.classList.add("war-init-failed");
+        } catch (_) { /* noop */ }
+      }
+    });
   });
 })();
+
+
+
+
+
+
